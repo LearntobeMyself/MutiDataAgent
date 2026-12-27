@@ -1,0 +1,70 @@
+{
+  "mode": "token",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "documents-no-token",
+      "status": 401,
+      "code": "UNAUTHORIZED",
+      "message": "需要访问令牌",
+      "success": false,
+      "ok": true
+    },
+    {
+      "name": "documents-post-no-token",
+      "status": 401,
+      "code": "UNAUTHORIZED",
+      "message": "需要访问令牌",
+      "success": false,
+      "ok": true
+    },
+    {
+      "name": "health-no-token",
+      "status": 200,
+      "code": null,
+      "message": "ok",
+      "success": true,
+      "ok": true,
+      "health": "UP"
+    },
+    {
+      "name": "documents-with-token",
+      "status": 200,
+      "code": null,
+      "message": "ok",
+      "success": true,
+      "ok": true,
+      "documentCount": 36
+    },
+    {
+      "name": "documents-wrong-token",
+      "status": 401,
+      "code": "UNAUTHORIZED",
+      "message": "需要访问令牌",
+      "success": false,
+      "ok": true
+    },
+    {
+      "name": "ask-too-long-with-token",
+      "status": 400,
+      "code": "QUESTION_TOO_LONG",
+      "message": "问题超过 2000 字",
+      "success": false,
+      "ok": true
+    },
+    {
+      "name": "ask-too-long-no-token",
+      "status": 401,
+      "code": "UNAUTHORIZED",
+      "message": "需要访问令牌",
+      "success": false,
+      "ok": true
+    },
+    {
+      "name": "documents-options",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}

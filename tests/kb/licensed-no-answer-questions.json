@@ -1,0 +1,19 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "split": "dev",
+  "note": "Facts absent from the ten licensed documents. Not the frozen 30-question holdout.",
+  "questions": [
+    {"id": "RK-NA-01", "question": "根据已入库的《静夜思》，这首诗写于哪一年？"},
+    {"id": "RK-NA-02", "question": "根据已入库的《春晓》，这首诗写于哪个县？"},
+    {"id": "RK-NA-03", "question": "According to the ingested Gift of the Magi PDF, what is its ISBN?"},
+    {"id": "RK-NA-04", "question": "According to the ingested Tell-Tale Heart, how many copies were printed in its first edition?"},
+    {"id": "RK-NA-05", "question": "According to the ingested 1790 census table, what was California's population?"},
+    {"id": "RK-NA-06", "question": "根据已入库的《论语》正文，孔子的出生年是哪一年？"},
+    {"id": "RK-NA-07", "question": "According to the ingested Gettysburg Address pamphlet, what telephone number is printed for the printer?"},
+    {"id": "RK-NA-08", "question": "According to the ingested Declaration of Independence, what is the phone number of the Congress?"},
+    {"id": "RK-NA-09", "question": "根据已入库的 1689 年权利法案扫描页，印刷厂电话是多少？"},
+    {"id": "RK-NA-10", "question": "According to the ingested Constitution, how many senators does Article 8 create?"}
+  ]
+}

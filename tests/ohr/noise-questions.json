@@ -1,0 +1,110 @@
+{
+  "benchmark": "OHR-Bench noise slice",
+  "source": "data/ohr-bench/official/OHR-Bench.parquet",
+  "subset": "tests/ohr/questions.json",
+  "subsetSize": 52,
+  "noiseField": "semantic_noise_severe",
+  "notOfficialFullSet": true,
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "topK": 5,
+  "threshold": 0.4,
+  "questions": [
+    {
+      "id": "OHR-TXT-01",
+      "evidenceSource": "text",
+      "domain": "finance",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "fileName": "ohr-noise-OHR-TXT-01.pdf",
+      "sourcePage": 159,
+      "officialId": "001b10c4-0ec1-48c9-a059-0a44159119bd",
+      "question": "What are the four major reportable business segments of JPMorgan Chase as mentioned in the document?",
+      "answer": "Consumer & Community Banking, Corporate & Investment Bank, Commercial Banking, and Asset & Wealth Management",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-TXT-02",
+      "evidenceSource": "text",
+      "domain": "law",
+      "docName": "law/VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
+      "fileName": "ohr-noise-OHR-TXT-02.pdf",
+      "sourcePage": 1,
+      "officialId": "14aa451c-a69c-4b85-9432-f8db6a174c1c",
+      "question": "How many shares of VNUE common stock will the Promoter receive if five music venues sign a contract with VNUE?",
+      "answer": "600,000 shares",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-TXT-03",
+      "evidenceSource": "text",
+      "domain": "manual",
+      "docName": "manual/Guide-for-international-students-web",
+      "fileName": "ohr-noise-OHR-TXT-03.pdf",
+      "sourcePage": 10,
+      "officialId": "3a439c61-c9b5-426b-8757-cb1647fed1de",
+      "question": "Where can you meet an advisor or education counsellor from NTU for advice?",
+      "answer": "in your country",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-TAB-01",
+      "evidenceSource": "table",
+      "domain": "finance",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "fileName": "ohr-noise-OHR-TAB-01.pdf",
+      "sourcePage": 37,
+      "officialId": "006baa01-fdbc-46e7-8734-baefc2e4866f",
+      "question": "What was the total stockholders' equity as of March 31, 2021?",
+      "answer": "280,714",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-TAB-02",
+      "evidenceSource": "table",
+      "domain": "law",
+      "docName": "law/BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1)",
+      "fileName": "ohr-noise-OHR-TAB-02.pdf",
+      "sourcePage": 2,
+      "officialId": "14dfffd5-9d9f-4090-baf9-439753a34be0",
+      "question": "How many months after the Effective Date is the Target Date for achieving Milestone 3: CB1 Strain Optimization?",
+      "answer": "42 months",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-TAB-03",
+      "evidenceSource": "table",
+      "domain": "manual",
+      "docName": "manual/mi_phone",
+      "fileName": "ohr-noise-OHR-TAB-03.pdf",
+      "sourcePage": 9,
+      "officialId": "3b8bb80d-572d-42ff-aaaa-5a3e31dbd1d5",
+      "question": "What does the symbol with a checkmark indicate about the phone's settings?",
+      "answer": "\"Do Not Disturb\" is turned on.",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-FOR-01",
+      "evidenceSource": "equation",
+      "domain": "law",
+      "docName": "law/KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+      "fileName": "ohr-noise-OHR-FOR-01.pdf",
+      "sourcePage": 18,
+      "officialId": "1cd0d3a8-ed65-4743-bf86-70c1b5976b34",
+      "question": "What percentage of ownership do Dexcel and Kitov each have in the Joint IP resulting from developments related to the Product?",
+      "answer": "50% / 50%",
+      "noiseField": "semantic_noise_severe"
+    },
+    {
+      "id": "OHR-FOR-02",
+      "evidenceSource": "equation",
+      "domain": "manual",
+      "docName": "manual/Guide-for-international-students-web",
+      "fileName": "ohr-noise-OHR-FOR-02.pdf",
+      "sourcePage": 53,
+      "officialId": "3b193b0c-398a-406a-9b88-1f17d0af525e",
+      "question": "Which professional accrediting body is associated with advancing chemical sciences at the School of Science and Technology?",
+      "answer": "RSCl",
+      "noiseField": "semantic_noise_severe"
+    }
+  ]
+}

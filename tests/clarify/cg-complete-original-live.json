@@ -1,0 +1,219 @@
+[
+  {
+    "id": "CG-C01",
+    "question": "一共有多少位艺术家？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 275
+      }
+    ],
+    "answer": "数据库中共有 **275 位艺术家**。",
+    "elapsedMs": 2588
+  },
+  {
+    "id": "CG-C02",
+    "question": "一共有多少张专辑？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 347
+      }
+    ],
+    "answer": "数据库中共有 **347 张专辑**。",
+    "elapsedMs": 2672
+  },
+  {
+    "id": "CG-C03",
+    "question": "歌曲一共有多少首？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 3503
+      }
+    ],
+    "answer": "数据库中共有 **3503 首**歌曲。",
+    "elapsedMs": 4607
+  },
+  {
+    "id": "CG-C04",
+    "question": "有多少位客户？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) FROM Customer LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 59
+      }
+    ],
+    "answer": "数据库中共有 **59 位客户**。",
+    "elapsedMs": 2726
+  },
+  {
+    "id": "CG-C05",
+    "question": "有多少位员工？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) FROM Employee LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 8
+      }
+    ],
+    "answer": "数据库中共有 8 位员工。",
+    "elapsedMs": 2642
+  },
+  {
+    "id": "CG-C06",
+    "question": "艺术家 AC/DC 有多少张专辑？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(Album.AlbumId) AS AlbumCount FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC' LIMIT 100",
+    "rows": [
+      {
+        "AlbumCount": 2
+      }
+    ],
+    "answer": "数据库里 AC/DC 名下有 **2 张专辑**。",
+    "elapsedMs": 3536
+  },
+  {
+    "id": "CG-C07",
+    "question": "客户 Astrid Gruber 的发票总额是多少？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT SUM(Invoice.Total) FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+    "rows": [
+      {
+        "SUM(Invoice.Total)": 42.62
+      }
+    ],
+    "answer": "客户 Astrid Gruber 的发票总额是 **42.62**。",
+    "elapsedMs": 3902
+  },
+  {
+    "id": "CG-C08",
+    "question": "员工 Andrew Adams 有多少位直接下属？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) AS subordinate_count FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE m.FirstName = 'Andrew' AND m.LastName = 'Adams' LIMIT 100",
+    "rows": [
+      {
+        "subordinate_count": 2
+      }
+    ],
+    "answer": "员工 Andrew Adams 有 2 位直接下属。",
+    "elapsedMs": 2679
+  },
+  {
+    "id": "CG-C09",
+    "question": "哪种音乐类型的歌曲数量最多？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT g.Name, COUNT(*) AS song_count FROM Genre g JOIN Track t ON t.GenreId = g.GenreId GROUP BY g.GenreId, g.Name ORDER BY song_count DESC LIMIT 1",
+    "rows": [
+      {
+        "Name": "Rock",
+        "song_count": 1297
+      }
+    ],
+    "answer": "歌曲数量最多的音乐类型是 **Rock（摇滚）**，共 **1297** 首。",
+    "elapsedMs": 3200
+  },
+  {
+    "id": "CG-C10",
+    "question": "音乐类型为 Rock 的歌曲有多少首？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 1297
+      }
+    ],
+    "answer": "音乐类型为 Rock 的歌曲共有 **1297 首**。",
+    "elapsedMs": 3579
+  },
+  {
+    "id": "CG-C11",
+    "question": "名称是 Music 的播放列表一共包含多少条曲目？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT COUNT(PlaylistTrack.TrackId) FROM Playlist JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Music' LIMIT 100",
+    "rows": [
+      {
+        "COUNT(PlaylistTrack.TrackId)": 6580
+      }
+    ],
+    "answer": "名称是 Music 的播放列表共包含 **6580** 条曲目。",
+    "elapsedMs": 5559
+  },
+  {
+    "id": "CG-C12",
+    "question": "发票总额的同比，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate\nFROM Invoice\nWHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+    "rows": [
+      {
+        "growth_rate": 0.01693
+      }
+    ],
+    "answer": "2024年发票总额相对2023年的同比增长率为 **1.693%**（即约 1.69%）。\n\n计算方式为：（2024年总额 − 2023年总额）÷ 2023年总额。",
+    "elapsedMs": 5377
+  }
+]

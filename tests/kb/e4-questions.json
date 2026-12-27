@@ -1,0 +1,159 @@
+{
+  "split": "dev",
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "ingestEndpoint": "http://localhost:8080/api/documents",
+  "documents": [
+    {
+      "file": "kb-01-text-visitor.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-01"
+    },
+    {
+      "file": "kb-02-table-stock.pdf",
+      "type": "含表格的 PDF",
+      "questionId": "E4-02"
+    },
+    {
+      "file": "kb-03-scan-notice.pdf",
+      "type": "扫描页 PDF",
+      "questionId": "E4-03"
+    },
+    {
+      "file": "kb-04-heading-long.pdf",
+      "type": "标题层级混乱的长 PDF",
+      "questionId": "E4-04"
+    },
+    {
+      "file": "kb-05-text-safety.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-05"
+    },
+    {
+      "file": "kb-06-text-calendar.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-06"
+    },
+    {
+      "file": "kb-07-text-vendor.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-07"
+    },
+    {
+      "file": "kb-08-text-facility.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-08"
+    },
+    {
+      "file": "kb-09-text-faq.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-09"
+    },
+    {
+      "file": "kb-10-text-shipping.pdf",
+      "type": "文字 PDF",
+      "questionId": "E4-10"
+    }
+  ],
+  "questions": [
+    {
+      "id": "E4-01",
+      "file": "kb-01-text-visitor.pdf",
+      "question": "二楼西侧接待室的访客登记册编号是什么？",
+      "expectedPage": 2,
+      "evidence": "KB01-VISITOR-7301",
+      "answerFacts": [
+        "KB01-VISITOR-7301"
+      ]
+    },
+    {
+      "id": "E4-02",
+      "file": "kb-02-table-stock.pdf",
+      "question": "冷藏箱库存台账标记是什么？",
+      "expectedPage": 1,
+      "evidence": "KB02-STOCK-14",
+      "answerFacts": [
+        "KB02-STOCK-14"
+      ]
+    },
+    {
+      "id": "E4-03",
+      "file": "kb-03-scan-notice.pdf",
+      "question": "What is the north gate spare key code?",
+      "expectedPage": 1,
+      "evidence": "KB03-GATE-4418",
+      "answerFacts": [
+        "KB03-GATE-4418"
+      ]
+    },
+    {
+      "id": "E4-04",
+      "file": "kb-04-heading-long.pdf",
+      "question": "样本库防潮剂更换标记是什么？",
+      "expectedPage": 3,
+      "evidence": "KB04-DRY-21",
+      "answerFacts": [
+        "KB04-DRY-21"
+      ]
+    },
+    {
+      "id": "E4-05",
+      "file": "kb-05-text-safety.pdf",
+      "question": "样本库急救箱位置标记是什么？",
+      "expectedPage": 1,
+      "evidence": "KB05-AID-东墙",
+      "answerFacts": [
+        "KB05-AID-东墙"
+      ]
+    },
+    {
+      "id": "E4-06",
+      "file": "kb-06-text-calendar.pdf",
+      "question": "样本库停机窗口标记是什么？",
+      "expectedPage": 2,
+      "evidence": "KB06-WINDOW-周五22点",
+      "answerFacts": [
+        "KB06-WINDOW-周五22点"
+      ]
+    },
+    {
+      "id": "E4-07",
+      "file": "kb-07-text-vendor.pdf",
+      "question": "样本库供应商回访标记是什么？",
+      "expectedPage": 1,
+      "evidence": "KB07-VENDOR-青禾",
+      "answerFacts": [
+        "KB07-VENDOR-青禾"
+      ]
+    },
+    {
+      "id": "E4-08",
+      "file": "kb-08-text-facility.pdf",
+      "question": "样本库门禁失效标记是什么？",
+      "expectedPage": 1,
+      "evidence": "KB08-DOOR-午休",
+      "answerFacts": [
+        "KB08-DOOR-午休"
+      ]
+    },
+    {
+      "id": "E4-09",
+      "file": "kb-09-text-faq.pdf",
+      "question": "样本库复核规则标记是什么？",
+      "expectedPage": 1,
+      "evidence": "KB09-FAQ-双人复核",
+      "answerFacts": [
+        "KB09-FAQ-双人复核"
+      ]
+    },
+    {
+      "id": "E4-10",
+      "file": "kb-10-text-shipping.pdf",
+      "question": "样本库发运温控标记是什么？",
+      "expectedPage": 1,
+      "evidence": "KB10-SHIP-2到8度",
+      "answerFacts": [
+        "KB10-SHIP-2到8度"
+      ]
+    }
+  ]
+}

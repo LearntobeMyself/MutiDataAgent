@@ -1,0 +1,278 @@
+{
+  "split": "holdout",
+  "frozenOn": "2026-10-09",
+  "endpoint": "http://localhost:8080/api/ask",
+  "note": "Chinook complex frozen set. Expected values were read from MySQL chinook on 2026-10-09, not from model output. Separate from the dev B2 set and from tests/nl2sql/chinook-basic-questions.json. Score by execution result plus required tables, forbidden tables, and join path. Do not require the SQL text to match, including WITH or OVER. After this file is frozen, do not change prompts, the business lexicon, thresholds, or Top-K to pass it.",
+  "questions": [
+    {
+      "id": "CX-01",
+      "kind": "join2",
+      "question": "艺术家 Deep Purple 名下有多少张专辑？",
+      "requiredTables": ["Album", "Artist"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"value": 11}
+    },
+    {
+      "id": "CX-02",
+      "kind": "join2",
+      "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+      "requiredTables": ["Track", "MediaType"],
+      "forbiddenTables": ["Genre", "Invoice"],
+      "expected": {"value": 237}
+    },
+    {
+      "id": "CX-03",
+      "kind": "join2",
+      "question": "员工 Margaret Park 负责支持的客户有多少位？",
+      "requiredTables": ["Customer", "Employee"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 20}
+    },
+    {
+      "id": "CX-04",
+      "kind": "join2",
+      "question": "播放列表名称是 Classical 的歌单收录了多少首歌曲？",
+      "requiredTables": ["Playlist", "PlaylistTrack"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 75}
+    },
+    {
+      "id": "CX-05",
+      "kind": "join2",
+      "question": "音乐类型名称是 Blues 的歌曲有多少首？",
+      "requiredTables": ["Track", "Genre"],
+      "forbiddenTables": ["MediaType", "Invoice"],
+      "expected": {"value": 81}
+    },
+    {
+      "id": "CX-06",
+      "kind": "join2",
+      "question": "专辑标题是 Big Ones 的专辑属于哪位艺术家？",
+      "requiredTables": ["Album", "Artist"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"contains": ["Aerosmith"]}
+    },
+    {
+      "id": "CX-07",
+      "kind": "join3",
+      "question": "艺术家 Deep Purple 一共有多少首歌曲？",
+      "requiredTables": ["Track", "Album", "Artist"],
+      "forbiddenTables": ["Invoice", "Customer"],
+      "expected": {"value": 92}
+    },
+    {
+      "id": "CX-08",
+      "kind": "join3",
+      "question": "音乐类型为 Latin 的歌曲在发票明细里出现了多少行？",
+      "requiredTables": ["InvoiceLine", "Track", "Genre"],
+      "forbiddenTables": ["Artist", "Playlist"],
+      "expected": {"value": 386}
+    },
+    {
+      "id": "CX-09",
+      "kind": "join3",
+      "question": "员工 Margaret Park 负责的客户一共开出了多少张发票？",
+      "requiredTables": ["Invoice", "Customer", "Employee"],
+      "forbiddenTables": ["InvoiceLine", "Artist"],
+      "expected": {"value": 140}
+    },
+    {
+      "id": "CX-10",
+      "kind": "join3",
+      "question": "播放列表名称是 Grunge 的歌单里，音乐类型为 Rock 的歌曲有多少首？",
+      "requiredTables": ["Playlist", "PlaylistTrack", "Track", "Genre"],
+      "forbiddenTables": ["Invoice", "Customer"],
+      "expected": {"value": 14}
+    },
+    {
+      "id": "CX-11",
+      "kind": "join2",
+      "question": "播放列表编号为 3 的播放列表里，时长超过 300000 毫秒的歌曲有多少首？",
+      "requiredTables": ["PlaylistTrack", "Track"],
+      "forbiddenTables": ["Invoice", "Genre"],
+      "expected": {"value": 212}
+    },
+    {
+      "id": "CX-12",
+      "kind": "group",
+      "question": "负责支持的客户人数最多的员工是谁？",
+      "requiredTables": ["Customer", "Employee"],
+      "forbiddenTables": ["Artist", "Invoice"],
+      "expected": {"contains": ["Jane", "Peacock"]}
+    },
+    {
+      "id": "CX-13",
+      "kind": "group",
+      "question": "歌曲数量最少的媒体类型名称是什么？",
+      "requiredTables": ["Track", "MediaType"],
+      "forbiddenTables": ["Genre", "Invoice"],
+      "expected": {"contains": ["Purchased AAC audio file"]}
+    },
+    {
+      "id": "CX-14",
+      "kind": "group",
+      "question": "发票张数正好是 14 的账单城市有多少个？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["Customer", "Employee"],
+      "expected": {"value": 6}
+    },
+    {
+      "id": "CX-15",
+      "kind": "having",
+      "question": "专辑数量超过 3 张的艺术家有多少位？",
+      "requiredTables": ["Album"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"value": 12}
+    },
+    {
+      "id": "CX-16",
+      "kind": "having",
+      "question": "歌曲数量超过 200 首的音乐类型有多少种？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["MediaType", "Invoice"],
+      "expected": {"value": 4}
+    },
+    {
+      "id": "CX-17",
+      "kind": "topn",
+      "question": "时长最长的 3 首歌曲，按从长到短，名称分别是什么？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["Invoice", "Playlist"],
+      "expected": {
+        "ordered": [
+          "Occupation / Precipice",
+          "Through a Looking Glass",
+          "Greetings from Earth, Pt. 1"
+        ]
+      }
+    },
+    {
+      "id": "CX-18",
+      "kind": "topn",
+      "question": "按发票张数从多到少，发票最多的 3 个客户国家依次是哪些？",
+      "requiredTables": ["Customer", "Invoice"],
+      "forbiddenTables": ["Artist", "Employee"],
+      "expected": {"ordered": ["USA", "Canada", "Brazil"]}
+    },
+    {
+      "id": "CX-19",
+      "kind": "topn",
+      "question": "按发票金额从高到低，金额最高的 3 张发票的发票编号依次是多少？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["InvoiceLine", "Customer"],
+      "expected": {"ordered": ["404", "299", "96"]}
+    },
+    {
+      "id": "CX-20",
+      "kind": "subquery",
+      "question": "时长高于全部歌曲平均时长的歌曲有多少首？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["Album", "Invoice"],
+      "expected": {"value": 494}
+    },
+    {
+      "id": "CX-21",
+      "kind": "subquery",
+      "question": "先算出每位客户的发票总额，再找出高于这些总额平均值的客户，这样的客户有多少位？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["Artist", "Employee"],
+      "expected": {"value": 22}
+    },
+    {
+      "id": "CX-22",
+      "kind": "subquery",
+      "question": "没有负责任何客户的员工有多少位？",
+      "requiredTables": ["Employee", "Customer"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 5}
+    },
+    {
+      "id": "CX-23",
+      "kind": "cte",
+      "question": "至少有 2 张专辑的艺术家，他们的专辑加在一起一共有多少张？",
+      "requiredTables": ["Album"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"value": 199}
+    },
+    {
+      "id": "CX-24",
+      "kind": "cte",
+      "question": "把同一位客户名下的发票金额全部相加，总和超过 40 的客户有多少位？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["Employee", "Artist"],
+      "expected": {"value": 14}
+    },
+    {
+      "id": "CX-25",
+      "kind": "cte",
+      "question": "按播放列表编号统计，曲目条数超过 10 的播放列表有多少个？",
+      "requiredTables": ["PlaylistTrack"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 12}
+    },
+    {
+      "id": "CX-26",
+      "kind": "window",
+      "question": "按歌曲数量从高到低，排名第 2 的音乐类型名称是什么？",
+      "requiredTables": ["Track", "Genre"],
+      "forbiddenTables": ["MediaType", "Invoice"],
+      "expected": {"contains": ["Latin"]}
+    },
+    {
+      "id": "CX-27",
+      "kind": "window",
+      "question": "按专辑数量从高到低，排名第 2 的艺术家名字是什么？",
+      "requiredTables": ["Album", "Artist"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"contains": ["Led Zeppelin"]}
+    },
+    {
+      "id": "CX-28",
+      "kind": "window",
+      "question": "按歌曲数量从高到低，排名第 3 的音乐类型名称是什么？",
+      "requiredTables": ["Track", "Genre"],
+      "forbiddenTables": ["MediaType", "Invoice"],
+      "expected": {"contains": ["Metal"]}
+    },
+    {
+      "id": "CX-29",
+      "kind": "tie",
+      "question": "按客户人数排名，并列第一的城市有多少个？",
+      "requiredTables": ["Customer"],
+      "forbiddenTables": ["Invoice", "Employee"],
+      "expected": {"value": 6}
+    },
+    {
+      "id": "CX-30",
+      "kind": "multi",
+      "question": "音乐类型为 Latin、单价为 0.99 并且时长超过 200000 毫秒的歌曲有多少首？",
+      "requiredTables": ["Track", "Genre"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 400}
+    },
+    {
+      "id": "CX-31",
+      "kind": "multi",
+      "question": "国家是 Canada、2024 年开出且发票金额不低于 1 的发票有多少张？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["Employee", "Artist"],
+      "expected": {"value": 8}
+    },
+    {
+      "id": "CX-32",
+      "kind": "multi",
+      "question": "媒体类型是 MPEG audio file 并且音乐类型是 Jazz 的歌曲有多少首？",
+      "requiredTables": ["Track", "MediaType", "Genre"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 127}
+    },
+    {
+      "id": "CX-33",
+      "kind": "join3",
+      "question": "员工 Margaret Park 负责的、国家是 USA 的客户，发票明细一共有多少行？",
+      "requiredTables": ["InvoiceLine", "Invoice", "Customer", "Employee"],
+      "forbiddenTables": ["Artist", "Track"],
+      "expected": {"value": 228}
+    }
+  ]
+}

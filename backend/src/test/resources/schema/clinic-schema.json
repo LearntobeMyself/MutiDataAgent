@@ -1,0 +1,62 @@
+{
+  "tables": [
+    {
+      "name": "Clinic",
+      "description": "一家社区诊所",
+      "aliases": ["诊所"],
+      "columns": [
+        {"name": "ClinicId", "dataType": "INT", "description": "诊所主键", "aliases": ["诊所编号"]},
+        {"name": "Name", "dataType": "VARCHAR", "description": "诊所名称", "aliases": ["诊所名称"]}
+      ]
+    },
+    {
+      "name": "Doctor",
+      "description": "在诊所出诊的医生",
+      "aliases": ["医生"],
+      "columns": [
+        {"name": "DoctorId", "dataType": "INT", "description": "医生主键", "aliases": ["医生编号"]},
+        {"name": "ClinicId", "dataType": "INT", "description": "所属诊所", "aliases": ["医生诊所"]},
+        {"name": "Name", "dataType": "VARCHAR", "description": "医生姓名", "aliases": ["医生姓名"]}
+      ]
+    },
+    {
+      "name": "Patient",
+      "description": "到诊所看病的患者",
+      "aliases": ["患者"],
+      "columns": [
+        {"name": "PatientId", "dataType": "INT", "description": "患者主键", "aliases": ["患者编号"]},
+        {"name": "Name", "dataType": "VARCHAR", "description": "患者姓名", "aliases": ["患者姓名"]}
+      ]
+    },
+    {
+      "name": "Visit",
+      "description": "一次就诊",
+      "aliases": ["就诊", "接诊"],
+      "columns": [
+        {"name": "VisitId", "dataType": "INT", "description": "就诊主键", "aliases": ["就诊编号"]},
+        {"name": "ClinicId", "dataType": "INT", "description": "就诊诊所", "aliases": ["就诊诊所"]},
+        {"name": "DoctorId", "dataType": "INT", "description": "接诊医生", "aliases": ["接诊医生"]},
+        {"name": "PatientId", "dataType": "INT", "description": "就诊患者", "aliases": ["就诊患者"]},
+        {"name": "VisitDate", "dataType": "DATE", "description": "就诊日期", "aliases": ["就诊日期"]}
+      ]
+    },
+    {
+      "name": "Prescription",
+      "description": "一次就诊开出的一条处方",
+      "aliases": ["处方"],
+      "columns": [
+        {"name": "PrescriptionId", "dataType": "INT", "description": "处方主键", "aliases": ["处方编号"]},
+        {"name": "VisitId", "dataType": "INT", "description": "对应就诊", "aliases": ["处方就诊"]},
+        {"name": "DrugName", "dataType": "VARCHAR", "description": "药品名称", "aliases": ["药品", "药名"]},
+        {"name": "Amount", "dataType": "INT", "description": "这条处方的金额，单位是元", "aliases": ["处方金额"]}
+      ]
+    }
+  ],
+  "relations": [
+    {"fromTable": "Doctor", "fromColumn": "ClinicId", "toTable": "Clinic", "toColumn": "ClinicId"},
+    {"fromTable": "Visit", "fromColumn": "ClinicId", "toTable": "Clinic", "toColumn": "ClinicId"},
+    {"fromTable": "Visit", "fromColumn": "DoctorId", "toTable": "Doctor", "toColumn": "DoctorId"},
+    {"fromTable": "Visit", "fromColumn": "PatientId", "toTable": "Patient", "toColumn": "PatientId"},
+    {"fromTable": "Prescription", "fromColumn": "VisitId", "toTable": "Visit", "toColumn": "VisitId"}
+  ]
+}

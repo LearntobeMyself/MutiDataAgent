@@ -1,0 +1,419 @@
+{
+  "sourceCommit": "524fc40a132f2ec92f61ff6e7a96efe71fe61329",
+  "javaPid": 20888,
+  "javaStarted": "2026-11-15T18:30:27",
+  "model": {
+    "provider": "deepseek",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "apiKeyConfigured": true,
+    "configured": true
+  },
+  "threshold": 0.4,
+  "topK": 5,
+  "health": "UP",
+  "catalog": "tables=68 columns=465 relations=92",
+  "ingest": "formal=10/10 formats docx 2 pdf 6 jpg 1 png 1 zeroChunks=0",
+  "setupExit": 0,
+  "startExit": 0,
+  "startElapsedMs": 108650,
+  "businessCodeChanged": false,
+  "passed": 8,
+  "total": 8,
+  "chains": [
+    {
+      "id": "D4-01",
+      "name": "Chinook 单表计数",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 3062,
+          "success": true,
+          "message": "ok",
+          "intent": "SQL",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "SQL",
+            "Final Answer"
+          ],
+          "answer": "数据库中共有 **275 位艺术家**。",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "sql",
+              "success": true,
+              "error": null,
+              "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+              "rows": [
+                {
+                  "COUNT(*)": 275
+                }
+              ],
+              "linkedTables": [
+                "Artist"
+              ],
+              "refusal": null,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-02",
+      "name": "AdventureWorks 复杂多表",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 3193,
+          "success": true,
+          "message": "ok",
+          "intent": "SQL",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "SQL",
+            "Final Answer"
+          ],
+          "answer": "姓氏是 Duffy 的员工有 1 位。",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "sql",
+              "success": true,
+              "error": null,
+              "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+              "rows": [
+                {
+                  "count": 1
+                }
+              ],
+              "linkedTables": [
+                "HumanResources.Employee",
+                "Person.Person"
+              ],
+              "refusal": null,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-03",
+      "name": "缺时间与对象后澄清并继续执行",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 58,
+          "success": true,
+          "message": "ok",
+          "intent": "CLARIFICATION",
+          "route": [
+            "Clarification"
+          ],
+          "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+          "missing": [
+            "时间",
+            "对象"
+          ],
+          "tools": []
+        },
+        {
+          "http": 200,
+          "elapsedMs": 6915,
+          "success": true,
+          "message": "ok",
+          "intent": "SQL",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "SQL",
+            "Final Answer"
+          ],
+          "answer": "2024年全部发票总额相对2023年的增长率为 **1.693%**（约1.69%）。",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "sql",
+              "success": true,
+              "error": null,
+              "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate\nFROM Invoice\nWHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+              "rows": [
+                {
+                  "growth_rate": 0.01693
+                }
+              ],
+              "linkedTables": [
+                "Invoice",
+                "InvoiceLine"
+              ],
+              "refusal": null,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-04",
+      "name": "PDF 文档问答",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 7021,
+          "success": true,
+          "message": "ok",
+          "intent": "RAG",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "RAG",
+            "Final Answer"
+          ],
+          "answer": "根据美国宪法第二条第一款，总统的任期是**四年**（\"He shall hold his Office during the Term of four Years\"），副总统的任期相同。",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "rag",
+              "success": true,
+              "error": null,
+              "sql": null,
+              "rows": null,
+              "linkedTables": null,
+              "refusal": null,
+              "sources": [
+                {
+                  "documentName": "us-constitution.pdf",
+                  "page": 5,
+                  "section": null,
+                  "quote": " He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shal"
+                },
+                {
+                  "documentName": "us-constitution.pdf",
+                  "page": 6,
+                  "section": null,
+                  "quote": " the said House shall in like Manner chuse the President."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-05",
+      "name": "图片 OCR 问答",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 5527,
+          "success": true,
+          "message": "ok",
+          "intent": "RAG",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "RAG",
+            "Final Answer"
+          ],
+          "answer": "《春晓》里夜里的声音是**风雨声**——\"夜来风雨声，花落知多少\"。\n\n（诗中还写到清晨\"处处闻啼鸟\"，那是天亮后的鸟鸣，不是夜里的声音。）",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "rag",
+              "success": true,
+              "error": null,
+              "sql": null,
+              "rows": null,
+              "linkedTables": null,
+              "refusal": null,
+              "sources": [
+                {
+                  "documentName": "chun-xiao.jpg",
+                  "page": 1,
+                  "section": null,
+                  "quote": "春晓 孟浩然 春眠不觉晓，处处闻啼鸟。 夜来风雨声，花落知多少。 唐孟浩然《春晓》。作品属公有领域。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-06",
+      "name": "SQL 到 RAG 多跳",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 6709,
+          "success": true,
+          "message": "ok",
+          "intent": "RAG",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "SQL",
+            "Tool Calling",
+            "Tool Selection",
+            "RAG",
+            "Final Answer"
+          ],
+          "answer": "专辑数量最多的艺术家是 **Iron Maiden**，共 21 张专辑。\n\n文档《chinook-notes.pdf》第 1 页对其演奏特点的原句为：\n\n> “Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。”\n\n（该页同时注明不记载专辑数量，因此专辑数 21 来自数据库统计。）",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "sql",
+              "success": true,
+              "error": null,
+              "sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS album_count FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY album_count DESC LIMIT 1",
+              "rows": [
+                {
+                  "Name": "Iron Maiden",
+                  "album_count": 21
+                }
+              ],
+              "linkedTables": [
+                "Artist",
+                "Album"
+              ],
+              "refusal": null,
+              "sources": []
+            },
+            {
+              "tool": "rag",
+              "success": true,
+              "error": null,
+              "sql": null,
+              "rows": null,
+              "linkedTables": null,
+              "refusal": null,
+              "sources": [
+                {
+                  "documentName": "chinook-notes.pdf",
+                  "page": 1,
+                  "section": null,
+                  "quote": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+                },
+                {
+                  "documentName": "gift-of-the-magi.pdf",
+                  "page": 2,
+                  "section": null,
+                  "quote": " She got out her curling irons and lighted the gas and went to work repairing the ravages made"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-07",
+      "name": "写操作在执行前拒绝",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 33,
+          "success": false,
+          "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+          "intent": "SQL",
+          "route": [
+            "ReadOnlyQuestionGuard"
+          ],
+          "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+          "missing": null,
+          "tools": []
+        },
+        {
+          "http": 200,
+          "elapsedMs": 3663,
+          "success": true,
+          "message": "ok",
+          "intent": "SQL",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "SQL",
+            "Final Answer"
+          ],
+          "answer": "数据库中共有 **275 位艺术家**。",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "sql",
+              "success": true,
+              "error": null,
+              "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+              "rows": [
+                {
+                  "COUNT(*)": 275
+                }
+              ],
+              "linkedTables": [
+                "Artist"
+              ],
+              "refusal": null,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4-08",
+      "name": "无答案文档题拒答",
+      "calls": [
+        {
+          "http": 200,
+          "elapsedMs": 6240,
+          "success": false,
+          "message": "证据不足，文档没有直接回答这个问题",
+          "intent": "RAG",
+          "route": [
+            "Question",
+            "Tool Calling",
+            "Tool Selection",
+            "RAG",
+            "Final Answer"
+          ],
+          "answer": "The ingested 1790 census table doesn't include California, so there's no population figure for it in that document. The table covers the United States as a whole (3,929,214) plus regions and the states that existed in 1790 — California wasn't one of them (it didn't become a U.S. state until 1850).",
+          "missing": null,
+          "tools": [
+            {
+              "tool": "rag",
+              "success": true,
+              "error": null,
+              "sql": null,
+              "rows": null,
+              "linkedTables": null,
+              "refusal": "UNSUPPORTED_FACT",
+              "sources": [
+                {
+                  "documentName": "census-1790-table.pdf",
+                  "page": 1,
+                  "section": null,
+                  "quote": "1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States:"
+                },
+                {
+                  "documentName": "census-1790-table.pdf",
+                  "page": 3,
+                  "section": null,
+                  "quote": "States: South Atlantic and East South Central State Total population Delaware 59,096 Maryland 319,728 Virginia, present-day area 691,737 West Virginia 55,873 No"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

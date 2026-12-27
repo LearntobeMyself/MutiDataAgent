@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "r8-result-v1",
+  "suiteId": "R8",
+  "title": "评委第 8 轮剩余失败复测",
+  "status": "BLOCKED_PRIVATE_CASES_MISSING",
+  "notes": [
+    "评委私有 17 道 RAG 留出题不在仓库，不能用自建题替代。",
+    "本清单只定义可复现记录格式，不表示 R8 已完成。",
+    "阈值保持 0.4，Top-K 保持 5。"
+  ],
+  "endpoints": [
+    "/api/rag/ask",
+    "/api/nl2sql",
+    "/api/ask"
+  ],
+  "requiredRecordFields": [
+    "schemaVersion",
+    "commitSha",
+    "worktreeClean",
+    "model",
+    "machine",
+    "startedAt",
+    "endpoint",
+    "questionId",
+    "request",
+    "response",
+    "expectedEvidence",
+    "actualChunkIds",
+    "embeddingMs",
+    "retrievalMs",
+    "llmMs",
+    "wallClockMs",
+    "passed"
+  ],
+  "cases": []
+}

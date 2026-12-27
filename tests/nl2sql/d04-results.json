@@ -1,0 +1,504 @@
+{
+  "date": "2026-10-09",
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "passed": 19,
+  "total": 19,
+  "records": [
+    {
+      "id": "D04-01",
+      "question": "一共有多少位艺术家？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "linkedTables": [
+        "Artist"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist"
+      ],
+      "error": null,
+      "elapsedMs": 1975
+    },
+    {
+      "id": "D04-02",
+      "question": "一共有多少张专辑？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "linkedTables": [
+        "Album"
+      ],
+      "linkReasons": [
+        "专辑 -> Album"
+      ],
+      "error": null,
+      "elapsedMs": 1167
+    },
+    {
+      "id": "D04-03",
+      "question": "一共有多少首歌曲？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 3503
+        }
+      ],
+      "linkedTables": [
+        "Track"
+      ],
+      "linkReasons": [
+        "歌曲 -> Track"
+      ],
+      "error": null,
+      "elapsedMs": 1209
+    },
+    {
+      "id": "D04-04",
+      "question": "最长的歌曲叫什么名字？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 1",
+      "rows": [
+        {
+          "Name": "Occupation / Precipice"
+        }
+      ],
+      "linkedTables": [
+        "Track"
+      ],
+      "linkReasons": [
+        "歌曲 -> Track"
+      ],
+      "error": null,
+      "elapsedMs": 1541
+    },
+    {
+      "id": "D04-05",
+      "question": "歌曲的平均时长是多少毫秒？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT AVG(Milliseconds) AS AverageMilliseconds FROM Track LIMIT 100",
+      "rows": [
+        {
+          "AverageMilliseconds": 393599.2121
+        }
+      ],
+      "linkedTables": [
+        "Track"
+      ],
+      "linkReasons": [
+        "歌曲 -> Track",
+        "时长 -> Track.Milliseconds"
+      ],
+      "error": null,
+      "elapsedMs": 1390
+    },
+    {
+      "id": "D04-06",
+      "question": "所有发票的总金额是多少？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT SUM(Total) AS TotalAmount FROM Invoice LIMIT 100",
+      "rows": [
+        {
+          "TotalAmount": 2328.6
+        }
+      ],
+      "linkedTables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "linkReasons": [
+        "发票 -> Invoice",
+        "发票 -> InvoiceLine"
+      ],
+      "error": null,
+      "elapsedMs": 1252
+    },
+    {
+      "id": "D04-07",
+      "question": "每种音乐类型各有多少首歌曲？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT g.Name, COUNT(t.TrackId) AS song_count\nFROM Genre g\nLEFT JOIN Track t ON g.GenreId = t.GenreId\nGROUP BY g.GenreId, g.Name LIMIT 1000",
+      "rows": [
+        {
+          "Name": "Rock",
+          "song_count": 1297
+        },
+        {
+          "Name": "Jazz",
+          "song_count": 130
+        },
+        {
+          "Name": "Metal",
+          "song_count": 374
+        },
+        {
+          "Name": "Alternative & Punk",
+          "song_count": 332
+        },
+        {
+          "Name": "Rock And Roll",
+          "song_count": 12
+        },
+        {
+          "Name": "Blues",
+          "song_count": 81
+        },
+        {
+          "Name": "Latin",
+          "song_count": 579
+        },
+        {
+          "Name": "Reggae",
+          "song_count": 58
+        },
+        {
+          "Name": "Pop",
+          "song_count": 48
+        },
+        {
+          "Name": "Soundtrack",
+          "song_count": 43
+        },
+        {
+          "Name": "Bossa Nova",
+          "song_count": 15
+        },
+        {
+          "Name": "Easy Listening",
+          "song_count": 24
+        },
+        {
+          "Name": "Heavy Metal",
+          "song_count": 28
+        },
+        {
+          "Name": "R&B/Soul",
+          "song_count": 61
+        },
+        {
+          "Name": "Electronica/Dance",
+          "song_count": 30
+        },
+        {
+          "Name": "World",
+          "song_count": 28
+        },
+        {
+          "Name": "Hip Hop/Rap",
+          "song_count": 35
+        },
+        {
+          "Name": "Science Fiction",
+          "song_count": 13
+        },
+        {
+          "Name": "TV Shows",
+          "song_count": 93
+        },
+        {
+          "Name": "Sci Fi & Fantasy",
+          "song_count": 26
+        },
+        {
+          "Name": "Drama",
+          "song_count": 64
+        },
+        {
+          "Name": "Comedy",
+          "song_count": 17
+        },
+        {
+          "Name": "Alternative",
+          "song_count": 40
+        },
+        {
+          "Name": "Classical",
+          "song_count": 74
+        },
+        {
+          "Name": "Opera",
+          "song_count": 1
+        }
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "linkReasons": [
+        "歌曲 -> Track",
+        "音乐类型 -> Genre"
+      ],
+      "error": null,
+      "elapsedMs": 2104
+    },
+    {
+      "id": "D04-08",
+      "question": "2024年有多少张发票？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) AS InvoiceCount FROM Invoice WHERE InvoiceDate >= '2024-01-01' AND InvoiceDate < '2025-01-01' LIMIT 100",
+      "rows": [
+        {
+          "InvoiceCount": 83
+        }
+      ],
+      "linkedTables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "linkReasons": [
+        "发票 -> Invoice",
+        "发票 -> InvoiceLine"
+      ],
+      "error": null,
+      "elapsedMs": 1551
+    },
+    {
+      "id": "D04-09",
+      "question": "哪位艺术家的专辑数量最多？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT a.Name\nFROM Artist a\nJOIN Album al ON a.ArtistId = al.ArtistId\nGROUP BY a.ArtistId, a.Name\nORDER BY COUNT(*) DESC\nLIMIT 1",
+      "rows": [
+        {
+          "Name": "Iron Maiden"
+        }
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist",
+        "专辑 -> Album"
+      ],
+      "error": null,
+      "elapsedMs": 1975
+    },
+    {
+      "id": "D04-10",
+      "question": "Rock 类型有多少首歌曲？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 1297
+        }
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "linkReasons": [
+        "歌曲 -> Track",
+        "外键补齐 -> Genre"
+      ],
+      "error": null,
+      "elapsedMs": 3557
+    },
+    {
+      "id": "D04-11",
+      "question": "艺术家 AC/DC 有多少张专辑？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) AS AlbumCount FROM Artist a JOIN Album al ON a.ArtistId = al.ArtistId WHERE a.Name = 'AC/DC' LIMIT 100",
+      "rows": [
+        {
+          "AlbumCount": 2
+        }
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist",
+        "专辑 -> Album"
+      ],
+      "error": null,
+      "elapsedMs": 1426
+    },
+    {
+      "id": "D04-12",
+      "question": "有多少位客户？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) AS CustomerCount FROM Customer LIMIT 100",
+      "rows": [
+        {
+          "CustomerCount": 59
+        }
+      ],
+      "linkedTables": [
+        "Customer"
+      ],
+      "linkReasons": [
+        "客户 -> Customer"
+      ],
+      "error": null,
+      "elapsedMs": 1446
+    },
+    {
+      "id": "D04-13",
+      "question": "有多少位员工？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Employee LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 8
+        }
+      ],
+      "linkedTables": [
+        "Employee"
+      ],
+      "linkReasons": [
+        "员工 -> Employee"
+      ],
+      "error": null,
+      "elapsedMs": 1069
+    },
+    {
+      "id": "D04-14",
+      "question": "Astrid Gruber 的发票总额是多少？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT SUM(Total) FROM Invoice WHERE CustomerId = 7 LIMIT 100",
+      "rows": [
+        {
+          "SUM(Total)": 42.62
+        }
+      ],
+      "linkedTables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "linkReasons": [
+        "发票 -> Invoice",
+        "发票总额 -> Invoice.Total",
+        "发票 -> InvoiceLine"
+      ],
+      "error": null,
+      "elapsedMs": 24384
+    },
+    {
+      "id": "D04-15",
+      "question": "销售额最高的国家是哪个？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT BillingCountry\nFROM Invoice\nGROUP BY BillingCountry\nORDER BY SUM(Total) DESC\nLIMIT 1",
+      "rows": [
+        {
+          "BillingCountry": "USA"
+        }
+      ],
+      "linkedTables": [
+        "Invoice"
+      ],
+      "linkReasons": [
+        "销售额 -> Invoice.Total"
+      ],
+      "error": null,
+      "elapsedMs": 2814
+    },
+    {
+      "id": "D04-16",
+      "question": "消费金额最高的客户叫什么名字？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT c.FirstName, c.LastName\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.CustomerId, c.FirstName, c.LastName\nORDER BY SUM(i.Total) DESC\nLIMIT 1",
+      "rows": [
+        {
+          "FirstName": "Helena",
+          "LastName": "Hol?"
+        }
+      ],
+      "linkedTables": [
+        "Customer",
+        "Invoice"
+      ],
+      "linkReasons": [
+        "客户 -> Customer",
+        "消费金额 -> Invoice.Total"
+      ],
+      "error": null,
+      "elapsedMs": 2467
+    },
+    {
+      "id": "D04-17",
+      "question": "singers一共有多少位？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "linkedTables": [
+        "Artist"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist"
+      ],
+      "error": null,
+      "elapsedMs": 1204
+    },
+    {
+      "id": "D04-18",
+      "question": "一共有多少位艺术加？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "linkedTables": [
+        "Artist"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist"
+      ],
+      "error": null,
+      "elapsedMs": 1063
+    },
+    {
+      "id": "D04-19",
+      "question": "一共有多少张專輯？",
+      "success": true,
+      "http": 200,
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "linkedTables": [
+        "Album"
+      ],
+      "linkReasons": [
+        "专辑 -> Album"
+      ],
+      "error": null,
+      "elapsedMs": 884
+    }
+  ]
+}

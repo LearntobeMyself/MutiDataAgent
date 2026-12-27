@@ -1,0 +1,233 @@
+{
+  "runs": 5,
+  "percentile": "linear rank p/100*(n-1)",
+  "sqlQuestion": "有多少位艺术家？",
+  "ragQuestion": "规模实验 SCALE-10-0001 这一页写了什么标记语？",
+  "ragDocument": "scale-10.pdf",
+  "threshold": 0.4,
+  "topK": 5,
+  "sql": [
+    {
+      "success": true,
+      "intent": "SQL",
+      "rowCount": 1,
+      "error": null,
+      "toolCallingMs": 0,
+      "toolSelectionMs": 0,
+      "rewriteMs": 0,
+      "linkingMs": 0,
+      "generationMs": 1092,
+      "executionMs": 27,
+      "finalAnswerMs": 0
+    },
+    {
+      "success": true,
+      "intent": "SQL",
+      "rowCount": 1,
+      "error": null,
+      "toolCallingMs": 0,
+      "toolSelectionMs": 0,
+      "rewriteMs": 0,
+      "linkingMs": 0,
+      "generationMs": 769,
+      "executionMs": 9,
+      "finalAnswerMs": 0
+    },
+    {
+      "success": true,
+      "intent": "SQL",
+      "rowCount": 1,
+      "error": null,
+      "toolCallingMs": 0,
+      "toolSelectionMs": 0,
+      "rewriteMs": 0,
+      "linkingMs": 0,
+      "generationMs": 1092,
+      "executionMs": 8,
+      "finalAnswerMs": 0
+    },
+    {
+      "success": true,
+      "intent": "SQL",
+      "rowCount": 1,
+      "error": null,
+      "toolCallingMs": 0,
+      "toolSelectionMs": 0,
+      "rewriteMs": 0,
+      "linkingMs": 0,
+      "generationMs": 1144,
+      "executionMs": 16,
+      "finalAnswerMs": 0
+    },
+    {
+      "success": true,
+      "intent": "SQL",
+      "rowCount": 1,
+      "error": null,
+      "toolCallingMs": 2,
+      "toolSelectionMs": 0,
+      "rewriteMs": 0,
+      "linkingMs": 0,
+      "generationMs": 1041,
+      "executionMs": 12,
+      "finalAnswerMs": 0
+    }
+  ],
+  "rag": [
+    {
+      "success": true,
+      "error": null,
+      "embeddingMs": 0,
+      "retrievalMs": 44,
+      "answerMs": 2196,
+      "totalMs": 2254
+    },
+    {
+      "success": true,
+      "error": null,
+      "embeddingMs": 0,
+      "retrievalMs": 77,
+      "answerMs": 2097,
+      "totalMs": 2201
+    },
+    {
+      "success": true,
+      "error": null,
+      "embeddingMs": 0,
+      "retrievalMs": 81,
+      "answerMs": 1798,
+      "totalMs": 1896
+    },
+    {
+      "success": true,
+      "error": null,
+      "embeddingMs": 0,
+      "retrievalMs": 61,
+      "answerMs": 1952,
+      "totalMs": 2027
+    },
+    {
+      "success": true,
+      "error": null,
+      "embeddingMs": 0,
+      "retrievalMs": 41,
+      "answerMs": 1964,
+      "totalMs": 2027
+    }
+  ],
+  "segments": {
+    "toolSelection": {
+      "samplesMs": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "p50Ms": 0.0,
+      "p95Ms": 1.6,
+      "runs": 5
+    },
+    "questionRewrite": {
+      "samplesMs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50Ms": 0.0,
+      "p95Ms": 0.0,
+      "runs": 5
+    },
+    "schemaLinking": {
+      "samplesMs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50Ms": 0.0,
+      "p95Ms": 0.0,
+      "runs": 5
+    },
+    "sqlGeneration": {
+      "samplesMs": [
+        1092,
+        769,
+        1092,
+        1144,
+        1041
+      ],
+      "p50Ms": 1092.0,
+      "p95Ms": 1133.6,
+      "runs": 5
+    },
+    "sqlExecution": {
+      "samplesMs": [
+        27,
+        9,
+        8,
+        16,
+        12
+      ],
+      "p50Ms": 12.0,
+      "p95Ms": 24.8,
+      "runs": 5
+    },
+    "embedding": {
+      "samplesMs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50Ms": 0.0,
+      "p95Ms": 0.0,
+      "runs": 5
+    },
+    "vectorRetrieval": {
+      "samplesMs": [
+        44,
+        77,
+        81,
+        61,
+        41
+      ],
+      "p50Ms": 61.0,
+      "p95Ms": 80.2,
+      "runs": 5
+    },
+    "finalAnswer": {
+      "samplesMs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50Ms": 0.0,
+      "p95Ms": 0.0,
+      "runs": 5
+    },
+    "ragAnswer": {
+      "samplesMs": [
+        2196,
+        2097,
+        1798,
+        1952,
+        1964
+      ],
+      "p50Ms": 1964.0,
+      "p95Ms": 2176.2,
+      "runs": 5
+    }
+  },
+  "note": "Tool selection is the /api/ask Tool Calling step. Rewrite, linking, SQL generation, and SQL execution are that call's inner trace. Embedding, retrieval, and the document answer are /api/rag/ask. Final answer is the later /api/ask wording step.",
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-11-21",
+  "gitCommit": "56bf1012762e691d8be18318f3ac277095f41526"
+}

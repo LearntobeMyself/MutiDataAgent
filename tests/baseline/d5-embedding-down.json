@@ -1,0 +1,205 @@
+{
+  "health": {
+    "elapsedMs": 41,
+    "http": 200,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "status": "DEGRADED",
+        "components": {
+          "app": {
+            "status": "UP",
+            "detail": "muti-data-agent"
+          },
+          "mysql": {
+            "status": "UP",
+            "detail": "MySQL connected"
+          },
+          "postgres": {
+            "status": "UP",
+            "detail": "PostgreSQL connected"
+          },
+          "adventureworks": {
+            "status": "UP",
+            "detail": "open catalog tables=68 columns=465 relations=92"
+          },
+          "redis": {
+            "status": "UP",
+            "detail": "Redis PONG"
+          },
+          "python": {
+            "status": "DOWN",
+            "detail": "数据库暂时不可用"
+          }
+        }
+      }
+    }
+  },
+  "ask": {
+    "elapsedMs": 820,
+    "http": 200,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "数据库暂时不可用",
+      "data": {
+        "question": "梅雨季防潮要放入什么？",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "confidence": 1.0,
+        "answer": "数据库暂时不可用",
+        "result": {
+          "question": "梅雨季防潮要放入什么？",
+          "answer": null,
+          "sources": [],
+          "retrieval": {
+            "topK": 5,
+            "threshold": 0.4,
+            "returnedCount": 0
+          },
+          "elapsedMs": {
+            "embedding": 0,
+            "retrieval": 0,
+            "llm": 0,
+            "total": 20
+          },
+          "error": "数据库暂时不可用",
+          "trace": {
+            "requestId": "b6f437aa-428f-457c-bb49-ea4dc46fa62b",
+            "type": "RAG",
+            "question": "梅雨季防潮要放入什么？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Embedding",
+                "status": "ERROR",
+                "elapsedMs": 0,
+                "details": {
+                  "reason": "数据库暂时不可用",
+                  "code": "DATABASE_UNAVAILABLE"
+                }
+              },
+              {
+                "name": "Vector Retrieval",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Threshold Filter",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Evidence Gate",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Semantic Evidence",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "LLM",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Answer",
+                "status": "ERROR",
+                "elapsedMs": 0,
+                "details": {
+                  "reason": "数据库暂时不可用",
+                  "code": "DATABASE_UNAVAILABLE"
+                }
+              }
+            ],
+            "totalElapsedMs": 20
+          },
+          "refusalReason": null,
+          "grounding": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "rag",
+              "arguments": "{\"question\": \"梅雨季防潮要放入什么？\"}",
+              "atMs": 767
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "rag",
+              "atMs": 767
+            }
+          },
+          {
+            "name": "RAG",
+            "status": "REJECTED",
+            "details": {
+              "error": "数据库暂时不可用",
+              "question": "梅雨季防潮要放入什么？",
+              "atMs": 788
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SKIPPED",
+            "details": {
+              "atMs": 790
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "d5-embed-down",
+        "turns": [
+          {
+            "question": "梅雨季防潮要放入什么？",
+            "resolvedQuestion": "梅雨季防潮要放入什么？",
+            "slots": {
+              "对象": "已补充"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  }
+}

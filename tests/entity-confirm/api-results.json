@@ -1,0 +1,73 @@
+{
+  "passed": 8,
+  "total": 8,
+  "policy": {
+    "fuzzy_edit_distance": "confirm",
+    "near_homophone_business_words": "confirm (kind=近音错别字/英文错拼)",
+    "curated_alias_typo_trad": "auto (别名/错别字/简繁)",
+    "schema_exact_alias": "auto (e.g. 歌手/顾客)"
+  },
+  "results": [
+    {
+      "id": "T1_fuzzy_confirm",
+      "pass": true,
+      "detail": "库里没有「艺术生」；您是不是指「艺术家」？例如：有多少个艺术家。你可以这样补充，例如：是的，指艺术家；有多少个艺术家。",
+      "intent": "CLARIFICATION",
+      "missing": [
+        "实体确认"
+      ],
+      "slots": {
+        "原词": "艺术生",
+        "猜测": "艺术家"
+      }
+    },
+    {
+      "id": "T2_after_confirm",
+      "pass": true,
+      "detail": "数据库中共有 **275** 位艺术家。",
+      "intent": "SQL"
+    },
+    {
+      "id": "T3_exact_artist",
+      "pass": true,
+      "detail": "数据库中共有 **275** 位艺术家。",
+      "intent": "SQL"
+    },
+    {
+      "id": "T4_customer_alias",
+      "pass": true,
+      "detail": "数据库中共有 **59** 位顾客。",
+      "intent": "SQL"
+    },
+    {
+      "id": "T5_fragment_confirm_not_metric",
+      "pass": true,
+      "detail": "库里没有「艺术生」；您是不是指「艺术家」？例如：我说的艺术家。你可以这样补充，例如：是的，指艺术家；我说的艺术家。",
+      "missing": [
+        "实体确认"
+      ],
+      "slots": {
+        "原词": "艺术生",
+        "猜测": "艺术家"
+      }
+    },
+    {
+      "id": "T6_singer_exact_alias",
+      "pass": true,
+      "detail": "数据库中共有 **275** 位歌手。",
+      "intent": "SQL"
+    },
+    {
+      "id": "T7_chip_full_question",
+      "pass": true,
+      "detail": "数据库中共有 **275 位**艺术家。",
+      "intent": "SQL"
+    },
+    {
+      "id": "T8_single_confirm_route",
+      "pass": true,
+      "detail": "route_names=['EntityConfirm']",
+      "intent": "CLARIFICATION"
+    }
+  ]
+}

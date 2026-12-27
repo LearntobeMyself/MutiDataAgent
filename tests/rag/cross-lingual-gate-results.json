@@ -1,0 +1,52 @@
+{
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "date": "2026-10-10",
+  "model": "deepseek-flash",
+  "topK": 5,
+  "threshold": 0.4,
+  "thresholdSource": "A2-03 repeat response retrieval.threshold and application.yml",
+  "cases": [
+    {
+      "question": "北门备用钥匙的密码是什么？",
+      "gate": "UNCERTAIN",
+      "semantic": "SUCCESS",
+      "quote": "The north gate spare key code is KB03-GATE-4418.",
+      "refused": false
+    },
+    {
+      "question": "北门备用钥匙的通行暗码是什么？",
+      "gate": "UNCERTAIN",
+      "semantic": "SUCCESS",
+      "quote": "The north gate spare key code is KB03-GATE-4418.",
+      "refused": false
+    },
+    {
+      "question": "What is the visitor register number?",
+      "gate": "UNCERTAIN",
+      "semantic": "SUCCESS",
+      "quote": "访客登记册编号是KB01-VISITOR-7301。",
+      "refused": false
+    },
+    {
+      "question": "二楼西侧接待室的来宾签到本号码是什么？",
+      "gate": "UNCERTAIN",
+      "semantic": "SUCCESS",
+      "quote": "接待室在二楼西侧。 访客登记册编号是KB01-VISITOR-7301。",
+      "refused": false
+    },
+    {
+      "question": "二楼西侧接待室的全年保险额度是多少？",
+      "gate": "REJECTED",
+      "semantic": "SKIPPED",
+      "refusalReason": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "question": "便携音箱的出厂批次号是什么？",
+      "gate": "UNCERTAIN",
+      "semantic": "REJECTED",
+      "refusalReason": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "noAnswerRerun": "tests/rag/no-answer-results.json positives 9/10, no-answer 10/10",
+  "a2Note": "A2-03 in that run answered 2 秒, which the phrase list does not contain. An immediate repeat used LITERAL_PASS, skipped semantic judgment, and answered 2 seconds."
+}

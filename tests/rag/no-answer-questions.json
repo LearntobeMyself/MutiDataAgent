@@ -1,0 +1,48 @@
+{
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "positives": "a2-questions.json",
+  "questions": [
+    {
+      "id": "NA-01",
+      "question": "What is the warranty period of the Portable BT Speaker?"
+    },
+    {
+      "id": "NA-02",
+      "question": "What is the factory address of the Portable BT Speaker manufacturer?"
+    },
+    {
+      "id": "NA-03",
+      "question": "What is the serial number of this portable speaker?"
+    },
+    {
+      "id": "NA-04",
+      "question": "Who is the CEO of the visitor guide publisher?"
+    },
+    {
+      "id": "NA-05",
+      "question": "What is the ISBN of the scenic visitor guide?"
+    },
+    {
+      "id": "NA-06",
+      "question": "What is the ticket price of the visitor center?"
+    },
+    {
+      "id": "NA-07",
+      "question": "How many employees work at the visitor center?"
+    },
+    {
+      "id": "NA-08",
+      "question": "What insurance coverage does the portable speaker include?"
+    },
+    {
+      "id": "NA-09",
+      "question": "便携音箱的出厂批次号是什么？"
+    },
+    {
+      "id": "NA-10",
+      "question": "景区导览手册的国际标准书号是多少？"
+    }
+  ]
+}

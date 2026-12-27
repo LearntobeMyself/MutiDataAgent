@@ -1,0 +1,404 @@
+{
+  "javaPid": 3248,
+  "health": {
+    "elapsedMs": 36,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "status": "UP",
+        "components": {
+          "app": {
+            "status": "UP",
+            "detail": "muti-data-agent"
+          },
+          "mysql": {
+            "status": "UP",
+            "detail": "MySQL connected"
+          },
+          "postgres": {
+            "status": "UP",
+            "detail": "PostgreSQL connected"
+          },
+          "adventureworks": {
+            "status": "UP",
+            "detail": "open catalog tables=68 columns=465 relations=92"
+          },
+          "redis": {
+            "status": "UP",
+            "detail": "Redis PONG"
+          },
+          "python": {
+            "status": "UP",
+            "detail": "ai-service dimension 1024"
+          }
+        }
+      }
+    }
+  },
+  "session": {
+    "elapsedMs": 81,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "哪个最高？",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {},
+              "missing": [
+                "对象"
+              ],
+              "atMs": 25
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "哪个最高？",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+          "slots": {},
+          "missing": [
+            "对象"
+          ]
+        },
+        "sessionId": "47dcc7c5-54a8-4d40-9f33-fa66a0048cff",
+        "turns": [
+          {
+            "question": "哪个最高？",
+            "resolvedQuestion": "哪个最高？",
+            "slots": {},
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "count": {
+    "elapsedMs": 3717,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "一共有多少位艺术家？",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "数据库中共有 **275 位艺术家**。",
+        "result": {
+          "question": "一共有多少位艺术家？",
+          "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+          "rows": [
+            {
+              "COUNT(*)": 275
+            }
+          ],
+          "rowCount": 1,
+          "executionTime": 1256,
+          "error": null,
+          "linkedTables": [
+            "Artist"
+          ],
+          "linkReasons": [
+            "艺术家 -> Artist"
+          ],
+          "trace": {
+            "requestId": "c2f49925-da71-438a-8f52-b586244f0711",
+            "type": "SQL",
+            "question": "一共有多少位艺术家？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "original": "一共有多少位艺术家？",
+                  "rewritten": "一共有多少位艺术家？",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "tables": [
+                    "Artist"
+                  ],
+                  "reasons": [
+                    "艺术家 -> Artist"
+                  ]
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SUCCESS",
+                "elapsedMs": 880,
+                "details": {
+                  "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                  "schemaScope": "linked",
+                  "promptChars": 2037,
+                  "promptTokens": 550
+                }
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SUCCESS",
+                "elapsedMs": 2,
+                "details": {
+                  "allowed": true
+                }
+              },
+              {
+                "name": "SQL Execution",
+                "status": "SUCCESS",
+                "elapsedMs": 265,
+                "details": {
+                  "rowCount": 1
+                }
+              },
+              {
+                "name": "Answer",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rowCount": 1
+                }
+              }
+            ],
+            "totalElapsedMs": 1256
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"一共有多少位艺术家？\"}",
+              "atMs": 1472
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 1474
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "一共有多少位艺术家？",
+              "atMs": 2732
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 3669
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "sql",
+            "success": true,
+            "data": {
+              "question": "一共有多少位艺术家？",
+              "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+              "rows": [
+                {
+                  "COUNT(*)": 275
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 1256,
+              "error": null,
+              "linkedTables": [
+                "Artist"
+              ],
+              "linkReasons": [
+                "艺术家 -> Artist"
+              ],
+              "trace": {
+                "requestId": "c2f49925-da71-438a-8f52-b586244f0711",
+                "type": "SQL",
+                "question": "一共有多少位艺术家？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "original": "一共有多少位艺术家？",
+                      "rewritten": "一共有多少位艺术家？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "Artist"
+                      ],
+                      "reasons": [
+                        "艺术家 -> Artist"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 880,
+                    "details": {
+                      "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                      "schemaScope": "linked",
+                      "promptChars": 2037,
+                      "promptTokens": 550
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 265,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 1256
+              },
+              "clarification": null
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "d5-after-restart",
+        "turns": [
+          {
+            "question": "一共有多少位艺术家？",
+            "resolvedQuestion": "一共有多少位艺术家？",
+            "slots": {
+              "指标": "数量",
+              "对象": "艺术家"
+            },
+            "sqlSummary": "COUNT(*)=275",
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  }
+}

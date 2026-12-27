@@ -1,0 +1,459 @@
+{
+  "split": "holdout",
+  "frozenOn": "2026-10-09",
+  "endpoint": "http://localhost:8080/api/ask",
+  "catalog": "adventureworks",
+  "note": "AdventureWorks end-to-end questions. AWX-01 to AWX-18 were read from PostgreSQL on 2026-10-09. AWX-19 to AWX-50 were read from PostgreSQL on 2026-11-08. Expected values are not model output. The caller selects catalog=adventureworks. Score execution by the result, required tables, forbidden tables, and quoted Schema.Table names. Do not change prompts, the lexicon, thresholds, or Top-K to pass this file.",
+  "questions": [
+    {
+      "id": "AWX-01",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "客户一共有多少位？",
+      "requiredTables": ["Sales.Customer"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 19820}
+    },
+    {
+      "id": "AWX-02",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "在售产品一共有多少个？",
+      "requiredTables": ["Production.Product"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 504}
+    },
+    {
+      "id": "AWX-03",
+      "kind": "count",
+      "schemas": ["Person"],
+      "question": "人员一共有多少位？",
+      "requiredTables": ["Person.Person"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 19972}
+    },
+    {
+      "id": "AWX-04",
+      "kind": "count",
+      "schemas": ["HumanResources"],
+      "question": "公司员工一共有多少位？",
+      "requiredTables": ["HumanResources.Employee"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 290}
+    },
+    {
+      "id": "AWX-05",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "销售订单一共有多少张？",
+      "requiredTables": ["Sales.SalesOrderHeader"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderHeader"],
+      "expected": {"value": 31465}
+    },
+    {
+      "id": "AWX-06",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "产品类别一共有多少种？",
+      "requiredTables": ["Production.ProductCategory"],
+      "forbiddenTables": ["HumanResources.Department"],
+      "expected": {"value": 4}
+    },
+    {
+      "id": "AWX-07",
+      "kind": "count",
+      "schemas": ["HumanResources"],
+      "question": "部门一共有多少个？",
+      "requiredTables": ["HumanResources.Department"],
+      "forbiddenTables": ["Production.ProductCategory"],
+      "expected": {"value": 16}
+    },
+    {
+      "id": "AWX-08",
+      "kind": "count",
+      "schemas": ["Person"],
+      "question": "国家地区一共有多少个？",
+      "requiredTables": ["Person.CountryRegion"],
+      "forbiddenTables": ["Sales.SalesTerritory"],
+      "expected": {"value": 238}
+    },
+    {
+      "id": "AWX-09",
+      "kind": "cross",
+      "schemas": ["Sales", "Production"],
+      "question": "产品名称是 Mountain-100 Black, 38 的销售明细有多少行？",
+      "requiredTables": ["Sales.SalesOrderDetail", "Production.Product"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderDetail"],
+      "expected": {"value": 234}
+    },
+    {
+      "id": "AWX-10",
+      "kind": "cross",
+      "schemas": ["HumanResources", "Person"],
+      "question": "姓氏是 Duffy 的员工有多少位？",
+      "requiredTables": ["HumanResources.Employee", "Person.Person"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 1}
+    },
+    {
+      "id": "AWX-11",
+      "kind": "cross",
+      "schemas": ["Sales", "Person"],
+      "question": "人员名是 Michael 的客户有多少位？",
+      "requiredTables": ["Sales.Customer", "Person.Person"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 32}
+    },
+    {
+      "id": "AWX-12",
+      "kind": "cross",
+      "schemas": ["Sales", "Production"],
+      "question": "产品类别名称是 Bikes 的产品，在销售明细里一共有多少行？",
+      "requiredTables": ["Sales.SalesOrderDetail", "Production.Product", "Production.ProductSubcategory", "Production.ProductCategory"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderDetail"],
+      "expected": {"value": 40031}
+    },
+    {
+      "id": "AWX-13",
+      "kind": "cross",
+      "schemas": ["Sales", "Production"],
+      "question": "标价超过 1000 的产品在销售明细里出现了多少行？",
+      "requiredTables": ["Sales.SalesOrderDetail", "Production.Product"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderDetail"],
+      "expected": {"value": 29382}
+    },
+    {
+      "id": "AWX-14",
+      "kind": "group",
+      "schemas": ["Production"],
+      "question": "产品数量最多的产品类别名称是什么？",
+      "requiredTables": ["Production.Product", "Production.ProductSubcategory", "Production.ProductCategory"],
+      "forbiddenTables": ["HumanResources.Department"],
+      "expected": {"contains": ["Components"]}
+    },
+    {
+      "id": "AWX-15",
+      "kind": "rank",
+      "schemas": ["Production"],
+      "question": "标价并列最高的产品有多少个？",
+      "requiredTables": ["Production.Product"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 5}
+    },
+    {
+      "id": "AWX-16",
+      "kind": "rank",
+      "schemas": ["Sales"],
+      "question": "单个客户的销售订单张数最多是多少张？",
+      "requiredTables": ["Sales.SalesOrderHeader"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderHeader"],
+      "expected": {"value": 28}
+    },
+    {
+      "id": "AWX-17",
+      "kind": "subquery",
+      "schemas": ["Production"],
+      "question": "标价高于全部产品平均标价的产品有多少个？",
+      "requiredTables": ["Production.Product"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 136}
+    },
+    {
+      "id": "AWX-18",
+      "kind": "cte",
+      "schemas": ["Sales"],
+      "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+      "requiredTables": ["Sales.SalesOrderHeader"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderHeader"],
+      "expected": {"value": 7470}
+    },
+    {
+      "id": "AWX-19",
+      "kind": "count",
+      "schemas": ["Purchasing"],
+      "question": "采购订单一共有多少张？",
+      "requiredTables": ["Purchasing.PurchaseOrderHeader"],
+      "forbiddenTables": ["Sales.SalesOrderHeader"],
+      "expected": {"value": 4012}
+    },
+    {
+      "id": "AWX-20",
+      "kind": "count",
+      "schemas": ["Purchasing"],
+      "question": "供应商一共有多少家？",
+      "requiredTables": ["Purchasing.Vendor"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 104}
+    },
+    {
+      "id": "AWX-21",
+      "kind": "count",
+      "schemas": ["Purchasing"],
+      "question": "采购明细一共有多少行？",
+      "requiredTables": ["Purchasing.PurchaseOrderDetail"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 8845}
+    },
+    {
+      "id": "AWX-22",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "库存记录一共有多少行？",
+      "requiredTables": ["Production.ProductInventory"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 1069}
+    },
+    {
+      "id": "AWX-23",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "库位一共有多少个？",
+      "requiredTables": ["Production.Location"],
+      "forbiddenTables": ["Sales.Store"],
+      "expected": {"value": 14}
+    },
+    {
+      "id": "AWX-24",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "门店一共有多少家？",
+      "requiredTables": ["Sales.Store"],
+      "forbiddenTables": ["Sales.Customer", "Production.Location"],
+      "expected": {"value": 701}
+    },
+    {
+      "id": "AWX-25",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "销售员一共有多少位？",
+      "requiredTables": ["Sales.SalesPerson"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 17}
+    },
+    {
+      "id": "AWX-26",
+      "kind": "count",
+      "schemas": ["Person"],
+      "question": "电子邮箱一共有多少个？",
+      "requiredTables": ["Person.EmailAddress"],
+      "forbiddenTables": ["Person.PersonPhone"],
+      "expected": {"value": 19972}
+    },
+    {
+      "id": "AWX-27",
+      "kind": "count",
+      "schemas": ["Person"],
+      "question": "人员电话一共有多少条？",
+      "requiredTables": ["Person.PersonPhone"],
+      "forbiddenTables": ["Person.EmailAddress"],
+      "expected": {"value": 19972}
+    },
+    {
+      "id": "AWX-28",
+      "kind": "cross",
+      "schemas": ["Sales", "Person"],
+      "question": "姓氏是 Duffy 的客户有多少位？",
+      "requiredTables": ["Sales.Customer", "Person.Person"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 0}
+    },
+    {
+      "id": "AWX-29",
+      "kind": "cross",
+      "schemas": ["HumanResources", "Person"],
+      "question": "人员名是 Michael 的员工有多少位？",
+      "requiredTables": ["HumanResources.Employee", "Person.Person"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 10}
+    },
+    {
+      "id": "AWX-30",
+      "kind": "count",
+      "schemas": ["Purchasing"],
+      "question": "产品供应商关系一共有多少行？",
+      "requiredTables": ["Purchasing.ProductVendor"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 460}
+    },
+    {
+      "id": "AWX-31",
+      "kind": "count",
+      "schemas": ["HumanResources"],
+      "question": "班次一共有多少个？",
+      "requiredTables": ["HumanResources.Shift"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 3}
+    },
+    {
+      "id": "AWX-32",
+      "kind": "count",
+      "schemas": ["HumanResources"],
+      "question": "部门历史一共有多少行？",
+      "requiredTables": ["HumanResources.EmployeeDepartmentHistory"],
+      "forbiddenTables": ["Sales.SalesOrderHeader"],
+      "expected": {"value": 296}
+    },
+    {
+      "id": "AWX-33",
+      "kind": "count",
+      "schemas": ["HumanResources"],
+      "question": "求职者一共有多少位？",
+      "requiredTables": ["HumanResources.JobCandidate"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 13}
+    },
+    {
+      "id": "AWX-34",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "特别优惠一共有多少条？",
+      "requiredTables": ["Sales.SpecialOffer"],
+      "forbiddenTables": ["Sales.SalesOrderHeader"],
+      "expected": {"value": 16}
+    },
+    {
+      "id": "AWX-35",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "购物车商品一共有多少行？",
+      "requiredTables": ["Sales.ShoppingCartItem"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 3}
+    },
+    {
+      "id": "AWX-36",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "信用卡一共有多少张？",
+      "requiredTables": ["Sales.CreditCard"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"value": 19118}
+    },
+    {
+      "id": "AWX-37",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "货币一共有多少种？",
+      "requiredTables": ["Sales.Currency"],
+      "forbiddenTables": ["Sales.SalesTerritory"],
+      "expected": {"value": 105}
+    },
+    {
+      "id": "AWX-38",
+      "kind": "count",
+      "schemas": ["Sales"],
+      "question": "销售原因一共有多少种？",
+      "requiredTables": ["Sales.SalesReason"],
+      "forbiddenTables": ["Sales.SalesOrderHeader"],
+      "expected": {"value": 10}
+    },
+    {
+      "id": "AWX-39",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "报废原因一共有多少种？",
+      "requiredTables": ["Production.ScrapReason"],
+      "forbiddenTables": ["Sales.SalesReason"],
+      "expected": {"value": 16}
+    },
+    {
+      "id": "AWX-40",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "计量单位一共有多少个？",
+      "requiredTables": ["Production.UnitMeasure"],
+      "forbiddenTables": ["Production.Product"],
+      "expected": {"value": 38}
+    },
+    {
+      "id": "AWX-41",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "产品型号一共有多少个？",
+      "requiredTables": ["Production.ProductModel"],
+      "forbiddenTables": ["Production.Product"],
+      "expected": {"value": 128}
+    },
+    {
+      "id": "AWX-42",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "产品子类一共有多少个？",
+      "requiredTables": ["Production.ProductSubcategory"],
+      "forbiddenTables": ["Production.ProductCategory"],
+      "expected": {"value": 37}
+    },
+    {
+      "id": "AWX-43",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "物料清单一共有多少行？",
+      "requiredTables": ["Production.BillOfMaterials"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderDetail"],
+      "expected": {"value": 2679}
+    },
+    {
+      "id": "AWX-44",
+      "kind": "count",
+      "schemas": ["Production"],
+      "question": "生产工单一共有多少张？",
+      "requiredTables": ["Production.WorkOrder"],
+      "forbiddenTables": ["Purchasing.PurchaseOrderHeader", "Sales.SalesOrderHeader"],
+      "expected": {"value": 72591}
+    },
+    {
+      "id": "AWX-45",
+      "kind": "cross",
+      "schemas": ["Person"],
+      "question": "有电子邮箱的人员有多少位？",
+      "requiredTables": ["Person.EmailAddress"],
+      "forbiddenTables": ["HumanResources.Employee"],
+      "expected": {"value": 19972}
+    },
+    {
+      "id": "AWX-46",
+      "kind": "cross",
+      "schemas": ["Sales"],
+      "question": "有门店的客户有多少位？",
+      "requiredTables": ["Sales.Customer", "Sales.Store"],
+      "forbiddenTables": ["Purchasing.Vendor"],
+      "expected": {"value": 1336}
+    },
+    {
+      "id": "AWX-47",
+      "kind": "cross",
+      "schemas": ["Production"],
+      "question": "产品名称是 HL Crankarm 的库存记录有多少行？",
+      "requiredTables": ["Production.ProductInventory", "Production.Product"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 3}
+    },
+    {
+      "id": "AWX-48",
+      "kind": "cross",
+      "schemas": ["HumanResources", "Person"],
+      "question": "姓氏是 Duffy 的员工岗位是什么？",
+      "requiredTables": ["HumanResources.Employee", "Person.Person"],
+      "forbiddenTables": ["Sales.Customer"],
+      "expected": {"contains": ["Vice President of Engineering"]}
+    },
+    {
+      "id": "AWX-49",
+      "kind": "group",
+      "schemas": ["Purchasing"],
+      "question": "单个供应商的采购订单张数最多是多少张？",
+      "requiredTables": ["Purchasing.PurchaseOrderHeader"],
+      "forbiddenTables": ["Sales.Customer", "Sales.SalesOrderHeader"],
+      "expected": {"value": 51}
+    },
+    {
+      "id": "AWX-50",
+      "kind": "cross",
+      "schemas": ["Purchasing", "Production"],
+      "question": "产品名称是 HL Crankarm 的采购明细有多少行？",
+      "requiredTables": ["Purchasing.PurchaseOrderDetail", "Production.Product"],
+      "forbiddenTables": ["Sales.SalesOrderDetail"],
+      "expected": {"value": 130}
+    }
+  ]
+}

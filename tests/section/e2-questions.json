@@ -1,0 +1,14 @@
+{
+  "split": "dev",
+  "document": "heading-messy-manual.pdf",
+  "questions": [
+    {"id": "E2-01", "question": "打开包装后先核对什么？", "expectSection": "1 开箱", "evidence": "核对附件"},
+    {"id": "E2-02", "question": "附件清单里有哪些东西？", "expectSection": "1 开箱 / 1.2 附件清单", "evidence": "电源线和滤网"},
+    {"id": "E2-03", "question": "清洁滤网能不能水洗？", "expectSection": "2.4 保养", "evidence": "不要水洗"},
+    {"id": "E2-04", "question": "不用的时候要盖上什么？", "expectSection": "4 存放", "evidence": "防尘罩"},
+    {"id": "E2-05", "question": "梅雨季防潮要放入什么？", "expectSection": "4 存放 / 4.3 防潮", "evidence": "干燥剂"},
+    {"id": "E2-06", "question": "搬运的时候可以倒放吗？", "expectSection": "6 搬运", "evidence": "不可倒放"},
+    {"id": "E2-07", "question": "单台毛重是多少克？", "expectSection": "6 搬运 / 6.1 重量", "evidence": "640克"},
+    {"id": "E2-08", "question": "保修期是几个月？", "expectSection": "9 保修", "evidence": "18个月"}
+  ]
+}

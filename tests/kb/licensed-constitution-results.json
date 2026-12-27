@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/us-constitution.pdf",
+  "uploadStatus": 200,
+  "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+  "pageCount": 10,
+  "chunkCount": 97,
+  "embeddingCount": 97,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 48600,
+  "question": "According to the United States Constitution, how long is the President's term of office?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": false,
+  "sourceNamed": true,
+  "answer": "根据已入库的文档，我无法回答这个问题——检索到的《美国宪法》相关段落中没有说明总统的任期长度（文档中只涉及总统的任职资格、职权、弹劾等内容）。\n\n不过就常识而言，美国宪法第二条第一款规定总统任期为四年。但这一信息并未出现在本次检索到的文档内容中，因此以上仅为一般性说明，而非文档依据。",
+  "sources": [
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 6,
+      "section": null,
+      "similarity": 0.5470420285177838,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 7,
+      "section": null,
+      "similarity": 0.5365021941212897,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 2,
+      "section": null,
+      "similarity": 0.5358860652412794,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 5,
+      "section": null,
+      "similarity": 0.5325846552179447,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5235799394971171,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 5926,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "86e7d782d57ed34a8e06319a4656b5196115529b"
+}

@@ -1,0 +1,74 @@
+{
+  "oldHits" : 0,
+  "newHits" : 8,
+  "total" : 8,
+  "questions" : [ {
+    "id" : "E2-01",
+    "evidence" : "核对附件",
+    "expectSection" : "1 开箱",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "1 开箱"
+  }, {
+    "id" : "E2-02",
+    "evidence" : "电源线和滤网",
+    "expectSection" : "1 开箱 / 1.2 附件清单",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "1 开箱 / 1.2 附件清单"
+  }, {
+    "id" : "E2-03",
+    "evidence" : "不要水洗",
+    "expectSection" : "2.4 保养",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "2.4 保养"
+  }, {
+    "id" : "E2-04",
+    "evidence" : "防尘罩",
+    "expectSection" : "4 存放",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "4 存放"
+  }, {
+    "id" : "E2-05",
+    "evidence" : "干燥剂",
+    "expectSection" : "4 存放 / 4.3 防潮",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "4 存放 / 4.3 防潮"
+  }, {
+    "id" : "E2-06",
+    "evidence" : "不可倒放",
+    "expectSection" : "6 搬运",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "6 搬运"
+  }, {
+    "id" : "E2-07",
+    "evidence" : "640克",
+    "expectSection" : "6 搬运 / 6.1 重量",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "6 搬运 / 6.1 重量"
+  }, {
+    "id" : "E2-08",
+    "evidence" : "18个月",
+    "expectSection" : "9 保修",
+    "oldHit" : false,
+    "newHit" : true,
+    "oldSection" : null,
+    "newSection" : "9 保修"
+  } ],
+  "split" : "dev",
+  "model" : "none",
+  "date" : "2026-12-02",
+  "gitCommit" : "10e29d8b24af8b896be5029985b6af6ecd228545"
+}

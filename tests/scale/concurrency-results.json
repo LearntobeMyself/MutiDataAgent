@@ -1,0 +1,400 @@
+{
+  "workers": 5,
+  "seconds": 60,
+  "question": "有多少位艺术家？",
+  "completed": 133,
+  "success": 133,
+  "failed": 0,
+  "errorRate": 0.0,
+  "throughputPerSecond": 2.007,
+  "successPerSecond": 2.007,
+  "wallSeconds": 66.255,
+  "latencyP50Ms": 2320.0,
+  "latencyP95Ms": 2827.0,
+  "resources": [
+    {
+      "at": "16:18:39",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.00%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "0.95%",
+          "memory": "429.3MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "0.24%",
+          "memory": "8.488MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "4.97%",
+          "memory": "52.43MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 1351680,
+          "CPU": 14.5625
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.8125
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 783237120,
+          "CPU": 23717.484375
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 47992832,
+          "CPU": 15.25
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40390656,
+          "CPU": 146.21875
+        }
+      ]
+    },
+    {
+      "at": "16:18:52",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.01%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "5.09%",
+          "memory": "431.4MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "0.30%",
+          "memory": "8.77MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "0.00%",
+          "memory": "51.7MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 1351680,
+          "CPU": 14.578125
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.828125
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 827711488,
+          "CPU": 23730.46875
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 99504128,
+          "CPU": 15.90625
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40390656,
+          "CPU": 146.234375
+        }
+      ]
+    },
+    {
+      "at": "16:19:05",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.00%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "1.61%",
+          "memory": "433.1MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "2.39%",
+          "memory": "8.59MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "0.00%",
+          "memory": "52.7MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 5021696,
+          "CPU": 14.578125
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.828125
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 261656576,
+          "CPU": 23742.125
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 186695680,
+          "CPU": 16.75
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40390656,
+          "CPU": 146.265625
+        }
+      ]
+    },
+    {
+      "at": "16:19:18",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.00%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "1.77%",
+          "memory": "433.7MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "0.33%",
+          "memory": "8.488MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "0.00%",
+          "memory": "52.77MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 5021696,
+          "CPU": 14.59375
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.84375
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 306585600,
+          "CPU": 23754.390625
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 190115840,
+          "CPU": 17.46875
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40390656,
+          "CPU": 146.265625
+        }
+      ]
+    },
+    {
+      "at": "16:19:31",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.00%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "1.15%",
+          "memory": "433.9MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "0.32%",
+          "memory": "8.488MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "0.00%",
+          "memory": "52.8MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 5021696,
+          "CPU": 14.59375
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.84375
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 353832960,
+          "CPU": 23767.71875
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 191184896,
+          "CPU": 18
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40390656,
+          "CPU": 146.265625
+        }
+      ]
+    },
+    {
+      "at": "16:19:44",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.02%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "0.88%",
+          "memory": "433.7MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "0.28%",
+          "memory": "8.496MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "0.00%",
+          "memory": "52.83MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 5021696,
+          "CPU": 14.59375
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.84375
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 405868544,
+          "CPU": 23780.6875
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 190992384,
+          "CPU": 18.328125
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40398848,
+          "CPU": 146.296875
+        }
+      ]
+    },
+    {
+      "at": "16:19:46",
+      "containers": [
+        {
+          "name": "mda-adventureworks-check",
+          "cpu": "0.00%",
+          "memory": "50.28MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-mysql",
+          "cpu": "0.89%",
+          "memory": "433.7MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-redis",
+          "cpu": "3.25%",
+          "memory": "9.008MiB / 7.562GiB"
+        },
+        {
+          "name": "mda-postgres",
+          "cpu": "0.00%",
+          "memory": "52.83MiB / 7.562GiB"
+        }
+      ],
+      "mysqlThreadsConnected": 11,
+      "postgresConnections": 8,
+      "java": [
+        {
+          "Id": 13816,
+          "WorkingSet64": 5021696,
+          "CPU": 14.609375
+        },
+        {
+          "Id": 16412,
+          "WorkingSet64": 3567616,
+          "CPU": 251.84375
+        },
+        {
+          "Id": 18236,
+          "WorkingSet64": 416514048,
+          "CPU": 23782.546875
+        },
+        {
+          "Id": 21904,
+          "WorkingSet64": 190992384,
+          "CPU": 18.328125
+        },
+        {
+          "Id": 25800,
+          "WorkingSet64": 40398848,
+          "CPU": 146.3125
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "note": "Five workers call /api/ask until 60 seconds. Requests already started are allowed to finish. Error rate is failed divided by completed.",
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "d595c8fb782785ceaf8b48ac1986f25309fcaabc"
+}

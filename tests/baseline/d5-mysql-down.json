@@ -1,0 +1,233 @@
+{
+  "mysql": "stopped",
+  "health": {
+    "path": "/api/health",
+    "http": 200,
+    "elapsedMs": 3092,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "status": "DEGRADED",
+        "components": {
+          "app": {
+            "status": "UP",
+            "detail": "muti-data-agent"
+          },
+          "mysql": {
+            "status": "DOWN",
+            "detail": "数据库暂时不可用"
+          },
+          "postgres": {
+            "status": "UP",
+            "detail": "PostgreSQL connected"
+          },
+          "adventureworks": {
+            "status": "UP",
+            "detail": "open catalog tables=68 columns=465 relations=92"
+          },
+          "redis": {
+            "status": "UP",
+            "detail": "Redis PONG"
+          },
+          "python": {
+            "status": "UP",
+            "detail": "ai-service dimension 1024"
+          }
+        }
+      }
+    }
+  },
+  "ask": {
+    "path": "/api/ask",
+    "http": 200,
+    "elapsedMs": 5541,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "数据库暂时不可用",
+      "data": {
+        "question": "一共有多少位艺术家？",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "数据库暂时不可用",
+        "result": {
+          "question": "一共有多少位艺术家？",
+          "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+          "rows": [],
+          "rowCount": 0,
+          "executionTime": 4182,
+          "error": "数据库暂时不可用",
+          "linkedTables": [
+            "Artist"
+          ],
+          "linkReasons": [
+            "艺术家 -> Artist"
+          ],
+          "trace": {
+            "requestId": "140974dc-8d69-43b8-ab0c-89e36731463b",
+            "type": "SQL",
+            "question": "一共有多少位艺术家？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rewritten": "一共有多少位艺术家？",
+                  "original": "一共有多少位艺术家？",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "tables": [
+                    "Artist"
+                  ],
+                  "reasons": [
+                    "艺术家 -> Artist"
+                  ]
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SUCCESS",
+                "elapsedMs": 1154,
+                "details": {
+                  "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                  "schemaScope": "linked",
+                  "promptChars": 2037,
+                  "promptTokens": 550
+                }
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SUCCESS",
+                "elapsedMs": 1,
+                "details": {
+                  "allowed": true
+                }
+              },
+              {
+                "name": "SQL Execution",
+                "status": "ERROR",
+                "elapsedMs": 0,
+                "details": {
+                  "reason": "数据库暂时不可用"
+                }
+              },
+              {
+                "name": "Answer",
+                "status": "ERROR",
+                "elapsedMs": 0,
+                "details": {
+                  "reason": "数据库暂时不可用"
+                }
+              }
+            ],
+            "totalElapsedMs": 4182
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"一共有多少位艺术家？\"}",
+              "atMs": 1329
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 1329
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "REJECTED",
+            "details": {
+              "error": "数据库暂时不可用",
+              "question": "一共有多少位艺术家？",
+              "atMs": 5512
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SKIPPED",
+            "details": {
+              "atMs": 5513
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "d5-mysql-down",
+        "turns": [
+          {
+            "question": "一共有多少位艺术家？",
+            "resolvedQuestion": "一共有多少位艺术家？",
+            "slots": {
+              "指标": "数量",
+              "对象": "艺术家"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  }
+}

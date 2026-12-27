@@ -1,0 +1,59 @@
+{
+  "parquet": "data/ohr-bench/official/OHR-Bench.parquet",
+  "rows": 4330,
+  "columns": [
+    "domain",
+    "doc_name",
+    "page_idx",
+    "gt_text",
+    "formatting_noise_mild",
+    "formatting_noise_moderate",
+    "formatting_noise_severe",
+    "semantic_noise_mild",
+    "semantic_noise_moderate",
+    "semantic_noise_severe",
+    "qas"
+  ],
+  "qaFields": [
+    "ID",
+    "answer_form",
+    "answers",
+    "doc_name",
+    "doc_type",
+    "evidence_context",
+    "evidence_page_no",
+    "evidence_source",
+    "questions"
+  ],
+  "questions": 5039,
+  "evidenceSource": {
+    "text": 3768,
+    "table": 888,
+    "equation": 383
+  },
+  "answerForm": {
+    "Short Answer": 3151,
+    "Numeric": 959,
+    "Yes/No": 883,
+    "Equation": 28,
+    "Comparison": 7,
+    "Numeric, Short Answer": 2,
+    "List": 2,
+    "Integral Equality": 2,
+    "Verbatim Definition": 1,
+    "Text Explanation": 1,
+    "Inequality": 1,
+    "Integral Expression": 1,
+    "Inequality Expression": 1
+  },
+  "domain": {
+    "law": 1515,
+    "finance": 736,
+    "manual": 676,
+    "textbook": 635,
+    "paper": 631,
+    "notes": 498,
+    "news": 348
+  },
+  "qasV2Present": false
+}

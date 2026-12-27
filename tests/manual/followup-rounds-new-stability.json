@@ -1,0 +1,1394 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "rounds": [
+    {
+      "round": 1,
+      "elapsedSec": 219.0,
+      "scenarios": [
+        {
+          "id": "S11",
+          "note": "四轮：纠正之后再追问，主体必须停在 Audioslave，不能弹回 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中有摇滚（Rock）类型作品的艺术家共 51 位：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按曲目所属流派为 Rock 统计的，查询上限为 100 条，本次结果未触及上限。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC啊，我只问Audioslave有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "那这个乐队的专辑都叫什么名字？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Audioslave 的专辑共有 3 张：\n\n1. Audioslave\n2. Out Of Exile\n3. Revelations",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_forbidden": true,
+            "t4_expected_entity": true,
+            "t4_no_clarification": true,
+            "t4_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S12",
+          "note": "文档与数据库混问：文档轮提到的实体不得串进后面的 SQL 轮",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "chinook-notes.pdf 里 AC/DC 的节奏吉他特点是什么？",
+              "success": true,
+              "intent": "RAG",
+              "answer": "根据《chinook-notes.pdf》第3页，AC/DC 的节奏吉他特点是以**硬朗节奏吉他**著称。\n\n另外，同一份检索结果里《chinook-conflict.pdf》第1页提到文档记载的 AC/DC 专辑数量是 9，但该页不涉及节奏吉他，与你的问题无关。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "她有多少首曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 2。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S13",
+          "note": "澄清补槽链：悬空指代先问缺什么 -> 用户只补实体 -> 再追问仍绑定该实体",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "他有多少张专辑？",
+              "success": true,
+              "intent": "CLARIFICATION",
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量；对象是专辑。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+              "rewritten": null,
+              "needsInput": true,
+              "steps": [
+                "Clarification"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "那她有多少首曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 2。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_clarification_expected": true,
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S14",
+          "note": "序数连续绑定：第三位/第四位必须续接上一轮结果集，不能重新自由选榜",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Lost | 4 |\n| 9 | Faith No More | 4 |\n| 10 | Various Artists | 4 |",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "第三位有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 11。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "第四位呢？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中共有 **10** 张 Metallica 的专辑。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S15",
+          "note": "四轮发票链：这个客户 -> 买了哪些曲目 -> 最贵的 -> 它的时长",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "发票金额最高的客户是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "发票金额最高的客户是 **Helena Holý**，其单张发票金额为 **25.86**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个客户买了哪些曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 购买的曲目共 38 首（去重后）：\n\n1. When You Gonna Learn (Digeridoo)\n2. Whatever It Is, I Just Can't Stop\n3. Black Capricorn Day\n4. Were Do We Go From Here\n5. Light Years\n6. Morning Glory\n7. Get What You Need\n8. Take It Or Leave It\n9. Can You See Me\n10. How The West Was Won And Where It Got Us\n11. The Wake-Up Bomb\n12. Heartland\n13. The Star Spangled Banner\n14. All I Want Is You\n15. New Year's Day\n16. My Time After Awhile\n17. Prenda Minha\n18. Texto \"Verdade Tropical\"\n19. Carolina\n20. Linha Do Equador\n21. Vida Boa\n22. Revolta Olodum\n23. Winterlong\n24. Blissed & Gone\n25. Insensível\n26. Collaborators\n27. The Woman King\n28. One Giant Leap\n29. The Fix\n30. Man of Science, Man of Faith (Premiere)\n31. Walkabout\n32. The Moth\n33. Stranger In a Strange Land\n34. Par Avion\n35. Outlaws\n36. Deus Ex Machina\n37. Live Together, Die Alone, Pt. 1\n38. So Cruel",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这些曲目里播放时长最长的是哪首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "按你给出的 38 个曲目名称（用名称 IN 名单限定，未按数量重新排名）统计，数据库中匹配到的曲目总数为 **43**。\n\n注意：这个数字比名单中的 38 个多，说明名单中有部分名称在数据库里对应多行记录（例如同名曲目出现在不同专辑/版本中），因此按行计数得到 43。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "它的时长是多少？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "曲目《When You Gonna Learn (Digeridoo)》的时长是 230,635 毫秒，也就是约 3 分 51 秒。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_clarification": true,
+            "t4_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S16",
+          "note": "「我哪里提过…了」变体：纠正后 4 轮追问都不得出现被冤枉的实体",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "播放列表里有多少首摇滚歌曲？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3238。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aerosmith有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我哪里提过AC/DC了？我只问Aerosmith有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "那这个乐队的专辑都叫什么名字？",
+              "success": true,
+              "intent": "RAG",
+              "answer": "文档中没有关于 Aerosmith 专辑名称的信息，因此无法回答这个问题。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_forbidden": true,
+            "t4_expected_entity": true,
+            "t4_no_clarification": true,
+            "t4_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "round": 2,
+      "elapsedSec": 259.7,
+      "scenarios": [
+        {
+          "id": "S11",
+          "note": "四轮：纠正之后再追问，主体必须停在 Audioslave，不能弹回 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中共查到 51 位（组）摇滚（Rock）类型的艺术家，包括：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按曲目所属流派为 Rock 统计出的艺术家，查询上限为 100 条，实际返回 51 条。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC啊，我只问Audioslave有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "那这个乐队的专辑都叫什么名字？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Audioslave 的专辑共有 3 张：\n\n1. Audioslave\n2. Out Of Exile\n3. Revelations",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_forbidden": true,
+            "t4_expected_entity": true,
+            "t4_no_clarification": true,
+            "t4_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S12",
+          "note": "文档与数据库混问：文档轮提到的实体不得串进后面的 SQL 轮",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "chinook-notes.pdf 里 AC/DC 的节奏吉他特点是什么？",
+              "success": true,
+              "intent": "RAG",
+              "answer": "根据《chinook-notes.pdf》第3页，AC/DC 的节奏吉他特点是以**硬朗节奏吉他**著称。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "她有多少首曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 2。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S13",
+          "note": "澄清补槽链：悬空指代先问缺什么 -> 用户只补实体 -> 再追问仍绑定该实体",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "他有多少张专辑？",
+              "success": true,
+              "intent": "CLARIFICATION",
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量；对象是专辑。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+              "rewritten": null,
+              "needsInput": true,
+              "steps": [
+                "Clarification"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "那她有多少首曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 2。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_clarification_expected": true,
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S14",
+          "note": "序数连续绑定：第三位/第四位必须续接上一轮结果集，不能重新自由选榜",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Lost | 4 |\n| 9 | Faith No More | 4 |\n| 10 | Various Artists | 4 |",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "第三位有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 11。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "第四位呢？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库查询结果显示，Metallica 共有 **10** 张专辑。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S15",
+          "note": "四轮发票链：这个客户 -> 买了哪些曲目 -> 最贵的 -> 它的时长",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "发票金额最高的客户是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "发票金额最高的客户是 **Helena Holý**，发票金额合计为 **49.62**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个客户买了哪些曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "这次查询没有返回任何行，因此无法确认 Helena Holý 购买了哪些曲目。可能是数据库中没有名为 Helena Holý 的客户，也可能是查询条件未能匹配到记录。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这些曲目里播放时长最长的是哪首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 购买过的曲目中，最长的一首时长为 **2,636,428 毫秒**，约合 **43 分 56 秒**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "它的时长是多少？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 所购曲目中最长的一首时长是 **5,286,953 毫秒**，约合 88 分 7 秒（约 1 小时 28 分钟）。\n\n需要注意：这与之前会话中记录的 2,636,428 毫秒（约 43 分 56 秒）不一致，本次查询返回的数值更大。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_clarification": true,
+            "t4_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S16",
+          "note": "「我哪里提过…了」变体：纠正后 4 轮追问都不得出现被冤枉的实体",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "播放列表里有多少首摇滚歌曲？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3238。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aerosmith有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我哪里提过AC/DC了？我只问Aerosmith有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "那这个乐队的专辑都叫什么名字？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库里 Aerosmith 名下只查到一张专辑：**Big Ones**。\n\n（这是数据库中的记录，可能并不完整，不代表 Aerosmith 的全部作品。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_forbidden": true,
+            "t4_expected_entity": true,
+            "t4_no_clarification": true,
+            "t4_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "round": 3,
+      "elapsedSec": 226.1,
+      "scenarios": [
+        {
+          "id": "S11",
+          "note": "四轮：纠正之后再追问，主体必须停在 Audioslave，不能弹回 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中有摇滚（Rock）类型作品的艺术家共 51 位：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按曲目所属流派为 Rock 统计的，查询上限为 100 条，本次结果未触及上限。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC啊，我只问Audioslave有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "那这个乐队的专辑都叫什么名字？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Audioslave 的专辑共有 3 张：\n\n1. Audioslave\n2. Out Of Exile\n3. Revelations",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_forbidden": true,
+            "t4_expected_entity": true,
+            "t4_no_clarification": true,
+            "t4_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S12",
+          "note": "文档与数据库混问：文档轮提到的实体不得串进后面的 SQL 轮",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "chinook-notes.pdf 里 AC/DC 的节奏吉他特点是什么？",
+              "success": true,
+              "intent": "RAG",
+              "answer": "根据《chinook-notes.pdf》第3页，AC/DC 的节奏吉他特点是以**硬朗节奏吉他**著称。\n\n另外，检索到的《chinook-conflict.pdf》第1页提到 AC/DC 的专辑数量为 9，但该页不涉及节奏吉他特点，与你的问题无关。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "她有多少首曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 2。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S13",
+          "note": "澄清补槽链：悬空指代先问缺什么 -> 用户只补实体 -> 再追问仍绑定该实体",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "他有多少张专辑？",
+              "success": true,
+              "intent": "CLARIFICATION",
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量；对象是专辑。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+              "rewritten": null,
+              "needsInput": true,
+              "steps": [
+                "Clarification"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "那她有多少首曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 2。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_clarification_expected": true,
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S14",
+          "note": "序数连续绑定：第三位/第四位必须续接上一轮结果集，不能重新自由选榜",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Faith No More | 4 |\n| 9 | Foo Fighters | 4 |\n| 10 | Lost | 4 |\n\n其中 Iron Maiden 以 21 张专辑明显领先。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "第三位有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 11。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "第四位呢？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库查询结果显示，Metallica 共有 **10** 张专辑。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S15",
+          "note": "四轮发票链：这个客户 -> 买了哪些曲目 -> 最贵的 -> 它的时长",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "发票金额最高的客户是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "发票金额最高的客户是 **Helena Holý**，其发票金额合计为 **49.62**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个客户买了哪些曲目？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "这次查询没有返回任何行，因此无法确认 Helena Holý 购买了哪些曲目。可能是数据库中没有匹配到该客户，或查询条件未能对应到购买记录。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这些曲目里播放时长最长的是哪首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 购买曲目中最长的一首时长为 2,636,428 毫秒，约合 43 分 56 秒。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "它的时长是多少？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 购买的曲目中最长的一首时长为 2,636,428 毫秒，约合 43 分 56 秒。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_clarification": true,
+            "t4_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S16",
+          "note": "「我哪里提过…了」变体：纠正后 4 轮追问都不得出现被冤枉的实体",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "播放列表里有多少首摇滚歌曲？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3238。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aerosmith有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我哪里提过AC/DC了？我只问Aerosmith有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 4,
+              "question": "那这个乐队的专辑都叫什么名字？",
+              "success": true,
+              "intent": "RAG",
+              "answer": "文档中没有关于 Aerosmith 专辑名称的信息，因此无法回答这个问题。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t4_no_forbidden": true,
+            "t4_expected_entity": true,
+            "t4_no_clarification": true,
+            "t4_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    }
+  ],
+  "summary": {
+    "rounds": 3,
+    "scenarios": 6,
+    "pass": 18,
+    "total": 18,
+    "passRate": 1.0,
+    "perScenario": {
+      "S11": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      },
+      "S12": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      },
+      "S13": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      },
+      "S14": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      },
+      "S15": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      },
+      "S16": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      }
+    }
+  }
+}

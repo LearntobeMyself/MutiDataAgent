@@ -1,0 +1,445 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/clarify/c1-questions.json",
+  "incompleteCorrect": 10,
+  "incompleteTotal": 10,
+  "completeCorrect": 10,
+  "completeTotal": 10,
+  "documentNotClarified": 2,
+  "documentTotal": 2,
+  "records": [
+    {
+      "id": "C1-M01",
+      "kind": "incomplete",
+      "question": "增长率是多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "时间",
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "growth_rate": 0.01693
+        }
+      ],
+      "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate\nFROM Invoice LIMIT 100",
+      "answer": "2024年全部发票总额相对2023年的增长率为 **1.693%**（约1.69%）。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 4867
+    },
+    {
+      "id": "C1-M02",
+      "kind": "incomplete",
+      "question": "发票总额的同比是多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "时间"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "yoy_growth_rate": 0.01693
+        }
+      ],
+      "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END) AS yoy_growth_rate\nFROM Invoice\nWHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+      "answer": "2024年发票总额相对2023年的同比增长率为 **1.693%**（约1.69%）。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 5712
+    },
+    {
+      "id": "C1-M03",
+      "kind": "incomplete",
+      "question": "销售额的环比是多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "时间"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "total_2023": 469.58,
+          "total_2024": 477.53,
+          "growth_rate": 0.01693
+        }
+      ],
+      "sql": "WITH yearly_sales AS (\n  SELECT YEAR(InvoiceDate) AS sales_year, SUM(Total) AS total_sales\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n  GROUP BY YEAR(InvoiceDate)\n)\nSELECT\n  MAX(CASE WHEN sales_year = 2023 THEN total_sales END) AS total_2023,\n  MAX(CASE WHEN sales_year = 2024 THEN total_sales END) AS total_2024,\n  (MAX(CASE WHEN sales_year = 2024 THEN total_sales END) - MAX(CASE WHEN sales_year = 2023 THEN total_sales END))\n  / NULLIF(MAX(CASE WHEN sales_year = 2023 THEN total_sales END), 0) AS growth_rate\nFROM yearly_sales LIMIT 1000",
+      "answer": "按全部发票总额计算：\n\n- 2023 年发票总额：469.58\n- 2024 年发票总额：477.53\n- 2024 年相对 2023 年的增长率（环比）：约 **1.69%**\n\n即 2024 年销售额比 2023 年增长了约 1.69%（增加 7.95）。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 5632
+    },
+    {
+      "id": "C1-M04",
+      "kind": "incomplete",
+      "question": "增长了多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "时间",
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "total_2024": 477.53,
+          "total_2023": 469.58,
+          "growth_amount": 7.95,
+          "growth_rate": 0.01693
+        }
+      ],
+      "sql": "WITH totals AS (\n  SELECT\n    SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) AS total_2024,\n    SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END) AS total_2023\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n)\nSELECT\n  total_2024,\n  total_2023,\n  total_2024 - total_2023 AS growth_amount,\n  (total_2024 - total_2023) / NULLIF(total_2023, 0) AS growth_rate\nFROM totals LIMIT 100",
+      "answer": "根据数据库统计：\n\n- 2023 年全部发票总额：469.58\n- 2024 年全部发票总额：477.53\n- 增长额：7.95\n- 增长率：约 1.69%（7.95 ÷ 469.58）\n\n所以 2024 年相对 2023 年，全部发票总额增长了 7.95，增长率约为 1.69%。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 7751
+    },
+    {
+      "id": "C1-M05",
+      "kind": "incomplete",
+      "question": "哪个最高？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "Name": "Iron Maiden",
+          "AlbumCount": 21
+        }
+      ],
+      "sql": "SELECT a.Name, COUNT(al.AlbumId) AS AlbumCount\nFROM Artist a\nJOIN Album al ON a.ArtistId = al.ArtistId\nGROUP BY a.ArtistId, a.Name\nORDER BY AlbumCount DESC\nLIMIT 1",
+      "answer": "拥有专辑数量最多的艺术家是 **Iron Maiden**，共 **21** 张专辑。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 4057
+    },
+    {
+      "id": "C1-M06",
+      "kind": "incomplete",
+      "question": "总数是多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "answer": "数据库中共有 **275 位艺术家**。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 3042
+    },
+    {
+      "id": "C1-M07",
+      "kind": "incomplete",
+      "question": "平均是多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "AVG(UnitPrice)": 1.050805
+        }
+      ],
+      "sql": "SELECT AVG(UnitPrice) FROM Track LIMIT 100",
+      "answer": "全部歌曲的单价平均值是 **1.050805**（约 1.05）。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 2659
+    },
+    {
+      "id": "C1-M08",
+      "kind": "incomplete",
+      "question": "帮我比较一下",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "COUNT(*)": 2
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC' LIMIT 100",
+      "answer": "AC/DC 在数据库中共有 **2 张专辑**。\n\n如果你想比较的是另一位艺术家，告诉我名字，我可以再查一下并做对比。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 3073
+    },
+    {
+      "id": "C1-M09",
+      "kind": "incomplete",
+      "question": "筛选之后还有多少？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "对象",
+        "过滤条件"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "COUNT(*)": 1297
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' LIMIT 100",
+      "answer": "音乐类型为 Rock 的歌曲共有 **1297 首**。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 2567
+    },
+    {
+      "id": "C1-M10",
+      "kind": "incomplete",
+      "question": "谁最多？",
+      "success": true,
+      "clarified": true,
+      "missing": [
+        "对象"
+      ],
+      "afterSupplement": true,
+      "answerPreview": [
+        {
+          "Name": "Iron Maiden",
+          "AlbumCount": 21
+        }
+      ],
+      "sql": "SELECT a.Name, COUNT(al.AlbumId) AS AlbumCount\nFROM Artist a\nJOIN Album al ON a.ArtistId = al.ArtistId\nGROUP BY a.ArtistId, a.Name\nORDER BY AlbumCount DESC\nLIMIT 1",
+      "answer": "拥有专辑数量最多的艺术家是 **Iron Maiden**，共 **21** 张专辑。",
+      "error": null,
+      "http": 200,
+      "secondHttp": 200,
+      "elapsedMs": 3724
+    },
+    {
+      "id": "C1-C01",
+      "kind": "complete",
+      "question": "一共有多少位艺术家？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) AS ArtistCount FROM Artist LIMIT 100",
+      "rows": [
+        {
+          "ArtistCount": 275
+        }
+      ],
+      "answer": "数据库中共有 **275 位艺术家**。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2513
+    },
+    {
+      "id": "C1-C02",
+      "kind": "complete",
+      "question": "一共有多少张专辑？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "answer": "一共有 347 张专辑。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2254
+    },
+    {
+      "id": "C1-C03",
+      "kind": "complete",
+      "question": "歌曲一共有多少首？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 3503
+        }
+      ],
+      "answer": "数据库中共有 **3503 首**歌曲。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2663
+    },
+    {
+      "id": "C1-C04",
+      "kind": "complete",
+      "question": "有多少位客户？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) AS CustomerCount FROM Customer LIMIT 100",
+      "rows": [
+        {
+          "CustomerCount": 59
+        }
+      ],
+      "answer": "数据库中共有 **59 位客户**。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2346
+    },
+    {
+      "id": "C1-C05",
+      "kind": "complete",
+      "question": "有多少位员工？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) AS EmployeeCount FROM Employee LIMIT 100",
+      "rows": [
+        {
+          "EmployeeCount": 8
+        }
+      ],
+      "answer": "共有 8 位员工。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2675
+    },
+    {
+      "id": "C1-C06",
+      "kind": "complete",
+      "question": "艺术家 AC/DC 有多少张专辑？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) AS AlbumCount\nFROM Artist a\nJOIN Album al ON al.ArtistId = a.ArtistId\nWHERE a.Name = 'AC/DC' LIMIT 100",
+      "rows": [
+        {
+          "AlbumCount": 2
+        }
+      ],
+      "answer": "AC/DC 在数据库中共有 **2 张专辑**。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 3573
+    },
+    {
+      "id": "C1-C07",
+      "kind": "complete",
+      "question": "客户 Astrid Gruber 的发票总额是多少？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT SUM(i.Total) AS TotalInvoiceAmount FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE c.FirstName = 'Astrid' AND c.LastName = 'Gruber' LIMIT 100",
+      "rows": [
+        {
+          "TotalInvoiceAmount": 42.62
+        }
+      ],
+      "answer": "客户 Astrid Gruber 的发票总额为 **42.62**。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2566
+    },
+    {
+      "id": "C1-C08",
+      "kind": "complete",
+      "question": "员工 Andrew Adams 有多少位直接下属？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) AS DirectReports\nFROM Employee e\nJOIN Employee m ON e.ReportsTo = m.EmployeeId\nWHERE m.FirstName = 'Andrew' AND m.LastName = 'Adams' LIMIT 100",
+      "rows": [
+        {
+          "DirectReports": 2
+        }
+      ],
+      "answer": "员工 Andrew Adams 有 **2 位**直接下属。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 3072
+    },
+    {
+      "id": "C1-C09",
+      "kind": "complete",
+      "question": "哪种音乐类型的歌曲数量最多？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT g.Name, COUNT(t.TrackId) AS song_count\nFROM Genre g\nJOIN Track t ON g.GenreId = t.GenreId\nGROUP BY g.GenreId, g.Name\nORDER BY song_count DESC\nLIMIT 1",
+      "rows": [
+        {
+          "Name": "Rock",
+          "song_count": 1297
+        }
+      ],
+      "answer": "歌曲数量最多的音乐类型是 **Rock（摇滚）**，共有 **1297** 首歌曲。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2721
+    },
+    {
+      "id": "C1-C10",
+      "kind": "complete",
+      "question": "音乐类型为 Rock 的歌曲有多少首？",
+      "success": true,
+      "clarified": false,
+      "resultMatch": true,
+      "sql": "SELECT COUNT(*) AS RockTrackCount FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Rock' LIMIT 100",
+      "rows": [
+        {
+          "RockTrackCount": 1297
+        }
+      ],
+      "answer": "音乐类型为 Rock 的歌曲共有 **1297 首**。",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2841
+    }
+  ],
+  "notSqlSlots": [
+    {
+      "id": "C1-D01",
+      "success": true,
+      "clarified": false,
+      "answer": "这款便携式音箱使用的是 **Bluetooth V5.0**（蓝牙 5.0）。\n\n来源：产品用户手册（第1页）规格说明中标注 \"Bluetooth version: V5.0\"，同时该页还提到无线连接距离最远约 10 米。",
+      "http": 200,
+      "elapsedMs": 3846
+    },
+    {
+      "id": "C1-D02",
+      "success": true,
+      "clarified": false,
+      "answer": "两个问题分别说明：\n\n**1. 发票增长率**\n数据库查询没有返回任何记录（结果为空），因此无法给出发票增长率的具体数字。可能是相关数据未入库，或统计口径/时间范围不明确，建议补充发票数据的期间或表名后再查。\n\n**2. 手册中的蓝牙版本**\n手册（Portable BT Speaker User Manual）规格中写明：**蓝牙版本 V5.0**，另外还提到无线范围最远约 10 米、可充电电池等信息。",
+      "http": 200,
+      "elapsedMs": 3396
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-09",
+  "gitCommit": "1c25ff5f64582a826191284e9ddd5718a5007a53"
+}

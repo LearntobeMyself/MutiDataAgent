@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/tell-tale-heart.docx",
+  "uploadStatus": 200,
+  "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+  "pageCount": 1,
+  "chunkCount": 39,
+  "embeddingCount": 39,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 22787,
+  "question": "According to The Tell-Tale Heart, what had sharpened the narrator's senses?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": false,
+  "sourceNamed": true,
+  "answer": "文档中没有直接说明是什么“磨砺/增强了”叙述者的感官。文档里只提到叙述者自称他所谓的“疯狂”其实是**感官的过度敏锐**（\"over-acuteness of the sense\"），并描述他能听到老人心跳的低声闷响。因此，按现有文档无法回答“是什么使他的感官变得敏锐”。",
+  "sources": [
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5136849880218542,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.48427611401988435,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.46118354797363614,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4437858561085932,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4112659692764311,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 11762,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "8e65db0d473e3d6a5ebd341d67f969e128be0bc1"
+}

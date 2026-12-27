@@ -1,0 +1,2157 @@
+{
+  "passed": 6,
+  "total": 6,
+  "sessionId": "c2-six-turn-aefbddb6",
+  "customer": "Richard Cunningham",
+  "records": [
+    {
+      "id": "C2-01",
+      "expect": "clarify-time",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 16,
+      "request": {
+        "question": "发票总额增长率最高的客户是谁？",
+        "sessionId": "c2-six-turn-aefbddb6"
+      },
+      "question": "发票总额增长率最高的客户是谁？",
+      "answer": "请补充时间。已识别：指标=增长率；对象=客户；",
+      "intent": "CLARIFICATION",
+      "clarification": {
+        "originalQuestion": "发票总额增长率最高的客户是谁？",
+        "clarificationQuestion": "请补充时间。已识别：指标=增长率；对象=客户；",
+        "slots": {
+          "指标": "增长率",
+          "对象": "客户"
+        },
+        "missing": [
+          "时间"
+        ]
+      },
+      "turns": [
+        {
+          "question": "发票总额增长率最高的客户是谁？",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户"
+          },
+          "sqlSummary": null,
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "toolResults": [],
+      "result": null,
+      "route": [
+        {
+          "name": "Clarification",
+          "status": "NEED_INPUT",
+          "details": {
+            "missing": [
+              "时间"
+            ],
+            "atMs": 0,
+            "slots": {
+              "指标": "增长率",
+              "对象": "客户"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2-02",
+      "expect": "customer",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 12151,
+      "request": {
+        "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+        "sessionId": "c2-six-turn-aefbddb6",
+        "originalQuestion": "发票总额增长率最高的客户是谁？",
+        "clarificationQuestion": "请补充时间。已识别：指标=增长率；对象=客户；"
+      },
+      "question": "发票总额增长率最高的客户是谁？。只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+      "answer": "增长率最高的客户是 **Richard Cunningham**。",
+      "intent": "SQL",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "发票总额增长率最高的客户是谁？",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户"
+          },
+          "sqlSummary": null,
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？。只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户",
+            "时间": "2024"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        }
+      ],
+      "toolResults": [
+        {
+          "toolName": "sql",
+          "success": true,
+          "data": {
+            "question": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+            "sql": "SELECT c.FirstName, c.LastName\nFROM Customer c\nJOIN (\n  SELECT CustomerId,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END) AS total_2023,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) AS total_2024,\n         COUNT(DISTINCT YEAR(InvoiceDate)) AS year_count\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n  GROUP BY CustomerId\n) i ON c.CustomerId = i.CustomerId\nWHERE i.year_count = 2\nORDER BY (i.total_2024 - i.total_2023) / i.total_2023 DESC\nLIMIT 1",
+            "rows": [
+              {
+                "FirstName": "Richard",
+                "LastName": "Cunningham"
+              }
+            ],
+            "rowCount": 1,
+            "executionTime": 9471,
+            "error": null,
+            "linkedTables": [
+              "Customer",
+              "Invoice",
+              "InvoiceLine"
+            ],
+            "linkReasons": [
+              "客户 -> Customer",
+              "发票 -> Invoice",
+              "发票总额 -> Invoice.Total",
+              "发票 -> InvoiceLine"
+            ],
+            "trace": {
+              "requestId": "c8a6c929-4cca-4b66-accb-9bd1789b84f9",
+              "type": "SQL",
+              "question": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+              "steps": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "ReadOnlyQuestionGuard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "Question Rewrite",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "replacements": [],
+                    "original": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+                    "rewritten": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。"
+                  }
+                },
+                {
+                  "name": "Schema Linking",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "tables": [
+                      "Customer",
+                      "Invoice",
+                      "InvoiceLine"
+                    ],
+                    "reasons": [
+                      "客户 -> Customer",
+                      "发票 -> Invoice",
+                      "发票总额 -> Invoice.Total",
+                      "发票 -> InvoiceLine"
+                    ]
+                  }
+                },
+                {
+                  "name": "Unknown Field Check",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "SQL Generation",
+                  "status": "SUCCESS",
+                  "elapsedMs": 9456,
+                  "details": {
+                    "generatedSql": "SELECT c.FirstName, c.LastName\nFROM Customer c\nJOIN (\n  SELECT CustomerId,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END) AS total_2023,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) AS total_2024,\n         COUNT(DISTINCT YEAR(InvoiceDate)) AS year_count\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n  GROUP BY CustomerId\n) i ON c.CustomerId = i.CustomerId\nWHERE i.year_count = 2\nORDER BY (i.total_2024 - i.total_2023) / i.total_2023 DESC\nLIMIT 1;",
+                    "schemaScope": "linked",
+                    "promptChars": 1551,
+                    "promptTokens": 535
+                  }
+                },
+                {
+                  "name": "SQL Guard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "allowed": true
+                  }
+                },
+                {
+                  "name": "SQL Execution",
+                  "status": "SUCCESS",
+                  "elapsedMs": 12,
+                  "details": {
+                    "rowCount": 1
+                  }
+                },
+                {
+                  "name": "Answer",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "rowCount": 1
+                  }
+                }
+              ],
+              "totalElapsedMs": 9471
+            },
+            "clarification": null
+          },
+          "errorMessage": null
+        }
+      ],
+      "result": {
+        "question": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+        "sql": "SELECT c.FirstName, c.LastName\nFROM Customer c\nJOIN (\n  SELECT CustomerId,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END) AS total_2023,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) AS total_2024,\n         COUNT(DISTINCT YEAR(InvoiceDate)) AS year_count\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n  GROUP BY CustomerId\n) i ON c.CustomerId = i.CustomerId\nWHERE i.year_count = 2\nORDER BY (i.total_2024 - i.total_2023) / i.total_2023 DESC\nLIMIT 1",
+        "rows": [
+          {
+            "FirstName": "Richard",
+            "LastName": "Cunningham"
+          }
+        ],
+        "rowCount": 1,
+        "executionTime": 9471,
+        "error": null,
+        "linkedTables": [
+          "Customer",
+          "Invoice",
+          "InvoiceLine"
+        ],
+        "linkReasons": [
+          "客户 -> Customer",
+          "发票 -> Invoice",
+          "发票总额 -> Invoice.Total",
+          "发票 -> InvoiceLine"
+        ],
+        "trace": {
+          "requestId": "c8a6c929-4cca-4b66-accb-9bd1789b84f9",
+          "type": "SQL",
+          "question": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "steps": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "ReadOnlyQuestionGuard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Question Rewrite",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "replacements": [],
+                "original": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+                "rewritten": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。"
+              }
+            },
+            {
+              "name": "Schema Linking",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "tables": [
+                  "Customer",
+                  "Invoice",
+                  "InvoiceLine"
+                ],
+                "reasons": [
+                  "客户 -> Customer",
+                  "发票 -> Invoice",
+                  "发票总额 -> Invoice.Total",
+                  "发票 -> InvoiceLine"
+                ]
+              }
+            },
+            {
+              "name": "Unknown Field Check",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "SQL Generation",
+              "status": "SUCCESS",
+              "elapsedMs": 9456,
+              "details": {
+                "generatedSql": "SELECT c.FirstName, c.LastName\nFROM Customer c\nJOIN (\n  SELECT CustomerId,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END) AS total_2023,\n         SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) AS total_2024,\n         COUNT(DISTINCT YEAR(InvoiceDate)) AS year_count\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n  GROUP BY CustomerId\n) i ON c.CustomerId = i.CustomerId\nWHERE i.year_count = 2\nORDER BY (i.total_2024 - i.total_2023) / i.total_2023 DESC\nLIMIT 1;",
+                "schemaScope": "linked",
+                "promptChars": 1551,
+                "promptTokens": 535
+              }
+            },
+            {
+              "name": "SQL Guard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "allowed": true
+              }
+            },
+            {
+              "name": "SQL Execution",
+              "status": "SUCCESS",
+              "elapsedMs": 12,
+              "details": {
+                "rowCount": 1
+              }
+            },
+            {
+              "name": "Answer",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "rowCount": 1
+              }
+            }
+          ],
+          "totalElapsedMs": 9471
+        },
+        "clarification": null
+      },
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "catalog": "chinook",
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。\"}",
+            "atMs": 1806
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 1806
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "question": "发票总额增长率最高的客户是谁？只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+            "error": "",
+            "atMs": 11278
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 12125
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2-03",
+      "expect": "count",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 3682,
+      "request": {
+        "question": "那个人这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+        "sessionId": "c2-six-turn-aefbddb6"
+      },
+      "question": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+      "answer": "Richard Cunningham 名下共有 **7 张发票**（按 Invoice 表计数，每张发票算一行）。",
+      "intent": "SQL",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "发票总额增长率最高的客户是谁？",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户"
+          },
+          "sqlSummary": null,
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？。只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户",
+            "时间": "2024"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "那个人这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "resolvedQuestion": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "toolResults": [
+        {
+          "toolName": "sql",
+          "success": true,
+          "data": {
+            "question": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+            "sql": "SELECT COUNT(*) FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId WHERE c.FirstName = 'Richard' AND c.LastName = 'Cunningham' LIMIT 100",
+            "rows": [
+              {
+                "COUNT(*)": 7
+              }
+            ],
+            "rowCount": 1,
+            "executionTime": 1893,
+            "error": null,
+            "linkedTables": [
+              "Customer",
+              "Invoice",
+              "InvoiceLine"
+            ],
+            "linkReasons": [
+              "客户 -> Customer",
+              "invoice -> Invoice",
+              "发票明细 -> InvoiceLine"
+            ],
+            "trace": {
+              "requestId": "fc51a3ce-4c6b-4a57-b148-e3c970ffa41a",
+              "type": "SQL",
+              "question": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+              "steps": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "ReadOnlyQuestionGuard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "Question Rewrite",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "replacements": [],
+                    "original": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+                    "rewritten": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。"
+                  }
+                },
+                {
+                  "name": "Schema Linking",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "tables": [
+                      "Customer",
+                      "Invoice",
+                      "InvoiceLine"
+                    ],
+                    "reasons": [
+                      "客户 -> Customer",
+                      "invoice -> Invoice",
+                      "发票明细 -> InvoiceLine"
+                    ]
+                  }
+                },
+                {
+                  "name": "Unknown Field Check",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "SQL Generation",
+                  "status": "SUCCESS",
+                  "elapsedMs": 1885,
+                  "details": {
+                    "generatedSql": "SELECT COUNT(*) FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId WHERE c.FirstName = 'Richard' AND c.LastName = 'Cunningham';",
+                    "schemaScope": "linked",
+                    "promptChars": 1478,
+                    "promptTokens": 492
+                  }
+                },
+                {
+                  "name": "SQL Guard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "allowed": true
+                  }
+                },
+                {
+                  "name": "SQL Execution",
+                  "status": "SUCCESS",
+                  "elapsedMs": 6,
+                  "details": {
+                    "rowCount": 1
+                  }
+                },
+                {
+                  "name": "Answer",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "rowCount": 1
+                  }
+                }
+              ],
+              "totalElapsedMs": 1893
+            },
+            "clarification": null
+          },
+          "errorMessage": null
+        }
+      ],
+      "result": {
+        "question": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+        "sql": "SELECT COUNT(*) FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId WHERE c.FirstName = 'Richard' AND c.LastName = 'Cunningham' LIMIT 100",
+        "rows": [
+          {
+            "COUNT(*)": 7
+          }
+        ],
+        "rowCount": 1,
+        "executionTime": 1893,
+        "error": null,
+        "linkedTables": [
+          "Customer",
+          "Invoice",
+          "InvoiceLine"
+        ],
+        "linkReasons": [
+          "客户 -> Customer",
+          "invoice -> Invoice",
+          "发票明细 -> InvoiceLine"
+        ],
+        "trace": {
+          "requestId": "fc51a3ce-4c6b-4a57-b148-e3c970ffa41a",
+          "type": "SQL",
+          "question": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "steps": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "ReadOnlyQuestionGuard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Question Rewrite",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "replacements": [],
+                "original": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+                "rewritten": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。"
+              }
+            },
+            {
+              "name": "Schema Linking",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "tables": [
+                  "Customer",
+                  "Invoice",
+                  "InvoiceLine"
+                ],
+                "reasons": [
+                  "客户 -> Customer",
+                  "invoice -> Invoice",
+                  "发票明细 -> InvoiceLine"
+                ]
+              }
+            },
+            {
+              "name": "Unknown Field Check",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "SQL Generation",
+              "status": "SUCCESS",
+              "elapsedMs": 1885,
+              "details": {
+                "generatedSql": "SELECT COUNT(*) FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId WHERE c.FirstName = 'Richard' AND c.LastName = 'Cunningham';",
+                "schemaScope": "linked",
+                "promptChars": 1478,
+                "promptTokens": 492
+              }
+            },
+            {
+              "name": "SQL Guard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "allowed": true
+              }
+            },
+            {
+              "name": "SQL Execution",
+              "status": "SUCCESS",
+              "elapsedMs": 6,
+              "details": {
+                "rowCount": 1
+              }
+            },
+            {
+              "name": "Answer",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "rowCount": 1
+              }
+            }
+          ],
+          "totalElapsedMs": 1893
+        },
+        "clarification": null
+      },
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "catalog": "chinook",
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。\"}",
+            "atMs": 820
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 820
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "question": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+            "error": "",
+            "atMs": 2713
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 3676
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2-04",
+      "expect": "count-2024",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 3538,
+      "request": {
+        "question": "只统计2024年，那个人这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+        "sessionId": "c2-six-turn-aefbddb6"
+      },
+      "question": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+      "answer": "2024 年 Richard Cunningham 共有 **2 张**发票（按 Invoice 表计数，不含发票明细）。",
+      "intent": "SQL",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "发票总额增长率最高的客户是谁？",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户"
+          },
+          "sqlSummary": null,
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？。只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户",
+            "时间": "2024"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "那个人这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "resolvedQuestion": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只统计2024年，那个人这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "resolvedQuestion": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细",
+            "时间": "2024"
+          },
+          "sqlSummary": "COUNT(*)=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "toolResults": [
+        {
+          "toolName": "sql",
+          "success": true,
+          "data": {
+            "question": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+            "sql": "SELECT COUNT(*)\nFROM Invoice\nJOIN Customer ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Richard'\n  AND Customer.LastName = 'Cunningham'\n  AND YEAR(Invoice.InvoiceDate) = 2024 LIMIT 100",
+            "rows": [
+              {
+                "COUNT(*)": 2
+              }
+            ],
+            "rowCount": 1,
+            "executionTime": 1800,
+            "error": null,
+            "linkedTables": [
+              "Customer",
+              "Invoice",
+              "InvoiceLine"
+            ],
+            "linkReasons": [
+              "客户 -> Customer",
+              "invoice -> Invoice",
+              "发票明细 -> InvoiceLine"
+            ],
+            "trace": {
+              "requestId": "81d303f4-135f-4979-8985-ff36542b4e1f",
+              "type": "SQL",
+              "question": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+              "steps": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "ReadOnlyQuestionGuard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "Question Rewrite",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "replacements": [],
+                    "original": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+                    "rewritten": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。"
+                  }
+                },
+                {
+                  "name": "Schema Linking",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "tables": [
+                      "Customer",
+                      "Invoice",
+                      "InvoiceLine"
+                    ],
+                    "reasons": [
+                      "客户 -> Customer",
+                      "invoice -> Invoice",
+                      "发票明细 -> InvoiceLine"
+                    ]
+                  }
+                },
+                {
+                  "name": "Unknown Field Check",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "SQL Generation",
+                  "status": "SUCCESS",
+                  "elapsedMs": 1793,
+                  "details": {
+                    "generatedSql": "SELECT COUNT(*)\nFROM Invoice\nJOIN Customer ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Richard'\n  AND Customer.LastName = 'Cunningham'\n  AND YEAR(Invoice.InvoiceDate) = 2024;",
+                    "schemaScope": "linked",
+                    "promptChars": 1477,
+                    "promptTokens": 492
+                  }
+                },
+                {
+                  "name": "SQL Guard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "allowed": true
+                  }
+                },
+                {
+                  "name": "SQL Execution",
+                  "status": "SUCCESS",
+                  "elapsedMs": 5,
+                  "details": {
+                    "rowCount": 1
+                  }
+                },
+                {
+                  "name": "Answer",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "rowCount": 1
+                  }
+                }
+              ],
+              "totalElapsedMs": 1800
+            },
+            "clarification": null
+          },
+          "errorMessage": null
+        }
+      ],
+      "result": {
+        "question": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+        "sql": "SELECT COUNT(*)\nFROM Invoice\nJOIN Customer ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Richard'\n  AND Customer.LastName = 'Cunningham'\n  AND YEAR(Invoice.InvoiceDate) = 2024 LIMIT 100",
+        "rows": [
+          {
+            "COUNT(*)": 2
+          }
+        ],
+        "rowCount": 1,
+        "executionTime": 1800,
+        "error": null,
+        "linkedTables": [
+          "Customer",
+          "Invoice",
+          "InvoiceLine"
+        ],
+        "linkReasons": [
+          "客户 -> Customer",
+          "invoice -> Invoice",
+          "发票明细 -> InvoiceLine"
+        ],
+        "trace": {
+          "requestId": "81d303f4-135f-4979-8985-ff36542b4e1f",
+          "type": "SQL",
+          "question": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "steps": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "ReadOnlyQuestionGuard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Question Rewrite",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "replacements": [],
+                "original": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+                "rewritten": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。"
+              }
+            },
+            {
+              "name": "Schema Linking",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "tables": [
+                  "Customer",
+                  "Invoice",
+                  "InvoiceLine"
+                ],
+                "reasons": [
+                  "客户 -> Customer",
+                  "invoice -> Invoice",
+                  "发票明细 -> InvoiceLine"
+                ]
+              }
+            },
+            {
+              "name": "Unknown Field Check",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "SQL Generation",
+              "status": "SUCCESS",
+              "elapsedMs": 1793,
+              "details": {
+                "generatedSql": "SELECT COUNT(*)\nFROM Invoice\nJOIN Customer ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Richard'\n  AND Customer.LastName = 'Cunningham'\n  AND YEAR(Invoice.InvoiceDate) = 2024;",
+                "schemaScope": "linked",
+                "promptChars": 1477,
+                "promptTokens": 492
+              }
+            },
+            {
+              "name": "SQL Guard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "allowed": true
+              }
+            },
+            {
+              "name": "SQL Execution",
+              "status": "SUCCESS",
+              "elapsedMs": 5,
+              "details": {
+                "rowCount": 1
+              }
+            },
+            {
+              "name": "Answer",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "rowCount": 1
+              }
+            }
+          ],
+          "totalElapsedMs": 1800
+        },
+        "clarification": null
+      },
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "catalog": "chinook",
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。\"}",
+            "atMs": 691
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 691
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "question": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+            "error": "",
+            "atMs": 2492
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 3522
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2-05",
+      "expect": "document",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 4230,
+      "request": {
+        "question": "What Bluetooth version does this portable speaker use?",
+        "sessionId": "c2-six-turn-aefbddb6"
+      },
+      "question": "What Bluetooth version does this portable speaker use?",
+      "answer": "根据用户手册，这款便携式音箱使用的蓝牙版本是 **V5.0**（来源：Portable BT Speaker User Manual，第1页）。",
+      "intent": "RAG",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "发票总额增长率最高的客户是谁？",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户"
+          },
+          "sqlSummary": null,
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？。只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户",
+            "时间": "2024"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "那个人这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "resolvedQuestion": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只统计2024年，那个人这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "resolvedQuestion": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细",
+            "时间": "2024"
+          },
+          "sqlSummary": "COUNT(*)=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "What Bluetooth version does this portable speaker use?",
+          "resolvedQuestion": "What Bluetooth version does this portable speaker use?",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "toolResults": [
+        {
+          "toolName": "rag",
+          "success": true,
+          "data": {
+            "question": "What Bluetooth version does this portable speaker use?",
+            "answer": "According to the user manual, the portable speaker uses **Bluetooth version: V5.0**  \n[ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页].",
+            "sources": [
+              {
+                "chunkId": "2aeb7f4d-9c76-4cc9-a744-a0b67165e174",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 1,
+                "section": null,
+                "similarity": 0.4741944796616866,
+                "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3.",
+                "metadata": {
+                  "charCount": 224,
+                  "pageCount": 2,
+                  "chunkIndex": 1,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 1
+                },
+                "aboveThreshold": true
+              },
+              {
+                "chunkId": "3457fb02-b2e4-4768-bbfd-c5e81e6d2868",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 2,
+                "section": null,
+                "similarity": 0.41199930274488783,
+                "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5.",
+                "metadata": {
+                  "charCount": 277,
+                  "pageCount": 2,
+                  "chunkIndex": 13,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 7
+                },
+                "aboveThreshold": true
+              },
+              {
+                "chunkId": "6be002f2-3e1f-46cd-933d-9df659045874",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 1,
+                "section": null,
+                "similarity": 0.3878236048116448,
+                "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call.",
+                "metadata": {
+                  "charCount": 331,
+                  "pageCount": 2,
+                  "chunkIndex": 4,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 4
+                },
+                "aboveThreshold": false
+              },
+              {
+                "chunkId": "87fabe5c-769f-46db-b78c-a78723438965",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 2,
+                "section": null,
+                "similarity": 0.345478604599196,
+                "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone.",
+                "metadata": {
+                  "charCount": 241,
+                  "pageCount": 2,
+                  "chunkIndex": 14,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 8
+                },
+                "aboveThreshold": false
+              },
+              {
+                "chunkId": "9a59eb31-fdfd-4251-86ec-82f9008c137c",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 2,
+                "section": null,
+                "similarity": 0.32567967993975766,
+                "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging.",
+                "metadata": {
+                  "charCount": 388,
+                  "pageCount": 2,
+                  "chunkIndex": 11,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 5
+                },
+                "aboveThreshold": false
+              }
+            ],
+            "retrieval": {
+              "topK": 5,
+              "threshold": 0.4,
+              "returnedCount": 2
+            },
+            "elapsedMs": {
+              "embedding": 429,
+              "retrieval": 25,
+              "llm": 1571,
+              "total": 2028
+            },
+            "error": null,
+            "trace": {
+              "requestId": "dd5a5dd3-47b4-403f-9317-d0c736cbebe0",
+              "type": "RAG",
+              "question": "What Bluetooth version does this portable speaker use?",
+              "steps": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "Embedding",
+                  "status": "SUCCESS",
+                  "elapsedMs": 429,
+                  "details": {
+                    "dimension": 1024
+                  }
+                },
+                {
+                  "name": "Vector Retrieval",
+                  "status": "SUCCESS",
+                  "elapsedMs": 25,
+                  "details": {
+                    "topK": 5,
+                    "threshold": 0.4,
+                    "documentNames": [],
+                    "returnedCount": 5,
+                    "sources": [
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 1,
+                        "similarity": 0.4741944796616866,
+                        "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 2,
+                        "similarity": 0.41199930274488783,
+                        "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 1,
+                        "similarity": 0.3878236048116448,
+                        "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 2,
+                        "similarity": 0.345478604599196,
+                        "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 2,
+                        "similarity": 0.32567967993975766,
+                        "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "Threshold Filter",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "passedCount": 2
+                  }
+                },
+                {
+                  "name": "Evidence Gate",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "decision": "LITERAL_PASS",
+                    "passedCount": 2
+                  }
+                },
+                {
+                  "name": "Semantic Evidence",
+                  "status": "SKIPPED",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "LLM",
+                  "status": "SUCCESS",
+                  "elapsedMs": 1571,
+                  "details": {}
+                },
+                {
+                  "name": "Answer",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "answer": "According to the user manual, the portable speaker uses **Bluetooth version: V5.0**  \n[ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页].",
+                    "refusalReason": ""
+                  }
+                }
+              ],
+              "totalElapsedMs": 2028
+            },
+            "refusalReason": null
+          },
+          "errorMessage": null
+        }
+      ],
+      "result": {
+        "question": "What Bluetooth version does this portable speaker use?",
+        "answer": "According to the user manual, the portable speaker uses **Bluetooth version: V5.0**  \n[ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页].",
+        "sources": [
+          {
+            "chunkId": "2aeb7f4d-9c76-4cc9-a744-a0b67165e174",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 1,
+            "section": null,
+            "similarity": 0.4741944796616866,
+            "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3.",
+            "metadata": {
+              "charCount": 224,
+              "pageCount": 2,
+              "chunkIndex": 1,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 1
+            },
+            "aboveThreshold": true
+          },
+          {
+            "chunkId": "3457fb02-b2e4-4768-bbfd-c5e81e6d2868",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 2,
+            "section": null,
+            "similarity": 0.41199930274488783,
+            "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5.",
+            "metadata": {
+              "charCount": 277,
+              "pageCount": 2,
+              "chunkIndex": 13,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 7
+            },
+            "aboveThreshold": true
+          },
+          {
+            "chunkId": "6be002f2-3e1f-46cd-933d-9df659045874",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 1,
+            "section": null,
+            "similarity": 0.3878236048116448,
+            "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call.",
+            "metadata": {
+              "charCount": 331,
+              "pageCount": 2,
+              "chunkIndex": 4,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 4
+            },
+            "aboveThreshold": false
+          },
+          {
+            "chunkId": "87fabe5c-769f-46db-b78c-a78723438965",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 2,
+            "section": null,
+            "similarity": 0.345478604599196,
+            "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone.",
+            "metadata": {
+              "charCount": 241,
+              "pageCount": 2,
+              "chunkIndex": 14,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 8
+            },
+            "aboveThreshold": false
+          },
+          {
+            "chunkId": "9a59eb31-fdfd-4251-86ec-82f9008c137c",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 2,
+            "section": null,
+            "similarity": 0.32567967993975766,
+            "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging.",
+            "metadata": {
+              "charCount": 388,
+              "pageCount": 2,
+              "chunkIndex": 11,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 5
+            },
+            "aboveThreshold": false
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "threshold": 0.4,
+          "returnedCount": 2
+        },
+        "elapsedMs": {
+          "embedding": 429,
+          "retrieval": 25,
+          "llm": 1571,
+          "total": 2028
+        },
+        "error": null,
+        "trace": {
+          "requestId": "dd5a5dd3-47b4-403f-9317-d0c736cbebe0",
+          "type": "RAG",
+          "question": "What Bluetooth version does this portable speaker use?",
+          "steps": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Embedding",
+              "status": "SUCCESS",
+              "elapsedMs": 429,
+              "details": {
+                "dimension": 1024
+              }
+            },
+            {
+              "name": "Vector Retrieval",
+              "status": "SUCCESS",
+              "elapsedMs": 25,
+              "details": {
+                "topK": 5,
+                "threshold": 0.4,
+                "documentNames": [],
+                "returnedCount": 5,
+                "sources": [
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 1,
+                    "similarity": 0.4741944796616866,
+                    "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 2,
+                    "similarity": 0.41199930274488783,
+                    "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 1,
+                    "similarity": 0.3878236048116448,
+                    "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 2,
+                    "similarity": 0.345478604599196,
+                    "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 2,
+                    "similarity": 0.32567967993975766,
+                    "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging."
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Threshold Filter",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "passedCount": 2
+              }
+            },
+            {
+              "name": "Evidence Gate",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "decision": "LITERAL_PASS",
+                "passedCount": 2
+              }
+            },
+            {
+              "name": "Semantic Evidence",
+              "status": "SKIPPED",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "LLM",
+              "status": "SUCCESS",
+              "elapsedMs": 1571,
+              "details": {}
+            },
+            {
+              "name": "Answer",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "answer": "According to the user manual, the portable speaker uses **Bluetooth version: V5.0**  \n[ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页].",
+                "refusalReason": ""
+              }
+            }
+          ],
+          "totalElapsedMs": 2028
+        },
+        "refusalReason": null
+      },
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "catalog": "chinook",
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"What Bluetooth version does this portable speaker use?\"}",
+            "atMs": 971
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 971
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "question": "What Bluetooth version does this portable speaker use?",
+            "error": "",
+            "atMs": 2999
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 4205
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2-06",
+      "expect": "both",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 8084,
+      "request": {
+        "question": "结合那个人2024年的发票张数，以及手册里 Portable BT Speaker 的蓝牙版本，分别回答。发票张数按 Invoice 表计数。",
+        "sessionId": "c2-six-turn-aefbddb6"
+      },
+      "question": "结合Richard Cunningham2024年的发票张数，以及手册里 Portable BT Speaker 的蓝牙版本，分别回答。发票张数按 Invoice 表计数。",
+      "answer": "结合已确认的数据库事实和手册内容，分别回答如下：\n\n1. **Richard Cunningham 2024 年的发票张数**：2 张（按 Invoice 表计数，一张发票算一行）。\n2. **Portable BT Speaker 的蓝牙版本**：V5.0（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页，原文 “Bluetooth version: V5.0”）。",
+      "intent": "RAG",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "发票总额增长率最高的客户是谁？",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户"
+          },
+          "sqlSummary": null,
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "resolvedQuestion": "发票总额增长率最高的客户是谁？。只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+          "slots": {
+            "指标": "增长率",
+            "对象": "客户",
+            "时间": "2024"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "那个人这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "resolvedQuestion": "Richard Cunningham这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "只统计2024年，那个人这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "resolvedQuestion": "只统计2024年，Richard Cunningham这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票明细",
+            "时间": "2024"
+          },
+          "sqlSummary": "COUNT(*)=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "What Bluetooth version does this portable speaker use?",
+          "resolvedQuestion": "What Bluetooth version does this portable speaker use?",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "结合那个人2024年的发票张数，以及手册里 Portable BT Speaker 的蓝牙版本，分别回答。发票张数按 Invoice 表计数。",
+          "resolvedQuestion": "结合Richard Cunningham2024年的发票张数，以及手册里 Portable BT Speaker 的蓝牙版本，分别回答。发票张数按 Invoice 表计数。",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "toolResults": [
+        {
+          "toolName": "rag",
+          "success": true,
+          "data": {
+            "question": "Portable BT Speaker 的蓝牙版本是什么？",
+            "answer": "根据 [ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页]，Portable BT Speaker 的蓝牙版本是 V5.0。\n\n原文：Bluetooth version: V5.0",
+            "sources": [
+              {
+                "chunkId": "2aeb7f4d-9c76-4cc9-a744-a0b67165e174",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 1,
+                "section": null,
+                "similarity": 0.5551380845986665,
+                "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3.",
+                "metadata": {
+                  "charCount": 224,
+                  "pageCount": 2,
+                  "chunkIndex": 1,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 1
+                },
+                "aboveThreshold": true
+              },
+              {
+                "chunkId": "91f9565a-b73f-452e-8bf3-7ae0e61fbcd8",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 1,
+                "section": null,
+                "similarity": 0.4287782567011278,
+                "content": "7 \\mathrm{~V} / 2400 \\mathrm{mAh}$ -Output power: 10W - Frequency range: $100 \\mathrm{~Hz}-20 \\mathrm{KHz}$ - Play time: 4-6 hours -Charge time: 3-4 hours - Function: BT/TF/FM/USB/AUX/Handsfree -Dimension: $175 \\times 135 \\times 135 \\mathrm{~mm}$ - Product weight: 850 g Package includes: Wireless speaker 1*Micro USB cable 1*Aux Cable 1*User Manual 1*PP bag 1*Hanging strap Functional buttons: 1.",
+                "metadata": {
+                  "charCount": 397,
+                  "pageCount": 2,
+                  "chunkIndex": 2,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 2
+                },
+                "aboveThreshold": true
+              },
+              {
+                "chunkId": "f45af94d-b130-4e02-bc77-b05e92b90555",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 2,
+                "section": null,
+                "similarity": 0.4069720749242358,
+                "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker.",
+                "metadata": {
+                  "charCount": 365,
+                  "pageCount": 2,
+                  "chunkIndex": 9,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 3
+                },
+                "aboveThreshold": true
+              },
+              {
+                "chunkId": "87fabe5c-769f-46db-b78c-a78723438965",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 2,
+                "section": null,
+                "similarity": 0.3786563575267792,
+                "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone.",
+                "metadata": {
+                  "charCount": 241,
+                  "pageCount": 2,
+                  "chunkIndex": 14,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 8
+                },
+                "aboveThreshold": false
+              },
+              {
+                "chunkId": "6be002f2-3e1f-46cd-933d-9df659045874",
+                "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                "page": 1,
+                "section": null,
+                "similarity": 0.3754812888944534,
+                "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call.",
+                "metadata": {
+                  "charCount": 331,
+                  "pageCount": 2,
+                  "chunkIndex": 4,
+                  "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                  "pageChunkIndex": 4
+                },
+                "aboveThreshold": false
+              }
+            ],
+            "retrieval": {
+              "topK": 5,
+              "threshold": 0.4,
+              "returnedCount": 3
+            },
+            "elapsedMs": {
+              "embedding": 500,
+              "retrieval": 47,
+              "llm": 4336,
+              "total": 4885
+            },
+            "error": null,
+            "trace": {
+              "requestId": "e34e40b2-b523-4323-a3cd-a801f5e40f23",
+              "type": "RAG",
+              "question": "Portable BT Speaker 的蓝牙版本是什么？",
+              "steps": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "Embedding",
+                  "status": "SUCCESS",
+                  "elapsedMs": 500,
+                  "details": {
+                    "dimension": 1024
+                  }
+                },
+                {
+                  "name": "Vector Retrieval",
+                  "status": "SUCCESS",
+                  "elapsedMs": 47,
+                  "details": {
+                    "topK": 5,
+                    "threshold": 0.4,
+                    "documentNames": [],
+                    "returnedCount": 5,
+                    "sources": [
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 1,
+                        "similarity": 0.5551380845986665,
+                        "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 1,
+                        "similarity": 0.4287782567011278,
+                        "content": "7 \\mathrm{~V} / 2400 \\mathrm{mAh}$ -Output power: 10W - Frequency range: $100 \\mathrm{~Hz}-20 \\mathrm{KHz}$ - Play time: 4-6 hours -Charge time: 3-4 hours - Function: BT/TF/FM/USB/AUX/Handsfree -Dimension: $175 \\times 135 \\times 135 \\mathrm{~mm}$ - Product weight: 850 g Package includes: Wireless speaker 1*Micro USB cable 1*Aux Cable 1*User Manual 1*PP bag 1*Hanging strap Functional buttons: 1."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 2,
+                        "similarity": 0.4069720749242358,
+                        "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 2,
+                        "similarity": 0.3786563575267792,
+                        "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone."
+                      },
+                      {
+                        "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                        "page": 1,
+                        "similarity": 0.3754812888944534,
+                        "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call."
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "Threshold Filter",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "passedCount": 3
+                  }
+                },
+                {
+                  "name": "Evidence Gate",
+                  "status": "UNCERTAIN",
+                  "elapsedMs": 0,
+                  "details": {
+                    "decision": "LITERAL_UNCERTAIN",
+                    "passedCount": 3
+                  }
+                },
+                {
+                  "name": "Semantic Evidence",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "reason": "片段中明确列出了 Portable BT Speaker 的 Bluetooth version 为 V5.0。",
+                    "supportingChunkIds": [
+                      "2aeb7f4d-9c76-4cc9-a744-a0b67165e174"
+                    ],
+                    "supportingQuote": "Bluetooth version: V5.0"
+                  }
+                },
+                {
+                  "name": "LLM",
+                  "status": "SUCCESS",
+                  "elapsedMs": 4336,
+                  "details": {}
+                },
+                {
+                  "name": "Answer",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "answer": "根据 [ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页]，Portable BT Speaker 的蓝牙版本是 V5.0。\n\n原文：Bluetooth version: V5.0",
+                    "refusalReason": ""
+                  }
+                }
+              ],
+              "totalElapsedMs": 4885
+            },
+            "refusalReason": null
+          },
+          "errorMessage": null
+        }
+      ],
+      "result": {
+        "question": "Portable BT Speaker 的蓝牙版本是什么？",
+        "answer": "根据 [ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页]，Portable BT Speaker 的蓝牙版本是 V5.0。\n\n原文：Bluetooth version: V5.0",
+        "sources": [
+          {
+            "chunkId": "2aeb7f4d-9c76-4cc9-a744-a0b67165e174",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 1,
+            "section": null,
+            "similarity": 0.5551380845986665,
+            "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3.",
+            "metadata": {
+              "charCount": 224,
+              "pageCount": 2,
+              "chunkIndex": 1,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 1
+            },
+            "aboveThreshold": true
+          },
+          {
+            "chunkId": "91f9565a-b73f-452e-8bf3-7ae0e61fbcd8",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 1,
+            "section": null,
+            "similarity": 0.4287782567011278,
+            "content": "7 \\mathrm{~V} / 2400 \\mathrm{mAh}$ -Output power: 10W - Frequency range: $100 \\mathrm{~Hz}-20 \\mathrm{KHz}$ - Play time: 4-6 hours -Charge time: 3-4 hours - Function: BT/TF/FM/USB/AUX/Handsfree -Dimension: $175 \\times 135 \\times 135 \\mathrm{~mm}$ - Product weight: 850 g Package includes: Wireless speaker 1*Micro USB cable 1*Aux Cable 1*User Manual 1*PP bag 1*Hanging strap Functional buttons: 1.",
+            "metadata": {
+              "charCount": 397,
+              "pageCount": 2,
+              "chunkIndex": 2,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 2
+            },
+            "aboveThreshold": true
+          },
+          {
+            "chunkId": "f45af94d-b130-4e02-bc77-b05e92b90555",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 2,
+            "section": null,
+            "similarity": 0.4069720749242358,
+            "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker.",
+            "metadata": {
+              "charCount": 365,
+              "pageCount": 2,
+              "chunkIndex": 9,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 3
+            },
+            "aboveThreshold": true
+          },
+          {
+            "chunkId": "87fabe5c-769f-46db-b78c-a78723438965",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 2,
+            "section": null,
+            "similarity": 0.3786563575267792,
+            "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone.",
+            "metadata": {
+              "charCount": 241,
+              "pageCount": 2,
+              "chunkIndex": 14,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 8
+            },
+            "aboveThreshold": false
+          },
+          {
+            "chunkId": "6be002f2-3e1f-46cd-933d-9df659045874",
+            "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+            "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+            "page": 1,
+            "section": null,
+            "similarity": 0.3754812888944534,
+            "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call.",
+            "metadata": {
+              "charCount": 331,
+              "pageCount": 2,
+              "chunkIndex": 4,
+              "embeddingModel": "BAAI/bge-large-zh-v1.5",
+              "pageChunkIndex": 4
+            },
+            "aboveThreshold": false
+          }
+        ],
+        "retrieval": {
+          "topK": 5,
+          "threshold": 0.4,
+          "returnedCount": 3
+        },
+        "elapsedMs": {
+          "embedding": 500,
+          "retrieval": 47,
+          "llm": 4336,
+          "total": 4885
+        },
+        "error": null,
+        "trace": {
+          "requestId": "e34e40b2-b523-4323-a3cd-a801f5e40f23",
+          "type": "RAG",
+          "question": "Portable BT Speaker 的蓝牙版本是什么？",
+          "steps": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Embedding",
+              "status": "SUCCESS",
+              "elapsedMs": 500,
+              "details": {
+                "dimension": 1024
+              }
+            },
+            {
+              "name": "Vector Retrieval",
+              "status": "SUCCESS",
+              "elapsedMs": 47,
+              "details": {
+                "topK": 5,
+                "threshold": 0.4,
+                "documentNames": [],
+                "returnedCount": 5,
+                "sources": [
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 1,
+                    "similarity": 0.5551380845986665,
+                    "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 1,
+                    "similarity": 0.4287782567011278,
+                    "content": "7 \\mathrm{~V} / 2400 \\mathrm{mAh}$ -Output power: 10W - Frequency range: $100 \\mathrm{~Hz}-20 \\mathrm{KHz}$ - Play time: 4-6 hours -Charge time: 3-4 hours - Function: BT/TF/FM/USB/AUX/Handsfree -Dimension: $175 \\times 135 \\times 135 \\mathrm{~mm}$ - Product weight: 850 g Package includes: Wireless speaker 1*Micro USB cable 1*Aux Cable 1*User Manual 1*PP bag 1*Hanging strap Functional buttons: 1."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 2,
+                    "similarity": 0.4069720749242358,
+                    "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 2,
+                    "similarity": 0.3786563575267792,
+                    "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone."
+                  },
+                  {
+                    "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                    "page": 1,
+                    "similarity": 0.3754812888944534,
+                    "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call."
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Threshold Filter",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "passedCount": 3
+              }
+            },
+            {
+              "name": "Evidence Gate",
+              "status": "UNCERTAIN",
+              "elapsedMs": 0,
+              "details": {
+                "decision": "LITERAL_UNCERTAIN",
+                "passedCount": 3
+              }
+            },
+            {
+              "name": "Semantic Evidence",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "reason": "片段中明确列出了 Portable BT Speaker 的 Bluetooth version 为 V5.0。",
+                "supportingChunkIds": [
+                  "2aeb7f4d-9c76-4cc9-a744-a0b67165e174"
+                ],
+                "supportingQuote": "Bluetooth version: V5.0"
+              }
+            },
+            {
+              "name": "LLM",
+              "status": "SUCCESS",
+              "elapsedMs": 4336,
+              "details": {}
+            },
+            {
+              "name": "Answer",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "answer": "根据 [ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页]，Portable BT Speaker 的蓝牙版本是 V5.0。\n\n原文：Bluetooth version: V5.0",
+                "refusalReason": ""
+              }
+            }
+          ],
+          "totalElapsedMs": 4885
+        },
+        "refusalReason": null
+      },
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "catalog": "chinook",
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"Portable BT Speaker 的蓝牙版本是什么？\"}",
+            "atMs": 1696
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 1696
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "question": "Portable BT Speaker 的蓝牙版本是什么？",
+            "error": "",
+            "atMs": 6582
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 8064
+          }
+        }
+      ]
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-12",
+  "gitCommit": "d8bc6179311417d5f7a669f41eba8a13a9cb418f"
+}

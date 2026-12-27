@@ -1,0 +1,305 @@
+{
+  "chinookTables" : 11,
+  "chinookQuestions" : 22,
+  "chinookHits" : 22,
+  "chinookTableHitRate" : 100.0,
+  "adventureWorksTables" : 40,
+  "adventureWorksQuestions" : 10,
+  "adventureWorksTopHits" : 10,
+  "adventureWorksTopHitRate" : 100.0,
+  "note" : "只链接，不执行 SQL。AdventureWorks 只使用表和字段元数据。",
+  "chinook" : [ {
+    "id" : "B1-01",
+    "question" : "有多少位艺术家？",
+    "success" : true,
+    "topTable" : "Artist",
+    "linkedTables" : "Artist",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-02",
+    "question" : "一共有多少张专辑？",
+    "success" : true,
+    "topTable" : "Album",
+    "linkedTables" : "Album",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-03",
+    "question" : "歌曲一共有多少首？",
+    "success" : true,
+    "topTable" : "Track",
+    "linkedTables" : "Track",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-04",
+    "question" : "一共有多少种音乐类型？",
+    "success" : true,
+    "topTable" : "Genre",
+    "linkedTables" : "Genre",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-05",
+    "question" : "有哪些摇滚音乐家？",
+    "success" : true,
+    "topTable" : "Artist",
+    "linkedTables" : "Artist,Genre,Album,Track",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-06",
+    "question" : "统计每种音乐类型有多少首歌曲",
+    "success" : true,
+    "topTable" : "Genre",
+    "linkedTables" : "Track,Genre",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-07",
+    "question" : "单价为 0.99 的歌曲有多少首？",
+    "success" : true,
+    "topTable" : "Track",
+    "linkedTables" : "Track",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-08",
+    "question" : "歌曲的作曲者是谁？",
+    "success" : true,
+    "topTable" : "Track",
+    "linkedTables" : "Track",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-09",
+    "question" : "有多少位客户？",
+    "success" : true,
+    "topTable" : "Customer",
+    "linkedTables" : "Customer",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-10",
+    "question" : "客户来自哪些国家？",
+    "success" : true,
+    "topTable" : "Customer",
+    "linkedTables" : "Customer",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-11",
+    "question" : "客户邮箱是什么？",
+    "success" : true,
+    "topTable" : "Customer",
+    "linkedTables" : "Customer",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-12",
+    "question" : "有多少位员工？",
+    "success" : true,
+    "topTable" : "Employee",
+    "linkedTables" : "Employee",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-13",
+    "question" : "员工的职位是什么？",
+    "success" : true,
+    "topTable" : "Employee",
+    "linkedTables" : "Employee",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-14",
+    "question" : "员工的入职日期是什么时候？",
+    "success" : true,
+    "topTable" : "Employee",
+    "linkedTables" : "Employee",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-15",
+    "question" : "发票的总金额是多少？",
+    "success" : true,
+    "topTable" : "Invoice",
+    "linkedTables" : "Invoice,InvoiceLine",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-16",
+    "question" : "发票明细里的歌曲购买数量是多少？",
+    "success" : true,
+    "topTable" : "InvoiceLine",
+    "linkedTables" : "Track,Invoice,InvoiceLine",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-17",
+    "question" : "这张发票是哪位客户的？",
+    "success" : true,
+    "topTable" : "Customer",
+    "linkedTables" : "Customer,Invoice,InvoiceLine",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-18",
+    "question" : "客户的支持员工是谁？",
+    "success" : true,
+    "topTable" : "Customer",
+    "linkedTables" : "Customer,Employee",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-19",
+    "question" : "播放列表里有哪些歌曲？",
+    "success" : true,
+    "topTable" : "Playlist",
+    "linkedTables" : "Track,Playlist,PlaylistTrack",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-20",
+    "question" : "播放列表叫什么名字？",
+    "success" : true,
+    "topTable" : "Playlist",
+    "linkedTables" : "Playlist",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-21",
+    "question" : "有哪些媒体类型？",
+    "success" : true,
+    "topTable" : "MediaType",
+    "linkedTables" : "MediaType",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "B1-22",
+    "question" : "专辑属于哪位艺术家？",
+    "success" : true,
+    "topTable" : "Artist",
+    "linkedTables" : "Artist,Album",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  } ],
+  "adventureWorks" : [ {
+    "id" : "AW-01",
+    "question" : "有多少客户？",
+    "success" : true,
+    "topTable" : "Sales.Customer",
+    "linkedTables" : "Sales.Customer",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-02",
+    "question" : "有多少员工？",
+    "success" : true,
+    "topTable" : "HumanResources.Employee",
+    "linkedTables" : "HumanResources.Employee",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-03",
+    "question" : "销售订单的总额是多少？",
+    "success" : true,
+    "topTable" : "Sales.SalesOrderHeader",
+    "linkedTables" : "Sales.SalesOrderHeader",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-04",
+    "question" : "采购订单的总额是多少？",
+    "success" : true,
+    "topTable" : "Purchasing.PurchaseOrderHeader",
+    "linkedTables" : "Purchasing.PurchaseOrderHeader",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-05",
+    "question" : "销售明细的数量是多少？",
+    "success" : true,
+    "topTable" : "Sales.SalesOrderDetail",
+    "linkedTables" : "Sales.SalesOrderDetail",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-06",
+    "question" : "采购明细的数量是多少？",
+    "success" : true,
+    "topTable" : "Purchasing.PurchaseOrderDetail",
+    "linkedTables" : "Purchasing.PurchaseOrderDetail",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-07",
+    "question" : "有哪些产品类别？",
+    "success" : true,
+    "topTable" : "Production.ProductCategory",
+    "linkedTables" : "Production.ProductCategory",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-08",
+    "question" : "产品标价是多少？",
+    "success" : true,
+    "topTable" : "Production.Product",
+    "linkedTables" : "Production.Product",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-09",
+    "question" : "有哪些供应商？",
+    "success" : true,
+    "topTable" : "Purchasing.Vendor",
+    "linkedTables" : "Purchasing.Vendor",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  }, {
+    "id" : "AW-10",
+    "question" : "购物车里有多少件？",
+    "success" : true,
+    "topTable" : "Sales.ShoppingCartItem",
+    "linkedTables" : "Sales.ShoppingCartItem",
+    "missingTables" : "",
+    "wrongTables" : "",
+    "missingColumns" : ""
+  } ],
+  "split" : "dev",
+  "model" : "none",
+  "date" : "2026-12-02",
+  "gitCommit" : "10e29d8b24af8b896be5029985b6af6ecd228545"
+}

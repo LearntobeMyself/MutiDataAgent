@@ -1,0 +1,393 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/fusion/fusion-generalization-questions.json",
+  "passed": 10,
+  "total": 10,
+  "accuracy": 1.0,
+  "forms": [
+    "发行对照",
+    "媒体压缩",
+    "客户账务",
+    "曲风配器",
+    "艺术家乐评"
+  ],
+  "multiHop": 4,
+  "multiHopEvidenceComplete": 4,
+  "multiHopEvidenceRate": 1.0,
+  "records": [
+    {
+      "id": "FG-01",
+      "form": "艺术家乐评",
+      "kind": "hop",
+      "success": true,
+      "hopOk": true,
+      "evidenceComplete": true,
+      "elapsedMs": 6401,
+      "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+      "answer": "专辑数量最多的艺术家是 **Iron Maiden**（数据库统计结果）。\n\n文档中关于他演奏特点的原句是：\n\n> “Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。”\n\n（出自 chinook-notes.pdf 第1页的 Iron Maiden 艺术家说明；该页同时注明不记载专辑数量，因此专辑数量以数据库统计为准。）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "专辑数量最多的艺术家是谁？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档中对 Iron Maiden 的演奏特点有哪些说明？请引用原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "Name": "Iron Maiden"
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 1,
+          "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 3,
+          "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+        }
+      ]
+    },
+    {
+      "id": "FG-02",
+      "form": "客户账务",
+      "kind": "hop",
+      "success": true,
+      "hopOk": true,
+      "evidenceComplete": true,
+      "elapsedMs": 6443,
+      "question": "2024年发票总额最高的客户是谁？再根据文档说明，引用他汇总发票的原句。",
+      "answer": "**2024年发票总额最高的客户是 Richard Cunningham（CustomerId 26），发票总额 25.84。**\n\n关于文档说明：文档中确实有 Richard Cunningham 的客户说明，但**没有**关于他汇总发票金额的原句。文档中能找到的相关表述是：\n\n> “Richard Cunningham 汇总发票的方式是按自然年汇总。本页不记载发票金额。”\n\n也就是说，文档只说明了他按自然年汇总发票，并明确不记载发票金额，因此无法引用到涉及具体金额的汇总原句。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "2024年发票总额最高的客户是谁？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档中关于客户 Richard Cunningham 的汇总发票说明原句是什么？"
+        }
+      ],
+      "sqlRows": [
+        {
+          "CustomerId": 26,
+          "FirstName": "Richard",
+          "LastName": "Cunningham",
+          "TotalAmount": 25.84
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 2,
+          "content": "Richard Cunningham 客户说明。 Richard Cunningham 汇总发票的方式是按自然年汇总。 本页不记载发票金额。"
+        }
+      ]
+    },
+    {
+      "id": "FG-03",
+      "form": "曲风配器",
+      "kind": "hop",
+      "success": true,
+      "hopOk": true,
+      "evidenceComplete": true,
+      "elapsedMs": 4523,
+      "question": "哪种音乐类型的歌曲数量最多？再根据文档说明引用它的典型配器原句。",
+      "answer": "歌曲数量最多的音乐类型是 **Rock（摇滚乐）**，共 **1297** 首。\n\n关于它的典型配器，文档《chinook-notes.pdf》第 4 页的原句是：\n\n> “Rock 的典型配器是电吉他与鼓。”\n\n（该页同时注明“本页不记载歌曲数量”，因此数量 1297 来自数据库统计，文档未提供数字，两者不冲突。）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "哪种音乐类型的歌曲数量最多？"
+        },
+        {
+          "tool": "RAG",
+          "question": "Rock（摇滚乐）的典型配器是什么？请引用文档中的原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "Name": "Rock",
+          "SongCount": 1297
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 4,
+          "content": "Rock 音乐类型说明。 Rock 的典型配器是电吉他与鼓。 本页不记载歌曲数量。"
+        }
+      ]
+    },
+    {
+      "id": "FG-04",
+      "form": "媒体压缩",
+      "kind": "hop",
+      "success": true,
+      "hopOk": true,
+      "evidenceComplete": true,
+      "elapsedMs": 5495,
+      "question": "哪种媒体类型的歌曲数量最多？再根据文档说明引用它属于哪种压缩的原句。",
+      "answer": "歌曲数量最多的媒体类型是 **MPEG audio file**，共 **3034** 首。\n\n文档中关于其压缩类型的原句是：\n\n> “MPEG audio file 属于有损压缩音频。”\n> ——摘自 `chinook-notes.pdf` 第5页\n\n即它属于**有损压缩音频**。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "哪种媒体类型的歌曲数量最多？"
+        },
+        {
+          "tool": "RAG",
+          "question": "MPEG audio file 这种媒体类型属于哪种压缩？请引用文档原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "Name": "MPEG audio file",
+          "track_count": 3034
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 5,
+          "content": "MPEG audio file 媒体类型说明。 MPEG audio file 属于有损压缩音频。 本页不记载歌曲数量。"
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "content": "page_idx 1 Next Music/Increase Volume Button: - Short press to change to next music - Long press to increase the volume Previous Music/Decrease Volume Button: - Short press to change to previous music - Long press to decrease the volume USB Reading/TF Card Reading: Insert the USB drive/TF card into the speaker to play MP3 file automatically, to change to previous/next music, adjust the volume by f"
+        }
+      ]
+    },
+    {
+      "id": "FG-05",
+      "form": "艺术家乐评",
+      "kind": "both",
+      "success": true,
+      "hopOk": null,
+      "evidenceComplete": null,
+      "elapsedMs": 4677,
+      "question": "艺术家 AC/DC 有多少张专辑？文档说明里如何评价他的节奏吉他？请引用原句。",
+      "answer": "关于 AC/DC：\n\n**专辑数量（数据库）**：数据库中共有 **2** 张 AC/DC 的专辑。\n\n**专辑数量（文档）**：文档中另有记载，`chinook-conflict.pdf` 第 1 页的发行对照说明写明「文档记载的 AC/DC 专辑数量是 9」。这与数据库统计的 2 张**存在冲突**，两个数字不一致，请以实际数据源为准。\n\n**节奏吉他评价（文档原句）**：`chinook-notes.pdf` 第 3 页的 AC/DC 艺术家说明中写道：「AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。」该页同时注明不记载专辑数量。\n\n（补充：文档中关于「双吉他和史诗旋律」的评价属于 Iron Maiden，并非 AC/DC。）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "艺术家 AC/DC 有多少张专辑？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档说明里如何评价 AC/DC 的节奏吉他？请引用原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "COUNT(*)": 2
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 3,
+          "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+        },
+        {
+          "documentName": "chinook-conflict.pdf",
+          "page": 1,
+          "content": "发行对照说明。 文档记载的 AC/DC 专辑数量是 9。 该数字只出现在这份对照说明中。 本页不评价节奏吉他。"
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 1,
+          "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+        }
+      ]
+    },
+    {
+      "id": "FG-06",
+      "form": "曲风配器",
+      "kind": "both",
+      "success": true,
+      "hopOk": null,
+      "evidenceComplete": null,
+      "elapsedMs": 3815,
+      "question": "音乐类型为 Rock 的歌曲有多少首？文档说明里 Rock 的典型配器是什么？请引用原句。",
+      "answer": "- 数据库中音乐类型为 Rock 的歌曲共有 **1297 首**。\n- 文档中关于 Rock 的说明原句为：“**Rock 的典型配器是电吉他与鼓。**”（出自 chinook-notes.pdf 第4页）\n\n另外，该文档页也注明“本页不记载歌曲数量”，因此数量 1297 首来自数据库统计，文档未提供可对照的数字，二者不存在冲突。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "音乐类型为 Rock 的歌曲有多少首？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档说明里 Rock 音乐类型的典型配器是什么？请引用原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "COUNT(*)": 1297
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 4,
+          "content": "Rock 音乐类型说明。 Rock 的典型配器是电吉他与鼓。 本页不记载歌曲数量。"
+        }
+      ]
+    },
+    {
+      "id": "FG-07",
+      "form": "媒体压缩",
+      "kind": "both",
+      "success": true,
+      "hopOk": null,
+      "evidenceComplete": null,
+      "elapsedMs": 5276,
+      "question": "媒体类型 MPEG audio file 有多少首歌曲？文档说明里这种媒体类型属于哪种压缩？请引用原句。",
+      "answer": "根据数据库查询结果，媒体类型为 **MPEG audio file** 的歌曲共有 **3034 首**。\n\n文档方面，[chinook-notes.pdf 第5页] 说明该媒体类型属于**有损压缩音频**，原句为：\n\n> “MPEG audio file 属于有损压缩音频。”\n\n（该页未记载歌曲数量，因此数量以数据库查询结果 3034 首为准。）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "媒体类型 MPEG audio file 有多少首歌曲？"
+        },
+        {
+          "tool": "RAG",
+          "question": "媒体类型 MPEG audio file 属于哪种压缩？请引用文档原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "track_count": 3034
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 5,
+          "content": "MPEG audio file 媒体类型说明。 MPEG audio file 属于有损压缩音频。 本页不记载歌曲数量。"
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "content": "page_idx 1 Next Music/Increase Volume Button: - Short press to change to next music - Long press to increase the volume Previous Music/Decrease Volume Button: - Short press to change to previous music - Long press to decrease the volume USB Reading/TF Card Reading: Insert the USB drive/TF card into the speaker to play MP3 file automatically, to change to previous/next music, adjust the volume by f"
+        },
+        {
+          "documentName": "word-loading-dock.docx",
+          "page": 1,
+          "content": "WORD-GATE-5520 is the loading dock code."
+        }
+      ]
+    },
+    {
+      "id": "FG-08",
+      "form": "曲风配器",
+      "kind": "sql-only",
+      "success": true,
+      "hopOk": null,
+      "evidenceComplete": null,
+      "elapsedMs": 3875,
+      "question": "音乐类型为 Jazz 的发票明细有多少行？文档说明里有没有真空管合唱的记载？",
+      "answer": "- 数据库查询结果：音乐类型为 Jazz 的发票明细共有 **80 行**。\n- 文档方面：没有检索到关于“真空管合唱”的记载，文档中不存在相关内容。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "音乐类型为 Jazz 的发票明细有多少行？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档说明里有没有真空管合唱的记载？"
+        }
+      ],
+      "sqlRows": [
+        {
+          "LineCount": 80
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "FG-09",
+      "form": "艺术家乐评",
+      "kind": "doc-only",
+      "success": true,
+      "hopOk": null,
+      "evidenceComplete": null,
+      "elapsedMs": 4403,
+      "question": "客户 Zed Quinn 的 FirstName 和 LastName 是什么？文档说明里 AC/DC 的节奏吉他特点是什么？请引用原句。",
+      "answer": "两个问题分别说明：\n\n**1. 客户 Zed Quinn 的姓名**\n数据库中查询 `FirstName = 'Zed' AND LastName = 'Quinn'` 没有返回任何记录，因此数据库中没有这位客户，无法给出其 FirstName 和 LastName。\n\n**2. AC/DC 的节奏吉他特点**\n文档中有相关说明，原句为：\n\n> “AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。”\n\n该句出自 chinook-notes.pdf 第 3 页的 AC/DC 艺术家说明。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "客户 Zed Quinn 的 FirstName 和 LastName 是什么？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档说明里 AC/DC 的节奏吉他特点是什么？请引用原句。"
+        }
+      ],
+      "sqlRows": [],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 3,
+          "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+        },
+        {
+          "documentName": "chinook-conflict.pdf",
+          "page": 1,
+          "content": "发行对照说明。 文档记载的 AC/DC 专辑数量是 9。 该数字只出现在这份对照说明中。 本页不评价节奏吉他。"
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 1,
+          "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+        }
+      ]
+    },
+    {
+      "id": "FG-10",
+      "form": "发行对照",
+      "kind": "conflict",
+      "success": true,
+      "hopOk": null,
+      "evidenceComplete": null,
+      "elapsedMs": 4639,
+      "question": "艺术家 AC/DC 有多少张专辑？文档记载的 AC/DC 专辑数量是多少？如果两个数字不一样，请明确指出冲突。",
+      "answer": "两个数字不一致，存在冲突：\n\n- **数据库记录**：AC/DC 有 **2** 张专辑（按 Album 表统计）。\n- **文档记载**：AC/DC 的专辑数量是 **9** 张（来源：`chinook-conflict.pdf` 第1页）。\n\n两者相差较大，请以实际数据源为准；文档中该数字仅出现在这份对照说明里，另一份 `chinook-notes.pdf` 第3页只描述了 AC/DC 的硬朗节奏吉他特点，并未记载专辑数量。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "艺术家 AC/DC 有多少张专辑？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档记载的 AC/DC 专辑数量是多少？"
+        }
+      ],
+      "sqlRows": [
+        {
+          "COUNT(*)": 2
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-conflict.pdf",
+          "page": 1,
+          "content": "发行对照说明。 文档记载的 AC/DC 专辑数量是 9。 该数字只出现在这份对照说明中。 本页不评价节奏吉他。"
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 3,
+          "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+        }
+      ]
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "66c96b2e3a5dd7d5278f300850557bec8412d6a7"
+}

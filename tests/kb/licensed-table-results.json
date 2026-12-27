@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/census-1790-table.pdf",
+  "uploadStatus": 200,
+  "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+  "pageCount": 3,
+  "chunkCount": 5,
+  "embeddingCount": 5,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 3208,
+  "question": "According to Census Bureau Table A-26, what was Vermont's total population in 1790?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "According to Census Bureau Table A-26 (as transcribed in census-1790-table.pdf, page 2), Vermont's total population in 1790 was **85,425**.",
+  "sources": [
+    {
+      "documentName": "census-1790-table.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5939866835463086,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "census-1790-table.pdf",
+      "page": 3,
+      "section": null,
+      "similarity": 0.5263079091126982,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "census-1790-table.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.49903514981269836,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "bill-of-rights-1689-scan.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4605960249900818,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "census-1790-table.pdf",
+      "page": 2,
+      "section": null,
+      "similarity": 0.45041645620016535,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 4091,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "4e9fc2d18f10d226aed4fd5d603c088e454948a5"
+}

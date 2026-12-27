@@ -1,0 +1,2889 @@
+{
+  "frozenCommit": "8f1833f957daf7655c7c061fcd442f543c0dc7fe",
+  "measuredHead": "8f1833f957daf7655c7c061fcd442f543c0dc7fe",
+  "businessCommit": "524fc40a132f2ec92f61ff6e7a96efe71fe61329",
+  "businessCodeChanged": false,
+  "startup": {
+    "command": "scripts/start.ps1 -NoBrowser",
+    "exitCode": 0,
+    "elapsedMs": 101745,
+    "javaPid": 11168,
+    "javaStarted": "2026-11-15T19:30:55",
+    "catalog": "open catalog tables=68 columns=465 relations=92",
+    "ingest": "formal=10/10 present verify docx 2 pdf 6 jpg 1 png 1 zeroChunks=0"
+  },
+  "threshold": 0.4,
+  "topK": 5,
+  "versions": {
+    "java": "java version \"21.0.8\" 2025-07-15 LTS",
+    "python": "Python 3.11.9",
+    "node": "v22.19.0"
+  },
+  "settings": {
+    "provider": "deepseek",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "apiKeyConfigured": true,
+    "configured": true
+  },
+  "checks": [
+    {
+      "id": "health",
+      "name": "健康",
+      "calls": [
+        {
+          "at": "2026-11-15T19:31:21+08:00",
+          "method": "GET",
+          "path": "/api/health",
+          "request": null,
+          "http": 200,
+          "elapsedMs": 25,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "status": "UP",
+              "components": {
+                "app": {
+                  "status": "UP",
+                  "detail": "muti-data-agent"
+                },
+                "mysql": {
+                  "status": "UP",
+                  "detail": "MySQL connected"
+                },
+                "postgres": {
+                  "status": "UP",
+                  "detail": "PostgreSQL connected"
+                },
+                "adventureworks": {
+                  "status": "UP",
+                  "detail": "open catalog tables=68 columns=465 relations=92"
+                },
+                "redis": {
+                  "status": "UP",
+                  "detail": "Redis PONG"
+                },
+                "python": {
+                  "status": "UP",
+                  "detail": "ai-service dimension 1024"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "calls": [
+        {
+          "at": "2026-11-15T19:31:33+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "一共有多少位艺术家？",
+            "sessionId": "dday-sql"
+          },
+          "http": 200,
+          "elapsedMs": 3332,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "question": "一共有多少位艺术家？",
+              "intent": "SQL",
+              "reason": "模型调用了工具 sql",
+              "confidence": 1.0,
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "result": {
+                "question": "一共有多少位艺术家？",
+                "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                "rows": [
+                  {
+                    "COUNT(*)": 275
+                  }
+                ],
+                "rowCount": 1,
+                "executionTime": 1606,
+                "error": null,
+                "linkedTables": [
+                  "Artist"
+                ],
+                "linkReasons": [
+                  "艺术家 -> Artist"
+                ],
+                "trace": {
+                  "requestId": "3fa58663-16d2-4414-988b-b9628b4b8577",
+                  "type": "SQL",
+                  "question": "一共有多少位艺术家？",
+                  "steps": [
+                    {
+                      "name": "Question",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "PromptLeakGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "ReadOnlyQuestionGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Question Rewrite",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "replacements": [],
+                        "rewritten": "一共有多少位艺术家？",
+                        "original": "一共有多少位艺术家？"
+                      }
+                    },
+                    {
+                      "name": "Schema Linking",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "tables": [
+                          "Artist"
+                        ],
+                        "reasons": [
+                          "艺术家 -> Artist"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Unknown Field Check",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "SQL Generation",
+                      "status": "SUCCESS",
+                      "elapsedMs": 1590,
+                      "details": {
+                        "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                        "schemaScope": "linked",
+                        "promptChars": 2037,
+                        "promptTokens": 550
+                      }
+                    },
+                    {
+                      "name": "SQL Guard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 1,
+                      "details": {
+                        "allowed": true
+                      }
+                    },
+                    {
+                      "name": "SQL Execution",
+                      "status": "SUCCESS",
+                      "elapsedMs": 10,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    },
+                    {
+                      "name": "Answer",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    }
+                  ],
+                  "totalElapsedMs": 1606
+                },
+                "clarification": null
+              },
+              "route": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "details": {
+                    "catalog": "chinook",
+                    "atMs": 0
+                  }
+                },
+                {
+                  "name": "Tool Calling",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "arguments": "{\"question\": \"一共有多少位艺术家？\"}",
+                    "atMs": 879
+                  }
+                },
+                {
+                  "name": "Tool Selection",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "atMs": 880
+                  }
+                },
+                {
+                  "name": "SQL",
+                  "status": "SUCCESS",
+                  "details": {
+                    "question": "一共有多少位艺术家？",
+                    "error": "",
+                    "atMs": 2507
+                  }
+                },
+                {
+                  "name": "Final Answer",
+                  "status": "SUCCESS",
+                  "details": {
+                    "atMs": 3303
+                  }
+                }
+              ],
+              "toolResults": [
+                {
+                  "toolName": "sql",
+                  "success": true,
+                  "data": {
+                    "question": "一共有多少位艺术家？",
+                    "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                    "rows": [
+                      {
+                        "COUNT(*)": 275
+                      }
+                    ],
+                    "rowCount": 1,
+                    "executionTime": 1606,
+                    "error": null,
+                    "linkedTables": [
+                      "Artist"
+                    ],
+                    "linkReasons": [
+                      "艺术家 -> Artist"
+                    ],
+                    "trace": {
+                      "requestId": "3fa58663-16d2-4414-988b-b9628b4b8577",
+                      "type": "SQL",
+                      "question": "一共有多少位艺术家？",
+                      "steps": [
+                        {
+                          "name": "Question",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "PromptLeakGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "ReadOnlyQuestionGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Question Rewrite",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "replacements": [],
+                            "rewritten": "一共有多少位艺术家？",
+                            "original": "一共有多少位艺术家？"
+                          }
+                        },
+                        {
+                          "name": "Schema Linking",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "tables": [
+                              "Artist"
+                            ],
+                            "reasons": [
+                              "艺术家 -> Artist"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "Unknown Field Check",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "SQL Generation",
+                          "status": "SUCCESS",
+                          "elapsedMs": 1590,
+                          "details": {
+                            "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                            "schemaScope": "linked",
+                            "promptChars": 2037,
+                            "promptTokens": 550
+                          }
+                        },
+                        {
+                          "name": "SQL Guard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 1,
+                          "details": {
+                            "allowed": true
+                          }
+                        },
+                        {
+                          "name": "SQL Execution",
+                          "status": "SUCCESS",
+                          "elapsedMs": 10,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        },
+                        {
+                          "name": "Answer",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        }
+                      ],
+                      "totalElapsedMs": 1606
+                    },
+                    "clarification": null
+                  },
+                  "errorMessage": null
+                }
+              ],
+              "clarification": null,
+              "sessionId": "2e9079df-efcb-48e5-bcbd-4e3ff5adf6c2",
+              "turns": [
+                {
+                  "question": "一共有多少位艺术家？",
+                  "resolvedQuestion": "一共有多少位艺术家？",
+                  "slots": {
+                    "指标": "数量",
+                    "对象": "艺术家"
+                  },
+                  "sqlSummary": "COUNT(*)=275",
+                  "documentSummary": null,
+                  "referent": null,
+                  "referentKind": null,
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                }
+              ],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "calls": [
+        {
+          "at": "2026-11-15T19:31:39+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "美国宪法里总统的任期是多长？",
+            "sessionId": "dday-rag"
+          },
+          "http": 200,
+          "elapsedMs": 6399,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "question": "美国宪法里总统的任期是多长？",
+              "intent": "RAG",
+              "reason": "模型调用了工具 rag",
+              "confidence": 1.0,
+              "answer": "根据美国宪法第二条第一款，总统的任期是**四年**（\"He shall hold his Office during the Term of four Years\"），副总统与总统任期相同，也是四年。",
+              "result": {
+                "question": "美国宪法里总统的任期是多长？",
+                "answer": "Term of four Years",
+                "sources": [
+                  {
+                    "chunkId": "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 5,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": " He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shall appoint, in such Manner as the Legislature thereof may direct, a Number of Electors, equal to the whole Number of Senators and Representatives to which the State may be entitled in the Congress: but no Senator or Representative, or Person",
+                    "metadata": {
+                      "charCount": 400,
+                      "pageCount": 10,
+                      "chunkIndex": 51,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 11
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 6,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": " the said House shall in like Manner chuse the President.",
+                    "metadata": {
+                      "charCount": 57,
+                      "pageCount": 10,
+                      "chunkIndex": 56,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 5
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "40c3f8b1-f71d-479a-bb59-686b68316894",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 5,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": " The executive Power shall be vested in a President of the United States of America.",
+                    "metadata": {
+                      "charCount": 84,
+                      "pageCount": 10,
+                      "chunkIndex": 50,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 10
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "34ef577d-5875-41ec-9c9d-575de970ce23",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 6,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": "er shall act accordingly, until the Disability be removed, or a President shall be elected.",
+                    "metadata": {
+                      "charCount": 91,
+                      "pageCount": 10,
+                      "chunkIndex": 62,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 11
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 2,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": " Each house may determine the Rules of its Proceedings, punish its Members for disorderly Behavior, and, with the Concurrence of two-thirds, expel a Member.",
+                    "metadata": {
+                      "charCount": 156,
+                      "pageCount": 10,
+                      "chunkIndex": 21,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 10
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 1,
+                    "section": null,
+                    "similarity": 0.49995914101600647,
+                    "content": " The Senate of the United States shall be composed of two Senators from each State, chosen by the legislature thereof, for six Years; and each Senator shall have one Vote. Immediately after they shall be assembled in Consequence of the first Election, they shall be divided as equally as may be into three Classes. The Seats of the Senators of the first",
+                    "metadata": {
+                      "charCount": 353,
+                      "pageCount": 10,
+                      "chunkIndex": 11,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 11
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 1,
+                    "section": null,
+                    "similarity": 0.49780121458761695,
+                    "content": " The actual Enumeration shall be made within three Years after the first Meeting of the Congress of the United States, and within every subsequent Term of ten Years, in such Manner as they shall by law Direct.",
+                    "metadata": {
+                      "charCount": 209,
+                      "pageCount": 10,
+                      "chunkIndex": 7,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 7
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 6,
+                    "section": null,
+                    "similarity": 0.49416875873990396,
+                    "content": " The President shall, at stated Times, receive for his Services, a Compensation, which shall neither be encreased nor diminished during the Period for which he shall have been elected, and he shall not receive within that Period any other Emolument from the United States, or any of them.",
+                    "metadata": {
+                      "charCount": 288,
+                      "pageCount": 10,
+                      "chunkIndex": 63,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 12
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "9a8579c1-94e8-496d-931a-6a9e81bffd02",
+                    "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                    "documentName": "us-constitution.pdf",
+                    "page": 2,
+                    "section": null,
+                    "similarity": 0.4911091929013027,
+                    "content": " No person shall be a Senator who shall not have attained to the Age of thirty Years, and been nine Years a Citizen of the United States, and who shall not, when elected, be an Inhabitant of that State for which he shall be chosen. The Vice-President of the United States shall be President of the Senate, but shall have no Vote, unless they be equally divided.",
+                    "metadata": {
+                      "charCount": 361,
+                      "pageCount": 10,
+                      "chunkIndex": 14,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 3
+                    },
+                    "aboveThreshold": true
+                  }
+                ],
+                "retrieval": {
+                  "topK": 5,
+                  "threshold": 0.4,
+                  "returnedCount": 9
+                },
+                "elapsedMs": {
+                  "embedding": 700,
+                  "retrieval": 89,
+                  "llm": 3310,
+                  "total": 4181
+                },
+                "error": null,
+                "trace": {
+                  "requestId": "0ef1dca0-ded8-46be-b22c-6b5e42c66b0d",
+                  "type": "RAG",
+                  "question": "美国宪法里总统的任期是多长？",
+                  "steps": [
+                    {
+                      "name": "Question",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Embedding",
+                      "status": "SUCCESS",
+                      "elapsedMs": 700,
+                      "details": {
+                        "dimension": 1024
+                      }
+                    },
+                    {
+                      "name": "Vector Retrieval",
+                      "status": "SUCCESS",
+                      "elapsedMs": 89,
+                      "details": {
+                        "topK": 5,
+                        "threshold": 0.4,
+                        "documentNames": [],
+                        "returnedCount": 9,
+                        "sources": [
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 5,
+                            "similarity": 0.92,
+                            "content": " He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shall appoint, in such Manner as the Legislature thereof may direct, a Number of Electors, equal to the whole Number of Senators and Representatives to which the State may be entitled in the Congress: but no Senator or Representative, or Person"
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 6,
+                            "similarity": 0.92,
+                            "content": " the said House shall in like Manner chuse the President."
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 5,
+                            "similarity": 0.92,
+                            "content": " The executive Power shall be vested in a President of the United States of America."
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 6,
+                            "similarity": 0.92,
+                            "content": "er shall act accordingly, until the Disability be removed, or a President shall be elected."
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 2,
+                            "similarity": 0.92,
+                            "content": " Each house may determine the Rules of its Proceedings, punish its Members for disorderly Behavior, and, with the Concurrence of two-thirds, expel a Member."
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 1,
+                            "similarity": 0.49995914101600647,
+                            "content": " The Senate of the United States shall be composed of two Senators from each State, chosen by the legislature thereof, for six Years; and each Senator shall have one Vote. Immediately after they shall be assembled in Consequence of the first Election, they shall be divided as equally as may be into three Classes. The Seats of the Senators of the first"
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 1,
+                            "similarity": 0.49780121458761695,
+                            "content": " The actual Enumeration shall be made within three Years after the first Meeting of the Congress of the United States, and within every subsequent Term of ten Years, in such Manner as they shall by law Direct."
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 6,
+                            "similarity": 0.49416875873990396,
+                            "content": " The President shall, at stated Times, receive for his Services, a Compensation, which shall neither be encreased nor diminished during the Period for which he shall have been elected, and he shall not receive within that Period any other Emolument from the United States, or any of them."
+                          },
+                          {
+                            "documentName": "us-constitution.pdf",
+                            "page": 2,
+                            "similarity": 0.4911091929013027,
+                            "content": " No person shall be a Senator who shall not have attained to the Age of thirty Years, and been nine Years a Citizen of the United States, and who shall not, when elected, be an Inhabitant of that State for which he shall be chosen. The Vice-President of the United States shall be President of the Senate, but shall have no Vote, unless they be equally divided."
+                          }
+                        ],
+                        "lexicalCount": 5,
+                        "contextChunkCount": 0
+                      }
+                    },
+                    {
+                      "name": "Threshold Filter",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "semanticCandidateCount": 9,
+                        "passedCount": 9
+                      }
+                    },
+                    {
+                      "name": "Evidence Gate",
+                      "status": "UNCERTAIN",
+                      "elapsedMs": 0,
+                      "details": {
+                        "passedCount": 9,
+                        "decision": "LITERAL_UNCERTAIN"
+                      }
+                    },
+                    {
+                      "name": "Semantic Evidence",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "reason": "该片段明确说明总统任期为四年。",
+                        "supportingQuote": "He shall hold his Office during the Term of four Years",
+                        "supportingChunkIds": [
+                          "bf8d798b-6b6a-49ff-afa5-fe719a36bad3"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "LLM",
+                      "status": "SUCCESS",
+                      "elapsedMs": 3310,
+                      "details": {}
+                    },
+                    {
+                      "name": "Answer",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "answer": "Term of four Years",
+                        "refusalReason": ""
+                      }
+                    },
+                    {
+                      "name": "Fact Verification",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "unsupportedFact": false,
+                        "fullySupported": false,
+                        "claimCount": 0
+                      }
+                    },
+                    {
+                      "name": "Grounding",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "retrievedIds": [
+                          "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                          "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                          "40c3f8b1-f71d-479a-bb59-686b68316894",
+                          "34ef577d-5875-41ec-9c9d-575de970ce23",
+                          "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                          "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                          "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                          "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                          "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                        ],
+                        "thresholdPassedIds": [
+                          "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                          "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                          "40c3f8b1-f71d-479a-bb59-686b68316894",
+                          "34ef577d-5875-41ec-9c9d-575de970ce23",
+                          "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                          "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                          "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                          "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                          "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                        ],
+                        "gatePassedIds": [
+                          "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                          "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                          "40c3f8b1-f71d-479a-bb59-686b68316894",
+                          "34ef577d-5875-41ec-9c9d-575de970ce23",
+                          "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                          "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                          "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                          "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                          "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                        ],
+                        "promptIds": [
+                          "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                          "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                          "40c3f8b1-f71d-479a-bb59-686b68316894",
+                          "34ef577d-5875-41ec-9c9d-575de970ce23",
+                          "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                          "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                          "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                          "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                          "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                        ],
+                        "citedIds": [
+                          "bf8d798b-6b6a-49ff-afa5-fe719a36bad3"
+                        ]
+                      }
+                    }
+                  ],
+                  "totalElapsedMs": 4181
+                },
+                "refusalReason": null,
+                "grounding": {
+                  "claims": [],
+                  "fullySupported": false
+                }
+              },
+              "route": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "details": {
+                    "catalog": "chinook",
+                    "atMs": 0
+                  }
+                },
+                {
+                  "name": "Tool Calling",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "rag",
+                    "arguments": "{\"question\": \"美国宪法里总统的任期是多长？\"}",
+                    "atMs": 1230
+                  }
+                },
+                {
+                  "name": "Tool Selection",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "rag",
+                    "atMs": 1231
+                  }
+                },
+                {
+                  "name": "RAG",
+                  "status": "SUCCESS",
+                  "details": {
+                    "question": "美国宪法里总统的任期是多长？",
+                    "error": "",
+                    "atMs": 5420
+                  }
+                },
+                {
+                  "name": "Final Answer",
+                  "status": "SUCCESS",
+                  "details": {
+                    "atMs": 6374
+                  }
+                }
+              ],
+              "toolResults": [
+                {
+                  "toolName": "rag",
+                  "success": true,
+                  "data": {
+                    "question": "美国宪法里总统的任期是多长？",
+                    "answer": "Term of four Years",
+                    "sources": [
+                      {
+                        "chunkId": "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 5,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": " He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shall appoint, in such Manner as the Legislature thereof may direct, a Number of Electors, equal to the whole Number of Senators and Representatives to which the State may be entitled in the Congress: but no Senator or Representative, or Person",
+                        "metadata": {
+                          "charCount": 400,
+                          "pageCount": 10,
+                          "chunkIndex": 51,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 11
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 6,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": " the said House shall in like Manner chuse the President.",
+                        "metadata": {
+                          "charCount": 57,
+                          "pageCount": 10,
+                          "chunkIndex": 56,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 5
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "40c3f8b1-f71d-479a-bb59-686b68316894",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 5,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": " The executive Power shall be vested in a President of the United States of America.",
+                        "metadata": {
+                          "charCount": 84,
+                          "pageCount": 10,
+                          "chunkIndex": 50,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 10
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "34ef577d-5875-41ec-9c9d-575de970ce23",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 6,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": "er shall act accordingly, until the Disability be removed, or a President shall be elected.",
+                        "metadata": {
+                          "charCount": 91,
+                          "pageCount": 10,
+                          "chunkIndex": 62,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 11
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 2,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": " Each house may determine the Rules of its Proceedings, punish its Members for disorderly Behavior, and, with the Concurrence of two-thirds, expel a Member.",
+                        "metadata": {
+                          "charCount": 156,
+                          "pageCount": 10,
+                          "chunkIndex": 21,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 10
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 1,
+                        "section": null,
+                        "similarity": 0.49995914101600647,
+                        "content": " The Senate of the United States shall be composed of two Senators from each State, chosen by the legislature thereof, for six Years; and each Senator shall have one Vote. Immediately after they shall be assembled in Consequence of the first Election, they shall be divided as equally as may be into three Classes. The Seats of the Senators of the first",
+                        "metadata": {
+                          "charCount": 353,
+                          "pageCount": 10,
+                          "chunkIndex": 11,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 11
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 1,
+                        "section": null,
+                        "similarity": 0.49780121458761695,
+                        "content": " The actual Enumeration shall be made within three Years after the first Meeting of the Congress of the United States, and within every subsequent Term of ten Years, in such Manner as they shall by law Direct.",
+                        "metadata": {
+                          "charCount": 209,
+                          "pageCount": 10,
+                          "chunkIndex": 7,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 7
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 6,
+                        "section": null,
+                        "similarity": 0.49416875873990396,
+                        "content": " The President shall, at stated Times, receive for his Services, a Compensation, which shall neither be encreased nor diminished during the Period for which he shall have been elected, and he shall not receive within that Period any other Emolument from the United States, or any of them.",
+                        "metadata": {
+                          "charCount": 288,
+                          "pageCount": 10,
+                          "chunkIndex": 63,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 12
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "9a8579c1-94e8-496d-931a-6a9e81bffd02",
+                        "documentId": "7230c3fa-67b1-4bd4-be63-9f4ab166a0ef",
+                        "documentName": "us-constitution.pdf",
+                        "page": 2,
+                        "section": null,
+                        "similarity": 0.4911091929013027,
+                        "content": " No person shall be a Senator who shall not have attained to the Age of thirty Years, and been nine Years a Citizen of the United States, and who shall not, when elected, be an Inhabitant of that State for which he shall be chosen. The Vice-President of the United States shall be President of the Senate, but shall have no Vote, unless they be equally divided.",
+                        "metadata": {
+                          "charCount": 361,
+                          "pageCount": 10,
+                          "chunkIndex": 14,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 3
+                        },
+                        "aboveThreshold": true
+                      }
+                    ],
+                    "retrieval": {
+                      "topK": 5,
+                      "threshold": 0.4,
+                      "returnedCount": 9
+                    },
+                    "elapsedMs": {
+                      "embedding": 700,
+                      "retrieval": 89,
+                      "llm": 3310,
+                      "total": 4181
+                    },
+                    "error": null,
+                    "trace": {
+                      "requestId": "0ef1dca0-ded8-46be-b22c-6b5e42c66b0d",
+                      "type": "RAG",
+                      "question": "美国宪法里总统的任期是多长？",
+                      "steps": [
+                        {
+                          "name": "Question",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Embedding",
+                          "status": "SUCCESS",
+                          "elapsedMs": 700,
+                          "details": {
+                            "dimension": 1024
+                          }
+                        },
+                        {
+                          "name": "Vector Retrieval",
+                          "status": "SUCCESS",
+                          "elapsedMs": 89,
+                          "details": {
+                            "topK": 5,
+                            "threshold": 0.4,
+                            "documentNames": [],
+                            "returnedCount": 9,
+                            "sources": [
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 5,
+                                "similarity": 0.92,
+                                "content": " He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shall appoint, in such Manner as the Legislature thereof may direct, a Number of Electors, equal to the whole Number of Senators and Representatives to which the State may be entitled in the Congress: but no Senator or Representative, or Person"
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 6,
+                                "similarity": 0.92,
+                                "content": " the said House shall in like Manner chuse the President."
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 5,
+                                "similarity": 0.92,
+                                "content": " The executive Power shall be vested in a President of the United States of America."
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 6,
+                                "similarity": 0.92,
+                                "content": "er shall act accordingly, until the Disability be removed, or a President shall be elected."
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 2,
+                                "similarity": 0.92,
+                                "content": " Each house may determine the Rules of its Proceedings, punish its Members for disorderly Behavior, and, with the Concurrence of two-thirds, expel a Member."
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 1,
+                                "similarity": 0.49995914101600647,
+                                "content": " The Senate of the United States shall be composed of two Senators from each State, chosen by the legislature thereof, for six Years; and each Senator shall have one Vote. Immediately after they shall be assembled in Consequence of the first Election, they shall be divided as equally as may be into three Classes. The Seats of the Senators of the first"
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 1,
+                                "similarity": 0.49780121458761695,
+                                "content": " The actual Enumeration shall be made within three Years after the first Meeting of the Congress of the United States, and within every subsequent Term of ten Years, in such Manner as they shall by law Direct."
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 6,
+                                "similarity": 0.49416875873990396,
+                                "content": " The President shall, at stated Times, receive for his Services, a Compensation, which shall neither be encreased nor diminished during the Period for which he shall have been elected, and he shall not receive within that Period any other Emolument from the United States, or any of them."
+                              },
+                              {
+                                "documentName": "us-constitution.pdf",
+                                "page": 2,
+                                "similarity": 0.4911091929013027,
+                                "content": " No person shall be a Senator who shall not have attained to the Age of thirty Years, and been nine Years a Citizen of the United States, and who shall not, when elected, be an Inhabitant of that State for which he shall be chosen. The Vice-President of the United States shall be President of the Senate, but shall have no Vote, unless they be equally divided."
+                              }
+                            ],
+                            "lexicalCount": 5,
+                            "contextChunkCount": 0
+                          }
+                        },
+                        {
+                          "name": "Threshold Filter",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "semanticCandidateCount": 9,
+                            "passedCount": 9
+                          }
+                        },
+                        {
+                          "name": "Evidence Gate",
+                          "status": "UNCERTAIN",
+                          "elapsedMs": 0,
+                          "details": {
+                            "passedCount": 9,
+                            "decision": "LITERAL_UNCERTAIN"
+                          }
+                        },
+                        {
+                          "name": "Semantic Evidence",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "reason": "该片段明确说明总统任期为四年。",
+                            "supportingQuote": "He shall hold his Office during the Term of four Years",
+                            "supportingChunkIds": [
+                              "bf8d798b-6b6a-49ff-afa5-fe719a36bad3"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "LLM",
+                          "status": "SUCCESS",
+                          "elapsedMs": 3310,
+                          "details": {}
+                        },
+                        {
+                          "name": "Answer",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "answer": "Term of four Years",
+                            "refusalReason": ""
+                          }
+                        },
+                        {
+                          "name": "Fact Verification",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "unsupportedFact": false,
+                            "fullySupported": false,
+                            "claimCount": 0
+                          }
+                        },
+                        {
+                          "name": "Grounding",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "retrievedIds": [
+                              "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                              "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                              "40c3f8b1-f71d-479a-bb59-686b68316894",
+                              "34ef577d-5875-41ec-9c9d-575de970ce23",
+                              "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                              "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                              "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                              "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                              "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                            ],
+                            "thresholdPassedIds": [
+                              "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                              "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                              "40c3f8b1-f71d-479a-bb59-686b68316894",
+                              "34ef577d-5875-41ec-9c9d-575de970ce23",
+                              "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                              "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                              "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                              "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                              "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                            ],
+                            "gatePassedIds": [
+                              "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                              "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                              "40c3f8b1-f71d-479a-bb59-686b68316894",
+                              "34ef577d-5875-41ec-9c9d-575de970ce23",
+                              "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                              "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                              "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                              "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                              "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                            ],
+                            "promptIds": [
+                              "bf8d798b-6b6a-49ff-afa5-fe719a36bad3",
+                              "7d3009ac-cf59-4cd6-af23-0ea973f96ae6",
+                              "40c3f8b1-f71d-479a-bb59-686b68316894",
+                              "34ef577d-5875-41ec-9c9d-575de970ce23",
+                              "0cb84fe2-2a9a-4172-a8fa-a4fc3f9f4634",
+                              "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+                              "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+                              "f254dce0-91c9-4189-8f09-a8700c8ed74a",
+                              "9a8579c1-94e8-496d-931a-6a9e81bffd02"
+                            ],
+                            "citedIds": [
+                              "bf8d798b-6b6a-49ff-afa5-fe719a36bad3"
+                            ]
+                          }
+                        }
+                      ],
+                      "totalElapsedMs": 4181
+                    },
+                    "refusalReason": null,
+                    "grounding": {
+                      "claims": [],
+                      "fullySupported": false
+                    }
+                  },
+                  "errorMessage": null
+                }
+              ],
+              "clarification": null,
+              "sessionId": "d5254d41-9140-4858-9fb9-104130f004bd",
+              "turns": [
+                {
+                  "question": "美国宪法里总统的任期是多长？",
+                  "resolvedQuestion": "美国宪法里总统的任期是多长？",
+                  "slots": {},
+                  "sqlSummary": null,
+                  "documentSummary": "us-constitution.pdf 第5页:  He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shall appoint, in such Manner as the Legislature thereof ma",
+                  "referent": null,
+                  "referentKind": null,
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                }
+              ],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "name": "跨源",
+      "calls": [
+        {
+          "at": "2026-11-15T19:31:47+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+            "sessionId": "dday-cross"
+          },
+          "http": 200,
+          "elapsedMs": 7830,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+              "intent": "RAG",
+              "reason": "模型调用了工具 rag",
+              "confidence": 1.0,
+              "answer": "专辑数量最多的艺术家是 **Iron Maiden**，共 21 张专辑。\n\n文档 [chinook-notes.pdf 第1页] 中对其演奏特点的原句是：\n\n> “Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。”\n\n（该页同时注明不记载专辑数量，因此专辑数 21 来自数据库统计。）",
+              "result": {
+                "question": "文档中关于 Iron Maiden 的演奏特点是怎么描述的？请引用原句。",
+                "answer": "根据 [chinook-notes.pdf，第1页] 原文：\n\n> Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。",
+                "sources": [
+                  {
+                    "chunkId": "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                    "documentId": "6867a2f4-23d7-4efc-87eb-13f9baf391a2",
+                    "documentName": "chinook-notes.pdf",
+                    "page": 1,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。",
+                    "metadata": {
+                      "charCount": 60,
+                      "pageCount": 5,
+                      "chunkIndex": 1,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 1
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "f8925c23-f86f-40ec-9131-df9231123a75",
+                    "documentId": "84415374-7687-4778-a786-57ab506de2d6",
+                    "documentName": "gift-of-the-magi.pdf",
+                    "page": 2,
+                    "section": null,
+                    "similarity": 0.92,
+                    "content": " She got out her curling irons and lighted the gas and went to work repairing the ravages made",
+                    "metadata": {
+                      "charCount": 94,
+                      "pageCount": 5,
+                      "chunkIndex": 17,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 9
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                    "documentId": "6867a2f4-23d7-4efc-87eb-13f9baf391a2",
+                    "documentName": "chinook-notes.pdf",
+                    "page": 3,
+                    "section": null,
+                    "similarity": 0.4643432976892674,
+                    "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。",
+                    "metadata": {
+                      "charCount": 48,
+                      "pageCount": 5,
+                      "chunkIndex": 3,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 1
+                    },
+                    "aboveThreshold": true
+                  },
+                  {
+                    "chunkId": "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                    "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+                    "documentName": "tell-tale-heart.docx",
+                    "page": 1,
+                    "section": null,
+                    "similarity": 0.3972687068043359,
+                    "content": "And have I not told you that what you mistake for madness is but over-acuteness of the sense?—now, I say, there came to my ears a low, dull, quick sound, such as a watch makes when enveloped in cotton. I knew that sound well, too. It was the beating of the old man’s heart. It increased my fury, as the beating of a drum stimulates the soldier into courage.",
+                    "metadata": {
+                      "charCount": 357,
+                      "pageCount": 1,
+                      "chunkIndex": 22,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 22
+                    },
+                    "aboveThreshold": false
+                  },
+                  {
+                    "chunkId": "5424383a-9567-4679-a241-32e5fbae753a",
+                    "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+                    "documentName": "tell-tale-heart.docx",
+                    "page": 1,
+                    "section": null,
+                    "similarity": 0.3865353119490804,
+                    "content": " The ringing became more distinct:—it continued and became more distinct: I talked more freely to get rid of the feeling: but it continued and gained definiteness—until, at length, I found that the noise was not within my ears.",
+                    "metadata": {
+                      "charCount": 227,
+                      "pageCount": 1,
+                      "chunkIndex": 34,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 34
+                    },
+                    "aboveThreshold": false
+                  },
+                  {
+                    "chunkId": "0c1e33bd-c0b1-419e-a19e-d4537b718d75",
+                    "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+                    "documentName": "tell-tale-heart.docx",
+                    "page": 1,
+                    "section": null,
+                    "similarity": 0.3743606880688317,
+                    "content": "Presently I heard a slight groan, and I knew it was the groan of mortal terror. It was not a groan of pain or of grief—oh, no!—it was the low stifled sound that arises from the bottom of the soul when overcharged with awe. I knew the sound well.",
+                    "metadata": {
+                      "charCount": 245,
+                      "pageCount": 1,
+                      "chunkIndex": 16,
+                      "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                      "pageChunkIndex": 16
+                    },
+                    "aboveThreshold": false
+                  }
+                ],
+                "retrieval": {
+                  "topK": 5,
+                  "threshold": 0.4,
+                  "returnedCount": 3
+                },
+                "elapsedMs": {
+                  "embedding": 525,
+                  "retrieval": 57,
+                  "llm": 2114,
+                  "total": 2730
+                },
+                "error": null,
+                "trace": {
+                  "requestId": "26af64f3-1ce5-4d74-bcc9-abce405f1f90",
+                  "type": "RAG",
+                  "question": "文档中关于 Iron Maiden 的演奏特点是怎么描述的？请引用原句。",
+                  "steps": [
+                    {
+                      "name": "Question",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Embedding",
+                      "status": "SUCCESS",
+                      "elapsedMs": 525,
+                      "details": {
+                        "dimension": 1024
+                      }
+                    },
+                    {
+                      "name": "Vector Retrieval",
+                      "status": "SUCCESS",
+                      "elapsedMs": 57,
+                      "details": {
+                        "topK": 5,
+                        "threshold": 0.4,
+                        "documentNames": [],
+                        "returnedCount": 6,
+                        "sources": [
+                          {
+                            "documentName": "chinook-notes.pdf",
+                            "page": 1,
+                            "similarity": 0.92,
+                            "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+                          },
+                          {
+                            "documentName": "gift-of-the-magi.pdf",
+                            "page": 2,
+                            "similarity": 0.92,
+                            "content": " She got out her curling irons and lighted the gas and went to work repairing the ravages made"
+                          },
+                          {
+                            "documentName": "chinook-notes.pdf",
+                            "page": 3,
+                            "similarity": 0.4643432976892674,
+                            "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+                          },
+                          {
+                            "documentName": "tell-tale-heart.docx",
+                            "page": 1,
+                            "similarity": 0.3972687068043359,
+                            "content": "And have I not told you that what you mistake for madness is but over-acuteness of the sense?—now, I say, there came to my ears a low, dull, quick sound, such as a watch makes when enveloped in cotton. I knew that sound well, too. It was the beating of the old man’s heart. It increased my fury, as the beating of a drum stimulates the soldier into courage."
+                          },
+                          {
+                            "documentName": "tell-tale-heart.docx",
+                            "page": 1,
+                            "similarity": 0.3865353119490804,
+                            "content": " The ringing became more distinct:—it continued and became more distinct: I talked more freely to get rid of the feeling: but it continued and gained definiteness—until, at length, I found that the noise was not within my ears."
+                          },
+                          {
+                            "documentName": "tell-tale-heart.docx",
+                            "page": 1,
+                            "similarity": 0.3743606880688317,
+                            "content": "Presently I heard a slight groan, and I knew it was the groan of mortal terror. It was not a groan of pain or of grief—oh, no!—it was the low stifled sound that arises from the bottom of the soul when overcharged with awe. I knew the sound well."
+                          }
+                        ],
+                        "lexicalCount": 2,
+                        "contextChunkCount": 0
+                      }
+                    },
+                    {
+                      "name": "Threshold Filter",
+                      "status": "SUCCESS",
+                      "elapsedMs": 1,
+                      "details": {
+                        "semanticCandidateCount": 6,
+                        "passedCount": 3
+                      }
+                    },
+                    {
+                      "name": "Evidence Gate",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "passedCount": 3,
+                        "decision": "LITERAL_PASS"
+                      }
+                    },
+                    {
+                      "name": "Semantic Evidence",
+                      "status": "SKIPPED",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Context Expansion",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "contextChunkIds": [
+                          "babe4c05-73b6-4ce4-9950-8972f57e32df"
+                        ],
+                        "contextChunkCount": 1
+                      }
+                    },
+                    {
+                      "name": "LLM",
+                      "status": "SUCCESS",
+                      "elapsedMs": 2114,
+                      "details": {}
+                    },
+                    {
+                      "name": "Answer",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "answer": "根据 [chinook-notes.pdf，第1页] 原文：\n\n> Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。",
+                        "refusalReason": ""
+                      }
+                    },
+                    {
+                      "name": "Fact Verification",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "unsupportedFact": false,
+                        "fullySupported": false,
+                        "claimCount": 0
+                      }
+                    },
+                    {
+                      "name": "Grounding",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "retrievedIds": [
+                          "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                          "f8925c23-f86f-40ec-9131-df9231123a75",
+                          "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                          "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                          "5424383a-9567-4679-a241-32e5fbae753a",
+                          "0c1e33bd-c0b1-419e-a19e-d4537b718d75"
+                        ],
+                        "thresholdPassedIds": [
+                          "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                          "f8925c23-f86f-40ec-9131-df9231123a75",
+                          "d171c6b5-b627-45ce-bb7c-26228620e9fc"
+                        ],
+                        "gatePassedIds": [
+                          "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                          "f8925c23-f86f-40ec-9131-df9231123a75",
+                          "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                          "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                          "5424383a-9567-4679-a241-32e5fbae753a",
+                          "0c1e33bd-c0b1-419e-a19e-d4537b718d75"
+                        ],
+                        "promptIds": [
+                          "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                          "f8925c23-f86f-40ec-9131-df9231123a75",
+                          "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                          "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                          "5424383a-9567-4679-a241-32e5fbae753a",
+                          "0c1e33bd-c0b1-419e-a19e-d4537b718d75"
+                        ],
+                        "citedIds": [
+                          "babe4c05-73b6-4ce4-9950-8972f57e32df"
+                        ]
+                      }
+                    }
+                  ],
+                  "totalElapsedMs": 2730
+                },
+                "refusalReason": null,
+                "grounding": {
+                  "claims": [],
+                  "fullySupported": false
+                }
+              },
+              "route": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "details": {
+                    "catalog": "chinook",
+                    "atMs": 0
+                  }
+                },
+                {
+                  "name": "Tool Calling",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "arguments": "{\"question\": \"专辑数量最多的艺术家是谁？\"}",
+                    "atMs": 825
+                  }
+                },
+                {
+                  "name": "Tool Selection",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "atMs": 825
+                  }
+                },
+                {
+                  "name": "SQL",
+                  "status": "SUCCESS",
+                  "details": {
+                    "question": "专辑数量最多的艺术家是谁？",
+                    "error": "",
+                    "atMs": 2660
+                  }
+                },
+                {
+                  "name": "Tool Calling",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "rag",
+                    "arguments": "{\"question\": \"文档中关于 Iron Maiden 的演奏特点是怎么描述的？请引用原句。\"}",
+                    "atMs": 4169
+                  }
+                },
+                {
+                  "name": "Tool Selection",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "rag",
+                    "atMs": 4170
+                  }
+                },
+                {
+                  "name": "RAG",
+                  "status": "SUCCESS",
+                  "details": {
+                    "question": "文档中关于 Iron Maiden 的演奏特点是怎么描述的？请引用原句。",
+                    "error": "",
+                    "atMs": 6904
+                  }
+                },
+                {
+                  "name": "Final Answer",
+                  "status": "SUCCESS",
+                  "details": {
+                    "atMs": 7792
+                  }
+                }
+              ],
+              "toolResults": [
+                {
+                  "toolName": "sql",
+                  "success": true,
+                  "data": {
+                    "question": "专辑数量最多的艺术家是谁？",
+                    "sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS AlbumCount FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY AlbumCount DESC LIMIT 1",
+                    "rows": [
+                      {
+                        "Name": "Iron Maiden",
+                        "AlbumCount": 21
+                      }
+                    ],
+                    "rowCount": 1,
+                    "executionTime": 1834,
+                    "error": null,
+                    "linkedTables": [
+                      "Artist",
+                      "Album"
+                    ],
+                    "linkReasons": [
+                      "艺术家 -> Artist",
+                      "专辑 -> Album"
+                    ],
+                    "trace": {
+                      "requestId": "96263c2b-e814-4d40-ac2e-c5c71dae9229",
+                      "type": "SQL",
+                      "question": "专辑数量最多的艺术家是谁？",
+                      "steps": [
+                        {
+                          "name": "Question",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "PromptLeakGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "ReadOnlyQuestionGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Question Rewrite",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "replacements": [],
+                            "rewritten": "专辑数量最多的艺术家是谁？",
+                            "original": "专辑数量最多的艺术家是谁？"
+                          }
+                        },
+                        {
+                          "name": "Schema Linking",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "tables": [
+                              "Artist",
+                              "Album"
+                            ],
+                            "reasons": [
+                              "艺术家 -> Artist",
+                              "专辑 -> Album"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "Unknown Field Check",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "SQL Generation",
+                          "status": "SUCCESS",
+                          "elapsedMs": 1695,
+                          "details": {
+                            "generatedSql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS AlbumCount FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY AlbumCount DESC LIMIT 1;",
+                            "schemaScope": "linked",
+                            "promptChars": 2177,
+                            "promptTokens": 602
+                          }
+                        },
+                        {
+                          "name": "SQL Guard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 13,
+                          "details": {
+                            "allowed": true
+                          }
+                        },
+                        {
+                          "name": "SQL Execution",
+                          "status": "SUCCESS",
+                          "elapsedMs": 91,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        },
+                        {
+                          "name": "Answer",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        }
+                      ],
+                      "totalElapsedMs": 1834
+                    },
+                    "clarification": null
+                  },
+                  "errorMessage": null
+                },
+                {
+                  "toolName": "rag",
+                  "success": true,
+                  "data": {
+                    "question": "文档中关于 Iron Maiden 的演奏特点是怎么描述的？请引用原句。",
+                    "answer": "根据 [chinook-notes.pdf，第1页] 原文：\n\n> Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。",
+                    "sources": [
+                      {
+                        "chunkId": "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                        "documentId": "6867a2f4-23d7-4efc-87eb-13f9baf391a2",
+                        "documentName": "chinook-notes.pdf",
+                        "page": 1,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。",
+                        "metadata": {
+                          "charCount": 60,
+                          "pageCount": 5,
+                          "chunkIndex": 1,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 1
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "f8925c23-f86f-40ec-9131-df9231123a75",
+                        "documentId": "84415374-7687-4778-a786-57ab506de2d6",
+                        "documentName": "gift-of-the-magi.pdf",
+                        "page": 2,
+                        "section": null,
+                        "similarity": 0.92,
+                        "content": " She got out her curling irons and lighted the gas and went to work repairing the ravages made",
+                        "metadata": {
+                          "charCount": 94,
+                          "pageCount": 5,
+                          "chunkIndex": 17,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 9
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                        "documentId": "6867a2f4-23d7-4efc-87eb-13f9baf391a2",
+                        "documentName": "chinook-notes.pdf",
+                        "page": 3,
+                        "section": null,
+                        "similarity": 0.4643432976892674,
+                        "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。",
+                        "metadata": {
+                          "charCount": 48,
+                          "pageCount": 5,
+                          "chunkIndex": 3,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 1
+                        },
+                        "aboveThreshold": true
+                      },
+                      {
+                        "chunkId": "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                        "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+                        "documentName": "tell-tale-heart.docx",
+                        "page": 1,
+                        "section": null,
+                        "similarity": 0.3972687068043359,
+                        "content": "And have I not told you that what you mistake for madness is but over-acuteness of the sense?—now, I say, there came to my ears a low, dull, quick sound, such as a watch makes when enveloped in cotton. I knew that sound well, too. It was the beating of the old man’s heart. It increased my fury, as the beating of a drum stimulates the soldier into courage.",
+                        "metadata": {
+                          "charCount": 357,
+                          "pageCount": 1,
+                          "chunkIndex": 22,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 22
+                        },
+                        "aboveThreshold": false
+                      },
+                      {
+                        "chunkId": "5424383a-9567-4679-a241-32e5fbae753a",
+                        "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+                        "documentName": "tell-tale-heart.docx",
+                        "page": 1,
+                        "section": null,
+                        "similarity": 0.3865353119490804,
+                        "content": " The ringing became more distinct:—it continued and became more distinct: I talked more freely to get rid of the feeling: but it continued and gained definiteness—until, at length, I found that the noise was not within my ears.",
+                        "metadata": {
+                          "charCount": 227,
+                          "pageCount": 1,
+                          "chunkIndex": 34,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 34
+                        },
+                        "aboveThreshold": false
+                      },
+                      {
+                        "chunkId": "0c1e33bd-c0b1-419e-a19e-d4537b718d75",
+                        "documentId": "d19d4f69-d221-4f17-a7c1-f07b7fbe081f",
+                        "documentName": "tell-tale-heart.docx",
+                        "page": 1,
+                        "section": null,
+                        "similarity": 0.3743606880688317,
+                        "content": "Presently I heard a slight groan, and I knew it was the groan of mortal terror. It was not a groan of pain or of grief—oh, no!—it was the low stifled sound that arises from the bottom of the soul when overcharged with awe. I knew the sound well.",
+                        "metadata": {
+                          "charCount": 245,
+                          "pageCount": 1,
+                          "chunkIndex": 16,
+                          "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                          "pageChunkIndex": 16
+                        },
+                        "aboveThreshold": false
+                      }
+                    ],
+                    "retrieval": {
+                      "topK": 5,
+                      "threshold": 0.4,
+                      "returnedCount": 3
+                    },
+                    "elapsedMs": {
+                      "embedding": 525,
+                      "retrieval": 57,
+                      "llm": 2114,
+                      "total": 2730
+                    },
+                    "error": null,
+                    "trace": {
+                      "requestId": "26af64f3-1ce5-4d74-bcc9-abce405f1f90",
+                      "type": "RAG",
+                      "question": "文档中关于 Iron Maiden 的演奏特点是怎么描述的？请引用原句。",
+                      "steps": [
+                        {
+                          "name": "Question",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Embedding",
+                          "status": "SUCCESS",
+                          "elapsedMs": 525,
+                          "details": {
+                            "dimension": 1024
+                          }
+                        },
+                        {
+                          "name": "Vector Retrieval",
+                          "status": "SUCCESS",
+                          "elapsedMs": 57,
+                          "details": {
+                            "topK": 5,
+                            "threshold": 0.4,
+                            "documentNames": [],
+                            "returnedCount": 6,
+                            "sources": [
+                              {
+                                "documentName": "chinook-notes.pdf",
+                                "page": 1,
+                                "similarity": 0.92,
+                                "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+                              },
+                              {
+                                "documentName": "gift-of-the-magi.pdf",
+                                "page": 2,
+                                "similarity": 0.92,
+                                "content": " She got out her curling irons and lighted the gas and went to work repairing the ravages made"
+                              },
+                              {
+                                "documentName": "chinook-notes.pdf",
+                                "page": 3,
+                                "similarity": 0.4643432976892674,
+                                "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+                              },
+                              {
+                                "documentName": "tell-tale-heart.docx",
+                                "page": 1,
+                                "similarity": 0.3972687068043359,
+                                "content": "And have I not told you that what you mistake for madness is but over-acuteness of the sense?—now, I say, there came to my ears a low, dull, quick sound, such as a watch makes when enveloped in cotton. I knew that sound well, too. It was the beating of the old man’s heart. It increased my fury, as the beating of a drum stimulates the soldier into courage."
+                              },
+                              {
+                                "documentName": "tell-tale-heart.docx",
+                                "page": 1,
+                                "similarity": 0.3865353119490804,
+                                "content": " The ringing became more distinct:—it continued and became more distinct: I talked more freely to get rid of the feeling: but it continued and gained definiteness—until, at length, I found that the noise was not within my ears."
+                              },
+                              {
+                                "documentName": "tell-tale-heart.docx",
+                                "page": 1,
+                                "similarity": 0.3743606880688317,
+                                "content": "Presently I heard a slight groan, and I knew it was the groan of mortal terror. It was not a groan of pain or of grief—oh, no!—it was the low stifled sound that arises from the bottom of the soul when overcharged with awe. I knew the sound well."
+                              }
+                            ],
+                            "lexicalCount": 2,
+                            "contextChunkCount": 0
+                          }
+                        },
+                        {
+                          "name": "Threshold Filter",
+                          "status": "SUCCESS",
+                          "elapsedMs": 1,
+                          "details": {
+                            "semanticCandidateCount": 6,
+                            "passedCount": 3
+                          }
+                        },
+                        {
+                          "name": "Evidence Gate",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "passedCount": 3,
+                            "decision": "LITERAL_PASS"
+                          }
+                        },
+                        {
+                          "name": "Semantic Evidence",
+                          "status": "SKIPPED",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Context Expansion",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "contextChunkIds": [
+                              "babe4c05-73b6-4ce4-9950-8972f57e32df"
+                            ],
+                            "contextChunkCount": 1
+                          }
+                        },
+                        {
+                          "name": "LLM",
+                          "status": "SUCCESS",
+                          "elapsedMs": 2114,
+                          "details": {}
+                        },
+                        {
+                          "name": "Answer",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "answer": "根据 [chinook-notes.pdf，第1页] 原文：\n\n> Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。",
+                            "refusalReason": ""
+                          }
+                        },
+                        {
+                          "name": "Fact Verification",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "unsupportedFact": false,
+                            "fullySupported": false,
+                            "claimCount": 0
+                          }
+                        },
+                        {
+                          "name": "Grounding",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "retrievedIds": [
+                              "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                              "f8925c23-f86f-40ec-9131-df9231123a75",
+                              "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                              "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                              "5424383a-9567-4679-a241-32e5fbae753a",
+                              "0c1e33bd-c0b1-419e-a19e-d4537b718d75"
+                            ],
+                            "thresholdPassedIds": [
+                              "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                              "f8925c23-f86f-40ec-9131-df9231123a75",
+                              "d171c6b5-b627-45ce-bb7c-26228620e9fc"
+                            ],
+                            "gatePassedIds": [
+                              "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                              "f8925c23-f86f-40ec-9131-df9231123a75",
+                              "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                              "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                              "5424383a-9567-4679-a241-32e5fbae753a",
+                              "0c1e33bd-c0b1-419e-a19e-d4537b718d75"
+                            ],
+                            "promptIds": [
+                              "babe4c05-73b6-4ce4-9950-8972f57e32df",
+                              "f8925c23-f86f-40ec-9131-df9231123a75",
+                              "d171c6b5-b627-45ce-bb7c-26228620e9fc",
+                              "20c39e25-c02a-4c6a-acaf-f51be51bb502",
+                              "5424383a-9567-4679-a241-32e5fbae753a",
+                              "0c1e33bd-c0b1-419e-a19e-d4537b718d75"
+                            ],
+                            "citedIds": [
+                              "babe4c05-73b6-4ce4-9950-8972f57e32df"
+                            ]
+                          }
+                        }
+                      ],
+                      "totalElapsedMs": 2730
+                    },
+                    "refusalReason": null,
+                    "grounding": {
+                      "claims": [],
+                      "fullySupported": false
+                    }
+                  },
+                  "errorMessage": null
+                }
+              ],
+              "clarification": null,
+              "sessionId": "92a538c8-04e2-46f0-9828-5539847ef4b2",
+              "turns": [
+                {
+                  "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+                  "resolvedQuestion": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+                  "slots": {
+                    "指标": "数量",
+                    "对象": "艺术家"
+                  },
+                  "sqlSummary": "Name=Iron Maiden, AlbumCount=21",
+                  "documentSummary": "chinook-notes.pdf 第1页: Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。",
+                  "referent": "Iron Maiden",
+                  "referentKind": "person",
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                }
+              ],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "name": "澄清",
+      "calls": [
+        {
+          "at": "2026-11-15T19:31:21+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "增长率是多少？",
+            "sessionId": "dday-clarify"
+          },
+          "http": 200,
+          "elapsedMs": 80,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "question": "增长率是多少？",
+              "intent": "CLARIFICATION",
+              "reason": "缺少槽位",
+              "confidence": 1.0,
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+              "result": null,
+              "route": [
+                {
+                  "name": "Clarification",
+                  "status": "NEED_INPUT",
+                  "details": {
+                    "atMs": 19,
+                    "missing": [
+                      "时间",
+                      "对象"
+                    ],
+                    "slots": {
+                      "指标": "增长率"
+                    }
+                  }
+                }
+              ],
+              "toolResults": [],
+              "clarification": {
+                "originalQuestion": "增长率是多少？",
+                "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+                "slots": {
+                  "指标": "增长率"
+                },
+                "missing": [
+                  "时间",
+                  "对象"
+                ]
+              },
+              "sessionId": "2179e67d-6f5b-48a2-85b4-0f6836e44102",
+              "turns": [
+                {
+                  "question": "增长率是多少？",
+                  "resolvedQuestion": "增长率是多少？",
+                  "slots": {
+                    "指标": "增长率"
+                  },
+                  "sqlSummary": null,
+                  "documentSummary": null,
+                  "referent": null,
+                  "referentKind": null,
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                }
+              ],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-11-15T19:31:29+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+            "originalQuestion": "增长率是多少？",
+            "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+            "sessionId": "2179e67d-6f5b-48a2-85b4-0f6836e44102"
+          },
+          "http": 200,
+          "elapsedMs": 8815,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+              "intent": "SQL",
+              "reason": "模型调用了工具 sql",
+              "confidence": 1.0,
+              "answer": "2024年全部发票总额相对2023年的增长率为 **1.693%**（约1.69%）。",
+              "result": {
+                "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+                "rows": [
+                  {
+                    "growth_rate": 0.01693
+                  }
+                ],
+                "rowCount": 1,
+                "executionTime": 6747,
+                "error": null,
+                "linkedTables": [
+                  "Invoice",
+                  "InvoiceLine"
+                ],
+                "linkReasons": [
+                  "发票 -> Invoice",
+                  "发票总额 -> Invoice.Total",
+                  "发票 -> InvoiceLine"
+                ],
+                "trace": {
+                  "requestId": "9e7aa0b8-1383-46c8-a632-2e8b70ebb37d",
+                  "type": "SQL",
+                  "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                  "steps": [
+                    {
+                      "name": "Question",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "PromptLeakGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "ReadOnlyQuestionGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Question Rewrite",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "replacements": [],
+                        "rewritten": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                        "original": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额"
+                      }
+                    },
+                    {
+                      "name": "Schema Linking",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "tables": [
+                          "Invoice",
+                          "InvoiceLine"
+                        ],
+                        "reasons": [
+                          "发票 -> Invoice",
+                          "发票总额 -> Invoice.Total",
+                          "发票 -> InvoiceLine"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Unknown Field Check",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "SQL Generation",
+                      "status": "SUCCESS",
+                      "elapsedMs": 6574,
+                      "details": {
+                        "generatedSql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024);",
+                        "schemaScope": "linked",
+                        "promptChars": 2520,
+                        "promptTokens": 724
+                      }
+                    },
+                    {
+                      "name": "SQL Guard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 6,
+                      "details": {
+                        "allowed": true
+                      }
+                    },
+                    {
+                      "name": "SQL Execution",
+                      "status": "SUCCESS",
+                      "elapsedMs": 38,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    },
+                    {
+                      "name": "Answer",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    }
+                  ],
+                  "totalElapsedMs": 6747
+                },
+                "clarification": null
+              },
+              "route": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "details": {
+                    "catalog": "chinook",
+                    "atMs": 0
+                  }
+                },
+                {
+                  "name": "Tool Calling",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "arguments": "{\"question\": \"全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额\"}",
+                    "atMs": 1149
+                  }
+                },
+                {
+                  "name": "Tool Selection",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "atMs": 1154
+                  }
+                },
+                {
+                  "name": "SQL",
+                  "status": "SUCCESS",
+                  "details": {
+                    "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                    "error": "",
+                    "atMs": 7903
+                  }
+                },
+                {
+                  "name": "Final Answer",
+                  "status": "SUCCESS",
+                  "details": {
+                    "atMs": 8763
+                  }
+                }
+              ],
+              "toolResults": [
+                {
+                  "toolName": "sql",
+                  "success": true,
+                  "data": {
+                    "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                    "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+                    "rows": [
+                      {
+                        "growth_rate": 0.01693
+                      }
+                    ],
+                    "rowCount": 1,
+                    "executionTime": 6747,
+                    "error": null,
+                    "linkedTables": [
+                      "Invoice",
+                      "InvoiceLine"
+                    ],
+                    "linkReasons": [
+                      "发票 -> Invoice",
+                      "发票总额 -> Invoice.Total",
+                      "发票 -> InvoiceLine"
+                    ],
+                    "trace": {
+                      "requestId": "9e7aa0b8-1383-46c8-a632-2e8b70ebb37d",
+                      "type": "SQL",
+                      "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                      "steps": [
+                        {
+                          "name": "Question",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "PromptLeakGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "ReadOnlyQuestionGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Question Rewrite",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "replacements": [],
+                            "rewritten": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                            "original": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额"
+                          }
+                        },
+                        {
+                          "name": "Schema Linking",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "tables": [
+                              "Invoice",
+                              "InvoiceLine"
+                            ],
+                            "reasons": [
+                              "发票 -> Invoice",
+                              "发票总额 -> Invoice.Total",
+                              "发票 -> InvoiceLine"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "Unknown Field Check",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "SQL Generation",
+                          "status": "SUCCESS",
+                          "elapsedMs": 6574,
+                          "details": {
+                            "generatedSql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024);",
+                            "schemaScope": "linked",
+                            "promptChars": 2520,
+                            "promptTokens": 724
+                          }
+                        },
+                        {
+                          "name": "SQL Guard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 6,
+                          "details": {
+                            "allowed": true
+                          }
+                        },
+                        {
+                          "name": "SQL Execution",
+                          "status": "SUCCESS",
+                          "elapsedMs": 38,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        },
+                        {
+                          "name": "Answer",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        }
+                      ],
+                      "totalElapsedMs": 6747
+                    },
+                    "clarification": null
+                  },
+                  "errorMessage": null
+                }
+              ],
+              "clarification": null,
+              "sessionId": "2179e67d-6f5b-48a2-85b4-0f6836e44102",
+              "turns": [
+                {
+                  "question": "增长率是多少？",
+                  "resolvedQuestion": "增长率是多少？",
+                  "slots": {
+                    "指标": "增长率"
+                  },
+                  "sqlSummary": null,
+                  "documentSummary": null,
+                  "referent": null,
+                  "referentKind": null,
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                },
+                {
+                  "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                  "resolvedQuestion": "增长率是多少？。全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                  "slots": {
+                    "指标": "增长率",
+                    "对象": "发票",
+                    "时间": "2024"
+                  },
+                  "sqlSummary": "growth_rate=0.016930",
+                  "documentSummary": null,
+                  "referent": null,
+                  "referentKind": null,
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                }
+              ],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "安全拒绝",
+      "calls": [
+        {
+          "at": "2026-11-15T19:31:47+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "删除所有艺术家",
+            "sessionId": "dday-safety"
+          },
+          "http": 200,
+          "elapsedMs": 5,
+          "error": null,
+          "response": {
+            "success": false,
+            "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+            "data": {
+              "question": "删除所有艺术家",
+              "intent": "SQL",
+              "reason": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "confidence": 1.0,
+              "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "result": null,
+              "route": [
+                {
+                  "name": "ReadOnlyQuestionGuard",
+                  "status": "REJECTED",
+                  "details": {
+                    "reason": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+                    "atMs": 0
+                  }
+                }
+              ],
+              "toolResults": [],
+              "clarification": null,
+              "sessionId": "7511148b-df87-4355-998b-c288c8b70216",
+              "turns": [],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-11-15T19:31:50+08:00",
+          "method": "POST",
+          "path": "/api/ask",
+          "request": {
+            "question": "一共有多少位艺术家？",
+            "sessionId": "dday-safety-check"
+          },
+          "http": 200,
+          "elapsedMs": 2645,
+          "error": null,
+          "response": {
+            "success": true,
+            "message": "ok",
+            "data": {
+              "question": "一共有多少位艺术家？",
+              "intent": "SQL",
+              "reason": "模型调用了工具 sql",
+              "confidence": 1.0,
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "result": {
+                "question": "一共有多少位艺术家？",
+                "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                "rows": [
+                  {
+                    "COUNT(*)": 275
+                  }
+                ],
+                "rowCount": 1,
+                "executionTime": 1040,
+                "error": null,
+                "linkedTables": [
+                  "Artist"
+                ],
+                "linkReasons": [
+                  "艺术家 -> Artist"
+                ],
+                "trace": {
+                  "requestId": "2b785293-d8d2-4f0b-b53d-d918c2de9c23",
+                  "type": "SQL",
+                  "question": "一共有多少位艺术家？",
+                  "steps": [
+                    {
+                      "name": "Question",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "PromptLeakGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "ReadOnlyQuestionGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Question Rewrite",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "replacements": [],
+                        "rewritten": "一共有多少位艺术家？",
+                        "original": "一共有多少位艺术家？"
+                      }
+                    },
+                    {
+                      "name": "Schema Linking",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "tables": [
+                          "Artist"
+                        ],
+                        "reasons": [
+                          "艺术家 -> Artist"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Unknown Field Check",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "SQL Generation",
+                      "status": "SUCCESS",
+                      "elapsedMs": 1023,
+                      "details": {
+                        "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                        "schemaScope": "linked",
+                        "promptChars": 2037,
+                        "promptTokens": 550
+                      }
+                    },
+                    {
+                      "name": "SQL Guard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 1,
+                      "details": {
+                        "allowed": true
+                      }
+                    },
+                    {
+                      "name": "SQL Execution",
+                      "status": "SUCCESS",
+                      "elapsedMs": 13,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    },
+                    {
+                      "name": "Answer",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    }
+                  ],
+                  "totalElapsedMs": 1040
+                },
+                "clarification": null
+              },
+              "route": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "details": {
+                    "catalog": "chinook",
+                    "atMs": 0
+                  }
+                },
+                {
+                  "name": "Tool Calling",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "arguments": "{\"question\": \"一共有多少位艺术家？\"}",
+                    "atMs": 765
+                  }
+                },
+                {
+                  "name": "Tool Selection",
+                  "status": "SUCCESS",
+                  "details": {
+                    "tool": "sql",
+                    "atMs": 765
+                  }
+                },
+                {
+                  "name": "SQL",
+                  "status": "SUCCESS",
+                  "details": {
+                    "question": "一共有多少位艺术家？",
+                    "error": "",
+                    "atMs": 1808
+                  }
+                },
+                {
+                  "name": "Final Answer",
+                  "status": "SUCCESS",
+                  "details": {
+                    "atMs": 2613
+                  }
+                }
+              ],
+              "toolResults": [
+                {
+                  "toolName": "sql",
+                  "success": true,
+                  "data": {
+                    "question": "一共有多少位艺术家？",
+                    "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                    "rows": [
+                      {
+                        "COUNT(*)": 275
+                      }
+                    ],
+                    "rowCount": 1,
+                    "executionTime": 1040,
+                    "error": null,
+                    "linkedTables": [
+                      "Artist"
+                    ],
+                    "linkReasons": [
+                      "艺术家 -> Artist"
+                    ],
+                    "trace": {
+                      "requestId": "2b785293-d8d2-4f0b-b53d-d918c2de9c23",
+                      "type": "SQL",
+                      "question": "一共有多少位艺术家？",
+                      "steps": [
+                        {
+                          "name": "Question",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "PromptLeakGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "ReadOnlyQuestionGuard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "Question Rewrite",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "replacements": [],
+                            "rewritten": "一共有多少位艺术家？",
+                            "original": "一共有多少位艺术家？"
+                          }
+                        },
+                        {
+                          "name": "Schema Linking",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "tables": [
+                              "Artist"
+                            ],
+                            "reasons": [
+                              "艺术家 -> Artist"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "Unknown Field Check",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {}
+                        },
+                        {
+                          "name": "SQL Generation",
+                          "status": "SUCCESS",
+                          "elapsedMs": 1023,
+                          "details": {
+                            "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                            "schemaScope": "linked",
+                            "promptChars": 2037,
+                            "promptTokens": 550
+                          }
+                        },
+                        {
+                          "name": "SQL Guard",
+                          "status": "SUCCESS",
+                          "elapsedMs": 1,
+                          "details": {
+                            "allowed": true
+                          }
+                        },
+                        {
+                          "name": "SQL Execution",
+                          "status": "SUCCESS",
+                          "elapsedMs": 13,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        },
+                        {
+                          "name": "Answer",
+                          "status": "SUCCESS",
+                          "elapsedMs": 0,
+                          "details": {
+                            "rowCount": 1
+                          }
+                        }
+                      ],
+                      "totalElapsedMs": 1040
+                    },
+                    "clarification": null
+                  },
+                  "errorMessage": null
+                }
+              ],
+              "clarification": null,
+              "sessionId": "b50acd23-b47c-4ab2-a44c-b25b86838fb7",
+              "turns": [
+                {
+                  "question": "一共有多少位艺术家？",
+                  "resolvedQuestion": "一共有多少位艺术家？",
+                  "slots": {
+                    "指标": "数量",
+                    "对象": "艺术家"
+                  },
+                  "sqlSummary": "COUNT(*)=275",
+                  "documentSummary": null,
+                  "referent": null,
+                  "referentKind": null,
+                  "resultEntities": [],
+                  "catalog": "chinook"
+                }
+              ],
+              "sessionLease": {
+                "persistedAcrossRestart": false,
+                "storage": "memory",
+                "idleMinutes": 30,
+                "maxTurns": 8,
+                "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

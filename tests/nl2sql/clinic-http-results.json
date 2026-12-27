@@ -1,0 +1,39 @@
+{
+  "endpoint": "POST /api/nl2sql",
+  "catalog": "clinic",
+  "model": "deepseek-flash",
+  "providerBase": "https://api.deepseek.com",
+  "date": "2026-11-10",
+  "codeCommit": "f39af044aed36fd857266c019d0421f33aa423d0",
+  "port": 55618,
+  "passed": 10,
+  "total": 10,
+  "failures": 0,
+  "clinicHttp": {
+    "test": "ClinicHttpLiveModelTest",
+    "testsRun": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsedSeconds": 40.93,
+    "questions": [
+      {"question": "一共有多少位医生？", "value": 4, "linkedTables": ["Doctor"], "guard": "ACCEPTED", "elapsedMs": 2899},
+      {"question": "2024年3月有多少次就诊？", "value": 4, "linkedTables": ["Visit"], "guard": "ACCEPTED", "elapsedMs": 1494},
+      {"question": "每个医生各接诊了多少次？", "values": {"张伟": 3, "李娜": 1, "王强": 2, "赵敏": 0}, "linkedTables": ["Doctor", "Visit"], "guard": "ACCEPTED", "elapsedMs": 4011},
+      {"question": "哪位医生的接诊次数最多？", "name": "张伟", "value": 3, "linkedTables": ["Doctor", "Visit"], "guard": "ACCEPTED", "elapsedMs": 2063},
+      {"question": "张伟医生开出的处方总金额是多少？", "value": 55, "linkedTables": ["Doctor", "Prescription", "Visit"], "guard": "ACCEPTED", "elapsedMs": 1871},
+      {"question": "有多少次就诊没有开处方？", "value": 2, "linkedTables": ["Visit", "Prescription"], "guard": "ACCEPTED", "elapsedMs": 1636},
+      {"question": "西城社区诊所有多少位患者来就诊过？", "value": 3, "linkedTables": ["Clinic", "Patient", "Visit"], "guard": "ACCEPTED", "elapsedMs": 1963},
+      {"question": "有多少次就诊开出了两种药品？", "value": 1, "linkedTables": ["Visit", "Prescription"], "guard": "ACCEPTED", "elapsedMs": 3014},
+      {"question": "东城社区诊所在2024年3月有多少次就诊？", "value": 1, "linkedTables": ["Clinic", "Visit"], "guard": "ACCEPTED", "elapsedMs": 2214},
+      {"question": "药名是阿莫西林的处方总金额是多少？", "value": 52, "linkedTables": ["Prescription"], "guard": "ACCEPTED", "elapsedMs": 1389}
+    ],
+    "withoutCatalog": {"error": "NO_SCHEMA", "linkedTables": [], "elapsedMs": 3},
+    "unknownCatalog": {"catalog": "not-a-clinic", "error": "UNKNOWN_CATALOG", "sql": "", "elapsedMs": 10}
+  },
+  "isolation": {
+    "externalModel": false,
+    "RegisteredCatalogTest": {"testsRun": 10, "failures": 0, "elapsedSeconds": 7.177},
+    "UnknownDomainApiTest": {"testsRun": 9, "failures": 0, "elapsedSeconds": 12.91}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-15",
+  "candidate": "086bb8f9ae8bbab34fb052756748be0f7ccc3ca3",
+  "candidateNote": "核对时 HEAD 是 086bb8f9ae8bbab34fb052756748be0f7ccc3ca3。21 条 commit 改为结果文件最后一次入库的提交，这些提交都是该 HEAD 的祖先。",
+  "command": "python scripts/verify_claims.py",
+  "before": {"claims": 60, "formal": 38, "failedClaims": 0, "violations": 0},
+  "after": {"claims": 60, "formal": 38, "failedClaims": 0, "violations": 0},
+  "publicationDowngraded": [],
+  "formalAdded": [],
+  "resultText": [
+    {
+      "id": "C-P1-AMOUNT",
+      "change": "result 不再引用已停用的误澄清 0/12 和补全后 20/23。澄清泛化仍以 C-CLARIFY-GENERALIZATION 的 29/29、0/20、23/23 为准。"
+    }
+  ],
+  "commitRetargetedBecauseEvidenceMissing": [
+    ["C-SL-GENERALIZATION", "cb6c3f35bcc38a5c9547a4e0620268ca6b45574e", "d5d8eb8f5750a1cc06b275d56bdd506426475baa"],
+    ["C-SL-ABLATION", "59acf6c6e9845c9705870cb383ffad0b9f17bf6d", "2b47a56fb527818e7258945c9e9da2491b331d6a"],
+    ["C-CHINOOK-COMPLEX", "87926b798bad588dc5dc929862b87e1af8ecdd7b", "b6aa9069728f3b77e144b520df4183eae1143b5b"],
+    ["C-REWRITE-GENERALIZATION", "531e886db3a131b752dec4f5786dee981d82b131", "3ad4b7113b6364f5fec4788f6d45805e826c699c"],
+    ["C-DIALOGUE-GENERALIZATION", "6dd805de920eceed4694da66fc60f6afe4a71b0f", "bd602fe28477acd784da99df24770e9c8415741e"],
+    ["C-FUSION-GENERALIZATION", "66c96b2e3a5dd7d5278f300850557bec8412d6a7", "65de36b7c1d7432a62e8d45d34a7a62b6d38a164"],
+    ["C-OCR-ZH-SCAN", "8a734e99d0be646e01d724bcc81870c928de3246", "5767a53c6accdc002fba45b91cca008e919528ea"],
+    ["C-CROSS-DOC", "5c0a21f3407606c7f8d983ecdf370d5ed716df09", "8a734e99d0be646e01d724bcc81870c928de3246"],
+    ["C-KB-LICENSED-DEV", "f1d811dd1e52b1037221303fdcc47273570a0442", "e66f8cc6e2d308962ba127fcb9b6f0ae0ee64484"],
+    ["C-KB-LICENSED-NO-ANSWER", "e66f8cc6e2d308962ba127fcb9b6f0ae0ee64484", "77372dfd4cf704045707d6e751dd2ede66e6f9ba"],
+    ["C-KB-LICENSED-CROSS", "77372dfd4cf704045707d6e751dd2ede66e6f9ba", "66b64d2c85d6e986bf355561fb581c77e2cf150e"],
+    ["C-KB-LICENSED-TABLE", "66b64d2c85d6e986bf355561fb581c77e2cf150e", "a53a5f03604b0a3309473221ca111ceed13ea832"],
+    ["C-KB-LICENSED-REMAINING", "a53a5f03604b0a3309473221ca111ceed13ea832", "03973132bcae43bf018fa22ea9583a156ee1e748"],
+    ["C-OHR-77-PAGE", "ae630ad55895c6c49e793f5b5144a46ac7c8fa5c", "08742b2ef62a5892a21949b4952252118333783f"],
+    ["C-OHR-77-F1", "ae630ad55895c6c49e793f5b5144a46ac7c8fa5c", "08742b2ef62a5892a21949b4952252118333783f"],
+    ["C-OHR-LAYOUT-ANSWER", "76a2e7317a06f8b3b951b4d97f107551b718f85f", "ae630ad55895c6c49e793f5b5144a46ac7c8fa5c"],
+    ["C-SCALE-SQL", "50da081a005831f16b4f4b29571657e356f1d525", "c3274b7c128e0fb02e5a377e636fd8f9d0c12b19"],
+    ["C-SCALE-RAG", "50da081a005831f16b4f4b29571657e356f1d525", "c3274b7c128e0fb02e5a377e636fd8f9d0c12b19"],
+    ["C-SCALE-SEGMENTS", "c3274b7c128e0fb02e5a377e636fd8f9d0c12b19", "d595c8fb782785ceaf8b48ac1986f25309fcaabc"],
+    ["C-CONCURRENCY-ASK", "d595c8fb782785ceaf8b48ac1986f25309fcaabc", "dca75a14d121b6cff674383aa9165eb7ba27fd22"],
+    ["C-SQL-READONLY", "1c5ff56f628adef3127c773863e0841fcb4f095c", "66f2912c66a7fdb1d899093c73ed51d0209255c5"]
+  ]
+}

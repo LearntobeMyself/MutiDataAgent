@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-05",
+  "endpoint": "http://localhost:8000/documents/parse",
+  "settings": {
+    "lang": "en",
+    "use_doc_orientation_classify": true,
+    "use_doc_unwarping": false,
+    "use_textline_orientation": true
+  },
+  "unwarpingCheck": {
+    "use_doc_unwarping": true,
+    "tilt90": "TILT90-BOUNDARY-2207",
+    "tilt180": "TILT90-BOUNDARY-2207",
+    "arc": "",
+    "tilt70": "T-BOUNDARY-9042 upright token",
+    "upright": "he north gate spare key code is KB03-GATE-4418.",
+    "decision": "left off; it clipped the first letters of straight pages and still returned empty text for the arc"
+  },
+  "arcFallback": {
+    "date": "2026-10-06",
+    "endpoint": "http://localhost:8000/documents/parse",
+    "trigger": "first OCR shorter than 20 characters and the ink fits one thin circular arc",
+    "use_doc_unwarping": false,
+    "arc": "ARC-BOUNDARY-6621",
+    "tilt90": "TILT90-BOUNDARY-2207",
+    "tilt180": "TILT90-BOUNDARY-2207",
+    "tilt70": "TILT-BOUNDARY-9042 upright token",
+    "upright": "The north gate spare key code is KB03-GATE-4418."
+  },
+  "pages": [
+    {
+      "file": "tests/robust/tilt-90.pdf",
+      "visibleToken": "TILT90-BOUNDARY-2207",
+      "ocrText": "TILT90-BOUNDARY-2207",
+      "tokenFound": true,
+      "ingest": "ALREADY_STORED by file hash; the earlier chunk is still LNA20 and was not deleted"
+    },
+    {
+      "file": "tests/robust/tilt-180.pdf",
+      "visibleToken": "TILT90-BOUNDARY-2207",
+      "ocrText": "TILT90-BOUNDARY-2207",
+      "tokenFound": true,
+      "documentId": "f2dcf0f2-48d0-4956-97cb-4a4ef7d472d8",
+      "storedText": "TILT90-BOUNDARY-2207",
+      "ragQuestion": "What does TILT90-BOUNDARY-2207 say?",
+      "ragSimilarity": 0.7075,
+      "ragPage": 1
+    },
+    {
+      "file": "tests/robust/arc-severe.pdf",
+      "visibleToken": "ARC-BOUNDARY-6621",
+      "ocrText": "ARC-BOUNDARY-6621",
+      "tokenFound": true,
+      "note": "2026-10-05 full-page OCR was empty. 2026-10-06 the circular-arc fallback returned the token. The page was not ingested."
+    },
+    {
+      "file": "tests/robust/tilt-severe.pdf",
+      "ocrText": "TILT-BOUNDARY-9042 upright token",
+      "tokenFound": true
+    },
+    {
+      "file": "data/kb/kb-03-scan-notice.pdf",
+      "ocrText": "The north gate spare key code is KB03-GATE-4418.",
+      "tokenFound": true
+    }
+  ]
+}

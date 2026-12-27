@@ -1,0 +1,168 @@
+{
+  "split": "dev",
+  "scope": "ten questions written with the licensed files, not the frozen holdout",
+  "n": 10,
+  "recallAt5": 9,
+  "documentHit": 9,
+  "pageHit": 9,
+  "rank1PageHit": 7,
+  "factMatch": 8,
+  "evidenceSupport": 7,
+  "noAnswerSet": null,
+  "rows": [
+    {
+      "file": "gift-of-the-magi.pdf",
+      "question": "According to The Gift of the Magi, how much money had Della saved?",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "gift-of-the-magi.pdf",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "tell-tale-heart.docx",
+      "question": "According to The Tell-Tale Heart, what had sharpened the narrator's senses?",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "tell-tale-heart.docx",
+      "factMatch": false,
+      "disclaimed": true,
+      "evidenceSupport": false
+    },
+    {
+      "file": "jing-ye-si.png",
+      "question": "李白《静夜思》里，诗人低头在想什么？",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "jing-ye-si.png",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "chun-xiao.jpg",
+      "question": "孟浩然《春晓》里，夜来是什么声音？",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "chun-xiao.jpg",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "bill-of-rights-1689-scan.pdf",
+      "question": "According to the scanned Bill of Rights page, what was kept in the kingdom in time of peace without consent of Parliament?",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "bill-of-rights-1689-scan.pdf",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "census-1790-table.pdf",
+      "question": "According to Census Bureau Table A-26, what was Vermont's total population in 1790?",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": false,
+      "expectedPages": [
+        2
+      ],
+      "rank1Page": 1,
+      "rank1Document": "census-1790-table.pdf",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "us-constitution.pdf",
+      "question": "According to the United States Constitution, how long is the President's term of office?",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": false,
+      "expectedPages": [
+        5
+      ],
+      "rank1Page": 6,
+      "rank1Document": "us-constitution.pdf",
+      "factMatch": false,
+      "disclaimed": true,
+      "evidenceSupport": false
+    },
+    {
+      "file": "lunyu.pdf",
+      "question": "《论语·学而》里，孔子说学过的东西按时复习，是怎样的心情？",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "lunyu.pdf",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "gettysburg-address-scan.pdf",
+      "question": "According to the Gettysburg Address pamphlet, how long before the speech had the fathers brought forth a new nation?",
+      "documentHit": true,
+      "pageHit": true,
+      "rank1PageHit": true,
+      "expectedPages": [
+        2,
+        3
+      ],
+      "rank1Page": 3,
+      "rank1Document": "gettysburg-address-scan.pdf",
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true
+    },
+    {
+      "file": "declaration-of-independence.docx",
+      "question": "According to the Declaration of Independence, which three unalienable rights are listed?",
+      "documentHit": false,
+      "pageHit": false,
+      "rank1PageHit": false,
+      "expectedPages": [
+        1
+      ],
+      "rank1Page": 1,
+      "rank1Document": "us-constitution.pdf",
+      "factMatch": true,
+      "disclaimed": true,
+      "evidenceSupport": false
+    }
+  ],
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "f1d811dd1e52b1037221303fdcc47273570a0442"
+}

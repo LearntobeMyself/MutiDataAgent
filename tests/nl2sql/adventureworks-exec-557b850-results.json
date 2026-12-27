@@ -1,0 +1,3685 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "catalog": "adventureworks",
+  "sourceQuestions": "tests/nl2sql/adventureworks-exec-questions.json",
+  "datasetSha256": "68228c409e21d9dfed4b57238e5174d1c505889ace73941e1ee84a08d6a8af1f",
+  "runsKept": 3,
+  "runsPlanned": 3,
+  "complete": true,
+  "bestRunIsNotTheScore": true,
+  "quoteCheck": "required tables must appear as \"Schema\".\"Table\"",
+  "scoring": "same result_matches, path_ok, and link_ok as run_adventureworks_exec.py",
+  "machine": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "machine": "AMD64",
+    "logicalProcessors": 18,
+    "python": "3.11.9",
+    "node": "NewStar"
+  },
+  "executed": {
+    "min": 49,
+    "max": 50,
+    "mean": 49.333
+  },
+  "linked": {
+    "min": 50,
+    "max": 50,
+    "mean": 50.0
+  },
+  "requiredTablesAndPath": {
+    "min": 49,
+    "max": 50,
+    "mean": 49.333
+  },
+  "executionAccuracy": {
+    "min": 0.98,
+    "max": 1.0,
+    "mean": 0.987
+  },
+  "tableAccuracy": {
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0
+  },
+  "focus": [
+    {
+      "id": "AWX-10",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的员工有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "count": 1
+        }
+      ],
+      "answer": "姓氏是 Duffy 的员工有 1 位。",
+      "error": null,
+      "elapsedMs": 4000,
+      "run": 1,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-18",
+      "kind": "cte",
+      "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Sales.Customer",
+        "Sales.SalesOrderHeader",
+        "Sales.SalesTerritory"
+      ],
+      "actualSql": "WITH \"CustomerOrderCounts\" AS (\n  SELECT c.\"CustomerID\", COUNT(soh.\"SalesOrderID\") AS \"OrderCount\"\n  FROM \"Sales\".\"Customer\" c\n  LEFT JOIN \"Sales\".\"SalesOrderHeader\" soh ON soh.\"CustomerID\" = c.\"CustomerID\"\n  GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT AVG(\"OrderCount\") FROM \"CustomerOrderCounts\") LIMIT 1000",
+      "actualRows": [
+        {
+          "CustomerCount": 7470
+        }
+      ],
+      "answer": "统计结果：共有 **7470 位客户**的销售订单张数高于所有客户订单张数的平均值。\n\n（计算方式：先按客户统计各自的销售订单张数，再求这些张数的平均值，最后统计张数严格大于该平均值的客户数量。）",
+      "error": null,
+      "elapsedMs": 24331,
+      "run": 1,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-28",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的客户有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "count": 0
+        }
+      ],
+      "answer": "姓氏是 Duffy 的客户有 0 位。",
+      "error": null,
+      "elapsedMs": 3160,
+      "run": 1,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-41",
+      "kind": "count",
+      "question": "产品型号一共有多少个？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Production.ProductModel"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+      "actualRows": [
+        {
+          "count": 128
+        }
+      ],
+      "answer": "产品型号一共有 128 个。",
+      "error": null,
+      "elapsedMs": 3100,
+      "run": 1,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-48",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的员工岗位是什么？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualSql": "SELECT \"HumanResources\".\"Employee\".\"JobTitle\"\nFROM \"HumanResources\".\"Employee\"\nJOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\"\nWHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "JobTitle": "Vice President of Engineering"
+        }
+      ],
+      "answer": "姓氏为 Duffy 的员工岗位是 **Vice President of Engineering**（工程副总裁）。",
+      "error": null,
+      "elapsedMs": 4050,
+      "run": 1,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-10",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的员工有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" AS e JOIN \"Person\".\"Person\" AS p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "count": 1
+        }
+      ],
+      "answer": "姓氏是 Duffy 的员工有 1 位。",
+      "error": null,
+      "elapsedMs": 3746,
+      "run": 2,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-18",
+      "kind": "cte",
+      "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Sales.Customer",
+        "Sales.SalesOrderHeader",
+        "Sales.SalesTerritory"
+      ],
+      "actualSql": "WITH \"CustomerOrderCounts\" AS (\n  SELECT c.\"CustomerID\", COUNT(o.\"SalesOrderID\") AS \"OrderCount\"\n  FROM \"Sales\".\"Customer\" c\n  LEFT JOIN \"Sales\".\"SalesOrderHeader\" o ON o.\"CustomerID\" = c.\"CustomerID\"\n  GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT AVG(\"OrderCount\") FROM \"CustomerOrderCounts\") LIMIT 1000",
+      "actualRows": [
+        {
+          "CustomerCount": 7470
+        }
+      ],
+      "answer": "统计结果：共有 **7470 位**客户的销售订单张数高于所有客户订单张数的平均值。\n\n（计算方式：先按客户统计各自的销售订单张数，再求这些张数的平均值，最后统计严格高于该平均值的客户数。）",
+      "error": null,
+      "elapsedMs": 16776,
+      "run": 2,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-28",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的客户有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualSql": "SELECT COUNT(c.\"CustomerID\") FROM \"Sales\".\"Customer\" c JOIN \"Person\".\"Person\" p ON c.\"PersonID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "count": 0
+        }
+      ],
+      "answer": "查询结果显示，姓氏为 Duffy 的客户数量为 0 位。",
+      "error": null,
+      "elapsedMs": 4413,
+      "run": 2,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-41",
+      "kind": "count",
+      "question": "产品型号一共有多少个？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Production.ProductModel"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+      "actualRows": [
+        {
+          "count": 128
+        }
+      ],
+      "answer": "产品型号一共有 128 个。",
+      "error": null,
+      "elapsedMs": 2870,
+      "run": 2,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-48",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的员工岗位是什么？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualSql": "SELECT e.\"JobTitle\" FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "JobTitle": "Vice President of Engineering"
+        }
+      ],
+      "answer": "姓氏为 Duffy 的员工岗位是 **Vice President of Engineering**（工程副总裁）。",
+      "error": null,
+      "elapsedMs": 3994,
+      "run": 2,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-10",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的员工有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "count": 1
+        }
+      ],
+      "answer": "姓氏是 Duffy 的员工有 1 位。",
+      "error": null,
+      "elapsedMs": 4178,
+      "run": 3,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-18",
+      "kind": "cte",
+      "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Sales.Customer",
+        "Sales.SalesOrderHeader",
+        "Sales.SalesTerritory"
+      ],
+      "actualSql": "WITH \"CustomerOrderCounts\" AS (\n    SELECT c.\"CustomerID\", COUNT(so.\"SalesOrderID\") AS \"OrderCount\"\n    FROM \"Sales\".\"Customer\" c\n    LEFT JOIN \"Sales\".\"SalesOrderHeader\" so ON so.\"CustomerID\" = c.\"CustomerID\"\n    GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT AVG(\"OrderCount\") FROM \"CustomerOrderCounts\") LIMIT 1000",
+      "actualRows": [
+        {
+          "CustomerCount": 7470
+        }
+      ],
+      "answer": "统计结果：共有 **7470 位客户**的销售订单张数高于所有客户订单张数的平均值。\n\n（计算方式：先按客户统计各自的销售订单张数，再求这些张数的平均值，最后统计张数严格大于该平均值的客户数。）",
+      "error": null,
+      "elapsedMs": 18146,
+      "run": 3,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-28",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的客户有多少位？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "count": 0
+        }
+      ],
+      "answer": "姓氏是 Duffy 的客户有 0 位。",
+      "error": null,
+      "elapsedMs": 4665,
+      "run": 3,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-41",
+      "kind": "count",
+      "question": "产品型号一共有多少个？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "Production.ProductModel"
+      ],
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+      "actualRows": [
+        {
+          "count": 128
+        }
+      ],
+      "answer": "产品型号一共有 128 个。",
+      "error": null,
+      "elapsedMs": 2492,
+      "run": 3,
+      "crossJoinInSql": false
+    },
+    {
+      "id": "AWX-48",
+      "kind": "cross",
+      "question": "姓氏是 Duffy 的员工岗位是什么？",
+      "success": true,
+      "resultMatch": true,
+      "quoteMatch": true,
+      "linkMatch": true,
+      "linkedTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualSql": "SELECT e.\"JobTitle\"\nFROM \"HumanResources\".\"Employee\" AS e\nJOIN \"Person\".\"Person\" AS p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\"\nWHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+      "actualRows": [
+        {
+          "JobTitle": "Vice President of Engineering"
+        }
+      ],
+      "answer": "姓氏为 Duffy 的员工岗位是 **Vice President of Engineering**（工程副总裁）。",
+      "error": null,
+      "elapsedMs": 3933,
+      "run": 3,
+      "crossJoinInSql": false
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "executed": 50,
+      "linked": 50,
+      "total": 50,
+      "executionAccuracy": 1.0,
+      "tableAccuracy": 1.0,
+      "failures": [],
+      "linkFailures": [],
+      "records": [
+        {
+          "id": "AWX-01",
+          "kind": "count",
+          "question": "客户一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19820
+            }
+          ],
+          "answer": "客户一共有 19,820 位。",
+          "error": null,
+          "elapsedMs": 2880
+        },
+        {
+          "id": "AWX-02",
+          "kind": "count",
+          "question": "在售产品一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 504
+            }
+          ],
+          "answer": "在售产品一共有 504 个。",
+          "error": null,
+          "elapsedMs": 4925
+        },
+        {
+          "id": "AWX-03",
+          "kind": "count",
+          "question": "人员一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(\"BusinessEntityID\") FROM \"Person\".\"Person\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "人员一共有 19972 位。",
+          "error": null,
+          "elapsedMs": 2975
+        },
+        {
+          "id": "AWX-04",
+          "kind": "count",
+          "question": "公司员工一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 290
+            }
+          ],
+          "answer": "公司员工一共有 290 位。",
+          "error": null,
+          "elapsedMs": 1891
+        },
+        {
+          "id": "AWX-05",
+          "kind": "count",
+          "question": "销售订单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesOrderHeader"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderHeader\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 31465
+            }
+          ],
+          "answer": "销售订单共有 **31,465 张**。",
+          "error": null,
+          "elapsedMs": 3278
+        },
+        {
+          "id": "AWX-06",
+          "kind": "count",
+          "question": "产品类别一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductCategory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductCategory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 4
+            }
+          ],
+          "answer": "产品类别一共有 4 种。",
+          "error": null,
+          "elapsedMs": 2726
+        },
+        {
+          "id": "AWX-07",
+          "kind": "count",
+          "question": "部门一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Department"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Department\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "数据库中共有 16 个部门。",
+          "error": null,
+          "elapsedMs": 3950
+        },
+        {
+          "id": "AWX-08",
+          "kind": "count",
+          "question": "国家地区一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.CountryRegion"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"CountryRegion\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 238
+            }
+          ],
+          "answer": "数据库中共有 **238** 个国家/地区记录。",
+          "error": null,
+          "elapsedMs": 2631
+        },
+        {
+          "id": "AWX-09",
+          "kind": "cross",
+          "question": "产品名称是 Mountain-100 Black, 38 的销售明细有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.SalesOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" JOIN \"Production\".\"Product\" ON \"Sales\".\"SalesOrderDetail\".\"ProductID\" = \"Production\".\"Product\".\"ProductID\" WHERE \"Production\".\"Product\".\"Name\" = 'Mountain-100 Black, 38' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 234
+            }
+          ],
+          "answer": "产品名称为 **Mountain-100 Black, 38** 的销售明细共有 **234 行**。",
+          "error": null,
+          "elapsedMs": 4800
+        },
+        {
+          "id": "AWX-10",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1
+            }
+          ],
+          "answer": "姓氏是 Duffy 的员工有 1 位。",
+          "error": null,
+          "elapsedMs": 4000
+        },
+        {
+          "id": "AWX-11",
+          "kind": "cross",
+          "question": "人员名是 Michael 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person",
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" c JOIN \"Person\".\"Person\" p ON c.\"PersonID\" = p.\"BusinessEntityID\" WHERE p.\"FirstName\" = 'Michael' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 32
+            }
+          ],
+          "answer": "人员名为 Michael 的客户共有 **32 位**。",
+          "error": null,
+          "elapsedMs": 4262
+        },
+        {
+          "id": "AWX-12",
+          "kind": "cross",
+          "question": "产品类别名称是 Bikes 的产品，在销售明细里一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductCategory",
+            "Sales.SalesOrderDetail",
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" JOIN \"Production\".\"ProductSubcategory\" AS ps ON p.\"ProductSubcategoryID\" = ps.\"ProductSubcategoryID\" JOIN \"Production\".\"ProductCategory\" AS pc ON ps.\"ProductCategoryID\" = pc.\"ProductCategoryID\" WHERE pc.\"Name\" = 'Bikes' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 40031
+            }
+          ],
+          "answer": "产品类别名称为 Bikes 的产品，在销售明细中共有 **40031 行**。",
+          "error": null,
+          "elapsedMs": 3962
+        },
+        {
+          "id": "AWX-13",
+          "kind": "cross",
+          "question": "标价超过 1000 的产品在销售明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.SalesOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"ListPrice\" > 1000 LIMIT 100",
+          "actualRows": [
+            {
+              "count": 29382
+            }
+          ],
+          "answer": "标价超过 1000 的产品在销售明细中共出现 **29,382 行**。",
+          "error": null,
+          "elapsedMs": 3203
+        },
+        {
+          "id": "AWX-14",
+          "kind": "group",
+          "question": "产品数量最多的产品类别名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductCategory",
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT \"Production\".\"ProductCategory\".\"Name\", COUNT(*) AS \"ProductCount\"\nFROM \"Production\".\"Product\"\nJOIN \"Production\".\"ProductSubcategory\" ON \"Production\".\"Product\".\"ProductSubcategoryID\" = \"Production\".\"ProductSubcategory\".\"ProductSubcategoryID\"\nJOIN \"Production\".\"ProductCategory\" ON \"Production\".\"ProductSubcategory\".\"ProductCategoryID\" = \"Production\".\"ProductCategory\".\"ProductCategoryID\"\nGROUP BY \"Production\".\"ProductCategory\".\"ProductCategoryID\", \"Production\".\"ProductCategory\".\"Name\"\nORDER BY \"ProductCount\" DESC\nLIMIT 1",
+          "actualRows": [
+            {
+              "Name": "Components",
+              "ProductCount": 134
+            }
+          ],
+          "answer": "产品数量最多的产品类别是 **Components（组件）**，共有 134 个产品。",
+          "error": null,
+          "elapsedMs": 4557
+        },
+        {
+          "id": "AWX-15",
+          "kind": "rank",
+          "question": "标价并列最高的产品有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) AS \"ProductCount\" FROM \"Production\".\"Product\" WHERE \"ListPrice\" = (SELECT MAX(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+          "actualRows": [
+            {
+              "ProductCount": 5
+            }
+          ],
+          "answer": "标价并列最高的产品有 **5 个**。",
+          "error": null,
+          "elapsedMs": 3587
+        },
+        {
+          "id": "AWX-16",
+          "kind": "rank",
+          "question": "单个客户的销售订单张数最多是多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.SalesOrderHeader",
+            "Sales.SalesTerritory"
+          ],
+          "actualSql": "SELECT MAX(order_count) AS max_orders\nFROM (\n    SELECT \"CustomerID\", COUNT(*) AS order_count\n    FROM \"Sales\".\"SalesOrderHeader\"\n    WHERE \"CustomerID\" IS NOT NULL\n    GROUP BY \"CustomerID\"\n) AS customer_orders LIMIT 1000",
+          "actualRows": [
+            {
+              "max_orders": 28
+            }
+          ],
+          "answer": "单个客户的销售订单张数最多是 **28 张**。",
+          "error": null,
+          "elapsedMs": 7543
+        },
+        {
+          "id": "AWX-17",
+          "kind": "subquery",
+          "question": "标价高于全部产品平均标价的产品有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" WHERE \"ListPrice\" > (SELECT AVG(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+          "actualRows": [
+            {
+              "count": 136
+            }
+          ],
+          "answer": "标价高于全部产品平均标价的产品有 **136 个**。",
+          "error": null,
+          "elapsedMs": 3623
+        },
+        {
+          "id": "AWX-18",
+          "kind": "cte",
+          "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.SalesOrderHeader",
+            "Sales.SalesTerritory"
+          ],
+          "actualSql": "WITH \"CustomerOrderCounts\" AS (\n  SELECT c.\"CustomerID\", COUNT(soh.\"SalesOrderID\") AS \"OrderCount\"\n  FROM \"Sales\".\"Customer\" c\n  LEFT JOIN \"Sales\".\"SalesOrderHeader\" soh ON soh.\"CustomerID\" = c.\"CustomerID\"\n  GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT AVG(\"OrderCount\") FROM \"CustomerOrderCounts\") LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 7470
+            }
+          ],
+          "answer": "统计结果：共有 **7470 位客户**的销售订单张数高于所有客户订单张数的平均值。\n\n（计算方式：先按客户统计各自的销售订单张数，再求这些张数的平均值，最后统计张数严格大于该平均值的客户数量。）",
+          "error": null,
+          "elapsedMs": 24331
+        },
+        {
+          "id": "AWX-19",
+          "kind": "count",
+          "question": "采购订单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderHeader"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderHeader\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 4012
+            }
+          ],
+          "answer": "采购订单一共有 4012 张。",
+          "error": null,
+          "elapsedMs": 2906
+        },
+        {
+          "id": "AWX-20",
+          "kind": "count",
+          "question": "供应商一共有多少家？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.Vendor"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"Vendor\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 104
+            }
+          ],
+          "answer": "数据库中共有 104 家供应商。",
+          "error": null,
+          "elapsedMs": 3701
+        },
+        {
+          "id": "AWX-21",
+          "kind": "count",
+          "question": "采购明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 8845
+            }
+          ],
+          "answer": "采购明细一共有 8845 行。",
+          "error": null,
+          "elapsedMs": 2340
+        },
+        {
+          "id": "AWX-22",
+          "kind": "count",
+          "question": "库存记录一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductInventory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1069
+            }
+          ],
+          "answer": "库存记录一共有 1069 行。",
+          "error": null,
+          "elapsedMs": 2822
+        },
+        {
+          "id": "AWX-23",
+          "kind": "count",
+          "question": "库位一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Location"
+          ],
+          "actualSql": "SELECT COUNT(\"LocationID\") FROM \"Production\".\"Location\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 14
+            }
+          ],
+          "answer": "库位一共有 14 个。",
+          "error": null,
+          "elapsedMs": 3671
+        },
+        {
+          "id": "AWX-24",
+          "kind": "count",
+          "question": "门店一共有多少家？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Store"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Store\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 701
+            }
+          ],
+          "answer": "数据库中共有 **701 家**门店。",
+          "error": null,
+          "elapsedMs": 3318
+        },
+        {
+          "id": "AWX-25",
+          "kind": "count",
+          "question": "销售员一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesPerson"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesPerson\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 17
+            }
+          ],
+          "answer": "销售员一共有 17 位。",
+          "error": null,
+          "elapsedMs": 3403
+        },
+        {
+          "id": "AWX-26",
+          "kind": "count",
+          "question": "电子邮箱一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.EmailAddress"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"EmailAddress\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "数据库中共有 **19972** 个电子邮箱记录。",
+          "error": null,
+          "elapsedMs": 2946
+        },
+        {
+          "id": "AWX-27",
+          "kind": "count",
+          "question": "人员电话一共有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.PersonPhone"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"PersonPhone\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "人员电话一共有 19972 条记录。",
+          "error": null,
+          "elapsedMs": 2752
+        },
+        {
+          "id": "AWX-28",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person",
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 0
+            }
+          ],
+          "answer": "姓氏是 Duffy 的客户有 0 位。",
+          "error": null,
+          "elapsedMs": 3160
+        },
+        {
+          "id": "AWX-29",
+          "kind": "cross",
+          "question": "人员名是 Michael 的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"FirstName\" = 'Michael' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 10
+            }
+          ],
+          "answer": "人员名为 Michael 的员工共有 **10 位**。",
+          "error": null,
+          "elapsedMs": 3337
+        },
+        {
+          "id": "AWX-30",
+          "kind": "count",
+          "question": "产品供应商关系一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.ProductVendor"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"ProductVendor\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 460
+            }
+          ],
+          "answer": "产品供应商关系表（ProductVendor）共有 **460 行**。",
+          "error": null,
+          "elapsedMs": 2933
+        },
+        {
+          "id": "AWX-31",
+          "kind": "count",
+          "question": "班次一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Shift"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Shift\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "数据库中共有 3 个班次。",
+          "error": null,
+          "elapsedMs": 3118
+        },
+        {
+          "id": "AWX-32",
+          "kind": "count",
+          "question": "部门历史一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.EmployeeDepartmentHistory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"EmployeeDepartmentHistory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 296
+            }
+          ],
+          "answer": "部门历史表（EmployeeDepartmentHistory）一共有 **296 行**。",
+          "error": null,
+          "elapsedMs": 2671
+        },
+        {
+          "id": "AWX-33",
+          "kind": "count",
+          "question": "求职者一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.JobCandidate"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"JobCandidate\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 13
+            }
+          ],
+          "answer": "数据库中共有 13 位求职者。",
+          "error": null,
+          "elapsedMs": 2799
+        },
+        {
+          "id": "AWX-34",
+          "kind": "count",
+          "question": "特别优惠一共有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SpecialOffer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SpecialOffer\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "特别优惠一共有 16 条。",
+          "error": null,
+          "elapsedMs": 3574
+        },
+        {
+          "id": "AWX-35",
+          "kind": "count",
+          "question": "购物车商品一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.ShoppingCartItem"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"ShoppingCartItem\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "购物车商品一共有 3 行。",
+          "error": null,
+          "elapsedMs": 3109
+        },
+        {
+          "id": "AWX-36",
+          "kind": "count",
+          "question": "信用卡一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.CreditCard"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"CreditCard\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19118
+            }
+          ],
+          "answer": "数据库中共有 19,118 张信用卡。",
+          "error": null,
+          "elapsedMs": 3356
+        },
+        {
+          "id": "AWX-37",
+          "kind": "count",
+          "question": "货币一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Currency"
+          ],
+          "actualSql": "SELECT COUNT(\"CurrencyCode\") FROM \"Sales\".\"Currency\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 105
+            }
+          ],
+          "answer": "数据库中共有 **105** 种货币（按 CurrencyCode 统计）。",
+          "error": null,
+          "elapsedMs": 3130
+        },
+        {
+          "id": "AWX-38",
+          "kind": "count",
+          "question": "销售原因一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesReason"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesReason\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 10
+            }
+          ],
+          "answer": "销售原因一共有 10 种。",
+          "error": null,
+          "elapsedMs": 4285
+        },
+        {
+          "id": "AWX-39",
+          "kind": "count",
+          "question": "报废原因一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ScrapReason"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ScrapReason\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "数据库中共有 **16 种**报废原因。",
+          "error": null,
+          "elapsedMs": 3425
+        },
+        {
+          "id": "AWX-40",
+          "kind": "count",
+          "question": "计量单位一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.UnitMeasure"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"UnitMeasure\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 38
+            }
+          ],
+          "answer": "数据库中共有 **38** 个计量单位。",
+          "error": null,
+          "elapsedMs": 2777
+        },
+        {
+          "id": "AWX-41",
+          "kind": "count",
+          "question": "产品型号一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductModel"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 128
+            }
+          ],
+          "answer": "产品型号一共有 128 个。",
+          "error": null,
+          "elapsedMs": 3100
+        },
+        {
+          "id": "AWX-42",
+          "kind": "count",
+          "question": "产品子类一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT COUNT(\"ProductSubcategoryID\") FROM \"Production\".\"ProductSubcategory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 37
+            }
+          ],
+          "answer": "产品子类一共有 37 个。",
+          "error": null,
+          "elapsedMs": 3339
+        },
+        {
+          "id": "AWX-43",
+          "kind": "count",
+          "question": "物料清单一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.BillOfMaterials"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"BillOfMaterials\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 2679
+            }
+          ],
+          "answer": "物料清单共有 **2679 行**。",
+          "error": null,
+          "elapsedMs": 3274
+        },
+        {
+          "id": "AWX-44",
+          "kind": "count",
+          "question": "生产工单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.WorkOrder"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"WorkOrder\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 72591
+            }
+          ],
+          "answer": "生产工单一共有 **72,591 张**。",
+          "error": null,
+          "elapsedMs": 3604
+        },
+        {
+          "id": "AWX-45",
+          "kind": "cross",
+          "question": "有电子邮箱的人员有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.EmailAddress",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(DISTINCT \"Person\".\"Person\".\"BusinessEntityID\") FROM \"Person\".\"Person\" JOIN \"Person\".\"EmailAddress\" ON \"Person\".\"EmailAddress\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "有电子邮箱的人员共 **19,972** 位。",
+          "error": null,
+          "elapsedMs": 4227
+        },
+        {
+          "id": "AWX-46",
+          "kind": "cross",
+          "question": "有门店的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.Store"
+          ],
+          "actualSql": "SELECT COUNT(c.\"CustomerID\") AS customer_count FROM \"Sales\".\"Customer\" AS c JOIN \"Sales\".\"Store\" AS s ON c.\"StoreID\" = s.\"BusinessEntityID\" LIMIT 100",
+          "actualRows": [
+            {
+              "customer_count": 1336
+            }
+          ],
+          "answer": "有门店的客户共有 **1336 位**。",
+          "error": null,
+          "elapsedMs": 7887
+        },
+        {
+          "id": "AWX-47",
+          "kind": "cross",
+          "question": "产品名称是 HL Crankarm 的库存记录有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductInventory"
+          ],
+          "actualSql": "SELECT COUNT(*)\nFROM \"Production\".\"ProductInventory\" AS pi\nJOIN \"Production\".\"Product\" AS p ON pi.\"ProductID\" = p.\"ProductID\"\nWHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "产品名称为 HL Crankarm 的库存记录共有 **3 行**。",
+          "error": null,
+          "elapsedMs": 3016
+        },
+        {
+          "id": "AWX-48",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的员工岗位是什么？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT \"HumanResources\".\"Employee\".\"JobTitle\"\nFROM \"HumanResources\".\"Employee\"\nJOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\"\nWHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "JobTitle": "Vice President of Engineering"
+            }
+          ],
+          "answer": "姓氏为 Duffy 的员工岗位是 **Vice President of Engineering**（工程副总裁）。",
+          "error": null,
+          "elapsedMs": 4050
+        },
+        {
+          "id": "AWX-49",
+          "kind": "group",
+          "question": "单个供应商的采购订单张数最多是多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderHeader",
+            "Purchasing.Vendor"
+          ],
+          "actualSql": "SELECT MAX(order_count) AS max_order_count FROM (SELECT v.\"BusinessEntityID\", COUNT(h.\"PurchaseOrderID\") AS order_count FROM \"Purchasing\".\"Vendor\" v JOIN \"Purchasing\".\"PurchaseOrderHeader\" h ON h.\"VendorID\" = v.\"BusinessEntityID\" GROUP BY v.\"BusinessEntityID\") AS vendor_order_counts LIMIT 1000",
+          "actualRows": [
+            {
+              "max_order_count": 51
+            }
+          ],
+          "answer": "单个供应商的采购订单张数最多是 **51 张**。",
+          "error": null,
+          "elapsedMs": 5690
+        },
+        {
+          "id": "AWX-50",
+          "kind": "cross",
+          "question": "产品名称是 HL Crankarm 的采购明细有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Purchasing.PurchaseOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*)\nFROM \"Purchasing\".\"PurchaseOrderDetail\" AS pod\nJOIN \"Production\".\"Product\" AS p ON pod.\"ProductID\" = p.\"ProductID\"\nWHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 130
+            }
+          ],
+          "answer": "产品名称为 HL Crankarm 的采购明细共有 **130 行**。",
+          "error": null,
+          "elapsedMs": 3673
+        }
+      ],
+      "requiredTablesAndPath": 50,
+      "requiredTablesAndPathAccuracy": 1.0,
+      "pathFailures": []
+    },
+    {
+      "run": 2,
+      "executed": 49,
+      "linked": 50,
+      "total": 50,
+      "executionAccuracy": 0.98,
+      "tableAccuracy": 1.0,
+      "failures": [
+        "AWX-46"
+      ],
+      "linkFailures": [],
+      "records": [
+        {
+          "id": "AWX-01",
+          "kind": "count",
+          "question": "客户一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19820
+            }
+          ],
+          "answer": "客户一共有 19,820 位。",
+          "error": null,
+          "elapsedMs": 2640
+        },
+        {
+          "id": "AWX-02",
+          "kind": "count",
+          "question": "在售产品一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) AS count FROM \"Production\".\"Product\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 504
+            }
+          ],
+          "answer": "在售产品一共有 504 个。",
+          "error": null,
+          "elapsedMs": 4026
+        },
+        {
+          "id": "AWX-03",
+          "kind": "count",
+          "question": "人员一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"Person\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "数据库中共有 **19,972** 位人员。",
+          "error": null,
+          "elapsedMs": 3513
+        },
+        {
+          "id": "AWX-04",
+          "kind": "count",
+          "question": "公司员工一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee"
+          ],
+          "actualSql": "SELECT COUNT(*) AS employee_count FROM \"HumanResources\".\"Employee\" LIMIT 100",
+          "actualRows": [
+            {
+              "employee_count": 290
+            }
+          ],
+          "answer": "公司员工一共有 290 位。",
+          "error": null,
+          "elapsedMs": 3567
+        },
+        {
+          "id": "AWX-05",
+          "kind": "count",
+          "question": "销售订单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesOrderHeader"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderHeader\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 31465
+            }
+          ],
+          "answer": "销售订单共有 **31,465 张**。",
+          "error": null,
+          "elapsedMs": 3572
+        },
+        {
+          "id": "AWX-06",
+          "kind": "count",
+          "question": "产品类别一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductCategory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductCategory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 4
+            }
+          ],
+          "answer": "产品类别一共有 4 种。",
+          "error": null,
+          "elapsedMs": 3052
+        },
+        {
+          "id": "AWX-07",
+          "kind": "count",
+          "question": "部门一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Department"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Department\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "数据库中共有 16 个部门。",
+          "error": null,
+          "elapsedMs": 3028
+        },
+        {
+          "id": "AWX-08",
+          "kind": "count",
+          "question": "国家地区一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.CountryRegion"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"CountryRegion\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 238
+            }
+          ],
+          "answer": "数据库中共有 238 个国家/地区记录。",
+          "error": null,
+          "elapsedMs": 1812
+        },
+        {
+          "id": "AWX-09",
+          "kind": "cross",
+          "question": "产品名称是 Mountain-100 Black, 38 的销售明细有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.SalesOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) AS 销售明细行数 FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'Mountain-100 Black, 38' LIMIT 100",
+          "actualRows": [
+            {
+              "销售明细行数": 234
+            }
+          ],
+          "answer": "产品名称是 **Mountain-100 Black, 38** 的销售明细共有 **234 行**。",
+          "error": null,
+          "elapsedMs": 3456
+        },
+        {
+          "id": "AWX-10",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" AS e JOIN \"Person\".\"Person\" AS p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1
+            }
+          ],
+          "answer": "姓氏是 Duffy 的员工有 1 位。",
+          "error": null,
+          "elapsedMs": 3746
+        },
+        {
+          "id": "AWX-11",
+          "kind": "cross",
+          "question": "人员名是 Michael 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person",
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(c.\"CustomerID\") FROM \"Sales\".\"Customer\" c JOIN \"Person\".\"Person\" p ON c.\"PersonID\" = p.\"BusinessEntityID\" WHERE p.\"FirstName\" = 'Michael' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 32
+            }
+          ],
+          "answer": "人员名为 Michael 的客户共有 **32 位**。",
+          "error": null,
+          "elapsedMs": 3737
+        },
+        {
+          "id": "AWX-12",
+          "kind": "cross",
+          "question": "产品类别名称是 Bikes 的产品，在销售明细里一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductCategory",
+            "Sales.SalesOrderDetail",
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT COUNT(*)\nFROM \"Sales\".\"SalesOrderDetail\" sod\nJOIN \"Production\".\"Product\" p ON sod.\"ProductID\" = p.\"ProductID\"\nJOIN \"Production\".\"ProductSubcategory\" ps ON p.\"ProductSubcategoryID\" = ps.\"ProductSubcategoryID\"\nJOIN \"Production\".\"ProductCategory\" pc ON ps.\"ProductCategoryID\" = pc.\"ProductCategoryID\"\nWHERE pc.\"Name\" = 'Bikes' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 40031
+            }
+          ],
+          "answer": "产品类别名称为 Bikes 的产品，在销售明细中共有 **40,031 行**。",
+          "error": null,
+          "elapsedMs": 4176
+        },
+        {
+          "id": "AWX-13",
+          "kind": "cross",
+          "question": "标价超过 1000 的产品在销售明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.SalesOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" JOIN \"Production\".\"Product\" ON \"Sales\".\"SalesOrderDetail\".\"ProductID\" = \"Production\".\"Product\".\"ProductID\" WHERE \"Production\".\"Product\".\"ListPrice\" > 1000 LIMIT 100",
+          "actualRows": [
+            {
+              "count": 29382
+            }
+          ],
+          "answer": "标价超过 1000 的产品在销售明细中共出现 **29,382 行**。",
+          "error": null,
+          "elapsedMs": 3282
+        },
+        {
+          "id": "AWX-14",
+          "kind": "group",
+          "question": "产品数量最多的产品类别名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductCategory",
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT \"Production\".\"ProductCategory\".\"Name\", COUNT(\"Production\".\"Product\".\"ProductID\") AS \"ProductCount\"\nFROM \"Production\".\"ProductCategory\"\nJOIN \"Production\".\"ProductSubcategory\" ON \"Production\".\"ProductSubcategory\".\"ProductCategoryID\" = \"Production\".\"ProductCategory\".\"ProductCategoryID\"\nJOIN \"Production\".\"Product\" ON \"Production\".\"Product\".\"ProductSubcategoryID\" = \"Production\".\"ProductSubcategory\".\"ProductSubcategoryID\"\nGROUP BY \"Production\".\"ProductCategory\".\"ProductCategoryID\", \"Production\".\"ProductCategory\".\"Name\"\nORDER BY \"ProductCount\" DESC\nLIMIT 1",
+          "actualRows": [
+            {
+              "Name": "Components",
+              "ProductCount": 134
+            }
+          ],
+          "answer": "产品数量最多的产品类别是 **Components**，共有 134 个产品。",
+          "error": null,
+          "elapsedMs": 5597
+        },
+        {
+          "id": "AWX-15",
+          "kind": "rank",
+          "question": "标价并列最高的产品有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" WHERE \"ListPrice\" = (SELECT MAX(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+          "actualRows": [
+            {
+              "count": 5
+            }
+          ],
+          "answer": "标价并列最高的产品有 **5 个**。",
+          "error": null,
+          "elapsedMs": 2952
+        },
+        {
+          "id": "AWX-16",
+          "kind": "rank",
+          "question": "单个客户的销售订单张数最多是多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.SalesOrderHeader",
+            "Sales.SalesTerritory"
+          ],
+          "actualSql": "SELECT MAX(order_count) AS max_order_count FROM (SELECT \"CustomerID\", COUNT(*) AS order_count FROM \"Sales\".\"SalesOrderHeader\" GROUP BY \"CustomerID\") AS customer_orders LIMIT 1000",
+          "actualRows": [
+            {
+              "max_order_count": 28
+            }
+          ],
+          "answer": "单个客户的销售订单张数最多是 **28 张**。",
+          "error": null,
+          "elapsedMs": 5926
+        },
+        {
+          "id": "AWX-17",
+          "kind": "subquery",
+          "question": "标价高于全部产品平均标价的产品有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" WHERE \"ListPrice\" > (SELECT AVG(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+          "actualRows": [
+            {
+              "count": 136
+            }
+          ],
+          "answer": "标价高于全部产品平均标价的产品有 **136 个**。",
+          "error": null,
+          "elapsedMs": 3399
+        },
+        {
+          "id": "AWX-18",
+          "kind": "cte",
+          "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.SalesOrderHeader",
+            "Sales.SalesTerritory"
+          ],
+          "actualSql": "WITH \"CustomerOrderCounts\" AS (\n  SELECT c.\"CustomerID\", COUNT(o.\"SalesOrderID\") AS \"OrderCount\"\n  FROM \"Sales\".\"Customer\" c\n  LEFT JOIN \"Sales\".\"SalesOrderHeader\" o ON o.\"CustomerID\" = c.\"CustomerID\"\n  GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT AVG(\"OrderCount\") FROM \"CustomerOrderCounts\") LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 7470
+            }
+          ],
+          "answer": "统计结果：共有 **7470 位**客户的销售订单张数高于所有客户订单张数的平均值。\n\n（计算方式：先按客户统计各自的销售订单张数，再求这些张数的平均值，最后统计严格高于该平均值的客户数。）",
+          "error": null,
+          "elapsedMs": 16776
+        },
+        {
+          "id": "AWX-19",
+          "kind": "count",
+          "question": "采购订单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderHeader"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderHeader\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 4012
+            }
+          ],
+          "answer": "采购订单一共有 4012 张。",
+          "error": null,
+          "elapsedMs": 3011
+        },
+        {
+          "id": "AWX-20",
+          "kind": "count",
+          "question": "供应商一共有多少家？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.Vendor"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"Vendor\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 104
+            }
+          ],
+          "answer": "数据库中共有 104 家供应商。",
+          "error": null,
+          "elapsedMs": 3577
+        },
+        {
+          "id": "AWX-21",
+          "kind": "count",
+          "question": "采购明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 8845
+            }
+          ],
+          "answer": "采购明细一共有 8845 行。",
+          "error": null,
+          "elapsedMs": 2964
+        },
+        {
+          "id": "AWX-22",
+          "kind": "count",
+          "question": "库存记录一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductInventory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1069
+            }
+          ],
+          "answer": "库存记录一共有 1069 行。",
+          "error": null,
+          "elapsedMs": 3412
+        },
+        {
+          "id": "AWX-23",
+          "kind": "count",
+          "question": "库位一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Location"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Location\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 14
+            }
+          ],
+          "answer": "库位一共有 14 个。",
+          "error": null,
+          "elapsedMs": 3215
+        },
+        {
+          "id": "AWX-24",
+          "kind": "count",
+          "question": "门店一共有多少家？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Store"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Store\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 701
+            }
+          ],
+          "answer": "门店一共有 701 家。",
+          "error": null,
+          "elapsedMs": 3095
+        },
+        {
+          "id": "AWX-25",
+          "kind": "count",
+          "question": "销售员一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesPerson"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesPerson\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 17
+            }
+          ],
+          "answer": "销售员一共有 17 位。",
+          "error": null,
+          "elapsedMs": 2475
+        },
+        {
+          "id": "AWX-26",
+          "kind": "count",
+          "question": "电子邮箱一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.EmailAddress"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"EmailAddress\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "数据库中共有 **19972** 个电子邮箱记录。",
+          "error": null,
+          "elapsedMs": 2881
+        },
+        {
+          "id": "AWX-27",
+          "kind": "count",
+          "question": "人员电话一共有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.PersonPhone"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"PersonPhone\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "人员电话一共有 19972 条记录。",
+          "error": null,
+          "elapsedMs": 2935
+        },
+        {
+          "id": "AWX-28",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person",
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(c.\"CustomerID\") FROM \"Sales\".\"Customer\" c JOIN \"Person\".\"Person\" p ON c.\"PersonID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 0
+            }
+          ],
+          "answer": "查询结果显示，姓氏为 Duffy 的客户数量为 0 位。",
+          "error": null,
+          "elapsedMs": 4413
+        },
+        {
+          "id": "AWX-29",
+          "kind": "cross",
+          "question": "人员名是 Michael 的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"FirstName\" = 'Michael' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 10
+            }
+          ],
+          "answer": "人员名为 Michael 的员工共有 **10 位**。",
+          "error": null,
+          "elapsedMs": 3437
+        },
+        {
+          "id": "AWX-30",
+          "kind": "count",
+          "question": "产品供应商关系一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.ProductVendor"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"ProductVendor\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 460
+            }
+          ],
+          "answer": "产品供应商关系表（ProductVendor）共有 **460 行**。",
+          "error": null,
+          "elapsedMs": 2894
+        },
+        {
+          "id": "AWX-31",
+          "kind": "count",
+          "question": "班次一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Shift"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Shift\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "数据库中共有 3 个班次。",
+          "error": null,
+          "elapsedMs": 2643
+        },
+        {
+          "id": "AWX-32",
+          "kind": "count",
+          "question": "部门历史一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.EmployeeDepartmentHistory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"EmployeeDepartmentHistory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 296
+            }
+          ],
+          "answer": "部门历史表（EmployeeDepartmentHistory）一共有 **296 行**。",
+          "error": null,
+          "elapsedMs": 3096
+        },
+        {
+          "id": "AWX-33",
+          "kind": "count",
+          "question": "求职者一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.JobCandidate"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"JobCandidate\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 13
+            }
+          ],
+          "answer": "数据库中共有 13 位求职者。",
+          "error": null,
+          "elapsedMs": 3175
+        },
+        {
+          "id": "AWX-34",
+          "kind": "count",
+          "question": "特别优惠一共有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SpecialOffer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SpecialOffer\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "特别优惠一共有 16 条。",
+          "error": null,
+          "elapsedMs": 2886
+        },
+        {
+          "id": "AWX-35",
+          "kind": "count",
+          "question": "购物车商品一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.ShoppingCartItem"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"ShoppingCartItem\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "购物车商品一共有 3 行。",
+          "error": null,
+          "elapsedMs": 3038
+        },
+        {
+          "id": "AWX-36",
+          "kind": "count",
+          "question": "信用卡一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.CreditCard"
+          ],
+          "actualSql": "SELECT COUNT(\"CreditCardID\") FROM \"Sales\".\"CreditCard\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19118
+            }
+          ],
+          "answer": "数据库中共有 19118 张信用卡。",
+          "error": null,
+          "elapsedMs": 3949
+        },
+        {
+          "id": "AWX-37",
+          "kind": "count",
+          "question": "货币一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Currency"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Currency\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 105
+            }
+          ],
+          "answer": "数据库中共有 **105** 种货币。",
+          "error": null,
+          "elapsedMs": 3770
+        },
+        {
+          "id": "AWX-38",
+          "kind": "count",
+          "question": "销售原因一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesReason"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesReason\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 10
+            }
+          ],
+          "answer": "销售原因一共有 10 种。",
+          "error": null,
+          "elapsedMs": 3605
+        },
+        {
+          "id": "AWX-39",
+          "kind": "count",
+          "question": "报废原因一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ScrapReason"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ScrapReason\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "数据库中共有 **16 种**报废原因。",
+          "error": null,
+          "elapsedMs": 2941
+        },
+        {
+          "id": "AWX-40",
+          "kind": "count",
+          "question": "计量单位一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.UnitMeasure"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"UnitMeasure\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 38
+            }
+          ],
+          "answer": "数据库中共有 **38** 个计量单位。",
+          "error": null,
+          "elapsedMs": 2956
+        },
+        {
+          "id": "AWX-41",
+          "kind": "count",
+          "question": "产品型号一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductModel"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 128
+            }
+          ],
+          "answer": "产品型号一共有 128 个。",
+          "error": null,
+          "elapsedMs": 2870
+        },
+        {
+          "id": "AWX-42",
+          "kind": "count",
+          "question": "产品子类一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductSubcategory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 37
+            }
+          ],
+          "answer": "产品子类一共有 37 个。",
+          "error": null,
+          "elapsedMs": 3090
+        },
+        {
+          "id": "AWX-43",
+          "kind": "count",
+          "question": "物料清单一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.BillOfMaterials"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"BillOfMaterials\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 2679
+            }
+          ],
+          "answer": "物料清单（BillOfMaterials）一共有 **2679 行**。",
+          "error": null,
+          "elapsedMs": 2686
+        },
+        {
+          "id": "AWX-44",
+          "kind": "count",
+          "question": "生产工单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.WorkOrder"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"WorkOrder\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 72591
+            }
+          ],
+          "answer": "生产工单共有 **72,591 张**。",
+          "error": null,
+          "elapsedMs": 2604
+        },
+        {
+          "id": "AWX-45",
+          "kind": "cross",
+          "question": "有电子邮箱的人员有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.EmailAddress",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(DISTINCT \"Person\".\"Person\".\"BusinessEntityID\") FROM \"Person\".\"Person\" JOIN \"Person\".\"EmailAddress\" ON \"Person\".\"Person\".\"BusinessEntityID\" = \"Person\".\"EmailAddress\".\"BusinessEntityID\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "有电子邮箱的人员共有 **19,972 位**。",
+          "error": null,
+          "elapsedMs": 3755
+        },
+        {
+          "id": "AWX-46",
+          "kind": "cross",
+          "question": "有门店的客户有多少位？",
+          "success": false,
+          "resultMatch": true,
+          "quoteMatch": false,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.Store"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" WHERE \"StoreID\" IS NOT NULL LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1336
+            }
+          ],
+          "answer": "有门店的客户共有 **1336 位**。",
+          "error": null,
+          "elapsedMs": 4276
+        },
+        {
+          "id": "AWX-47",
+          "kind": "cross",
+          "question": "产品名称是 HL Crankarm 的库存记录有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductInventory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" pi JOIN \"Production\".\"Product\" p ON pi.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "产品名称为 HL Crankarm 的库存记录共有 3 行。",
+          "error": null,
+          "elapsedMs": 3106
+        },
+        {
+          "id": "AWX-48",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的员工岗位是什么？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT e.\"JobTitle\" FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "JobTitle": "Vice President of Engineering"
+            }
+          ],
+          "answer": "姓氏为 Duffy 的员工岗位是 **Vice President of Engineering**（工程副总裁）。",
+          "error": null,
+          "elapsedMs": 3994
+        },
+        {
+          "id": "AWX-49",
+          "kind": "group",
+          "question": "单个供应商的采购订单张数最多是多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderHeader",
+            "Purchasing.Vendor"
+          ],
+          "actualSql": "SELECT MAX(order_count) AS max_order_count FROM (SELECT \"VendorID\", COUNT(*) AS order_count FROM \"Purchasing\".\"PurchaseOrderHeader\" GROUP BY \"VendorID\") AS vendor_orders LIMIT 1000",
+          "actualRows": [
+            {
+              "max_order_count": 51
+            }
+          ],
+          "answer": "单个供应商的采购订单张数最多是 **51 张**。",
+          "error": null,
+          "elapsedMs": 3320
+        },
+        {
+          "id": "AWX-50",
+          "kind": "cross",
+          "question": "产品名称是 HL Crankarm 的采购明细有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Purchasing.PurchaseOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" AS pod JOIN \"Production\".\"Product\" AS p ON pod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 130
+            }
+          ],
+          "answer": "产品名称为 HL Crankarm 的采购明细共有 **130 行**。",
+          "error": null,
+          "elapsedMs": 4069
+        }
+      ],
+      "requiredTablesAndPath": 49,
+      "requiredTablesAndPathAccuracy": 0.98,
+      "pathFailures": [
+        "AWX-46"
+      ]
+    },
+    {
+      "run": 3,
+      "executed": 49,
+      "linked": 50,
+      "total": 50,
+      "executionAccuracy": 0.98,
+      "tableAccuracy": 1.0,
+      "failures": [
+        "AWX-46"
+      ],
+      "linkFailures": [],
+      "records": [
+        {
+          "id": "AWX-01",
+          "kind": "count",
+          "question": "客户一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(\"CustomerID\") FROM \"Sales\".\"Customer\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19820
+            }
+          ],
+          "answer": "客户一共有 19,820 位。",
+          "error": null,
+          "elapsedMs": 3256
+        },
+        {
+          "id": "AWX-02",
+          "kind": "count",
+          "question": "在售产品一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 504
+            }
+          ],
+          "answer": "在售产品一共有 504 个。",
+          "error": null,
+          "elapsedMs": 4599
+        },
+        {
+          "id": "AWX-03",
+          "kind": "count",
+          "question": "人员一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"Person\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "数据库中共有 **19,972** 位人员。",
+          "error": null,
+          "elapsedMs": 2559
+        },
+        {
+          "id": "AWX-04",
+          "kind": "count",
+          "question": "公司员工一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 290
+            }
+          ],
+          "answer": "公司员工一共有 290 位。",
+          "error": null,
+          "elapsedMs": 3705
+        },
+        {
+          "id": "AWX-05",
+          "kind": "count",
+          "question": "销售订单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesOrderHeader"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderHeader\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 31465
+            }
+          ],
+          "answer": "销售订单共有 **31,465 张**。",
+          "error": null,
+          "elapsedMs": 3845
+        },
+        {
+          "id": "AWX-06",
+          "kind": "count",
+          "question": "产品类别一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductCategory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductCategory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 4
+            }
+          ],
+          "answer": "产品类别一共有 4 种。",
+          "error": null,
+          "elapsedMs": 3746
+        },
+        {
+          "id": "AWX-07",
+          "kind": "count",
+          "question": "部门一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Department"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Department\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "数据库中共有 16 个部门。",
+          "error": null,
+          "elapsedMs": 3915
+        },
+        {
+          "id": "AWX-08",
+          "kind": "count",
+          "question": "国家地区一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.CountryRegion"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"CountryRegion\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 238
+            }
+          ],
+          "answer": "数据库中共有 **238** 个国家/地区记录。",
+          "error": null,
+          "elapsedMs": 4089
+        },
+        {
+          "id": "AWX-09",
+          "kind": "cross",
+          "question": "产品名称是 Mountain-100 Black, 38 的销售明细有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.SalesOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'Mountain-100 Black, 38' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 234
+            }
+          ],
+          "answer": "产品名称为 **Mountain-100 Black, 38** 的销售明细共有 **234 行**。",
+          "error": null,
+          "elapsedMs": 4439
+        },
+        {
+          "id": "AWX-10",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1
+            }
+          ],
+          "answer": "姓氏是 Duffy 的员工有 1 位。",
+          "error": null,
+          "elapsedMs": 4178
+        },
+        {
+          "id": "AWX-11",
+          "kind": "cross",
+          "question": "人员名是 Michael 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person",
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"FirstName\" = 'Michael' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 32
+            }
+          ],
+          "answer": "人员名为 Michael 的客户共有 **32 位**。",
+          "error": null,
+          "elapsedMs": 4342
+        },
+        {
+          "id": "AWX-12",
+          "kind": "cross",
+          "question": "产品类别名称是 Bikes 的产品，在销售明细里一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductCategory",
+            "Sales.SalesOrderDetail",
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT COUNT(*)\nFROM \"Sales\".\"SalesOrderDetail\"\nJOIN \"Production\".\"Product\" ON \"Sales\".\"SalesOrderDetail\".\"ProductID\" = \"Production\".\"Product\".\"ProductID\"\nJOIN \"Production\".\"ProductSubcategory\" ON \"Production\".\"Product\".\"ProductSubcategoryID\" = \"Production\".\"ProductSubcategory\".\"ProductSubcategoryID\"\nJOIN \"Production\".\"ProductCategory\" ON \"Production\".\"ProductSubcategory\".\"ProductCategoryID\" = \"Production\".\"ProductCategory\".\"ProductCategoryID\"\nWHERE \"Production\".\"ProductCategory\".\"Name\" = 'Bikes' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 40031
+            }
+          ],
+          "answer": "产品类别名称为 Bikes 的产品，在销售明细中共有 **40,031 行**。",
+          "error": null,
+          "elapsedMs": 5408
+        },
+        {
+          "id": "AWX-13",
+          "kind": "cross",
+          "question": "标价超过 1000 的产品在销售明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.SalesOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"ListPrice\" > 1000 LIMIT 100",
+          "actualRows": [
+            {
+              "count": 29382
+            }
+          ],
+          "answer": "标价超过 1000 的产品在销售明细中共出现 **29,382 行**。",
+          "error": null,
+          "elapsedMs": 4313
+        },
+        {
+          "id": "AWX-14",
+          "kind": "group",
+          "question": "产品数量最多的产品类别名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductCategory",
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT \"Production\".\"ProductCategory\".\"Name\", COUNT(\"Production\".\"Product\".\"ProductID\") AS \"ProductCount\"\nFROM \"Production\".\"Product\"\nJOIN \"Production\".\"ProductSubcategory\" ON \"Production\".\"Product\".\"ProductSubcategoryID\" = \"Production\".\"ProductSubcategory\".\"ProductSubcategoryID\"\nJOIN \"Production\".\"ProductCategory\" ON \"Production\".\"ProductSubcategory\".\"ProductCategoryID\" = \"Production\".\"ProductCategory\".\"ProductCategoryID\"\nGROUP BY \"Production\".\"ProductCategory\".\"ProductCategoryID\", \"Production\".\"ProductCategory\".\"Name\"\nORDER BY \"ProductCount\" DESC\nLIMIT 1",
+          "actualRows": [
+            {
+              "Name": "Components",
+              "ProductCount": 134
+            }
+          ],
+          "answer": "产品数量最多的产品类别是 **Components**，共有 134 个产品。",
+          "error": null,
+          "elapsedMs": 5001
+        },
+        {
+          "id": "AWX-15",
+          "kind": "rank",
+          "question": "标价并列最高的产品有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) AS \"ProductCount\" FROM \"Production\".\"Product\" WHERE \"ListPrice\" = (SELECT MAX(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+          "actualRows": [
+            {
+              "ProductCount": 5
+            }
+          ],
+          "answer": "标价并列最高的产品有 **5 个**。",
+          "error": null,
+          "elapsedMs": 3457
+        },
+        {
+          "id": "AWX-16",
+          "kind": "rank",
+          "question": "单个客户的销售订单张数最多是多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.SalesOrderHeader",
+            "Sales.SalesTerritory"
+          ],
+          "actualSql": "SELECT MAX(order_count) AS max_order_count\nFROM (\n    SELECT \"CustomerID\", COUNT(\"SalesOrderID\") AS order_count\n    FROM \"Sales\".\"SalesOrderHeader\"\n    GROUP BY \"CustomerID\"\n) AS customer_orders LIMIT 1000",
+          "actualRows": [
+            {
+              "max_order_count": 28
+            }
+          ],
+          "answer": "单个客户的销售订单张数最多是 **28 张**。",
+          "error": null,
+          "elapsedMs": 7693
+        },
+        {
+          "id": "AWX-17",
+          "kind": "subquery",
+          "question": "标价高于全部产品平均标价的产品有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" WHERE \"ListPrice\" > (SELECT AVG(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+          "actualRows": [
+            {
+              "count": 136
+            }
+          ],
+          "answer": "标价高于全部产品平均标价的产品共有 **136 个**。",
+          "error": null,
+          "elapsedMs": 4320
+        },
+        {
+          "id": "AWX-18",
+          "kind": "cte",
+          "question": "先统计每位客户的销售订单张数，再计算高于这些张数平均值的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.SalesOrderHeader",
+            "Sales.SalesTerritory"
+          ],
+          "actualSql": "WITH \"CustomerOrderCounts\" AS (\n    SELECT c.\"CustomerID\", COUNT(so.\"SalesOrderID\") AS \"OrderCount\"\n    FROM \"Sales\".\"Customer\" c\n    LEFT JOIN \"Sales\".\"SalesOrderHeader\" so ON so.\"CustomerID\" = c.\"CustomerID\"\n    GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT AVG(\"OrderCount\") FROM \"CustomerOrderCounts\") LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 7470
+            }
+          ],
+          "answer": "统计结果：共有 **7470 位客户**的销售订单张数高于所有客户订单张数的平均值。\n\n（计算方式：先按客户统计各自的销售订单张数，再求这些张数的平均值，最后统计张数严格大于该平均值的客户数。）",
+          "error": null,
+          "elapsedMs": 18146
+        },
+        {
+          "id": "AWX-19",
+          "kind": "count",
+          "question": "采购订单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderHeader"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderHeader\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 4012
+            }
+          ],
+          "answer": "采购订单一共有 4012 张。",
+          "error": null,
+          "elapsedMs": 3161
+        },
+        {
+          "id": "AWX-20",
+          "kind": "count",
+          "question": "供应商一共有多少家？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.Vendor"
+          ],
+          "actualSql": "SELECT COUNT(\"BusinessEntityID\") FROM \"Purchasing\".\"Vendor\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 104
+            }
+          ],
+          "answer": "数据库中共有 **104 家**供应商。",
+          "error": null,
+          "elapsedMs": 3546
+        },
+        {
+          "id": "AWX-21",
+          "kind": "count",
+          "question": "采购明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 8845
+            }
+          ],
+          "answer": "采购明细一共有 8845 行。",
+          "error": null,
+          "elapsedMs": 3217
+        },
+        {
+          "id": "AWX-22",
+          "kind": "count",
+          "question": "库存记录一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductInventory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1069
+            }
+          ],
+          "answer": "库存记录一共有 1069 行。",
+          "error": null,
+          "elapsedMs": 3387
+        },
+        {
+          "id": "AWX-23",
+          "kind": "count",
+          "question": "库位一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Location"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Location\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 14
+            }
+          ],
+          "answer": "库位一共有 14 个。",
+          "error": null,
+          "elapsedMs": 3452
+        },
+        {
+          "id": "AWX-24",
+          "kind": "count",
+          "question": "门店一共有多少家？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Store"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Store\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 701
+            }
+          ],
+          "answer": "数据库中共有 **701 家**门店。",
+          "error": null,
+          "elapsedMs": 2771
+        },
+        {
+          "id": "AWX-25",
+          "kind": "count",
+          "question": "销售员一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesPerson"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesPerson\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 17
+            }
+          ],
+          "answer": "销售员一共有 17 位。",
+          "error": null,
+          "elapsedMs": 2648
+        },
+        {
+          "id": "AWX-26",
+          "kind": "count",
+          "question": "电子邮箱一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.EmailAddress"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"EmailAddress\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "数据库中共有 **19972** 个电子邮箱记录。",
+          "error": null,
+          "elapsedMs": 3349
+        },
+        {
+          "id": "AWX-27",
+          "kind": "count",
+          "question": "人员电话一共有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.PersonPhone"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Person\".\"PersonPhone\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "人员电话一共有 19972 条记录。",
+          "error": null,
+          "elapsedMs": 3891
+        },
+        {
+          "id": "AWX-28",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.Person",
+            "Sales.Customer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 0
+            }
+          ],
+          "answer": "姓氏是 Duffy 的客户有 0 位。",
+          "error": null,
+          "elapsedMs": 4665
+        },
+        {
+          "id": "AWX-29",
+          "kind": "cross",
+          "question": "人员名是 Michael 的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" JOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"FirstName\" = 'Michael' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 10
+            }
+          ],
+          "answer": "人员名为 Michael 的员工共有 **10 位**。",
+          "error": null,
+          "elapsedMs": 3409
+        },
+        {
+          "id": "AWX-30",
+          "kind": "count",
+          "question": "产品供应商关系一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.ProductVendor"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"ProductVendor\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 460
+            }
+          ],
+          "answer": "产品供应商关系表（ProductVendor）共有 **460 行**。",
+          "error": null,
+          "elapsedMs": 3213
+        },
+        {
+          "id": "AWX-31",
+          "kind": "count",
+          "question": "班次一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Shift"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Shift\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "班次一共有 3 个。",
+          "error": null,
+          "elapsedMs": 2687
+        },
+        {
+          "id": "AWX-32",
+          "kind": "count",
+          "question": "部门历史一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.EmployeeDepartmentHistory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"EmployeeDepartmentHistory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 296
+            }
+          ],
+          "answer": "部门历史表（EmployeeDepartmentHistory）一共有 **296 行**。",
+          "error": null,
+          "elapsedMs": 3438
+        },
+        {
+          "id": "AWX-33",
+          "kind": "count",
+          "question": "求职者一共有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.JobCandidate"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"JobCandidate\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 13
+            }
+          ],
+          "answer": "数据库中共有 13 位求职者。",
+          "error": null,
+          "elapsedMs": 3823
+        },
+        {
+          "id": "AWX-34",
+          "kind": "count",
+          "question": "特别优惠一共有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SpecialOffer"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SpecialOffer\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "特别优惠一共有 16 条。",
+          "error": null,
+          "elapsedMs": 3098
+        },
+        {
+          "id": "AWX-35",
+          "kind": "count",
+          "question": "购物车商品一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Sales.ShoppingCartItem"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"ShoppingCartItem\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "购物车商品一共有 3 行。",
+          "error": null,
+          "elapsedMs": 2335
+        },
+        {
+          "id": "AWX-36",
+          "kind": "count",
+          "question": "信用卡一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.CreditCard"
+          ],
+          "actualSql": "SELECT COUNT(\"CreditCardID\") FROM \"Sales\".\"CreditCard\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19118
+            }
+          ],
+          "answer": "数据库中共有 19118 张信用卡。",
+          "error": null,
+          "elapsedMs": 3302
+        },
+        {
+          "id": "AWX-37",
+          "kind": "count",
+          "question": "货币一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Currency"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Currency\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 105
+            }
+          ],
+          "answer": "数据库中共有 **105** 种货币。",
+          "error": null,
+          "elapsedMs": 3219
+        },
+        {
+          "id": "AWX-38",
+          "kind": "count",
+          "question": "销售原因一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.SalesReason"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesReason\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 10
+            }
+          ],
+          "answer": "销售原因一共有 10 种。",
+          "error": null,
+          "elapsedMs": 3601
+        },
+        {
+          "id": "AWX-39",
+          "kind": "count",
+          "question": "报废原因一共有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ScrapReason"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ScrapReason\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 16
+            }
+          ],
+          "answer": "数据库中共有 **16** 种报废原因。",
+          "error": null,
+          "elapsedMs": 2996
+        },
+        {
+          "id": "AWX-40",
+          "kind": "count",
+          "question": "计量单位一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.UnitMeasure"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"UnitMeasure\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 38
+            }
+          ],
+          "answer": "数据库中共有 **38** 个计量单位。",
+          "error": null,
+          "elapsedMs": 3078
+        },
+        {
+          "id": "AWX-41",
+          "kind": "count",
+          "question": "产品型号一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductModel"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 128
+            }
+          ],
+          "answer": "产品型号一共有 128 个。",
+          "error": null,
+          "elapsedMs": 2492
+        },
+        {
+          "id": "AWX-42",
+          "kind": "count",
+          "question": "产品子类一共有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.ProductSubcategory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductSubcategory\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 37
+            }
+          ],
+          "answer": "产品子类一共有 37 个。",
+          "error": null,
+          "elapsedMs": 3326
+        },
+        {
+          "id": "AWX-43",
+          "kind": "count",
+          "question": "物料清单一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.BillOfMaterials"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"BillOfMaterials\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 2679
+            }
+          ],
+          "answer": "物料清单共有 **2679 行**。",
+          "error": null,
+          "elapsedMs": 3112
+        },
+        {
+          "id": "AWX-44",
+          "kind": "count",
+          "question": "生产工单一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.WorkOrder"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"WorkOrder\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 72591
+            }
+          ],
+          "answer": "生产工单一共有 **72,591 张**。",
+          "error": null,
+          "elapsedMs": 2809
+        },
+        {
+          "id": "AWX-45",
+          "kind": "cross",
+          "question": "有电子邮箱的人员有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Person.EmailAddress",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT COUNT(DISTINCT \"Person\".\"Person\".\"BusinessEntityID\") FROM \"Person\".\"EmailAddress\" JOIN \"Person\".\"Person\" ON \"Person\".\"EmailAddress\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" LIMIT 100",
+          "actualRows": [
+            {
+              "count": 19972
+            }
+          ],
+          "answer": "有电子邮箱的人员共有 **19,972 位**。",
+          "error": null,
+          "elapsedMs": 4305
+        },
+        {
+          "id": "AWX-46",
+          "kind": "cross",
+          "question": "有门店的客户有多少位？",
+          "success": false,
+          "resultMatch": true,
+          "quoteMatch": false,
+          "linkMatch": true,
+          "linkedTables": [
+            "Sales.Customer",
+            "Sales.Store"
+          ],
+          "actualSql": "SELECT COUNT(\"CustomerID\") FROM \"Sales\".\"Customer\" WHERE \"StoreID\" IS NOT NULL LIMIT 100",
+          "actualRows": [
+            {
+              "count": 1336
+            }
+          ],
+          "answer": "有门店的客户共 **1336 位**。",
+          "error": null,
+          "elapsedMs": 4511
+        },
+        {
+          "id": "AWX-47",
+          "kind": "cross",
+          "question": "产品名称是 HL Crankarm 的库存记录有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Production.ProductInventory"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" JOIN \"Production\".\"Product\" ON \"Production\".\"ProductInventory\".\"ProductID\" = \"Production\".\"Product\".\"ProductID\" WHERE \"Production\".\"Product\".\"Name\" = 'HL Crankarm' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 3
+            }
+          ],
+          "answer": "产品名称为 HL Crankarm 的库存记录共有 **3 行**。",
+          "error": null,
+          "elapsedMs": 3801
+        },
+        {
+          "id": "AWX-48",
+          "kind": "cross",
+          "question": "姓氏是 Duffy 的员工岗位是什么？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "actualSql": "SELECT e.\"JobTitle\"\nFROM \"HumanResources\".\"Employee\" AS e\nJOIN \"Person\".\"Person\" AS p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\"\nWHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "actualRows": [
+            {
+              "JobTitle": "Vice President of Engineering"
+            }
+          ],
+          "answer": "姓氏为 Duffy 的员工岗位是 **Vice President of Engineering**（工程副总裁）。",
+          "error": null,
+          "elapsedMs": 3933
+        },
+        {
+          "id": "AWX-49",
+          "kind": "group",
+          "question": "单个供应商的采购订单张数最多是多少张？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Purchasing.PurchaseOrderHeader",
+            "Purchasing.Vendor"
+          ],
+          "actualSql": "SELECT MAX(\"OrderCount\") AS \"MaxOrderCount\"\nFROM (\n    SELECT \"VendorID\", COUNT(*) AS \"OrderCount\"\n    FROM \"Purchasing\".\"PurchaseOrderHeader\"\n    GROUP BY \"VendorID\"\n) AS \"VendorOrderCounts\" LIMIT 1000",
+          "actualRows": [
+            {
+              "MaxOrderCount": 51
+            }
+          ],
+          "answer": "单个供应商的采购订单张数最多是 **51 张**。",
+          "error": null,
+          "elapsedMs": 5002
+        },
+        {
+          "id": "AWX-50",
+          "kind": "cross",
+          "question": "产品名称是 HL Crankarm 的采购明细有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "quoteMatch": true,
+          "linkMatch": true,
+          "linkedTables": [
+            "Production.Product",
+            "Purchasing.PurchaseOrderDetail"
+          ],
+          "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" AS pod JOIN \"Production\".\"Product\" AS p ON pod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 130
+            }
+          ],
+          "answer": "产品名称为 HL Crankarm 的采购明细共有 **130 行**。",
+          "error": null,
+          "elapsedMs": 3553
+        }
+      ],
+      "requiredTablesAndPath": 49,
+      "requiredTablesAndPathAccuracy": 0.98,
+      "pathFailures": [
+        "AWX-46"
+      ]
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-11-10",
+  "gitCommit": "557b850944603aee150f0635c3de6a5e86cea3fa"
+}

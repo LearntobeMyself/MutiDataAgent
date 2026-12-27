@@ -1,0 +1,130 @@
+[
+  {
+    "id": "CG-C13",
+    "question": "一共有多少种音乐类型？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      25.0
+    ],
+    "sql": "SELECT COUNT(*) FROM Genre LIMIT 100",
+    "answer": "数据库中共有 **25 种**音乐类型。",
+    "elapsedMs": 3299
+  },
+  {
+    "id": "CG-C14",
+    "question": "一共有多少种媒体类型？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      5.0
+    ],
+    "sql": "SELECT COUNT(*) FROM MediaType LIMIT 100",
+    "answer": "数据库中共有 **5 种媒体类型**。",
+    "elapsedMs": 3485
+  },
+  {
+    "id": "CG-C15",
+    "question": "一共有多少个播放列表？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      18.0
+    ],
+    "sql": "SELECT COUNT(*) FROM Playlist LIMIT 100",
+    "answer": "数据库中共有 **18 个播放列表**。",
+    "elapsedMs": 3246
+  },
+  {
+    "id": "CG-C16",
+    "question": "发票明细一共有多少条？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      2240.0
+    ],
+    "sql": "SELECT COUNT(*) FROM InvoiceLine LIMIT 100",
+    "answer": "发票明细一共有 2240 条。",
+    "elapsedMs": 2965
+  },
+  {
+    "id": "CG-C17",
+    "question": "发票一共有多少张？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      412.0
+    ],
+    "sql": "SELECT COUNT(*) AS InvoiceCount FROM Invoice LIMIT 100",
+    "answer": "数据库中共有 **412 张**发票。",
+    "elapsedMs": 3160
+  },
+  {
+    "id": "CG-C18",
+    "question": "国家是 Canada 的客户有多少位？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      8.0
+    ],
+    "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Canada' LIMIT 100",
+    "answer": "国家是 Canada 的客户共有 8 位。",
+    "elapsedMs": 2459
+  },
+  {
+    "id": "CG-C19",
+    "question": "艺术家 Iron Maiden 有多少张专辑？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      21.0
+    ],
+    "sql": "SELECT COUNT(*) FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden' LIMIT 100",
+    "answer": "数据库里，艺术家 Iron Maiden 共有 **21 张专辑**。",
+    "elapsedMs": 3467
+  },
+  {
+    "id": "CG-C20",
+    "question": "职位是 Sales Support Agent 的员工有多少位？",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "clarified": false,
+    "missing": null,
+    "resultMatch": true,
+    "numbers": [
+      3.0
+    ],
+    "sql": "SELECT COUNT(*) FROM Employee WHERE Title = 'Sales Support Agent' LIMIT 100",
+    "answer": "职位是 Sales Support Agent 的员工共有 **3 位**。",
+    "elapsedMs": 2627
+  }
+]

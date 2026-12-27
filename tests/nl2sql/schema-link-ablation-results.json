@@ -1,0 +1,970 @@
+{
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "sourceQuestions": "tests/nl2sql/b2-questions.json",
+  "runsKept": 1,
+  "note": "同一套 Prompt 模板。linked 只放链接子集，full 放全部开放表。错误表是 SQL 里多出的表加上缺少的必要表。",
+  "linked": {
+    "questions": 20,
+    "correct": 20,
+    "accuracy": 1.0,
+    "wrongTables": 0,
+    "meanWrongTables": 0.0,
+    "meanGenerationMs": 2238.3,
+    "medianGenerationMs": 1311.0,
+    "meanPromptTokens": 363.9
+  },
+  "full": {
+    "questions": 20,
+    "correct": 20,
+    "accuracy": 1.0,
+    "wrongTables": 0,
+    "meanWrongTables": 0.0,
+    "meanGenerationMs": 1613.8,
+    "medianGenerationMs": 1576.0,
+    "meanPromptTokens": 1042.7
+  },
+  "records": [
+    {
+      "id": "B2-01",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 242,
+      "promptChars": 731,
+      "generationMs": 2108,
+      "elapsedMs": 3023,
+      "actualSql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-02",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 247,
+      "promptChars": 749,
+      "generationMs": 988,
+      "elapsedMs": 1030,
+      "actualSql": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Let There Be Rock' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-03",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 369,
+      "promptChars": 1052,
+      "generationMs": 1225,
+      "elapsedMs": 1293,
+      "actualSql": "SELECT COUNT(Track.TrackId) AS TrackCount FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId WHERE Artist.Name = 'AC/DC' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "TrackCount": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-04",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 323,
+      "promptChars": 921,
+      "generationMs": 1183,
+      "elapsedMs": 1252,
+      "actualSql": "SELECT g.Name, COUNT(*) AS song_count FROM Track t JOIN Genre g ON t.GenreId = g.GenreId GROUP BY g.GenreId, g.Name ORDER BY song_count DESC LIMIT 1",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "Name": "Rock",
+          "song_count": 1297
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-05",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 240,
+      "promptChars": 729,
+      "generationMs": 3551,
+      "elapsedMs": 3597,
+      "actualSql": "SELECT Artist.Name\nFROM Artist\nJOIN Album ON Artist.ArtistId = Album.ArtistId\nGROUP BY Artist.ArtistId, Artist.Name\nORDER BY COUNT(Album.AlbumId) DESC\nLIMIT 1",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "Name": "Iron Maiden"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-06",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 335,
+      "promptChars": 941,
+      "generationMs": 922,
+      "elapsedMs": 976,
+      "actualSql": "SELECT COUNT(*) FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Rock' AND t.Milliseconds > 300000 LIMIT 100",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 407
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-07",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 478,
+      "promptChars": 1442,
+      "generationMs": 1318,
+      "elapsedMs": 1406,
+      "actualSql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "actualRows": [
+        {
+          "TotalInvoiceAmount": 42.62
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-08",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 526,
+      "promptChars": 1490,
+      "generationMs": 1057,
+      "elapsedMs": 1092,
+      "actualSql": "SELECT COUNT(*)\nFROM InvoiceLine il\nJOIN Track t ON il.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE g.Name = 'Jazz' LIMIT 100",
+      "actualTables": [
+        "genre",
+        "invoiceline",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 80
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-09",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 478,
+      "promptChars": 1435,
+      "generationMs": 1006,
+      "elapsedMs": 1031,
+      "actualSql": "SELECT COUNT(DISTINCT c.Country) FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "actualRows": [
+        {
+          "COUNT(DISTINCT c.Country)": 24
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-10",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 440,
+      "promptChars": 1353,
+      "generationMs": 1561,
+      "elapsedMs": 1596,
+      "actualSql": "SELECT e.FirstName, e.LastName\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE c.FirstName = 'Astrid' AND c.LastName = 'Gruber' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "employee"
+      ],
+      "actualRows": [
+        {
+          "FirstName": "Steve",
+          "LastName": "Johnson"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-11",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 379,
+      "promptChars": 1079,
+      "generationMs": 1033,
+      "elapsedMs": 1106,
+      "actualSql": "SELECT COUNT(*)\nFROM Playlist p\nJOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId\nWHERE p.Name = 'Music' LIMIT 100",
+      "actualTables": [
+        "playlist",
+        "playlisttrack"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 6580
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-12",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 322,
+      "promptChars": 939,
+      "generationMs": 2280,
+      "elapsedMs": 2424,
+      "actualSql": "SELECT mt.Name, COUNT(t.TrackId) AS TrackCount\nFROM Track t\nJOIN MediaType mt ON t.MediaTypeId = mt.MediaTypeId\nGROUP BY mt.MediaTypeId, mt.Name\nORDER BY TrackCount DESC\nLIMIT 1",
+      "actualTables": [
+        "mediatype",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "Name": "MPEG audio file",
+          "TrackCount": 3034
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-13",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 422,
+      "promptChars": 1173,
+      "generationMs": 1626,
+      "elapsedMs": 1655,
+      "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track t\nJOIN Album al ON t.AlbumId = al.AlbumId\nJOIN Artist ar ON al.ArtistId = ar.ArtistId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE ar.Name = 'AC/DC' AND g.Name = 'Rock' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "TrackCount": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-14",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 481,
+      "promptChars": 1443,
+      "generationMs": 1379,
+      "elapsedMs": 1430,
+      "actualSql": "SELECT COUNT(*)\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nJOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId\nWHERE c.Country = 'Brazil' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice",
+        "invoiceline"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 190
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-15",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 380,
+      "promptChars": 1089,
+      "generationMs": 931,
+      "elapsedMs": 960,
+      "actualSql": "SELECT Artist.Name\nFROM Track\nJOIN Album ON Track.AlbumId = Album.AlbumId\nJOIN Artist ON Album.ArtistId = Artist.ArtistId\nWHERE Track.Name = 'For Those About To Rock (We Salute You)' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-16",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 309,
+      "promptChars": 963,
+      "generationMs": 1116,
+      "elapsedMs": 1149,
+      "actualSql": "SELECT COUNT(*) AS DirectReports\nFROM Employee e\nJOIN Employee m ON e.ReportsTo = m.EmployeeId\nWHERE m.FirstName = 'Andrew' AND m.LastName = 'Adams' LIMIT 100",
+      "actualTables": [
+        "employee"
+      ],
+      "actualRows": [
+        {
+          "DirectReports": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-17",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 338,
+      "promptChars": 945,
+      "generationMs": 2238,
+      "elapsedMs": 2268,
+      "actualSql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' AND Track.UnitPrice = 0.99 AND Track.Composer IS NOT NULL LIMIT 100",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 1130
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-18",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 246,
+      "promptChars": 737,
+      "generationMs": 1304,
+      "elapsedMs": 1334,
+      "actualSql": "SELECT COUNT(*) FROM Artist a JOIN Album al ON a.ArtistId = al.ArtistId WHERE a.Name LIKE 'A%' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 27
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-19",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 243,
+      "promptChars": 735,
+      "generationMs": 16177,
+      "elapsedMs": 16223,
+      "actualSql": "WITH ArtistAlbumCount AS (\n    SELECT a.ArtistId, COUNT(b.AlbumId) AS AlbumCount\n    FROM Artist a\n    LEFT JOIN Album b ON a.ArtistId = b.ArtistId\n    GROUP BY a.ArtistId\n),\nAvgAlbumCount AS (\n    SELECT AVG(AlbumCount) AS AvgCount\n    FROM ArtistAlbumCount\n)\nSELECT COUNT(*) AS ArtistCount\nFROM ArtistAlbumCount, AvgAlbumCount\nWHERE ArtistAlbumCount.AlbumCount > AvgAlbumCount.AvgCount LIMIT 1000",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "ArtistCount": 56
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-20",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 481,
+      "promptChars": 1439,
+      "generationMs": 1764,
+      "elapsedMs": 1793,
+      "actualSql": "SELECT c.Country, COUNT(*) AS InvoiceCount\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.Country\nORDER BY InvoiceCount DESC\nLIMIT 1",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "actualRows": [
+        {
+          "Country": "USA",
+          "InvoiceCount": 91
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-01",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1039,
+      "promptChars": 2961,
+      "generationMs": 1179,
+      "elapsedMs": 1202,
+      "actualSql": "SELECT COUNT(*) AS AlbumCount FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "AlbumCount": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-02",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1044,
+      "promptChars": 2979,
+      "generationMs": 996,
+      "elapsedMs": 1017,
+      "actualSql": "SELECT Artist.Name FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Let There Be Rock' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-03",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1040,
+      "promptChars": 2963,
+      "generationMs": 1819,
+      "elapsedMs": 1845,
+      "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Artist\nJOIN Album ON Artist.ArtistId = Album.ArtistId\nJOIN Track ON Album.AlbumId = Track.AlbumId\nWHERE Artist.Name = 'AC/DC' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "TrackCount": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-04",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1037,
+      "promptChars": 2958,
+      "generationMs": 1175,
+      "elapsedMs": 1199,
+      "actualSql": "SELECT g.Name\nFROM Track t\nJOIN Genre g ON t.GenreId = g.GenreId\nGROUP BY g.GenreId, g.Name\nORDER BY COUNT(*) DESC\nLIMIT 1",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "Name": "Rock"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-05",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1037,
+      "promptChars": 2959,
+      "generationMs": 1890,
+      "elapsedMs": 1918,
+      "actualSql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS album_count\nFROM Artist\nJOIN Album ON Artist.ArtistId = Album.ArtistId\nGROUP BY Artist.ArtistId, Artist.Name\nORDER BY album_count DESC\nLIMIT 1",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "Name": "Iron Maiden",
+          "album_count": 21
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-06",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1049,
+      "promptChars": 2978,
+      "generationMs": 1061,
+      "elapsedMs": 1105,
+      "actualSql": "SELECT COUNT(*) FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Rock' AND t.Milliseconds > 300000 LIMIT 100",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 407
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-07",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1041,
+      "promptChars": 2970,
+      "generationMs": 881,
+      "elapsedMs": 913,
+      "actualSql": "SELECT SUM(i.Total)\nFROM Invoice i\nJOIN Customer c ON i.CustomerId = c.CustomerId\nWHERE c.FirstName = 'Astrid' AND c.LastName = 'Gruber' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "actualRows": [
+        {
+          "SUM(i.Total)": 42.62
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-08",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1044,
+      "promptChars": 2969,
+      "generationMs": 1742,
+      "elapsedMs": 1768,
+      "actualSql": "SELECT COUNT(*) AS JazzInvoiceLineCount\nFROM InvoiceLine il\nJOIN Track t ON il.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE g.Name = 'Jazz' LIMIT 100",
+      "actualTables": [
+        "genre",
+        "invoiceline",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "JazzInvoiceLineCount": 80
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-09",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1041,
+      "promptChars": 2963,
+      "generationMs": 1782,
+      "elapsedMs": 1806,
+      "actualSql": "SELECT COUNT(DISTINCT c.Country) AS CountryCount\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "actualRows": [
+        {
+          "CountryCount": 24
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-10",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1040,
+      "promptChars": 2970,
+      "generationMs": 1346,
+      "elapsedMs": 1385,
+      "actualSql": "SELECT e.FirstName, e.LastName\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE c.FirstName = 'Astrid' AND c.LastName = 'Gruber' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "employee"
+      ],
+      "actualRows": [
+        {
+          "FirstName": "Steve",
+          "LastName": "Johnson"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-11",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1044,
+      "promptChars": 2969,
+      "generationMs": 1678,
+      "elapsedMs": 1724,
+      "actualSql": "SELECT COUNT(*) FROM Playlist p JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId WHERE p.Name = 'Music' LIMIT 100",
+      "actualTables": [
+        "playlist",
+        "playlisttrack"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 6580
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-12",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1038,
+      "promptChars": 2960,
+      "generationMs": 1640,
+      "elapsedMs": 1670,
+      "actualSql": "SELECT MediaType.Name, COUNT(*) AS track_count\nFROM MediaType\nJOIN Track ON MediaType.MediaTypeId = Track.MediaTypeId\nGROUP BY MediaType.MediaTypeId, MediaType.Name\nORDER BY track_count DESC\nLIMIT 1",
+      "actualTables": [
+        "mediatype",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "Name": "MPEG audio file",
+          "track_count": 3034
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-13",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1046,
+      "promptChars": 2974,
+      "generationMs": 1863,
+      "elapsedMs": 1893,
+      "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track t\nJOIN Album al ON t.AlbumId = al.AlbumId\nJOIN Artist ar ON al.ArtistId = ar.ArtistId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE ar.Name = 'AC/DC' AND g.Name = 'Rock' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "TrackCount": 18
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-14",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1044,
+      "promptChars": 2971,
+      "generationMs": 1649,
+      "elapsedMs": 1681,
+      "actualSql": "SELECT COUNT(*)\nFROM InvoiceLine il\nJOIN Invoice i ON il.InvoiceId = i.InvoiceId\nJOIN Customer c ON i.CustomerId = c.CustomerId\nWHERE c.Country = 'Brazil' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice",
+        "invoiceline"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 190
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-15",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1051,
+      "promptChars": 3000,
+      "generationMs": 1512,
+      "elapsedMs": 1562,
+      "actualSql": "SELECT DISTINCT Artist.Name\nFROM Track\nJOIN Album ON Track.AlbumId = Album.AlbumId\nJOIN Artist ON Album.ArtistId = Artist.ArtistId\nWHERE Track.Name = 'For Those About To Rock (We Salute You)' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-16",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1039,
+      "promptChars": 2969,
+      "generationMs": 893,
+      "elapsedMs": 936,
+      "actualSql": "SELECT COUNT(*) AS DirectReports\nFROM Employee e\nJOIN Employee manager ON e.ReportsTo = manager.EmployeeId\nWHERE manager.FirstName = 'Andrew' AND manager.LastName = 'Adams' LIMIT 100",
+      "actualTables": [
+        "employee"
+      ],
+      "actualRows": [
+        {
+          "DirectReports": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-17",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1052,
+      "promptChars": 2982,
+      "generationMs": 1074,
+      "elapsedMs": 1100,
+      "actualSql": "SELECT COUNT(*) AS track_count\nFROM Track\nJOIN Genre ON Track.GenreId = Genre.GenreId\nWHERE Genre.Name = 'Rock'\n  AND Track.UnitPrice = 0.99\n  AND Track.Composer IS NOT NULL LIMIT 100",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "actualRows": [
+        {
+          "track_count": 1130
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-18",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1043,
+      "promptChars": 2967,
+      "generationMs": 1035,
+      "elapsedMs": 1078,
+      "actualSql": "SELECT COUNT(*) FROM Album a JOIN Artist ar ON a.ArtistId = ar.ArtistId WHERE ar.Name LIKE 'A%' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 27
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-19",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1040,
+      "promptChars": 2965,
+      "generationMs": 5211,
+      "elapsedMs": 5242,
+      "actualSql": "WITH ArtistAlbumCounts AS (\n  SELECT a.ArtistId, COUNT(al.AlbumId) AS AlbumCount\n  FROM Artist a\n  LEFT JOIN Album al ON a.ArtistId = al.ArtistId\n  GROUP BY a.ArtistId\n)\nSELECT COUNT(*) AS ArtistCount\nFROM ArtistAlbumCounts\nWHERE AlbumCount > (SELECT AVG(AlbumCount) FROM ArtistAlbumCounts) LIMIT 1000",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "actualRows": [
+        {
+          "ArtistCount": 56
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "B2-20",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1044,
+      "promptChars": 2967,
+      "generationMs": 1849,
+      "elapsedMs": 2051,
+      "actualSql": "SELECT c.Country, COUNT(*) AS invoice_count\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.Country\nORDER BY invoice_count DESC\nLIMIT 1",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "actualRows": [
+        {
+          "Country": "USA",
+          "invoice_count": 91
+        }
+      ],
+      "error": null
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "59acf6c6e9845c9705870cb383ffad0b9f17bf6d"
+}

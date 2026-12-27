@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: muti-data-agent
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/mda?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${MYSQL_ROOT_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: mysql-pool
+      maximum-pool-size: 5
+      connection-timeout: 3000
+      initialization-fail-timeout: -1
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:mda-redis}
+      timeout: 2s
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+app:
+  auth:
+    token: ${API_TOKEN:}
+    admin-token: ${ADMIN_TOKEN:}
+  rate-limit:
+    ask-capacity: 60
+    ask-window-seconds: 60
+    upload-capacity: 10
+    upload-window-seconds: 60
+    settings-capacity: 10
+    settings-window-seconds: 120
+  postgres:
+    url: jdbc:postgresql://localhost:5433/mda_vector?sslmode=disable&connectTimeout=3
+    username: postgres
+    password: ${POSTGRES_PASSWORD:postgres}
+  python:
+    base-url: http://localhost:8000
+  chinook:
+    url: jdbc:mysql://localhost:3306/chinook?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&connectTimeout=3000&socketTimeout=10000
+    username: mda_read
+    password: mda_read
+  adventureworks:
+    url: jdbc:postgresql://localhost:5434/postgres?sslmode=disable&connectTimeout=3
+    username: mda_read
+    password: mda_read
+  nl2sql:
+    max-rows: 100
+    max-aggregate-rows: 1000
+    query-timeout-seconds: 10
+  rag:
+    chunk-max-chars: 400
+    chunk-overlap-chars: 0
+    embedding-batch-size: 8
+    retrieval:
+      top-k: 5
+      similarity-threshold: 0.4
+
+llm:
+  base-url: ${LLM_BASE_URL:}
+  api-key: ${LLM_API_KEY:}
+  model: ${LLM_MODEL:}

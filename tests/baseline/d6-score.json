@@ -1,0 +1,65 @@
+{
+  "health": "UP",
+  "adventureworks": {
+    "status": "UP",
+    "detail": "open catalog tables=68 columns=465 relations=92"
+  },
+  "clarifyMissing": [
+    "时间",
+    "对象"
+  ],
+  "clarifyIntent": "CLARIFICATION",
+  "clarifySql": null,
+  "filledSql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate)=2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+  "filledRows": [
+    {
+      "growth_rate": 0.01693
+    }
+  ],
+  "filledSuccess": true,
+  "completeIntent": "SQL",
+  "completeClarification": null,
+  "completeRows": [
+    {
+      "TotalInvoiceAmount": 42.62
+    }
+  ],
+  "completeSql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+  "awSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+  "awRows": [
+    {
+      "count": 1
+    }
+  ],
+  "awLinked": [
+    "HumanResources.Employee",
+    "Person.Person"
+  ],
+  "sectionAnswer": "梅雨季防潮要放入**干燥剂**。（依据：heading-messy-manual.pdf 第1页 4.3 防潮）",
+  "sectionSources": [
+    {
+      "documentName": "heading-messy-manual.pdf",
+      "page": 1,
+      "section": "4 存放 / 4.3 防潮",
+      "content": "4.3 防潮 梅雨季要放入干燥剂。"
+    },
+    {
+      "documentName": "kb-04-heading-long.pdf",
+      "page": 3,
+      "section": "6 搬运 / 6.1 防潮",
+      "content": "6.1 防潮 样本库防潮剂更换标记是KB04-DRY-21。"
+    },
+    {
+      "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "page": 2,
+      "section": null,
+      "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not st"
+    }
+  ],
+  "noAnswerSuccess": false,
+  "noAnswerMessage": "证据不足，文档没有直接回答这个问题",
+  "noAnswerRefusal": [
+    "UNSUPPORTED_FACT"
+  ],
+  "noAnswerText": "The ingested 1790 census table doesn't include California, so there's no population figure for it in that document. The table covers the United States as of 1790 (total 3,929,214) broken down by region and by the states that existed then — New England, Middle Atlantic, and South Atlantic/East South Central states — and California was not among them."
+}

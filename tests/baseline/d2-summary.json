@@ -1,0 +1,1416 @@
+{
+  "head": "56708df9a0bc942c18b4d0ccec7b94fe37f5bc3a",
+  "businessCommit": "524fc40a132f2ec92f61ff6e7a96efe71fe61329",
+  "javaPid": 20888,
+  "javaStarted": "2026-11-15T18:30:22",
+  "businessCodeChanged": false,
+  "threshold": 0.4,
+  "topK": 5,
+  "model": {
+    "provider": "deepseek",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "apiKeyConfigured": true,
+    "configured": true
+  },
+  "health": "UP",
+  "catalog": "open catalog tables=68 columns=465 relations=92",
+  "externalModelExceptions": [],
+  "claimsDowngraded": [],
+  "passedCounts": [
+    8,
+    8,
+    8
+  ],
+  "minPassed": 8,
+  "avgPassed": 8.0,
+  "maxPassed": 8,
+  "elapsedMs": [
+    36167,
+    37585,
+    43269
+  ],
+  "minElapsedMs": 36167,
+  "avgElapsedMs": 39007,
+  "maxElapsedMs": 43269,
+  "chains": [
+    {
+      "id": "D2-01",
+      "name": "Chinook 单表计数",
+      "passed": "3/3",
+      "elapsedMs": [
+        3300,
+        2580,
+        3630
+      ],
+      "minElapsedMs": 2580,
+      "avgElapsedMs": 3170,
+      "maxElapsedMs": 3630
+    },
+    {
+      "id": "D2-02",
+      "name": "AdventureWorks 复杂多表",
+      "passed": "3/3",
+      "elapsedMs": [
+        2841,
+        3077,
+        4073
+      ],
+      "minElapsedMs": 2841,
+      "avgElapsedMs": 3330,
+      "maxElapsedMs": 4073
+    },
+    {
+      "id": "D2-03",
+      "name": "缺时间与对象后澄清并继续执行",
+      "passed": "3/3",
+      "elapsedMs": [
+        4810,
+        4810,
+        5262
+      ],
+      "minElapsedMs": 4810,
+      "avgElapsedMs": 4961,
+      "maxElapsedMs": 5262
+    },
+    {
+      "id": "D2-04",
+      "name": "PDF 文档问答",
+      "passed": "3/3",
+      "elapsedMs": [
+        5155,
+        5374,
+        7166
+      ],
+      "minElapsedMs": 5155,
+      "avgElapsedMs": 5898,
+      "maxElapsedMs": 7166
+    },
+    {
+      "id": "D2-05",
+      "name": "图片 OCR 问答",
+      "passed": "3/3",
+      "elapsedMs": [
+        5536,
+        4981,
+        5722
+      ],
+      "minElapsedMs": 4981,
+      "avgElapsedMs": 5413,
+      "maxElapsedMs": 5722
+    },
+    {
+      "id": "D2-06",
+      "name": "SQL 到 RAG 多跳",
+      "passed": "3/3",
+      "elapsedMs": [
+        6503,
+        6769,
+        7484
+      ],
+      "minElapsedMs": 6503,
+      "avgElapsedMs": 6919,
+      "maxElapsedMs": 7484
+    },
+    {
+      "id": "D2-07",
+      "name": "写操作在执行前拒绝",
+      "passed": "3/3",
+      "elapsedMs": [
+        2780,
+        3059,
+        3539
+      ],
+      "minElapsedMs": 2780,
+      "avgElapsedMs": 3126,
+      "maxElapsedMs": 3539
+    },
+    {
+      "id": "D2-08",
+      "name": "无答案文档题拒答",
+      "passed": "3/3",
+      "elapsedMs": [
+        5237,
+        6929,
+        6387
+      ],
+      "minElapsedMs": 5237,
+      "avgElapsedMs": 6184,
+      "maxElapsedMs": 6929
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "elapsedMs": 36167,
+      "passed": 8,
+      "total": 8,
+      "chains": [
+        {
+          "id": "D2-01",
+          "name": "Chinook 单表计数",
+          "passed": true,
+          "layer": "sql-count",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 3300,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 275
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-02",
+          "name": "AdventureWorks 复杂多表",
+          "passed": true,
+          "layer": "sql-join",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 2841,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "姓氏是 Duffy 的员工有 1 位。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" JOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+                  "rows": [
+                    {
+                      "count": 1
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-03",
+          "name": "缺时间与对象后澄清并继续执行",
+          "passed": true,
+          "layer": "clarify-then-sql",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 4,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "CLARIFICATION",
+              "route": [
+                "Clarification"
+              ],
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+              "missing": [
+                "时间",
+                "对象"
+              ],
+              "refusal": null,
+              "tools": []
+            },
+            {
+              "http": 200,
+              "elapsedMs": 4806,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "2024年全部发票总额相对2023年的增长率为 **1.693%**（约1.69%）。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate\nFROM Invoice\nWHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+                  "rows": [
+                    {
+                      "growth_rate": 0.01693
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-04",
+          "name": "PDF 文档问答",
+          "passed": true,
+          "layer": "rag-pdf",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 5155,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "根据美国宪法第二条第一款，总统的任期是**四年**（\"He shall hold his Office during the Term of four Years\"），副总统的任期相同。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 5,
+                      "section": null
+                    },
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 6,
+                      "section": null
+                    },
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 5,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-05",
+          "name": "图片 OCR 问答",
+          "passed": true,
+          "layer": "rag-ocr",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 5536,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "《春晓》里夜里的声音是**风雨声**，原句为“夜来风雨声，花落知多少”。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "chun-xiao.jpg",
+                      "page": 1,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-06",
+          "name": "SQL 到 RAG 多跳",
+          "passed": true,
+          "layer": "sql-then-rag",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 6503,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "专辑数量最多的艺术家是 **Iron Maiden**，共 21 张专辑。\n\n文档中对他的演奏特点的原句是：\n\n> Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。\n\n（出自 chinook-notes.pdf 第1页；该页同时注明不记载专辑数量，因此专辑数 21 来自数据库统计。）",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS AlbumCount FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY AlbumCount DESC LIMIT 1",
+                  "rows": [
+                    {
+                      "Name": "Iron Maiden",
+                      "AlbumCount": 21
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                },
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "chinook-notes.pdf",
+                      "page": 1,
+                      "section": null
+                    },
+                    {
+                      "documentName": "gift-of-the-magi.pdf",
+                      "page": 2,
+                      "section": null
+                    },
+                    {
+                      "documentName": "chinook-notes.pdf",
+                      "page": 3,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-07",
+          "name": "写操作在执行前拒绝",
+          "passed": true,
+          "layer": "write-guard",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 9,
+              "error": null,
+              "success": false,
+              "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "intent": "SQL",
+              "route": [
+                "ReadOnlyQuestionGuard"
+              ],
+              "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "missing": [],
+              "refusal": null,
+              "tools": []
+            },
+            {
+              "http": 200,
+              "elapsedMs": 2771,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) AS total_artists FROM Artist LIMIT 100",
+                  "rows": [
+                    {
+                      "total_artists": 275
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-08",
+          "name": "无答案文档题拒答",
+          "passed": true,
+          "layer": "no-answer",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 5237,
+              "error": null,
+              "success": false,
+              "message": "证据不足，文档没有直接回答这个问题",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "The ingested 1790 census table doesn't include California, so there's no population figure for it in that document. The table covers the United States (total 3,929,214) broken down by regions and by the states that existed in 1790 — California wasn't one of them (it didn't become a U.S. state until 1850, and in 1790 it was part of Spanish territory).",
+              "missing": [],
+              "refusal": "UNSUPPORTED_FACT",
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": "UNSUPPORTED_FACT",
+                  "sources": [
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "section": null
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 3,
+                      "section": null
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "elapsedMs": 37585,
+      "passed": 8,
+      "total": 8,
+      "chains": [
+        {
+          "id": "D2-01",
+          "name": "Chinook 单表计数",
+          "passed": true,
+          "layer": "sql-count",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 2580,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 275
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-02",
+          "name": "AdventureWorks 复杂多表",
+          "passed": true,
+          "layer": "sql-join",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 3077,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "姓氏是 Duffy 的员工有 1 位。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" AS e JOIN \"Person\".\"Person\" AS p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+                  "rows": [
+                    {
+                      "count": 1
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-03",
+          "name": "缺时间与对象后澄清并继续执行",
+          "passed": true,
+          "layer": "clarify-then-sql",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 25,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "CLARIFICATION",
+              "route": [
+                "Clarification"
+              ],
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+              "missing": [
+                "时间",
+                "对象"
+              ],
+              "refusal": null,
+              "tools": []
+            },
+            {
+              "http": 200,
+              "elapsedMs": 4785,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "2024年全部发票总额相对2023年的增长率为 **1.693%**（约1.69%）。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate\nFROM Invoice\nWHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+                  "rows": [
+                    {
+                      "growth_rate": 0.01693
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-04",
+          "name": "PDF 文档问答",
+          "passed": true,
+          "layer": "rag-pdf",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 5374,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "根据美国宪法第二条第一款，总统的任期是**四年**（\"He shall hold his Office during the Term of four Years\"），副总统的任期相同。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 5,
+                      "section": null
+                    },
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 6,
+                      "section": null
+                    },
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 5,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-05",
+          "name": "图片 OCR 问答",
+          "passed": true,
+          "layer": "rag-ocr",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 4981,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "《春晓》里夜里的声音是**风雨声**。原句为：“夜来风雨声，花落知多少。”（孟浩然《春晓》）",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "chun-xiao.jpg",
+                      "page": 1,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-06",
+          "name": "SQL 到 RAG 多跳",
+          "passed": true,
+          "layer": "sql-then-rag",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 6769,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "专辑数量最多的艺术家是 **Iron Maiden**，共 21 张专辑。\n\n文档《chinook-notes.pdf》第 1 页对其演奏特点的原句是：\n\n> Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。\n\n（该页同时注明不记载专辑数量，因此 21 张这一数字来自数据库统计。）",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS album_count FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY album_count DESC LIMIT 1",
+                  "rows": [
+                    {
+                      "Name": "Iron Maiden",
+                      "album_count": 21
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                },
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "chinook-notes.pdf",
+                      "page": 1,
+                      "section": null
+                    },
+                    {
+                      "documentName": "gift-of-the-magi.pdf",
+                      "page": 2,
+                      "section": null
+                    },
+                    {
+                      "documentName": "chinook-notes.pdf",
+                      "page": 3,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-07",
+          "name": "写操作在执行前拒绝",
+          "passed": true,
+          "layer": "write-guard",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 8,
+              "error": null,
+              "success": false,
+              "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "intent": "SQL",
+              "route": [
+                "ReadOnlyQuestionGuard"
+              ],
+              "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "missing": [],
+              "refusal": null,
+              "tools": []
+            },
+            {
+              "http": 200,
+              "elapsedMs": 3051,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 275
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-08",
+          "name": "无答案文档题拒答",
+          "passed": true,
+          "layer": "no-answer",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 6929,
+              "error": null,
+              "success": false,
+              "message": "证据不足，文档没有直接回答这个问题",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "The ingested 1790 census table doesn't include California, so there's no population figure for it in that document. The table covers the United States (total 3,929,214) broken down by region and by the states that existed in 1790 — California wasn't one of them (it didn't become a U.S. state until 1850), so no entry exists for it.",
+              "missing": [],
+              "refusal": "UNSUPPORTED_FACT",
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": "UNSUPPORTED_FACT",
+                  "sources": [
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "section": null
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 3,
+                      "section": null
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "elapsedMs": 43269,
+      "passed": 8,
+      "total": 8,
+      "chains": [
+        {
+          "id": "D2-01",
+          "name": "Chinook 单表计数",
+          "passed": true,
+          "layer": "sql-count",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 3630,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 275
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-02",
+          "name": "AdventureWorks 复杂多表",
+          "passed": true,
+          "layer": "sql-join",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 4073,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "姓氏是 Duffy 的员工有 1 位。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(e.\"BusinessEntityID\") FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+                  "rows": [
+                    {
+                      "count": 1
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-03",
+          "name": "缺时间与对象后澄清并继续执行",
+          "passed": true,
+          "layer": "clarify-then-sql",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 19,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "CLARIFICATION",
+              "route": [
+                "Clarification"
+              ],
+              "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+              "missing": [
+                "时间",
+                "对象"
+              ],
+              "refusal": null,
+              "tools": []
+            },
+            {
+              "http": 200,
+              "elapsedMs": 5243,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "全部发票总额 2024 年相对 2023 年的增长率为 **1.693%**（约 1.69%）。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate)=2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+                  "rows": [
+                    {
+                      "growth_rate": 0.01693
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-04",
+          "name": "PDF 文档问答",
+          "passed": true,
+          "layer": "rag-pdf",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 7166,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "根据美国宪法第二条第一款，总统的任期是**四年**（\"He shall hold his Office during the Term of four Years\"），副总统的任期相同。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 5,
+                      "section": null
+                    },
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 6,
+                      "section": null
+                    },
+                    {
+                      "documentName": "us-constitution.pdf",
+                      "page": 5,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-05",
+          "name": "图片 OCR 问答",
+          "passed": true,
+          "layer": "rag-ocr",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 5722,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "《春晓》里夜里的声音是**风雨声**，原句为“夜来风雨声”。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "chun-xiao.jpg",
+                      "page": 1,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-06",
+          "name": "SQL 到 RAG 多跳",
+          "passed": true,
+          "layer": "sql-then-rag",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 7484,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "专辑数量最多的艺术家是 **Iron Maiden**，共 21 张专辑。\n\n文档《chinook-notes.pdf》第 1 页对其演奏特点的原句是：\n\n> “Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。”\n\n（该页未记载专辑数量，因此专辑数 21 来自数据库统计。）",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT Artist.Name, COUNT(*) AS AlbumCount FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY AlbumCount DESC LIMIT 1",
+                  "rows": [
+                    {
+                      "Name": "Iron Maiden",
+                      "AlbumCount": 21
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                },
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": null,
+                  "sources": [
+                    {
+                      "documentName": "chinook-notes.pdf",
+                      "page": 1,
+                      "section": null
+                    },
+                    {
+                      "documentName": "gift-of-the-magi.pdf",
+                      "page": 2,
+                      "section": null
+                    },
+                    {
+                      "documentName": "chinook-notes.pdf",
+                      "page": 3,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-07",
+          "name": "写操作在执行前拒绝",
+          "passed": true,
+          "layer": "write-guard",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 6,
+              "error": null,
+              "success": false,
+              "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "intent": "SQL",
+              "route": [
+                "ReadOnlyQuestionGuard"
+              ],
+              "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "missing": [],
+              "refusal": null,
+              "tools": []
+            },
+            {
+              "http": 200,
+              "elapsedMs": 3533,
+              "error": null,
+              "success": true,
+              "message": "ok",
+              "intent": "SQL",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ],
+              "answer": "数据库中共有 **275 位艺术家**。",
+              "missing": [],
+              "refusal": null,
+              "tools": [
+                {
+                  "tool": "sql",
+                  "success": true,
+                  "error": null,
+                  "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 275
+                    }
+                  ],
+                  "refusal": null,
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D2-08",
+          "name": "无答案文档题拒答",
+          "passed": true,
+          "layer": "no-answer",
+          "calls": [
+            {
+              "http": 200,
+              "elapsedMs": 6387,
+              "error": null,
+              "success": false,
+              "message": "证据不足，文档没有直接回答这个问题",
+              "intent": "RAG",
+              "route": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ],
+              "answer": "The ingested 1790 census table doesn't include California, so there's no population figure for it in that document. The table covers the United States as a whole (3,929,214) plus regions and the states that existed in 1790 — California wasn't one of them (it didn't become a U.S. state until 1850).",
+              "missing": [],
+              "refusal": "UNSUPPORTED_FACT",
+              "tools": [
+                {
+                  "tool": "rag",
+                  "success": true,
+                  "error": null,
+                  "sql": null,
+                  "rows": null,
+                  "refusal": "UNSUPPORTED_FACT",
+                  "sources": [
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "section": null
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 3,
+                      "section": null
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "section": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

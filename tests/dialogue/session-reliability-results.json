@@ -1,0 +1,44 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "phase": "after-restart",
+  "keptSessionId": "a0b416ee-2d6f-41fa-9587-9941d533a575",
+  "questionsAfterRestart": [
+    "哪个最高？"
+  ],
+  "restartClearedHistory": true,
+  "leaseSaysNotPersisted": true,
+  "before": {
+    "endpoint": "http://localhost:8080/api/ask",
+    "phase": "before-restart",
+    "keptSessionId": "a0b416ee-2d6f-41fa-9587-9941d533a575",
+    "sameSessionContinues": true,
+    "otherSessionQuestions": [
+      "总数是多少？"
+    ],
+    "otherSessionIsolated": true,
+    "sharedNameRejected": true,
+    "sharedNameNotReused": true,
+    "sharedSecondQuestions": [
+      "总数是多少？"
+    ],
+    "lease": {
+      "persistedAcrossRestart": false,
+      "storage": "memory",
+      "idleMinutes": 30,
+      "maxTurns": 8,
+      "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+    },
+    "leaseSaysNotPersisted": true,
+    "leaseStorage": "memory",
+    "passed": true,
+    "split": "holdout",
+    "model": "deepseek-flash",
+    "date": "2026-10-10",
+    "gitCommit": "bd602fe28477acd784da99df24770e9c8415741e"
+  },
+  "passed": true,
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "bd602fe28477acd784da99df24770e9c8415741e"
+}

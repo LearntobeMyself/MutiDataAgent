@@ -1,0 +1,75 @@
+{
+  "tables": [
+    {
+      "name": "Greenhouse",
+      "description": "一座温室",
+      "aliases": ["温室"],
+      "columns": [
+        {
+          "name": "GreenhouseId",
+          "dataType": "INT",
+          "description": "温室主键",
+          "aliases": ["温室编号"]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "温室名称",
+          "aliases": ["温室名称"]
+        }
+      ]
+    },
+    {
+      "name": "Batch",
+      "description": "一批幼苗的育苗批次",
+      "aliases": ["育苗批次"],
+      "columns": [
+        {
+          "name": "BatchId",
+          "dataType": "INT",
+          "description": "批次主键",
+          "aliases": ["批次编号"]
+        },
+        {
+          "name": "GreenhouseId",
+          "dataType": "INT",
+          "description": "所在温室",
+          "aliases": ["批次温室"]
+        }
+      ]
+    },
+    {
+      "name": "Seedling",
+      "description": "一株幼苗",
+      "aliases": ["幼苗"],
+      "columns": [
+        {
+          "name": "SeedlingId",
+          "dataType": "INT",
+          "description": "幼苗主键",
+          "aliases": ["幼苗编号"]
+        },
+        {
+          "name": "BatchId",
+          "dataType": "INT",
+          "description": "所属批次",
+          "aliases": ["幼苗批次"]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "fromTable": "Batch",
+      "fromColumn": "GreenhouseId",
+      "toTable": "Greenhouse",
+      "toColumn": "GreenhouseId"
+    },
+    {
+      "fromTable": "Seedling",
+      "fromColumn": "BatchId",
+      "toTable": "Batch",
+      "toColumn": "BatchId"
+    }
+  ]
+}

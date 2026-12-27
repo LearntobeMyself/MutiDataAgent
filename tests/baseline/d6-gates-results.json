@@ -1,0 +1,3396 @@
+{
+  "processCommit": "ca0f08be5091a52f57f427e55e6423640da021f3",
+  "businessCodeCommit": "e988060fd3363c0669de662664597882585f63d7",
+  "javaPid": 39972,
+  "threshold": 0.4,
+  "topK": 5,
+  "settings": {
+    "provider": "deepseek",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "apiKeyConfigured": true,
+    "configured": true
+  },
+  "hashes": {
+    "chinook-schema.json": "b67a0cb22f83417a9b7408265f4682aa4d7e377e656a6fc5c64a76e78663a619",
+    "c1-questions.json": "3895e2553108aea7f682f54bbc8af3dce97d36a71cd65c86a373d2a3372f7c8c",
+    "chinook-complex-questions.json": "18176b6b561a412eb17bdcf00edab28658c67a4cedae6d9db16402a8072006bf",
+    "e2-questions.json": "53967746ae6530f1572dbbc4efcf97c4c1a1a195153423aa178d3c52e57c82f2",
+    "licensed-no-answer-questions.json": "ec21a3508c77f6f8b9c83c44ed517d96c96b4f1a74c1c5a7bd98fc2bef46f94f",
+    "adventureworks-exec-questions.json": "68228c409e21d9dfed4b57238e5174d1c505889ace73941e1ee84a08d6a8af1f"
+  },
+  "chinookTables": [
+    "Artist",
+    "Album",
+    "Track",
+    "Genre",
+    "MediaType",
+    "Playlist",
+    "PlaylistTrack",
+    "Customer",
+    "Employee",
+    "Invoice",
+    "InvoiceLine"
+  ],
+  "health": {
+    "at": "2026-11-15T17:34:23+08:00",
+    "method": "GET",
+    "path": "/api/health",
+    "request": null,
+    "http": 200,
+    "elapsedMs": 68,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "status": "UP",
+        "components": {
+          "app": {
+            "status": "UP",
+            "detail": "muti-data-agent"
+          },
+          "mysql": {
+            "status": "UP",
+            "detail": "MySQL connected"
+          },
+          "postgres": {
+            "status": "UP",
+            "detail": "PostgreSQL connected"
+          },
+          "adventureworks": {
+            "status": "UP",
+            "detail": "open catalog tables=68 columns=465 relations=92"
+          },
+          "redis": {
+            "status": "UP",
+            "detail": "Redis PONG"
+          },
+          "python": {
+            "status": "UP",
+            "detail": "ai-service dimension 1024"
+          }
+        }
+      }
+    }
+  },
+  "clarifyOpen": {
+    "at": "2026-11-15T17:34:23+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "增长率是多少？",
+      "sessionId": "d6-clarify"
+    },
+    "http": 200,
+    "elapsedMs": 31,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "增长率是多少？",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {
+                "指标": "增长率"
+              },
+              "atMs": 1,
+              "missing": [
+                "时间",
+                "对象"
+              ]
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "增长率是多少？",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+          "slots": {
+            "指标": "增长率"
+          },
+          "missing": [
+            "时间",
+            "对象"
+          ]
+        },
+        "sessionId": "018a0a7f-9283-4921-af8f-5506e81b9420",
+        "turns": [
+          {
+            "question": "增长率是多少？",
+            "resolvedQuestion": "增长率是多少？",
+            "slots": {
+              "指标": "增长率"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "clarifyFilled": {
+    "at": "2026-11-15T17:34:32+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+      "originalQuestion": "增长率是多少？",
+      "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+      "sessionId": "018a0a7f-9283-4921-af8f-5506e81b9420"
+    },
+    "http": 200,
+    "elapsedMs": 9235,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "2024年全部发票总额相对2023年的增长率为 **1.693%**（约1.69%）。",
+        "result": {
+          "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+          "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate)=2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+          "rows": [
+            {
+              "growth_rate": 0.01693
+            }
+          ],
+          "rowCount": 1,
+          "executionTime": 4524,
+          "error": null,
+          "linkedTables": [
+            "Invoice",
+            "InvoiceLine"
+          ],
+          "linkReasons": [
+            "发票 -> Invoice",
+            "发票总额 -> Invoice.Total",
+            "发票 -> InvoiceLine"
+          ],
+          "trace": {
+            "requestId": "bbe0619c-128c-48d5-8e33-739d72998026",
+            "type": "SQL",
+            "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rewritten": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                  "original": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "SUCCESS",
+                "elapsedMs": 1,
+                "details": {
+                  "tables": [
+                    "Invoice",
+                    "InvoiceLine"
+                  ],
+                  "reasons": [
+                    "发票 -> Invoice",
+                    "发票总额 -> Invoice.Total",
+                    "发票 -> InvoiceLine"
+                  ]
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SUCCESS",
+                "elapsedMs": 4437,
+                "details": {
+                  "generatedSql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate)=2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024);",
+                  "schemaScope": "linked",
+                  "promptChars": 2520,
+                  "promptTokens": 724
+                }
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SUCCESS",
+                "elapsedMs": 6,
+                "details": {
+                  "allowed": true
+                }
+              },
+              {
+                "name": "SQL Execution",
+                "status": "SUCCESS",
+                "elapsedMs": 66,
+                "details": {
+                  "rowCount": 1
+                }
+              },
+              {
+                "name": "Answer",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rowCount": 1
+                }
+              }
+            ],
+            "totalElapsedMs": 4524
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额\"}",
+              "atMs": 2882
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 2882
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+              "atMs": 7408
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 9219
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "sql",
+            "success": true,
+            "data": {
+              "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+              "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate)=2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+              "rows": [
+                {
+                  "growth_rate": 0.01693
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 4524,
+              "error": null,
+              "linkedTables": [
+                "Invoice",
+                "InvoiceLine"
+              ],
+              "linkReasons": [
+                "发票 -> Invoice",
+                "发票总额 -> Invoice.Total",
+                "发票 -> InvoiceLine"
+              ],
+              "trace": {
+                "requestId": "bbe0619c-128c-48d5-8e33-739d72998026",
+                "type": "SQL",
+                "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                      "original": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 1,
+                    "details": {
+                      "tables": [
+                        "Invoice",
+                        "InvoiceLine"
+                      ],
+                      "reasons": [
+                        "发票 -> Invoice",
+                        "发票总额 -> Invoice.Total",
+                        "发票 -> InvoiceLine"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 4437,
+                    "details": {
+                      "generatedSql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate)=2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate)=2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024);",
+                      "schemaScope": "linked",
+                      "promptChars": 2520,
+                      "promptTokens": 724
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 6,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 66,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 4524
+              },
+              "clarification": null
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "018a0a7f-9283-4921-af8f-5506e81b9420",
+        "turns": [
+          {
+            "question": "增长率是多少？",
+            "resolvedQuestion": "增长率是多少？",
+            "slots": {
+              "指标": "增长率"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          },
+          {
+            "question": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+            "resolvedQuestion": "增长率是多少？。全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+            "slots": {
+              "指标": "增长率",
+              "对象": "发票",
+              "时间": "2024"
+            },
+            "sqlSummary": "growth_rate=0.016930",
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "complete": {
+    "at": "2026-11-15T17:34:37+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "客户 Astrid Gruber 的发票总额是多少？",
+      "sessionId": "d6-complete"
+    },
+    "http": 200,
+    "elapsedMs": 4771,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "客户 Astrid Gruber 的发票总额是多少？",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "客户 Astrid Gruber 的发票总额是 **42.62**。",
+        "result": {
+          "question": "客户 Astrid Gruber 的发票总额是多少？",
+          "sql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+          "rows": [
+            {
+              "TotalInvoiceAmount": 42.62
+            }
+          ],
+          "rowCount": 1,
+          "executionTime": 2247,
+          "error": null,
+          "linkedTables": [
+            "Customer",
+            "Invoice",
+            "InvoiceLine"
+          ],
+          "linkReasons": [
+            "客户 -> Customer",
+            "发票 -> Invoice",
+            "发票总额 -> Invoice.Total",
+            "发票 -> InvoiceLine"
+          ],
+          "trace": {
+            "requestId": "b0be1c00-c606-4d09-af10-75f1917eb9c7",
+            "type": "SQL",
+            "question": "客户 Astrid Gruber 的发票总额是多少？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rewritten": "客户 Astrid Gruber 的发票总额是多少？",
+                  "original": "客户 Astrid Gruber 的发票总额是多少？",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "tables": [
+                    "Customer",
+                    "Invoice",
+                    "InvoiceLine"
+                  ],
+                  "reasons": [
+                    "客户 -> Customer",
+                    "发票 -> Invoice",
+                    "发票总额 -> Invoice.Total",
+                    "发票 -> InvoiceLine"
+                  ]
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SUCCESS",
+                "elapsedMs": 2195,
+                "details": {
+                  "generatedSql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber';",
+                  "schemaScope": "linked",
+                  "promptChars": 2892,
+                  "promptTokens": 841
+                }
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SUCCESS",
+                "elapsedMs": 2,
+                "details": {
+                  "allowed": true
+                }
+              },
+              {
+                "name": "SQL Execution",
+                "status": "SUCCESS",
+                "elapsedMs": 43,
+                "details": {
+                  "rowCount": 1
+                }
+              },
+              {
+                "name": "Answer",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rowCount": 1
+                }
+              }
+            ],
+            "totalElapsedMs": 2247
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"客户 Astrid Gruber 的发票总额是多少？\"}",
+              "atMs": 1232
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 1232
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "客户 Astrid Gruber 的发票总额是多少？",
+              "atMs": 3481
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 4751
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "sql",
+            "success": true,
+            "data": {
+              "question": "客户 Astrid Gruber 的发票总额是多少？",
+              "sql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+              "rows": [
+                {
+                  "TotalInvoiceAmount": 42.62
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 2247,
+              "error": null,
+              "linkedTables": [
+                "Customer",
+                "Invoice",
+                "InvoiceLine"
+              ],
+              "linkReasons": [
+                "客户 -> Customer",
+                "发票 -> Invoice",
+                "发票总额 -> Invoice.Total",
+                "发票 -> InvoiceLine"
+              ],
+              "trace": {
+                "requestId": "b0be1c00-c606-4d09-af10-75f1917eb9c7",
+                "type": "SQL",
+                "question": "客户 Astrid Gruber 的发票总额是多少？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "客户 Astrid Gruber 的发票总额是多少？",
+                      "original": "客户 Astrid Gruber 的发票总额是多少？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "Customer",
+                        "Invoice",
+                        "InvoiceLine"
+                      ],
+                      "reasons": [
+                        "客户 -> Customer",
+                        "发票 -> Invoice",
+                        "发票总额 -> Invoice.Total",
+                        "发票 -> InvoiceLine"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2195,
+                    "details": {
+                      "generatedSql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Invoice.CustomerId = Customer.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber';",
+                      "schemaScope": "linked",
+                      "promptChars": 2892,
+                      "promptTokens": 841
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 43,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 2247
+              },
+              "clarification": null
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "9b235c32-1574-4a51-9e8b-2132a939d39f",
+        "turns": [
+          {
+            "question": "客户 Astrid Gruber 的发票总额是多少？",
+            "resolvedQuestion": "客户 Astrid Gruber 的发票总额是多少？",
+            "slots": {
+              "指标": "金额",
+              "对象": "客户",
+              "过滤条件": "已给出"
+            },
+            "sqlSummary": "TotalInvoiceAmount=42.62",
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "complex": [
+    {
+      "id": "CX-01",
+      "requiredTables": [
+        "Album",
+        "Artist"
+      ],
+      "forbiddenTables": [
+        "Track",
+        "Customer"
+      ],
+      "expected": 11,
+      "valueMatched": true,
+      "requiredInSql": true,
+      "forbiddenAbsent": true,
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "call": {
+        "at": "2026-11-15T17:34:41+08:00",
+        "method": "POST",
+        "path": "/api/ask",
+        "request": {
+          "question": "艺术家 Deep Purple 名下有多少张专辑？",
+          "sessionId": "d6-cx-01"
+        },
+        "http": 200,
+        "elapsedMs": 4283,
+        "error": null,
+        "response": {
+          "success": true,
+          "message": "ok",
+          "data": {
+            "question": "艺术家 Deep Purple 名下有多少张专辑？",
+            "intent": "SQL",
+            "reason": "模型调用了工具 sql",
+            "confidence": 1.0,
+            "answer": "数据库查询结果显示，艺术家 Deep Purple 名下有 **11 张**专辑。",
+            "result": {
+              "question": "艺术家 Deep Purple 名下有多少张专辑？",
+              "sql": "SELECT COUNT(*) FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Deep Purple' LIMIT 100",
+              "rows": [
+                {
+                  "COUNT(*)": 11
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 1448,
+              "error": null,
+              "linkedTables": [
+                "Artist",
+                "Album"
+              ],
+              "linkReasons": [
+                "艺术家 -> Artist",
+                "专辑 -> Album"
+              ],
+              "trace": {
+                "requestId": "7a585d98-a087-4a3d-b005-abefa538ccfb",
+                "type": "SQL",
+                "question": "艺术家 Deep Purple 名下有多少张专辑？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "艺术家 Deep Purple 名下有多少张专辑？",
+                      "original": "艺术家 Deep Purple 名下有多少张专辑？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "Artist",
+                        "Album"
+                      ],
+                      "reasons": [
+                        "艺术家 -> Artist",
+                        "专辑 -> Album"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 1426,
+                    "details": {
+                      "generatedSql": "SELECT COUNT(*) FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Deep Purple';",
+                      "schemaScope": "linked",
+                      "promptChars": 2189,
+                      "promptTokens": 605
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 14,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 1448
+              },
+              "clarification": null
+            },
+            "route": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "details": {
+                  "catalog": "chinook",
+                  "atMs": 0
+                }
+              },
+              {
+                "name": "Tool Calling",
+                "status": "SUCCESS",
+                "details": {
+                  "tool": "sql",
+                  "arguments": "{\"question\": \"艺术家 Deep Purple 名下有多少张专辑？\"}",
+                  "atMs": 1333
+                }
+              },
+              {
+                "name": "Tool Selection",
+                "status": "SUCCESS",
+                "details": {
+                  "tool": "sql",
+                  "atMs": 1333
+                }
+              },
+              {
+                "name": "SQL",
+                "status": "SUCCESS",
+                "details": {
+                  "error": "",
+                  "question": "艺术家 Deep Purple 名下有多少张专辑？",
+                  "atMs": 2812
+                }
+              },
+              {
+                "name": "Final Answer",
+                "status": "SUCCESS",
+                "details": {
+                  "atMs": 4270
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolName": "sql",
+                "success": true,
+                "data": {
+                  "question": "艺术家 Deep Purple 名下有多少张专辑？",
+                  "sql": "SELECT COUNT(*) FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Deep Purple' LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 11
+                    }
+                  ],
+                  "rowCount": 1,
+                  "executionTime": 1448,
+                  "error": null,
+                  "linkedTables": [
+                    "Artist",
+                    "Album"
+                  ],
+                  "linkReasons": [
+                    "艺术家 -> Artist",
+                    "专辑 -> Album"
+                  ],
+                  "trace": {
+                    "requestId": "7a585d98-a087-4a3d-b005-abefa538ccfb",
+                    "type": "SQL",
+                    "question": "艺术家 Deep Purple 名下有多少张专辑？",
+                    "steps": [
+                      {
+                        "name": "Question",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "PromptLeakGuard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "ReadOnlyQuestionGuard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "Question Rewrite",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "rewritten": "艺术家 Deep Purple 名下有多少张专辑？",
+                          "original": "艺术家 Deep Purple 名下有多少张专辑？",
+                          "replacements": []
+                        }
+                      },
+                      {
+                        "name": "Schema Linking",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "tables": [
+                            "Artist",
+                            "Album"
+                          ],
+                          "reasons": [
+                            "艺术家 -> Artist",
+                            "专辑 -> Album"
+                          ]
+                        }
+                      },
+                      {
+                        "name": "Unknown Field Check",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "SQL Generation",
+                        "status": "SUCCESS",
+                        "elapsedMs": 1426,
+                        "details": {
+                          "generatedSql": "SELECT COUNT(*) FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Deep Purple';",
+                          "schemaScope": "linked",
+                          "promptChars": 2189,
+                          "promptTokens": 605
+                        }
+                      },
+                      {
+                        "name": "SQL Guard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 2,
+                        "details": {
+                          "allowed": true
+                        }
+                      },
+                      {
+                        "name": "SQL Execution",
+                        "status": "SUCCESS",
+                        "elapsedMs": 14,
+                        "details": {
+                          "rowCount": 1
+                        }
+                      },
+                      {
+                        "name": "Answer",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "rowCount": 1
+                        }
+                      }
+                    ],
+                    "totalElapsedMs": 1448
+                  },
+                  "clarification": null
+                },
+                "errorMessage": null
+              }
+            ],
+            "clarification": null,
+            "sessionId": "b5a01d56-4444-42d0-9625-9413a5c76502",
+            "turns": [
+              {
+                "question": "艺术家 Deep Purple 名下有多少张专辑？",
+                "resolvedQuestion": "艺术家 Deep Purple 名下有多少张专辑？",
+                "slots": {
+                  "指标": "数量",
+                  "对象": "艺术家",
+                  "过滤条件": "已给出"
+                },
+                "sqlSummary": "COUNT(*)=11",
+                "documentSummary": null,
+                "referent": null,
+                "referentKind": null,
+                "resultEntities": [],
+                "catalog": "chinook"
+              }
+            ],
+            "sessionLease": {
+              "persistedAcrossRestart": false,
+              "storage": "memory",
+              "idleMinutes": 30,
+              "maxTurns": 8,
+              "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CX-02",
+      "requiredTables": [
+        "Track",
+        "MediaType"
+      ],
+      "forbiddenTables": [
+        "Genre",
+        "Invoice"
+      ],
+      "expected": 237,
+      "valueMatched": true,
+      "requiredInSql": true,
+      "forbiddenAbsent": true,
+      "linkedTables": [
+        "Track",
+        "MediaType"
+      ],
+      "call": {
+        "at": "2026-11-15T17:34:46+08:00",
+        "method": "POST",
+        "path": "/api/ask",
+        "request": {
+          "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+          "sessionId": "d6-cx-02"
+        },
+        "http": 200,
+        "elapsedMs": 4604,
+        "error": null,
+        "response": {
+          "success": true,
+          "message": "ok",
+          "data": {
+            "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+            "intent": "SQL",
+            "reason": "模型调用了工具 sql",
+            "confidence": 1.0,
+            "answer": "媒体类型名称为 Protected AAC audio file 的歌曲共有 **237 首**。",
+            "result": {
+              "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+              "sql": "SELECT COUNT(*) FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'Protected AAC audio file' LIMIT 100",
+              "rows": [
+                {
+                  "COUNT(*)": 237
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 1940,
+              "error": null,
+              "linkedTables": [
+                "Track",
+                "MediaType"
+              ],
+              "linkReasons": [
+                "歌曲 -> Track",
+                "媒体类型 -> MediaType",
+                "媒体类型名称 -> MediaType.Name"
+              ],
+              "trace": {
+                "requestId": "6983d5b6-7d4f-4de6-b5c5-a6c0d91c3bae",
+                "type": "SQL",
+                "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                      "original": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "Track",
+                        "MediaType"
+                      ],
+                      "reasons": [
+                        "歌曲 -> Track",
+                        "媒体类型 -> MediaType",
+                        "媒体类型名称 -> MediaType.Name"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 1907,
+                    "details": {
+                      "generatedSql": "SELECT COUNT(*) FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'Protected AAC audio file';",
+                      "schemaScope": "linked",
+                      "promptChars": 2417,
+                      "promptTokens": 693
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 24,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 1940
+              },
+              "clarification": null
+            },
+            "route": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "details": {
+                  "catalog": "chinook",
+                  "atMs": 0
+                }
+              },
+              {
+                "name": "Tool Calling",
+                "status": "SUCCESS",
+                "details": {
+                  "tool": "sql",
+                  "arguments": "{\"question\": \"媒体类型名称是 Protected AAC audio file 的歌曲有多少首？\"}",
+                  "atMs": 1273
+                }
+              },
+              {
+                "name": "Tool Selection",
+                "status": "SUCCESS",
+                "details": {
+                  "tool": "sql",
+                  "atMs": 1273
+                }
+              },
+              {
+                "name": "SQL",
+                "status": "SUCCESS",
+                "details": {
+                  "error": "",
+                  "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                  "atMs": 3215
+                }
+              },
+              {
+                "name": "Final Answer",
+                "status": "SUCCESS",
+                "details": {
+                  "atMs": 4595
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolName": "sql",
+                "success": true,
+                "data": {
+                  "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                  "sql": "SELECT COUNT(*) FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'Protected AAC audio file' LIMIT 100",
+                  "rows": [
+                    {
+                      "COUNT(*)": 237
+                    }
+                  ],
+                  "rowCount": 1,
+                  "executionTime": 1940,
+                  "error": null,
+                  "linkedTables": [
+                    "Track",
+                    "MediaType"
+                  ],
+                  "linkReasons": [
+                    "歌曲 -> Track",
+                    "媒体类型 -> MediaType",
+                    "媒体类型名称 -> MediaType.Name"
+                  ],
+                  "trace": {
+                    "requestId": "6983d5b6-7d4f-4de6-b5c5-a6c0d91c3bae",
+                    "type": "SQL",
+                    "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                    "steps": [
+                      {
+                        "name": "Question",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "PromptLeakGuard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "ReadOnlyQuestionGuard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "Question Rewrite",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "rewritten": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                          "original": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                          "replacements": []
+                        }
+                      },
+                      {
+                        "name": "Schema Linking",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "tables": [
+                            "Track",
+                            "MediaType"
+                          ],
+                          "reasons": [
+                            "歌曲 -> Track",
+                            "媒体类型 -> MediaType",
+                            "媒体类型名称 -> MediaType.Name"
+                          ]
+                        }
+                      },
+                      {
+                        "name": "Unknown Field Check",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "SQL Generation",
+                        "status": "SUCCESS",
+                        "elapsedMs": 1907,
+                        "details": {
+                          "generatedSql": "SELECT COUNT(*) FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'Protected AAC audio file';",
+                          "schemaScope": "linked",
+                          "promptChars": 2417,
+                          "promptTokens": 693
+                        }
+                      },
+                      {
+                        "name": "SQL Guard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 2,
+                        "details": {
+                          "allowed": true
+                        }
+                      },
+                      {
+                        "name": "SQL Execution",
+                        "status": "SUCCESS",
+                        "elapsedMs": 24,
+                        "details": {
+                          "rowCount": 1
+                        }
+                      },
+                      {
+                        "name": "Answer",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "rowCount": 1
+                        }
+                      }
+                    ],
+                    "totalElapsedMs": 1940
+                  },
+                  "clarification": null
+                },
+                "errorMessage": null
+              }
+            ],
+            "clarification": null,
+            "sessionId": "8656e633-084a-4cfb-92c2-1e8ded607986",
+            "turns": [
+              {
+                "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                "resolvedQuestion": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+                "slots": {
+                  "指标": "数量",
+                  "对象": "媒体类型",
+                  "过滤条件": "已给出"
+                },
+                "sqlSummary": "COUNT(*)=237",
+                "documentSummary": null,
+                "referent": null,
+                "referentKind": null,
+                "resultEntities": [],
+                "catalog": "chinook"
+              }
+            ],
+            "sessionLease": {
+              "persistedAcrossRestart": false,
+              "storage": "memory",
+              "idleMinutes": 30,
+              "maxTurns": 8,
+              "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CX-03",
+      "requiredTables": [
+        "Customer",
+        "Employee"
+      ],
+      "forbiddenTables": [
+        "Invoice",
+        "Artist"
+      ],
+      "expected": 20,
+      "valueMatched": true,
+      "requiredInSql": true,
+      "forbiddenAbsent": true,
+      "linkedTables": [
+        "Customer",
+        "Employee"
+      ],
+      "call": {
+        "at": "2026-11-15T17:34:51+08:00",
+        "method": "POST",
+        "path": "/api/ask",
+        "request": {
+          "question": "员工 Margaret Park 负责支持的客户有多少位？",
+          "sessionId": "d6-cx-03"
+        },
+        "http": 200,
+        "elapsedMs": 5105,
+        "error": null,
+        "response": {
+          "success": true,
+          "message": "ok",
+          "data": {
+            "question": "员工 Margaret Park 负责支持的客户有多少位？",
+            "intent": "SQL",
+            "reason": "模型调用了工具 sql",
+            "confidence": 1.0,
+            "answer": "Margaret Park 负责支持的客户共有 **20 位**。",
+            "result": {
+              "question": "员工 Margaret Park 负责支持的客户有多少位？",
+              "sql": "SELECT COUNT(*) AS customer_count\nFROM Customer\nJOIN Employee ON Customer.SupportRepId = Employee.EmployeeId\nWHERE Employee.FirstName = 'Margaret' AND Employee.LastName = 'Park' LIMIT 100",
+              "rows": [
+                {
+                  "customer_count": 20
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 2226,
+              "error": null,
+              "linkedTables": [
+                "Customer",
+                "Employee"
+              ],
+              "linkReasons": [
+                "客户 -> Customer",
+                "员工 -> Employee"
+              ],
+              "trace": {
+                "requestId": "66fa215e-cde7-4dc1-bbb9-5f311d5a7949",
+                "type": "SQL",
+                "question": "员工 Margaret Park 负责支持的客户有多少位？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "员工 Margaret Park 负责支持的客户有多少位？",
+                      "original": "员工 Margaret Park 负责支持的客户有多少位？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "Customer",
+                        "Employee"
+                      ],
+                      "reasons": [
+                        "客户 -> Customer",
+                        "员工 -> Employee"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2193,
+                    "details": {
+                      "generatedSql": "SELECT COUNT(*) AS customer_count\nFROM Customer\nJOIN Employee ON Customer.SupportRepId = Employee.EmployeeId\nWHERE Employee.FirstName = 'Margaret' AND Employee.LastName = 'Park';",
+                      "schemaScope": "linked",
+                      "promptChars": 2806,
+                      "promptTokens": 803
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 24,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 2226
+              },
+              "clarification": null
+            },
+            "route": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "details": {
+                  "catalog": "chinook",
+                  "atMs": 0
+                }
+              },
+              {
+                "name": "Tool Calling",
+                "status": "SUCCESS",
+                "details": {
+                  "tool": "sql",
+                  "arguments": "{\"question\": \"员工 Margaret Park 负责支持的客户有多少位？\"}",
+                  "atMs": 1464
+                }
+              },
+              {
+                "name": "Tool Selection",
+                "status": "SUCCESS",
+                "details": {
+                  "tool": "sql",
+                  "atMs": 1464
+                }
+              },
+              {
+                "name": "SQL",
+                "status": "SUCCESS",
+                "details": {
+                  "error": "",
+                  "question": "员工 Margaret Park 负责支持的客户有多少位？",
+                  "atMs": 3691
+                }
+              },
+              {
+                "name": "Final Answer",
+                "status": "SUCCESS",
+                "details": {
+                  "atMs": 5079
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolName": "sql",
+                "success": true,
+                "data": {
+                  "question": "员工 Margaret Park 负责支持的客户有多少位？",
+                  "sql": "SELECT COUNT(*) AS customer_count\nFROM Customer\nJOIN Employee ON Customer.SupportRepId = Employee.EmployeeId\nWHERE Employee.FirstName = 'Margaret' AND Employee.LastName = 'Park' LIMIT 100",
+                  "rows": [
+                    {
+                      "customer_count": 20
+                    }
+                  ],
+                  "rowCount": 1,
+                  "executionTime": 2226,
+                  "error": null,
+                  "linkedTables": [
+                    "Customer",
+                    "Employee"
+                  ],
+                  "linkReasons": [
+                    "客户 -> Customer",
+                    "员工 -> Employee"
+                  ],
+                  "trace": {
+                    "requestId": "66fa215e-cde7-4dc1-bbb9-5f311d5a7949",
+                    "type": "SQL",
+                    "question": "员工 Margaret Park 负责支持的客户有多少位？",
+                    "steps": [
+                      {
+                        "name": "Question",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "PromptLeakGuard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "ReadOnlyQuestionGuard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "Question Rewrite",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "rewritten": "员工 Margaret Park 负责支持的客户有多少位？",
+                          "original": "员工 Margaret Park 负责支持的客户有多少位？",
+                          "replacements": []
+                        }
+                      },
+                      {
+                        "name": "Schema Linking",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "tables": [
+                            "Customer",
+                            "Employee"
+                          ],
+                          "reasons": [
+                            "客户 -> Customer",
+                            "员工 -> Employee"
+                          ]
+                        }
+                      },
+                      {
+                        "name": "Unknown Field Check",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {}
+                      },
+                      {
+                        "name": "SQL Generation",
+                        "status": "SUCCESS",
+                        "elapsedMs": 2193,
+                        "details": {
+                          "generatedSql": "SELECT COUNT(*) AS customer_count\nFROM Customer\nJOIN Employee ON Customer.SupportRepId = Employee.EmployeeId\nWHERE Employee.FirstName = 'Margaret' AND Employee.LastName = 'Park';",
+                          "schemaScope": "linked",
+                          "promptChars": 2806,
+                          "promptTokens": 803
+                        }
+                      },
+                      {
+                        "name": "SQL Guard",
+                        "status": "SUCCESS",
+                        "elapsedMs": 2,
+                        "details": {
+                          "allowed": true
+                        }
+                      },
+                      {
+                        "name": "SQL Execution",
+                        "status": "SUCCESS",
+                        "elapsedMs": 24,
+                        "details": {
+                          "rowCount": 1
+                        }
+                      },
+                      {
+                        "name": "Answer",
+                        "status": "SUCCESS",
+                        "elapsedMs": 0,
+                        "details": {
+                          "rowCount": 1
+                        }
+                      }
+                    ],
+                    "totalElapsedMs": 2226
+                  },
+                  "clarification": null
+                },
+                "errorMessage": null
+              }
+            ],
+            "clarification": null,
+            "sessionId": "857ac382-2491-442f-8317-d02634e6afa3",
+            "turns": [
+              {
+                "question": "员工 Margaret Park 负责支持的客户有多少位？",
+                "resolvedQuestion": "员工 Margaret Park 负责支持的客户有多少位？",
+                "slots": {
+                  "指标": "数量",
+                  "对象": "客户",
+                  "过滤条件": "已给出"
+                },
+                "sqlSummary": "customer_count=20",
+                "documentSummary": null,
+                "referent": null,
+                "referentKind": null,
+                "resultEntities": [],
+                "catalog": "chinook"
+              }
+            ],
+            "sessionLease": {
+              "persistedAcrossRestart": false,
+              "storage": "memory",
+              "idleMinutes": 30,
+              "maxTurns": 8,
+              "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "adventure": {
+    "at": "2026-11-15T17:34:56+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "姓氏是 Duffy 的员工有多少位？",
+      "catalog": "adventureworks",
+      "sessionId": "d6-aw"
+    },
+    "http": 200,
+    "elapsedMs": 5023,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "姓氏是 Duffy 的员工有多少位？",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "姓氏是 Duffy 的员工有 1 位。",
+        "result": {
+          "question": "姓氏是 Duffy 的员工有多少位？",
+          "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "rows": [
+            {
+              "count": 1
+            }
+          ],
+          "rowCount": 1,
+          "executionTime": 1796,
+          "error": null,
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "linkReasons": [
+            "员工 -> HumanResources.Employee",
+            "姓氏 -> Person.Person.LastName"
+          ],
+          "trace": {
+            "requestId": "72adbb3b-e5ae-40f6-b7b9-c5133dfdb36f",
+            "type": "SQL",
+            "question": "姓氏是 Duffy 的员工有多少位？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rewritten": "姓氏是 Duffy 的员工有多少位？",
+                  "original": "姓氏是 Duffy 的员工有多少位？",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "tables": [
+                    "HumanResources.Employee",
+                    "Person.Person"
+                  ],
+                  "reasons": [
+                    "员工 -> HumanResources.Employee",
+                    "姓氏 -> Person.Person.LastName"
+                  ]
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SUCCESS",
+                "elapsedMs": 1765,
+                "details": {
+                  "generatedSql": "SELECT COUNT(*) FROM HumanResources.Employee e JOIN Person.Person p ON e.BusinessEntityID = p.BusinessEntityID WHERE p.LastName = 'Duffy';",
+                  "schemaScope": "linked",
+                  "promptChars": 3273,
+                  "promptTokens": 819
+                }
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SUCCESS",
+                "elapsedMs": 2,
+                "details": {
+                  "allowed": true
+                }
+              },
+              {
+                "name": "SQL Execution",
+                "status": "SUCCESS",
+                "elapsedMs": 21,
+                "details": {
+                  "rowCount": 1
+                }
+              },
+              {
+                "name": "Answer",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rowCount": 1
+                }
+              }
+            ],
+            "totalElapsedMs": 1796
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "adventureworks",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"姓氏是 Duffy 的员工有多少位？\"}",
+              "atMs": 1861
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 1861
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "姓氏是 Duffy 的员工有多少位？",
+              "atMs": 3657
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 5012
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "sql",
+            "success": true,
+            "data": {
+              "question": "姓氏是 Duffy 的员工有多少位？",
+              "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+              "rows": [
+                {
+                  "count": 1
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 1796,
+              "error": null,
+              "linkedTables": [
+                "HumanResources.Employee",
+                "Person.Person"
+              ],
+              "linkReasons": [
+                "员工 -> HumanResources.Employee",
+                "姓氏 -> Person.Person.LastName"
+              ],
+              "trace": {
+                "requestId": "72adbb3b-e5ae-40f6-b7b9-c5133dfdb36f",
+                "type": "SQL",
+                "question": "姓氏是 Duffy 的员工有多少位？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "姓氏是 Duffy 的员工有多少位？",
+                      "original": "姓氏是 Duffy 的员工有多少位？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "HumanResources.Employee",
+                        "Person.Person"
+                      ],
+                      "reasons": [
+                        "员工 -> HumanResources.Employee",
+                        "姓氏 -> Person.Person.LastName"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 1765,
+                    "details": {
+                      "generatedSql": "SELECT COUNT(*) FROM HumanResources.Employee e JOIN Person.Person p ON e.BusinessEntityID = p.BusinessEntityID WHERE p.LastName = 'Duffy';",
+                      "schemaScope": "linked",
+                      "promptChars": 3273,
+                      "promptTokens": 819
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 2,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 21,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 1796
+              },
+              "clarification": null
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "82b8ae6d-1f4b-4b48-9839-225e718746cd",
+        "turns": [
+          {
+            "question": "姓氏是 Duffy 的员工有多少位？",
+            "resolvedQuestion": "姓氏是 Duffy 的员工有多少位？",
+            "slots": {
+              "指标": "数量",
+              "对象": "员工"
+            },
+            "sqlSummary": "count=1",
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "adventureworks"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "section": {
+    "at": "2026-11-15T17:35:03+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "梅雨季防潮要放入什么？",
+      "sessionId": "d6-section"
+    },
+    "http": 200,
+    "elapsedMs": 7190,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "梅雨季防潮要放入什么？",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "confidence": 1.0,
+        "answer": "梅雨季防潮要放入**干燥剂**。（依据：heading-messy-manual.pdf 第1页 4.3 防潮）",
+        "result": {
+          "question": "梅雨季防潮要放入什么？",
+          "answer": "4.3 防潮 梅雨季要放入干燥剂。",
+          "sources": [
+            {
+              "chunkId": "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+              "documentId": "0799ed0b-2597-4a53-b693-27e8805ef2d0",
+              "documentName": "heading-messy-manual.pdf",
+              "page": 1,
+              "section": "4 存放 / 4.3 防潮",
+              "similarity": 0.6557475328445481,
+              "content": "4.3 防潮 梅雨季要放入干燥剂。",
+              "metadata": {
+                "charCount": 17,
+                "pageCount": 1,
+                "chunkIndex": 5,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 5
+              },
+              "aboveThreshold": true
+            },
+            {
+              "chunkId": "24b3c55d-4bc5-4f70-b272-666392cdba93",
+              "documentId": "abe8de8b-1405-49e3-8ca0-707ff5cee466",
+              "documentName": "kb-04-heading-long.pdf",
+              "page": 3,
+              "section": "6 搬运 / 6.1 防潮",
+              "similarity": 0.3808520436286953,
+              "content": "6.1 防潮 样本库防潮剂更换标记是KB04-DRY-21。",
+              "metadata": {
+                "charCount": 30,
+                "pageCount": 4,
+                "chunkIndex": 6,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 2
+              },
+              "aboveThreshold": false
+            },
+            {
+              "chunkId": "9a59eb31-fdfd-4251-86ec-82f9008c137c",
+              "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+              "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+              "page": 2,
+              "section": null,
+              "similarity": 0.3129368051365846,
+              "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging.",
+              "metadata": {
+                "charCount": 388,
+                "pageCount": 2,
+                "chunkIndex": 11,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 5
+              },
+              "aboveThreshold": false
+            }
+          ],
+          "retrieval": {
+            "topK": 5,
+            "threshold": 0.4,
+            "returnedCount": 1
+          },
+          "elapsedMs": {
+            "embedding": 558,
+            "retrieval": 42,
+            "llm": 3972,
+            "total": 4580
+          },
+          "error": null,
+          "trace": {
+            "requestId": "4907a84f-38ee-476b-91c1-b931043e3ca5",
+            "type": "RAG",
+            "question": "梅雨季防潮要放入什么？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Embedding",
+                "status": "SUCCESS",
+                "elapsedMs": 558,
+                "details": {
+                  "dimension": 1024
+                }
+              },
+              {
+                "name": "Vector Retrieval",
+                "status": "SUCCESS",
+                "elapsedMs": 42,
+                "details": {
+                  "topK": 5,
+                  "threshold": 0.4,
+                  "documentNames": [],
+                  "returnedCount": 3,
+                  "sources": [
+                    {
+                      "documentName": "heading-messy-manual.pdf",
+                      "page": 1,
+                      "similarity": 0.6557475328445481,
+                      "content": "4.3 防潮 梅雨季要放入干燥剂。"
+                    },
+                    {
+                      "documentName": "kb-04-heading-long.pdf",
+                      "page": 3,
+                      "similarity": 0.3808520436286953,
+                      "content": "6.1 防潮 样本库防潮剂更换标记是KB04-DRY-21。"
+                    },
+                    {
+                      "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                      "page": 2,
+                      "similarity": 0.3129368051365846,
+                      "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging."
+                    }
+                  ],
+                  "lexicalCount": 0,
+                  "contextChunkCount": 0
+                }
+              },
+              {
+                "name": "Threshold Filter",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "semanticCandidateCount": 3,
+                  "passedCount": 1
+                }
+              },
+              {
+                "name": "Evidence Gate",
+                "status": "UNCERTAIN",
+                "elapsedMs": 0,
+                "details": {
+                  "decision": "LITERAL_UNCERTAIN",
+                  "passedCount": 1
+                }
+              },
+              {
+                "name": "Semantic Evidence",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "supportingChunkIds": [
+                    "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce"
+                  ],
+                  "reason": "该片段直接说明梅雨季防潮要放入干燥剂。",
+                  "supportingQuote": "梅雨季要放入干燥剂。"
+                }
+              },
+              {
+                "name": "LLM",
+                "status": "SUCCESS",
+                "elapsedMs": 3972,
+                "details": {}
+              },
+              {
+                "name": "Answer",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "refusalReason": "",
+                  "answer": "4.3 防潮 梅雨季要放入干燥剂。"
+                }
+              },
+              {
+                "name": "Fact Verification",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "fullySupported": true,
+                  "claimCount": 1,
+                  "unsupportedFact": false
+                }
+              },
+              {
+                "name": "Grounding",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "retrievedIds": [
+                    "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                    "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                    "9a59eb31-fdfd-4251-86ec-82f9008c137c"
+                  ],
+                  "thresholdPassedIds": [
+                    "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce"
+                  ],
+                  "gatePassedIds": [
+                    "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                    "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                    "9a59eb31-fdfd-4251-86ec-82f9008c137c"
+                  ],
+                  "promptIds": [
+                    "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                    "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                    "9a59eb31-fdfd-4251-86ec-82f9008c137c"
+                  ],
+                  "citedIds": [
+                    "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce"
+                  ]
+                }
+              }
+            ],
+            "totalElapsedMs": 4580
+          },
+          "refusalReason": null,
+          "grounding": {
+            "claims": [
+              {
+                "text": "4.3",
+                "type": "NUMBER",
+                "evidenceChunkId": "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                "quote": "4.3 防潮 梅雨季要放入干燥剂。",
+                "status": "SUPPORTED"
+              }
+            ],
+            "fullySupported": true
+          }
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "rag",
+              "arguments": "{\"question\": \"梅雨季防潮要放入什么？\"}",
+              "atMs": 1424
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "rag",
+              "atMs": 1424
+            }
+          },
+          {
+            "name": "RAG",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "梅雨季防潮要放入什么？",
+              "atMs": 6006
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 7166
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "rag",
+            "success": true,
+            "data": {
+              "question": "梅雨季防潮要放入什么？",
+              "answer": "4.3 防潮 梅雨季要放入干燥剂。",
+              "sources": [
+                {
+                  "chunkId": "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                  "documentId": "0799ed0b-2597-4a53-b693-27e8805ef2d0",
+                  "documentName": "heading-messy-manual.pdf",
+                  "page": 1,
+                  "section": "4 存放 / 4.3 防潮",
+                  "similarity": 0.6557475328445481,
+                  "content": "4.3 防潮 梅雨季要放入干燥剂。",
+                  "metadata": {
+                    "charCount": 17,
+                    "pageCount": 1,
+                    "chunkIndex": 5,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 5
+                  },
+                  "aboveThreshold": true
+                },
+                {
+                  "chunkId": "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                  "documentId": "abe8de8b-1405-49e3-8ca0-707ff5cee466",
+                  "documentName": "kb-04-heading-long.pdf",
+                  "page": 3,
+                  "section": "6 搬运 / 6.1 防潮",
+                  "similarity": 0.3808520436286953,
+                  "content": "6.1 防潮 样本库防潮剂更换标记是KB04-DRY-21。",
+                  "metadata": {
+                    "charCount": 30,
+                    "pageCount": 4,
+                    "chunkIndex": 6,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 2
+                  },
+                  "aboveThreshold": false
+                },
+                {
+                  "chunkId": "9a59eb31-fdfd-4251-86ec-82f9008c137c",
+                  "documentId": "e4c7fbf2-1258-496b-93bc-24e8ee90ee1f",
+                  "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                  "page": 2,
+                  "section": null,
+                  "similarity": 0.3129368051365846,
+                  "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging.",
+                  "metadata": {
+                    "charCount": 388,
+                    "pageCount": 2,
+                    "chunkIndex": 11,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 5
+                  },
+                  "aboveThreshold": false
+                }
+              ],
+              "retrieval": {
+                "topK": 5,
+                "threshold": 0.4,
+                "returnedCount": 1
+              },
+              "elapsedMs": {
+                "embedding": 558,
+                "retrieval": 42,
+                "llm": 3972,
+                "total": 4580
+              },
+              "error": null,
+              "trace": {
+                "requestId": "4907a84f-38ee-476b-91c1-b931043e3ca5",
+                "type": "RAG",
+                "question": "梅雨季防潮要放入什么？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Embedding",
+                    "status": "SUCCESS",
+                    "elapsedMs": 558,
+                    "details": {
+                      "dimension": 1024
+                    }
+                  },
+                  {
+                    "name": "Vector Retrieval",
+                    "status": "SUCCESS",
+                    "elapsedMs": 42,
+                    "details": {
+                      "topK": 5,
+                      "threshold": 0.4,
+                      "documentNames": [],
+                      "returnedCount": 3,
+                      "sources": [
+                        {
+                          "documentName": "heading-messy-manual.pdf",
+                          "page": 1,
+                          "similarity": 0.6557475328445481,
+                          "content": "4.3 防潮 梅雨季要放入干燥剂。"
+                        },
+                        {
+                          "documentName": "kb-04-heading-long.pdf",
+                          "page": 3,
+                          "similarity": 0.3808520436286953,
+                          "content": "6.1 防潮 样本库防潮剂更换标记是KB04-DRY-21。"
+                        },
+                        {
+                          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+                          "page": 2,
+                          "similarity": 0.3129368051365846,
+                          "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging."
+                        }
+                      ],
+                      "lexicalCount": 0,
+                      "contextChunkCount": 0
+                    }
+                  },
+                  {
+                    "name": "Threshold Filter",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "semanticCandidateCount": 3,
+                      "passedCount": 1
+                    }
+                  },
+                  {
+                    "name": "Evidence Gate",
+                    "status": "UNCERTAIN",
+                    "elapsedMs": 0,
+                    "details": {
+                      "decision": "LITERAL_UNCERTAIN",
+                      "passedCount": 1
+                    }
+                  },
+                  {
+                    "name": "Semantic Evidence",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "supportingChunkIds": [
+                        "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce"
+                      ],
+                      "reason": "该片段直接说明梅雨季防潮要放入干燥剂。",
+                      "supportingQuote": "梅雨季要放入干燥剂。"
+                    }
+                  },
+                  {
+                    "name": "LLM",
+                    "status": "SUCCESS",
+                    "elapsedMs": 3972,
+                    "details": {}
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "refusalReason": "",
+                      "answer": "4.3 防潮 梅雨季要放入干燥剂。"
+                    }
+                  },
+                  {
+                    "name": "Fact Verification",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "fullySupported": true,
+                      "claimCount": 1,
+                      "unsupportedFact": false
+                    }
+                  },
+                  {
+                    "name": "Grounding",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "retrievedIds": [
+                        "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                        "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                        "9a59eb31-fdfd-4251-86ec-82f9008c137c"
+                      ],
+                      "thresholdPassedIds": [
+                        "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce"
+                      ],
+                      "gatePassedIds": [
+                        "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                        "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                        "9a59eb31-fdfd-4251-86ec-82f9008c137c"
+                      ],
+                      "promptIds": [
+                        "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                        "24b3c55d-4bc5-4f70-b272-666392cdba93",
+                        "9a59eb31-fdfd-4251-86ec-82f9008c137c"
+                      ],
+                      "citedIds": [
+                        "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce"
+                      ]
+                    }
+                  }
+                ],
+                "totalElapsedMs": 4580
+              },
+              "refusalReason": null,
+              "grounding": {
+                "claims": [
+                  {
+                    "text": "4.3",
+                    "type": "NUMBER",
+                    "evidenceChunkId": "41eb026c-f087-44c3-b0a2-47dc1c3ce6ce",
+                    "quote": "4.3 防潮 梅雨季要放入干燥剂。",
+                    "status": "SUPPORTED"
+                  }
+                ],
+                "fullySupported": true
+              }
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "69bb31b7-7500-454f-bc1a-2a91484c91fc",
+        "turns": [
+          {
+            "question": "梅雨季防潮要放入什么？",
+            "resolvedQuestion": "梅雨季防潮要放入什么？",
+            "slots": {
+              "对象": "已补充"
+            },
+            "sqlSummary": null,
+            "documentSummary": "heading-messy-manual.pdf 第1页: 4.3 防潮 梅雨季要放入干燥剂。",
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "noAnswer": {
+    "at": "2026-11-15T17:35:10+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "According to the ingested 1790 census table, what was California's population?",
+      "sessionId": "d6-no-answer"
+    },
+    "http": 200,
+    "elapsedMs": 6947,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "证据不足，文档没有直接回答这个问题",
+      "data": {
+        "question": "According to the ingested 1790 census table, what was California's population?",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "confidence": 1.0,
+        "answer": "The ingested 1790 census table doesn't include California, so there's no population figure for it in that document. The table covers the United States as of 1790 (total 3,929,214) broken down by region and by the states that existed then — New England, Middle Atlantic, and South Atlantic/East South Central states — and California was not among them.",
+        "result": {
+          "question": "According to the ingested 1790 census table, what was California's population?",
+          "answer": "证据不足，文档没有直接回答这个问题",
+          "sources": [
+            {
+              "chunkId": "4624d38c-7da7-4fbb-8332-354445d0a177",
+              "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+              "documentName": "census-1790-table.pdf",
+              "page": 1,
+              "section": null,
+              "similarity": 0.92,
+              "content": "1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States: 1790. Internet release September 13, 2002. Source: https://www2.census.gov/library/working-papers/2002/demo/pop-twps0056/tableA-26.pdf. This file is a U.S. government work. Only the total-population column is kept, split across pages.",
+              "metadata": {
+                "charCount": 395,
+                "pageCount": 3,
+                "chunkIndex": 1,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 1
+              },
+              "aboveThreshold": true
+            },
+            {
+              "chunkId": "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+              "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+              "documentName": "census-1790-table.pdf",
+              "page": 3,
+              "section": null,
+              "similarity": 0.92,
+              "content": "States: South Atlantic and East South Central State Total population Delaware 59,096 Maryland 319,728 Virginia, present-day area 691,737 West Virginia 55,873 North Carolina 393,751 South Carolina 249,073 Georgia 82,548 Kentucky 73,677 Tennessee 35,691 As published in the 1790 census, Virginia was 747,610.",
+              "metadata": {
+                "charCount": 306,
+                "pageCount": 3,
+                "chunkIndex": 4,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 1
+              },
+              "aboveThreshold": true
+            },
+            {
+              "chunkId": "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+              "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+              "documentName": "census-1790-table.pdf",
+              "page": 1,
+              "section": null,
+              "similarity": 0.92,
+              "content": " It is not a scan of the 1791 printed return. Area Total population United States 3,929,214 Northeast 1,968,040 New England 1,009,408 Middle Atlantic 958,632 South 1,961,174 South Atlantic 1,851,806 East South Central 109,368",
+              "metadata": {
+                "charCount": 225,
+                "pageCount": 3,
+                "chunkIndex": 2,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 2
+              },
+              "aboveThreshold": true
+            },
+            {
+              "chunkId": "c2b01734-f960-4377-a107-36f95e47a729",
+              "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+              "documentName": "census-1790-table.pdf",
+              "page": 2,
+              "section": null,
+              "similarity": 0.92,
+              "content": "States: New England and Middle Atlantic Vermont total population 85,425. State Total population Maine 96,540 New Hampshire 141,885 Vermont 85,425 Massachusetts 378,787 Rhode Island 68,825 Connecticut 237,946 New York 340,120 New Jersey 184,139 Pennsylvania 434,373",
+              "metadata": {
+                "charCount": 264,
+                "pageCount": 3,
+                "chunkIndex": 3,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 1
+              },
+              "aboveThreshold": true
+            },
+            {
+              "chunkId": "94dd47be-573d-4c4b-aa57-2b7c79424352",
+              "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+              "documentName": "census-1790-table.pdf",
+              "page": 3,
+              "section": null,
+              "similarity": 0.55,
+              "content": " That figure includes the present-day Virginia total of 691,737 and West Virginia, 55,873, formed from part of Virginia in 1863.",
+              "metadata": {
+                "charCount": 128,
+                "pageCount": 3,
+                "chunkIndex": 5,
+                "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                "pageChunkIndex": 2
+              },
+              "aboveThreshold": true
+            }
+          ],
+          "retrieval": {
+            "topK": 5,
+            "threshold": 0.4,
+            "returnedCount": 5
+          },
+          "elapsedMs": {
+            "embedding": 474,
+            "retrieval": 42,
+            "llm": 3574,
+            "total": 4102
+          },
+          "error": null,
+          "trace": {
+            "requestId": "3454d9b7-b58d-446e-ad8f-8d7f51698cfd",
+            "type": "RAG",
+            "question": "According to the ingested 1790 census table, what was California's population?",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Embedding",
+                "status": "SUCCESS",
+                "elapsedMs": 474,
+                "details": {
+                  "dimension": 1024
+                }
+              },
+              {
+                "name": "Vector Retrieval",
+                "status": "SUCCESS",
+                "elapsedMs": 42,
+                "details": {
+                  "topK": 5,
+                  "threshold": 0.4,
+                  "documentNames": [],
+                  "returnedCount": 5,
+                  "sources": [
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "similarity": 0.92,
+                      "content": "1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States: 1790. Internet release September 13, 2002. Source: https://www2.census.gov/library/working-papers/2002/demo/pop-twps0056/tableA-26.pdf. This file is a U.S. government work. Only the total-population column is kept, split across pages."
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 3,
+                      "similarity": 0.92,
+                      "content": "States: South Atlantic and East South Central State Total population Delaware 59,096 Maryland 319,728 Virginia, present-day area 691,737 West Virginia 55,873 North Carolina 393,751 South Carolina 249,073 Georgia 82,548 Kentucky 73,677 Tennessee 35,691 As published in the 1790 census, Virginia was 747,610."
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 1,
+                      "similarity": 0.92,
+                      "content": " It is not a scan of the 1791 printed return. Area Total population United States 3,929,214 Northeast 1,968,040 New England 1,009,408 Middle Atlantic 958,632 South 1,961,174 South Atlantic 1,851,806 East South Central 109,368"
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 2,
+                      "similarity": 0.92,
+                      "content": "States: New England and Middle Atlantic Vermont total population 85,425. State Total population Maine 96,540 New Hampshire 141,885 Vermont 85,425 Massachusetts 378,787 Rhode Island 68,825 Connecticut 237,946 New York 340,120 New Jersey 184,139 Pennsylvania 434,373"
+                    },
+                    {
+                      "documentName": "census-1790-table.pdf",
+                      "page": 3,
+                      "similarity": 0.55,
+                      "content": " That figure includes the present-day Virginia total of 691,737 and West Virginia, 55,873, formed from part of Virginia in 1863."
+                    }
+                  ],
+                  "lexicalCount": 5,
+                  "contextChunkCount": 0
+                }
+              },
+              {
+                "name": "Threshold Filter",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "semanticCandidateCount": 5,
+                  "passedCount": 5
+                }
+              },
+              {
+                "name": "Evidence Gate",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "decision": "LITERAL_PASS",
+                  "passedCount": 5
+                }
+              },
+              {
+                "name": "Semantic Evidence",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Context Expansion",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "contextChunkCount": 4,
+                  "contextChunkIds": [
+                    "4624d38c-7da7-4fbb-8332-354445d0a177",
+                    "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                    "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                    "c2b01734-f960-4377-a107-36f95e47a729"
+                  ]
+                }
+              },
+              {
+                "name": "LLM",
+                "status": "SUCCESS",
+                "elapsedMs": 3574,
+                "details": {}
+              },
+              {
+                "name": "Answer",
+                "status": "REJECTED",
+                "elapsedMs": 0,
+                "details": {
+                  "refusalReason": "UNSUPPORTED_FACT",
+                  "answer": "证据不足，文档没有直接回答这个问题"
+                }
+              },
+              {
+                "name": "Fact Verification",
+                "status": "REJECTED",
+                "elapsedMs": 0,
+                "details": {
+                  "fullySupported": false,
+                  "claimCount": 1,
+                  "unsupportedFact": true
+                }
+              },
+              {
+                "name": "Grounding",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "retrievedIds": [
+                    "4624d38c-7da7-4fbb-8332-354445d0a177",
+                    "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                    "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                    "c2b01734-f960-4377-a107-36f95e47a729",
+                    "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                  ],
+                  "thresholdPassedIds": [
+                    "4624d38c-7da7-4fbb-8332-354445d0a177",
+                    "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                    "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                    "c2b01734-f960-4377-a107-36f95e47a729",
+                    "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                  ],
+                  "gatePassedIds": [
+                    "4624d38c-7da7-4fbb-8332-354445d0a177",
+                    "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                    "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                    "c2b01734-f960-4377-a107-36f95e47a729",
+                    "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                  ],
+                  "promptIds": [
+                    "4624d38c-7da7-4fbb-8332-354445d0a177",
+                    "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                    "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                    "c2b01734-f960-4377-a107-36f95e47a729",
+                    "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                  ],
+                  "citedIds": [
+                    "4624d38c-7da7-4fbb-8332-354445d0a177"
+                  ]
+                }
+              }
+            ],
+            "totalElapsedMs": 4102
+          },
+          "refusalReason": "UNSUPPORTED_FACT",
+          "grounding": {
+            "claims": [
+              {
+                "text": "没有直接回答这个",
+                "type": "NEGATION",
+                "evidenceChunkId": null,
+                "quote": "",
+                "status": "UNSUPPORTED"
+              }
+            ],
+            "fullySupported": false
+          }
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "rag",
+              "arguments": "{\"question\": \"According to the ingested 1790 census table, what was California's population?\"}",
+              "atMs": 1081
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "rag",
+              "atMs": 1081
+            }
+          },
+          {
+            "name": "RAG",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "According to the ingested 1790 census table, what was California's population?",
+              "atMs": 5187
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 6939
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "rag",
+            "success": true,
+            "data": {
+              "question": "According to the ingested 1790 census table, what was California's population?",
+              "answer": "证据不足，文档没有直接回答这个问题",
+              "sources": [
+                {
+                  "chunkId": "4624d38c-7da7-4fbb-8332-354445d0a177",
+                  "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+                  "documentName": "census-1790-table.pdf",
+                  "page": 1,
+                  "section": null,
+                  "similarity": 0.92,
+                  "content": "1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States: 1790. Internet release September 13, 2002. Source: https://www2.census.gov/library/working-papers/2002/demo/pop-twps0056/tableA-26.pdf. This file is a U.S. government work. Only the total-population column is kept, split across pages.",
+                  "metadata": {
+                    "charCount": 395,
+                    "pageCount": 3,
+                    "chunkIndex": 1,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 1
+                  },
+                  "aboveThreshold": true
+                },
+                {
+                  "chunkId": "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                  "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+                  "documentName": "census-1790-table.pdf",
+                  "page": 3,
+                  "section": null,
+                  "similarity": 0.92,
+                  "content": "States: South Atlantic and East South Central State Total population Delaware 59,096 Maryland 319,728 Virginia, present-day area 691,737 West Virginia 55,873 North Carolina 393,751 South Carolina 249,073 Georgia 82,548 Kentucky 73,677 Tennessee 35,691 As published in the 1790 census, Virginia was 747,610.",
+                  "metadata": {
+                    "charCount": 306,
+                    "pageCount": 3,
+                    "chunkIndex": 4,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 1
+                  },
+                  "aboveThreshold": true
+                },
+                {
+                  "chunkId": "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                  "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+                  "documentName": "census-1790-table.pdf",
+                  "page": 1,
+                  "section": null,
+                  "similarity": 0.92,
+                  "content": " It is not a scan of the 1791 printed return. Area Total population United States 3,929,214 Northeast 1,968,040 New England 1,009,408 Middle Atlantic 958,632 South 1,961,174 South Atlantic 1,851,806 East South Central 109,368",
+                  "metadata": {
+                    "charCount": 225,
+                    "pageCount": 3,
+                    "chunkIndex": 2,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 2
+                  },
+                  "aboveThreshold": true
+                },
+                {
+                  "chunkId": "c2b01734-f960-4377-a107-36f95e47a729",
+                  "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+                  "documentName": "census-1790-table.pdf",
+                  "page": 2,
+                  "section": null,
+                  "similarity": 0.92,
+                  "content": "States: New England and Middle Atlantic Vermont total population 85,425. State Total population Maine 96,540 New Hampshire 141,885 Vermont 85,425 Massachusetts 378,787 Rhode Island 68,825 Connecticut 237,946 New York 340,120 New Jersey 184,139 Pennsylvania 434,373",
+                  "metadata": {
+                    "charCount": 264,
+                    "pageCount": 3,
+                    "chunkIndex": 3,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 1
+                  },
+                  "aboveThreshold": true
+                },
+                {
+                  "chunkId": "94dd47be-573d-4c4b-aa57-2b7c79424352",
+                  "documentId": "5eb4bcff-84c2-4807-9c4b-d41de700c44e",
+                  "documentName": "census-1790-table.pdf",
+                  "page": 3,
+                  "section": null,
+                  "similarity": 0.55,
+                  "content": " That figure includes the present-day Virginia total of 691,737 and West Virginia, 55,873, formed from part of Virginia in 1863.",
+                  "metadata": {
+                    "charCount": 128,
+                    "pageCount": 3,
+                    "chunkIndex": 5,
+                    "embeddingModel": "BAAI/bge-large-zh-v1.5",
+                    "pageChunkIndex": 2
+                  },
+                  "aboveThreshold": true
+                }
+              ],
+              "retrieval": {
+                "topK": 5,
+                "threshold": 0.4,
+                "returnedCount": 5
+              },
+              "elapsedMs": {
+                "embedding": 474,
+                "retrieval": 42,
+                "llm": 3574,
+                "total": 4102
+              },
+              "error": null,
+              "trace": {
+                "requestId": "3454d9b7-b58d-446e-ad8f-8d7f51698cfd",
+                "type": "RAG",
+                "question": "According to the ingested 1790 census table, what was California's population?",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Embedding",
+                    "status": "SUCCESS",
+                    "elapsedMs": 474,
+                    "details": {
+                      "dimension": 1024
+                    }
+                  },
+                  {
+                    "name": "Vector Retrieval",
+                    "status": "SUCCESS",
+                    "elapsedMs": 42,
+                    "details": {
+                      "topK": 5,
+                      "threshold": 0.4,
+                      "documentNames": [],
+                      "returnedCount": 5,
+                      "sources": [
+                        {
+                          "documentName": "census-1790-table.pdf",
+                          "page": 1,
+                          "similarity": 0.92,
+                          "content": "1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States: 1790. Internet release September 13, 2002. Source: https://www2.census.gov/library/working-papers/2002/demo/pop-twps0056/tableA-26.pdf. This file is a U.S. government work. Only the total-population column is kept, split across pages."
+                        },
+                        {
+                          "documentName": "census-1790-table.pdf",
+                          "page": 3,
+                          "similarity": 0.92,
+                          "content": "States: South Atlantic and East South Central State Total population Delaware 59,096 Maryland 319,728 Virginia, present-day area 691,737 West Virginia 55,873 North Carolina 393,751 South Carolina 249,073 Georgia 82,548 Kentucky 73,677 Tennessee 35,691 As published in the 1790 census, Virginia was 747,610."
+                        },
+                        {
+                          "documentName": "census-1790-table.pdf",
+                          "page": 1,
+                          "similarity": 0.92,
+                          "content": " It is not a scan of the 1791 printed return. Area Total population United States 3,929,214 Northeast 1,968,040 New England 1,009,408 Middle Atlantic 958,632 South 1,961,174 South Atlantic 1,851,806 East South Central 109,368"
+                        },
+                        {
+                          "documentName": "census-1790-table.pdf",
+                          "page": 2,
+                          "similarity": 0.92,
+                          "content": "States: New England and Middle Atlantic Vermont total population 85,425. State Total population Maine 96,540 New Hampshire 141,885 Vermont 85,425 Massachusetts 378,787 Rhode Island 68,825 Connecticut 237,946 New York 340,120 New Jersey 184,139 Pennsylvania 434,373"
+                        },
+                        {
+                          "documentName": "census-1790-table.pdf",
+                          "page": 3,
+                          "similarity": 0.55,
+                          "content": " That figure includes the present-day Virginia total of 691,737 and West Virginia, 55,873, formed from part of Virginia in 1863."
+                        }
+                      ],
+                      "lexicalCount": 5,
+                      "contextChunkCount": 0
+                    }
+                  },
+                  {
+                    "name": "Threshold Filter",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "semanticCandidateCount": 5,
+                      "passedCount": 5
+                    }
+                  },
+                  {
+                    "name": "Evidence Gate",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "decision": "LITERAL_PASS",
+                      "passedCount": 5
+                    }
+                  },
+                  {
+                    "name": "Semantic Evidence",
+                    "status": "SKIPPED",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Context Expansion",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "contextChunkCount": 4,
+                      "contextChunkIds": [
+                        "4624d38c-7da7-4fbb-8332-354445d0a177",
+                        "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                        "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                        "c2b01734-f960-4377-a107-36f95e47a729"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "LLM",
+                    "status": "SUCCESS",
+                    "elapsedMs": 3574,
+                    "details": {}
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "REJECTED",
+                    "elapsedMs": 0,
+                    "details": {
+                      "refusalReason": "UNSUPPORTED_FACT",
+                      "answer": "证据不足，文档没有直接回答这个问题"
+                    }
+                  },
+                  {
+                    "name": "Fact Verification",
+                    "status": "REJECTED",
+                    "elapsedMs": 0,
+                    "details": {
+                      "fullySupported": false,
+                      "claimCount": 1,
+                      "unsupportedFact": true
+                    }
+                  },
+                  {
+                    "name": "Grounding",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "retrievedIds": [
+                        "4624d38c-7da7-4fbb-8332-354445d0a177",
+                        "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                        "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                        "c2b01734-f960-4377-a107-36f95e47a729",
+                        "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                      ],
+                      "thresholdPassedIds": [
+                        "4624d38c-7da7-4fbb-8332-354445d0a177",
+                        "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                        "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                        "c2b01734-f960-4377-a107-36f95e47a729",
+                        "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                      ],
+                      "gatePassedIds": [
+                        "4624d38c-7da7-4fbb-8332-354445d0a177",
+                        "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                        "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                        "c2b01734-f960-4377-a107-36f95e47a729",
+                        "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                      ],
+                      "promptIds": [
+                        "4624d38c-7da7-4fbb-8332-354445d0a177",
+                        "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+                        "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+                        "c2b01734-f960-4377-a107-36f95e47a729",
+                        "94dd47be-573d-4c4b-aa57-2b7c79424352"
+                      ],
+                      "citedIds": [
+                        "4624d38c-7da7-4fbb-8332-354445d0a177"
+                      ]
+                    }
+                  }
+                ],
+                "totalElapsedMs": 4102
+              },
+              "refusalReason": "UNSUPPORTED_FACT",
+              "grounding": {
+                "claims": [
+                  {
+                    "text": "没有直接回答这个",
+                    "type": "NEGATION",
+                    "evidenceChunkId": null,
+                    "quote": "",
+                    "status": "UNSUPPORTED"
+                  }
+                ],
+                "fullySupported": false
+              }
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "d6-no-answer",
+        "turns": [
+          {
+            "question": "According to the ingested 1790 census table, what was California's population?",
+            "resolvedQuestion": "According to the ingested 1790 census table, what was California's population?",
+            "slots": {},
+            "sqlSummary": null,
+            "documentSummary": "census-1790-table.pdf 第1页: 1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States: 1790. Internet release September 13, 2002. Source: h",
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  }
+}

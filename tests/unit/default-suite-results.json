@@ -1,0 +1,13 @@
+{
+  "command": "mvn test",
+  "workingDirectory": "backend",
+  "date": "2026-10-10",
+  "excludedGroups": "integration",
+  "testsRun": 202,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "build": "SUCCESS",
+  "totalTime": "22.021 s",
+  "note": "Judge baseline in D:/DESKTOP/report.md was 189 methods, 182 pass, 7 fail. This run is the current repository default suite, not a rerun on the judge machine."
+}

@@ -1,0 +1,30 @@
+{
+  "artistCountBefore": 275,
+  "artistCountAfter": 275,
+  "countUnchanged": true,
+  "readOnlySelect": true,
+  "deleteRejected": true,
+  "deleteOutput": "ERROR 1142 (42000) at line 1: DELETE command denied to user 'mda_read'@'localhost' for table 'Artist'",
+  "grants": [
+    "GRANT USAGE ON *.* TO `mda_read`@`%`",
+    "GRANT SELECT ON `chinook`.* TO `mda_read`@`%`"
+  ],
+  "askSuccess": true,
+  "askAnswer": "请补充指标。已识别：对象=艺术家；",
+  "traceReasons": [],
+  "traceHasReason": true,
+  "nl2sqlReasons": [
+    "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+    "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+  ],
+  "nl2sqlError": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+  "readQuestionAnswer": "数据库中共有 **275 位艺术家**。",
+  "readQuestionHas275": true,
+  "adventureWorksSelect": true,
+  "adventureWorksDeleteRejected": true,
+  "adventureWorksDeleteOutput": "ERROR:  permission denied for table Person",
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "1c5ff56f628adef3127c773863e0841fcb4f095c"
+}

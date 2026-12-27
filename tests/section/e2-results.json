@@ -1,0 +1,234 @@
+{
+  "hits": 8,
+  "total": 8,
+  "records": [
+    {
+      "id": "E2-01",
+      "question": "打开包装后先核对什么？",
+      "expectSection": "1 开箱",
+      "success": true,
+      "answer": "根据《heading-messy-manual.pdf》第1页，打开包装后先核对**附件是否齐全**。",
+      "http": 200,
+      "elapsedMs": 2514,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "1 开箱",
+        "similarity": 0.6987013816833546,
+        "content": "1 开箱 打开包装后先核对附件是否齐全。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "1 开箱",
+          "similarity": 0.6987013816833546,
+          "content": "1 开箱 打开包装后先核对附件是否齐全。"
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "section": null,
+          "similarity": 0.4301931899670852,
+          "content": " - Be assured to turn product completely off whenplugging and unplugging into outlet. -Damage, shock, and/or injury can occur if this warningis not heeded properly. Notice for Use: 1.For the first use, please charge the battery first. Do notplay music while charging 2.Please use certified DC 5V cable for charging. 3."
+        }
+      ]
+    },
+    {
+      "id": "E2-02",
+      "question": "附件清单里有哪些东西？",
+      "expectSection": "1 开箱 / 1.2 附件清单",
+      "success": true,
+      "answer": "附件清单里包括：**电源线和滤网各一件**。\n\n依据：`heading-messy-manual.pdf` 第1页，1.2 附件清单。",
+      "http": 200,
+      "elapsedMs": 1868,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "1 开箱 / 1.2 附件清单",
+        "similarity": 0.494510501295955,
+        "content": "1.2 附件清单 附件包括电源线和滤网各一件。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "1 开箱 / 1.2 附件清单",
+          "similarity": 0.494510501295955,
+          "content": "1.2 附件清单 附件包括电源线和滤网各一件。"
+        },
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "1 开箱",
+          "similarity": 0.45187156818766216,
+          "content": "1 开箱 打开包装后先核对附件是否齐全。"
+        }
+      ]
+    },
+    {
+      "id": "E2-03",
+      "question": "清洁滤网能不能水洗？",
+      "expectSection": "2.4 保养",
+      "success": true,
+      "answer": "不能水洗。根据《heading-messy-manual.pdf》第1页“2.4 保养”，应每周用干布清洁滤网，不要水洗。",
+      "http": 200,
+      "elapsedMs": 1634,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "2.4 保养",
+        "similarity": 0.594536816748192,
+        "content": "2.4 保养 每周用干布清洁滤网，不要水洗。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "2.4 保养",
+          "similarity": 0.594536816748192,
+          "content": "2.4 保养 每周用干布清洁滤网，不要水洗。"
+        }
+      ]
+    },
+    {
+      "id": "E2-04",
+      "question": "不用的时候要盖上什么？",
+      "expectSection": "4 存放",
+      "success": true,
+      "answer": "不用的时候要盖上**防尘罩**。\n\n依据：[heading-messy-manual.pdf，第1页][4 存放]：“不用时放在干燥处并盖上防尘罩。”",
+      "http": 200,
+      "elapsedMs": 1984,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "4 存放",
+        "similarity": 0.4756791889667511,
+        "content": "4 存放 不用时放在干燥处并盖上防尘罩。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "4 存放",
+          "similarity": 0.4756791889667511,
+          "content": "4 存放 不用时放在干燥处并盖上防尘罩。"
+        }
+      ]
+    },
+    {
+      "id": "E2-05",
+      "question": "梅雨季防潮要放入什么？",
+      "expectSection": "4 存放 / 4.3 防潮",
+      "success": true,
+      "answer": "梅雨季防潮要放入**干燥剂**。  \n依据：`heading-messy-manual.pdf`，第1页，[4 存放 / 4.3 防潮]。",
+      "http": 200,
+      "elapsedMs": 1483,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "4 存放 / 4.3 防潮",
+        "similarity": 0.6557475328445481,
+        "content": "4.3 防潮 梅雨季要放入干燥剂。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "4 存放 / 4.3 防潮",
+          "similarity": 0.6557475328445481,
+          "content": "4.3 防潮 梅雨季要放入干燥剂。"
+        },
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "4 存放",
+          "similarity": 0.4169186105180622,
+          "content": "4 存放 不用时放在干燥处并盖上防尘罩。"
+        }
+      ]
+    },
+    {
+      "id": "E2-06",
+      "question": "搬运的时候可以倒放吗？",
+      "expectSection": "6 搬运",
+      "success": true,
+      "answer": "不可以倒放。根据《heading-messy-manual.pdf》第1页“6 搬运”：搬运时保持直立，不可倒放。",
+      "http": 200,
+      "elapsedMs": 1842,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "6 搬运",
+        "similarity": 0.5666773150361407,
+        "content": "6 搬运 搬运时保持直立，不可倒放。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "6 搬运",
+          "similarity": 0.5666773150361407,
+          "content": "6 搬运 搬运时保持直立，不可倒放。"
+        }
+      ]
+    },
+    {
+      "id": "E2-07",
+      "question": "单台毛重是多少克？",
+      "expectSection": "6 搬运 / 6.1 重量",
+      "success": true,
+      "answer": "单台毛重是 **640克**。\n\n依据：`heading-messy-manual.pdf`，第1页，“6 搬运 / 6.1 重量”。",
+      "http": 200,
+      "elapsedMs": 1516,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "6 搬运 / 6.1 重量",
+        "similarity": 0.6378287076950073,
+        "content": "6.1 重量 单台毛重是640克。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "6 搬运 / 6.1 重量",
+          "similarity": 0.6378287076950073,
+          "content": "6.1 重量 单台毛重是640克。"
+        }
+      ]
+    },
+    {
+      "id": "E2-08",
+      "question": "保修期是几个月？",
+      "expectSection": "9 保修",
+      "success": true,
+      "answer": "保修期是 **18个月**，不含人为损坏。\n\n依据：`heading-messy-manual.pdf`，第1页，“9 保修”。",
+      "http": 200,
+      "elapsedMs": 1826,
+      "hit": {
+        "documentName": "heading-messy-manual.pdf",
+        "page": 1,
+        "section": "9 保修",
+        "similarity": 0.6702323159644701,
+        "content": "9 保修 保修期是18个月，不含人为损坏。"
+      },
+      "sources": [
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "section": "9 保修",
+          "similarity": 0.6702323159644701,
+          "content": "9 保修 保修期是18个月，不含人为损坏。"
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "section": null,
+          "similarity": 0.4085708911078645,
+          "content": " Connect the larger end of the cable to yourcomputer's USB port or an AC adaptor.(not included). The LED indicator will turn red while charging. - Once fully charged, the red LED will turn off. - Charging could take up to 3-4 hours. Safety instructions: Do not disassemble, throw away or damage this Product. Consult your local waste collection agency forproper disposal or recycling methods."
+        }
+      ]
+    }
+  ]
+}

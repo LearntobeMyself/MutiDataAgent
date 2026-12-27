@@ -1,0 +1,54 @@
+# Maven
+backend/target/
+*.class
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# Python
+ai-service/.venv/
+ai-service/venv/
+ai-service/models/
+ai-service/__pycache__/
+ai-service/**/__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Env / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Official OHR-Bench download (large zip/parquet)
+data/ohr-bench/official/
+
+# one-click KB ingest marker (manifest-driven)
+data/.kb-ingested
+
+# Official OHR-Bench scan used by local tests; licensed sample, not redistributed
+data/ohr-bench/biz-47556.pdf_465.pdf
+
+# Local-only planning notes and demo-recording launcher; not part of the judge package
+决赛健壮性检查报告.md
+决赛整改实施方案.md
+决赛缺失清单.md
+一键启动（录视频用）.bat
+赛题对照与冲奖清单.md
+.cursor/
+submission/
+

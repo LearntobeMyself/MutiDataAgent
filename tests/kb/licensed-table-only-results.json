@@ -1,0 +1,272 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "scope": "five table-only questions on the 1790 census file, separate from the Vermont dev question",
+  "n": 5,
+  "documentHit": 5,
+  "pageHit": 4,
+  "factMatch": 3,
+  "evidenceSupport": 3,
+  "questions": [
+    {
+      "id": "RK-TB-01",
+      "question": "According to the ingested 1790 census table, what was Maine's total population?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "census-1790-table.pdf",
+      "expectedPages": [
+        2
+      ],
+      "documentHit": true,
+      "pageHit": false,
+      "factMatch": false,
+      "disclaimed": false,
+      "evidenceSupport": false,
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的 1790 年人口普查表文档，**没有缅因州（Maine）的人口数据**。\n\n文档中只包含美国全国、各大区以及部分州/地区的总数说明（如全国 3,929,214、新英格兰 1,009,408 等），并未列出缅因州的单独数字，因此无法给出缅因州的总人口。",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5724682214044797,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.4497093498360367,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.40583547388527297,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "bill-of-rights-1689-scan.pdf",
+          "page": 1,
+          "similarity": 0.36820708134259017,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.3576609918667093,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 5545
+    },
+    {
+      "id": "RK-TB-02",
+      "question": "According to the ingested 1790 census table, what was Pennsylvania's total population?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "census-1790-table.pdf",
+      "expectedPages": [
+        2
+      ],
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "According to the ingested 1790 census table (census-1790-table.pdf, page 2), Pennsylvania's total population was **434,373**.",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.6243144831938604,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5558647513389587,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.4838155210018158,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.4741165951420915,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.44826088383146256,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 4030
+    },
+    {
+      "id": "RK-TB-03",
+      "question": "According to the ingested 1790 census table, what was the total population of the United States?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "census-1790-table.pdf",
+      "expectedPages": [
+        1
+      ],
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的 1790 年人口普查表（census-1790-table.pdf 第1页），美国总人口为 **3,929,214**。\n\n该表还列出了分区数据：东北部 1,968,040（新英格兰 1,009,408、中部大西洋 958,632），南部 1,961,174（南大西洋 1,851,806、东部南中部 109,368）。",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.6774714214295137,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5195057415373054,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.4530584430203046,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.42071229219437845,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.4170670757929795,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 3474
+    },
+    {
+      "id": "RK-TB-04",
+      "question": "According to the ingested 1790 census table, what was Tennessee's total population?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "census-1790-table.pdf",
+      "expectedPages": [
+        3
+      ],
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": false,
+      "disclaimed": false,
+      "evidenceSupport": false,
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的文档，无法得知 Tennessee 在 1790 年的人口数字。文档 `census-1790-table.pdf` 第 1 页只包含表格来源和说明（说明总人口列转录自美国人口普查局 Table A-26），并没有列出 Tennessee 的具体人口数据。",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.534950574480083,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.38534536274345954,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.34700896424108585,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.3419372439384485,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.32753460519531463,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 4164
+    },
+    {
+      "id": "RK-TB-05",
+      "question": "According to the ingested 1790 census table, what was Delaware's total population?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "census-1790-table.pdf",
+      "expectedPages": [
+        3
+      ],
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "According to the ingested 1790 census table (census-1790-table.pdf, page 3), Delaware's total population was **59,096**.",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5419492610051589,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.43304941058158875,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.4258081316947937,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.38492680281837033,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.34205067235684583,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 2657
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "66b64d2c85d6e986bf355561fb581c77e2cf150e"
+}

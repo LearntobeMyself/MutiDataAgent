@@ -1,0 +1,20 @@
+{
+  "fileName": "demo-notice.docx",
+  "text": "演示知识库。备用门禁码是 DEMO-GATE-1704。",
+  "firstStatus": "STORED",
+  "secondStatus": "ALREADY_STORED",
+  "documentId": "6912f3c4-6723-4e78-a1b5-a3b54c5c0e93",
+  "secondDocumentId": "6912f3c4-6723-4e78-a1b5-a3b54c5c0e93",
+  "sameDocumentId": true,
+  "chunkCount": 1,
+  "vectorCount": 1,
+  "apiChunkCount": 1,
+  "apiEmbeddingCount": 1,
+  "noExtraRows": true,
+  "emptyDatabaseRebuild": false,
+  "note": "Second upload reused the content hash. The existing vector database was not emptied.",
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "66f2912c66a7fdb1d899093c73ed51d0209255c5"
+}

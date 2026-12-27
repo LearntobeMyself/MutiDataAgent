@@ -1,0 +1,14 @@
+{
+  "elapsedMs": 60214,
+  "http": 200,
+  "success": false,
+  "error": "模型响应超时",
+  "linkedTables": [
+    "Artist"
+  ],
+  "note": "LLM_BASE_URL pointed at a local port that accepts and does not answer. The server timeout is 60 seconds and maxRetries is 0, so the call is not repeated.",
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "d595c8fb782785ceaf8b48ac1986f25309fcaabc"
+}

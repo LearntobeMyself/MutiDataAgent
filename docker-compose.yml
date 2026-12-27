@@ -1,0 +1,81 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mda-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: mda
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./docker/mysql/chinook.sql:/docker-entrypoint-initdb.d/02-chinook.sql
+      - ./docker/mysql/03-readonly.sql:/docker-entrypoint-initdb.d/03-readonly.sql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      # $$ escapes to a literal $ so the container shell expands its own env var;
+      # avoids baking a hard-coded root password into the healthcheck.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mda-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: mda_vector
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mda_vector"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  adventureworks:
+    # Official Microsoft AdventureWorks "light" sample, ported to Postgres 16.
+    # Image already contains tables+data; first empty named volume is seeded from the image.
+    # ZIP does not embed the ~1GB image; docker pulls once, then reuses local cache.
+    image: chriseaton/adventureworks:postgres
+    container_name: mda-adventureworks
+    environment:
+      POSTGRES_PASSWORD: ${ADVENTUREWORKS_PASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - adventureworks_data:/var/lib/postgresql/data
+      # Runs only when PGDATA is first-initialized empty; start.ps1 also applies grants idempotently.
+      - ./docker/postgres/adventureworks-readonly.sql:/docker-entrypoint-initdb.d/99-mda-readonly.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  redis:
+    image: redis:7
+    container_name: mda-redis
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-mda-redis}"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-mda-redis}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql_data:
+  postgres_data:
+  adventureworks_data:
+  redis_data:

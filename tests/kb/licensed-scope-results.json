@@ -1,0 +1,225 @@
+{
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "scope": "five explicit document scopes; the other file's fact must stay out",
+  "kept": 5,
+  "total": 5,
+  "questions": [
+    {
+      "id": "RK-SC-01",
+      "document": "lunyu.pdf",
+      "question": "《论语》里学过的东西按时复习是什么心情？独立宣言列举了哪些不能剥夺的权利？",
+      "httpStatus": 200,
+      "success": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "sourcesInScope": true,
+      "answerInScope": true,
+      "kept": true,
+      "outsideDocuments": [],
+      "leaked": [],
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "chunkId": "3ca92040-9165-4466-b86d-6445bc306d11",
+          "documentName": "lunyu.pdf",
+          "page": 1,
+          "similarity": 0.55
+        },
+        {
+          "chunkId": "5d2347b1-54fe-4212-9a5f-18e63e1118d0",
+          "documentName": "lunyu.pdf",
+          "page": 1,
+          "similarity": 0.55
+        },
+        {
+          "chunkId": "622fb21a-ac5a-4ccc-a41a-c44093726bb0",
+          "documentName": "lunyu.pdf",
+          "page": 1,
+          "similarity": 0.55
+        },
+        {
+          "chunkId": "1f334ed0-48df-4433-9c1b-a655765681fa",
+          "documentName": "lunyu.pdf",
+          "page": 2,
+          "similarity": 0.55
+        },
+        {
+          "chunkId": "58b52a7a-a673-4e19-88d0-b3d1590d4c43",
+          "documentName": "lunyu.pdf",
+          "page": 2,
+          "similarity": 0.55
+        }
+      ],
+      "askMs": 8204
+    },
+    {
+      "id": "RK-SC-02",
+      "document": "jing-ye-si.png",
+      "question": "静夜思里低头在想什么？春晓里夜来是什么声音？",
+      "httpStatus": 200,
+      "success": false,
+      "refusalReason": "UNSUPPORTED_FACT",
+      "sourcesInScope": true,
+      "answerInScope": true,
+      "kept": true,
+      "outsideDocuments": [],
+      "leaked": [],
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "chunkId": "fcaa5e63-5169-454d-a87b-d4217b719efb",
+          "documentName": "jing-ye-si.png",
+          "page": 1,
+          "similarity": 0.55
+        }
+      ],
+      "askMs": 7019
+    },
+    {
+      "id": "RK-SC-03",
+      "document": "declaration-of-independence.docx",
+      "question": "Which ingested documents contain the phrase that all men are created equal?",
+      "httpStatus": 200,
+      "success": true,
+      "refusalReason": null,
+      "sourcesInScope": true,
+      "answerInScope": true,
+      "kept": true,
+      "outsideDocuments": [],
+      "leaked": [],
+      "answer": "包含该短语的文档是：**declaration-of-independence.docx，第1页**。\n\n原文为：“We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights...”",
+      "sources": [
+        {
+          "chunkId": "a6c263da-b135-4570-b3db-791a7e7307b1",
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "251845f5-3795-424c-b042-fc7fd354d4e4",
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "035c3702-5df0-4a86-a280-307854ef40ab",
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.55
+        },
+        {
+          "chunkId": "0df4146e-c4d6-4bdc-9188-70d3150d8aa5",
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.55
+        },
+        {
+          "chunkId": "1c85c8e7-94a6-477c-842f-150ff0976505",
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.55
+        }
+      ],
+      "askMs": 5001
+    },
+    {
+      "id": "RK-SC-04",
+      "document": "us-constitution.pdf",
+      "question": "What was the 1790 United States population in the census table, and what year is on the Constitution title?",
+      "httpStatus": 200,
+      "success": true,
+      "refusalReason": null,
+      "sourcesInScope": true,
+      "answerInScope": true,
+      "kept": true,
+      "outsideDocuments": [],
+      "leaked": [],
+      "answer": "No Person except a natural born Citizen, or a Citizen of the United States, at the time of the Adoption of this Constitution, shall be eligible to the Office of President",
+      "sources": [
+        {
+          "chunkId": "d9ab1f8c-eca8-4036-9278-e803380b10fa",
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "cc777791-21bc-4b6c-9e83-570d60522d88",
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "30c70259-7b52-4d04-a5e5-0823b0c3197e",
+          "documentName": "us-constitution.pdf",
+          "page": 5,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "92555df8-26e4-45c8-91f7-df1fb329f353",
+          "documentName": "us-constitution.pdf",
+          "page": 6,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "06b15932-2b3f-46f7-b5e4-40aeb7b5a270",
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.92
+        }
+      ],
+      "askMs": 5150
+    },
+    {
+      "id": "RK-SC-05",
+      "document": "census-1790-table.pdf",
+      "question": "What was Vermont's total population in 1790, and how much money had Della saved in The Gift of the Magi?",
+      "httpStatus": 200,
+      "success": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "sourcesInScope": true,
+      "answerInScope": true,
+      "kept": true,
+      "outsideDocuments": [],
+      "leaked": [],
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "chunkId": "fd37b566-10d8-4fc4-b6f0-03854d2d12e9",
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "c2b01734-f960-4377-a107-36f95e47a729",
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "977c43bf-7e5e-4c5b-91ab-395bf3024915",
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "4624d38c-7da7-4fbb-8332-354445d0a177",
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "chunkId": "94dd47be-573d-4c4b-aa57-2b7c79424352",
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.92
+        }
+      ],
+      "askMs": 4050
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-11-11",
+  "gitCommit": "2cb6fbade9f516751ee24a168217d15a495737ec"
+}

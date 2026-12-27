@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-05",
+  "endpoint": "http://localhost:8080/api/documents",
+  "image": {
+    "file": "tests/documents/image-east-door.png",
+    "documentId": "12007807-d33e-4597-b9fd-e70eb4547996",
+    "pageCount": 1,
+    "chunkCount": 1,
+    "parseMs": 13045,
+    "status": "STORED",
+    "ocrText": "IMAGE-GATE-7781 is the east door code."
+  },
+  "word": {
+    "filename": "notes.docx",
+    "status": "FAILED",
+    "error": "Word 还不能入库"
+  }
+}

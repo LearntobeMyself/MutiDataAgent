@@ -1,0 +1,512 @@
+{
+  "machine": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logicalProcessors": 18,
+    "memoryGb": 15.6
+  },
+  "chinookTrackRows": 3503,
+  "scaleRows": {
+    "ScaleTrack1k": 1000,
+    "ScaleTrack10k": 10000,
+    "ScaleTrack100k": 100000
+  },
+  "scaleTablesDropped": true,
+  "nl2sql": {
+    "http": 200,
+    "success": true,
+    "elapsedMs": 2877,
+    "question": "每种音乐类型各有多少首歌曲？",
+    "sql": "SELECT g.GenreId, g.Name, COUNT(t.TrackId) AS TrackCount\nFROM Genre g\nLEFT JOIN Track t ON t.GenreId = g.GenreId\nGROUP BY g.GenreId, g.Name LIMIT 1000",
+    "rowCount": 25,
+    "error": null,
+    "intentMs": 0,
+    "linkingMs": 0,
+    "generationMs": 2784,
+    "executionMs": 19,
+    "totalMs": 2813,
+    "steps": [
+      {
+        "name": "Question",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {}
+      },
+      {
+        "name": "PromptLeakGuard",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {}
+      },
+      {
+        "name": "ReadOnlyQuestionGuard",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {}
+      },
+      {
+        "name": "Question Rewrite",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {
+          "replacements": [],
+          "original": "每种音乐类型各有多少首歌曲？",
+          "rewritten": "每种音乐类型各有多少首歌曲？"
+        }
+      },
+      {
+        "name": "Schema Linking",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {
+          "tables": [
+            "Track",
+            "Genre"
+          ],
+          "reasons": [
+            "歌曲 -> Track",
+            "音乐类型 -> Genre"
+          ]
+        }
+      },
+      {
+        "name": "Unknown Field Check",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {}
+      },
+      {
+        "name": "SQL Generation",
+        "status": "SUCCESS",
+        "elapsedMs": 2784,
+        "details": {
+          "generatedSql": "SELECT g.GenreId, g.Name, COUNT(t.TrackId) AS TrackCount\nFROM Genre g\nLEFT JOIN Track t ON t.GenreId = g.GenreId\nGROUP BY g.GenreId, g.Name;",
+          "schemaScope": "linked",
+          "promptChars": 2374,
+          "promptTokens": 689
+        }
+      },
+      {
+        "name": "SQL Guard",
+        "status": "SUCCESS",
+        "elapsedMs": 1,
+        "details": {
+          "allowed": true
+        }
+      },
+      {
+        "name": "SQL Execution",
+        "status": "SUCCESS",
+        "elapsedMs": 19,
+        "details": {
+          "rowCount": 25
+        }
+      },
+      {
+        "name": "Answer",
+        "status": "SUCCESS",
+        "elapsedMs": 0,
+        "details": {
+          "rowCount": 25
+        }
+      }
+    ]
+  },
+  "sqlExecution": {
+    "ScaleTrack1k": {
+      "samplesMs": [
+        3.8,
+        1.1,
+        0.9
+      ],
+      "medianMs": 1.1,
+      "sql": "SELECT GenreId, COUNT(*) AS cnt FROM ScaleTrack1k GROUP BY GenreId"
+    },
+    "ScaleTrack10k": {
+      "samplesMs": [
+        3.4,
+        2.3,
+        2.7
+      ],
+      "medianMs": 2.7,
+      "sql": "SELECT GenreId, COUNT(*) AS cnt FROM ScaleTrack10k GROUP BY GenreId"
+    },
+    "ScaleTrack100k": {
+      "samplesMs": [
+        17.6,
+        16.1,
+        20.8
+      ],
+      "medianMs": 17.6,
+      "sql": "SELECT GenreId, COUNT(*) AS cnt FROM ScaleTrack100k GROUP BY GenreId"
+    }
+  },
+  "documents": [
+    {
+      "file": "scale-10.pdf",
+      "bytes": 17253,
+      "ingest": {
+        "documentId": "80751dd2-abf2-4244-8f3d-7dc6918fa51c",
+        "documentName": "scale-10.pdf",
+        "pageCount": 10,
+        "chunkCount": 10,
+        "embeddingCount": 10,
+        "chunksPerPage": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1
+        },
+        "parseMs": 129,
+        "chunkMs": 4,
+        "embeddingMs": 3389,
+        "storeMs": 150,
+        "totalMs": 3697,
+        "elapsedTime": 3697,
+        "status": "STORED",
+        "error": null
+      }
+    },
+    {
+      "file": "scale-100.pdf",
+      "bytes": 66313,
+      "ingest": {
+        "documentId": "1f0fda96-4c35-4b71-9d4b-3bc68753e1ef",
+        "documentName": "scale-100.pdf",
+        "pageCount": 100,
+        "chunkCount": 100,
+        "embeddingCount": 100,
+        "chunksPerPage": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1,
+          "39": 1,
+          "40": 1,
+          "41": 1,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1,
+          "50": 1,
+          "51": 1,
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 1,
+          "61": 1,
+          "62": 1,
+          "63": 1,
+          "64": 1,
+          "65": 1,
+          "66": 1,
+          "67": 1,
+          "68": 1,
+          "69": 1,
+          "70": 1,
+          "71": 1,
+          "72": 1,
+          "73": 1,
+          "74": 1,
+          "75": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "79": 1,
+          "80": 1,
+          "81": 1,
+          "82": 1,
+          "83": 1,
+          "84": 1,
+          "85": 1,
+          "86": 1,
+          "87": 1,
+          "88": 1,
+          "89": 1,
+          "90": 1,
+          "91": 1,
+          "92": 1,
+          "93": 1,
+          "94": 1,
+          "95": 1,
+          "96": 1,
+          "97": 1,
+          "98": 1,
+          "99": 1,
+          "100": 1
+        },
+        "parseMs": 516,
+        "chunkMs": 4,
+        "embeddingMs": 24544,
+        "storeMs": 322,
+        "totalMs": 25413,
+        "elapsedTime": 25413,
+        "status": "STORED",
+        "error": null
+      }
+    },
+    {
+      "file": "scale-500.pdf",
+      "bytes": 285393,
+      "ingest": {
+        "documentId": "3c6ccbfb-9384-4b81-8e56-e86230f85f04",
+        "documentName": "scale-500.pdf",
+        "pageCount": 0,
+        "chunkCount": 0,
+        "embeddingCount": 0,
+        "chunksPerPage": {},
+        "parseMs": 0,
+        "chunkMs": 0,
+        "embeddingMs": 0,
+        "storeMs": 0,
+        "totalMs": 148,
+        "elapsedTime": 148,
+        "status": "FAILED",
+        "error": "422 Unprocessable Entity: \"{\"detail\":\"PDF_TOO_MANY_PAGES: PDF 页数 500 超过限制 150\"}\""
+      }
+    }
+  ],
+  "rag": [
+    {
+      "pages": 10,
+      "question": "规模实验 SCALE-10-0001 这一页写了什么标记语？",
+      "http": 200,
+      "success": true,
+      "httpMs": 2318,
+      "embeddingMs": 349,
+      "retrievalMs": 101,
+      "llmMs": 1824,
+      "totalMs": 2300,
+      "traceTotalMs": 2300,
+      "returnedCount": 7,
+      "above": [
+        {
+          "documentName": "scale-10.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 8,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 3,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 6,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 9,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 10,
+          "similarity": 0.6999837994556237
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 4,
+          "similarity": 0.6936382055282593
+        }
+      ],
+      "answer": "规模实验 SCALE-10-0001。",
+      "error": null
+    },
+    {
+      "pages": 100,
+      "question": "规模实验 SCALE-100-0001 这一页写了什么标记语？",
+      "http": 200,
+      "success": true,
+      "httpMs": 2573,
+      "embeddingMs": 652,
+      "retrievalMs": 64,
+      "llmMs": 1805,
+      "totalMs": 2544,
+      "traceTotalMs": 2544,
+      "returnedCount": 9,
+      "above": [
+        {
+          "documentName": "scale-100.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 9,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 6,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 8,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 11,
+          "similarity": 0.7317414603541592
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 21,
+          "similarity": 0.7310358285903931
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 41,
+          "similarity": 0.7253422141075134
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 91,
+          "similarity": 0.7247028022650296
+        }
+      ],
+      "answer": "规模实验 SCALE-100-0001。",
+      "error": null
+    },
+    {
+      "pages": 500,
+      "question": "规模实验 SCALE-500-0001 这一页写了什么标记语？",
+      "http": 200,
+      "success": true,
+      "httpMs": 2742,
+      "embeddingMs": 817,
+      "retrievalMs": 89,
+      "llmMs": 1754,
+      "totalMs": 2717,
+      "traceTotalMs": 2717,
+      "returnedCount": 10,
+      "above": [
+        {
+          "documentName": "scale-500.pdf",
+          "page": 1,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 10,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 2,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 5,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 8,
+          "similarity": 0.92
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 191,
+          "similarity": 0.7349916258459327
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 21,
+          "similarity": 0.7336678663690183
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 11,
+          "similarity": 0.7334457854463475
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 111,
+          "similarity": 0.7330883900470514
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 211,
+          "similarity": 0.7307525002059341
+        }
+      ],
+      "answer": "规模实验 SCALE-500-0001。",
+      "error": null
+    }
+  ],
+  "notes": {
+    "scaleTables": "ScaleTrack* 复制 Track 的表结构，用 Track 行重复填充，测完即删除。",
+    "linkingAndGeneration": "Schema Linking 和 SQL 生成不扫描数据行，三档共用同一次 /api/nl2sql。",
+    "pdfs": "10、100、500 页是同一句规模实验文本的装订副本，不计入 10 份异构知识库。",
+    "concurrency": "SQL 连接池最大 5，查询超时 10 秒。并发估计是 5 除以单次执行秒数，不是压测结果。答案生成是单次 LLM 调用。",
+    "existingLimits": "SQL 超时 10 秒，普通查询 LIMIT 100，聚合 LIMIT 1000，只把链接到的表给模型，相似度阈值 0.4，embedding 批大小 4。"
+  },
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-11-21",
+  "gitCommit": "56bf1012762e691d8be18318f3ac277095f41526"
+}

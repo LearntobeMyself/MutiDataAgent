@@ -1,0 +1,52 @@
+[
+  {
+    "expect": "clarify",
+    "ok": true,
+    "question": "增长率是多少？",
+    "success": true,
+    "intent": "CLARIFICATION",
+    "missing": [
+      "时间",
+      "对象"
+    ],
+    "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+    "sql": null,
+    "rows": [],
+    "numbers": [],
+    "elapsedMs": 483
+  },
+  {
+    "expect": "clarify",
+    "ok": true,
+    "question": "对象是全部发票总额",
+    "success": true,
+    "intent": "CLARIFICATION",
+    "missing": [
+      "时间"
+    ],
+    "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率；对象是发票。缺『时间』：哪一年或哪段时间。例：2023 年。你可以这样补充，例如：2023 年；2013 年相对 2012 年。",
+    "sql": null,
+    "rows": [],
+    "numbers": [],
+    "elapsedMs": 44
+  },
+  {
+    "expect": "answer",
+    "ok": true,
+    "question": "2024年相对2023年，增长率等于两年总额之差除以2023年总额",
+    "success": true,
+    "intent": "SQL",
+    "missing": null,
+    "answer": "2024年相对2023年，全部发票总额的增长率约为 **1.69%**（0.016930）。",
+    "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS growth_rate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+    "rows": [
+      {
+        "growth_rate": 0.01693
+      }
+    ],
+    "numbers": [
+      0.01693
+    ],
+    "elapsedMs": 6564
+  }
+]

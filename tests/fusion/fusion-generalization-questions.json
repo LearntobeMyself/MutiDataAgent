@@ -1,0 +1,111 @@
+{
+  "split": "holdout",
+  "ask": "http://localhost:8080/api/ask",
+  "note": "不并入 dev 的 C3。不改阈值或 Top-K。",
+  "questions": [
+    {
+      "id": "FG-01",
+      "form": "艺术家乐评",
+      "kind": "hop",
+      "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+      "sqlContains": ["Iron Maiden"],
+      "hopName": "Iron Maiden",
+      "evidence": "双吉他和史诗旋律",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["Iron Maiden", "双吉他和史诗旋律"]
+    },
+    {
+      "id": "FG-02",
+      "form": "客户账务",
+      "kind": "hop",
+      "question": "2024年发票总额最高的客户是谁？再根据文档说明，引用他汇总发票的原句。",
+      "sqlContains": ["Richard", "Cunningham"],
+      "hopName": "Richard Cunningham",
+      "evidence": "按自然年汇总",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["Richard", "Cunningham", "自然年"]
+    },
+    {
+      "id": "FG-03",
+      "form": "曲风配器",
+      "kind": "hop",
+      "question": "哪种音乐类型的歌曲数量最多？再根据文档说明引用它的典型配器原句。",
+      "sqlContains": ["Rock"],
+      "hopName": "Rock",
+      "evidence": "电吉他与鼓",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["Rock", "电吉他与鼓"]
+    },
+    {
+      "id": "FG-04",
+      "form": "媒体压缩",
+      "kind": "hop",
+      "question": "哪种媒体类型的歌曲数量最多？再根据文档说明引用它属于哪种压缩的原句。",
+      "sqlContains": ["MPEG audio file"],
+      "hopName": "MPEG audio file",
+      "evidence": "有损压缩",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["MPEG audio file", "有损压缩"]
+    },
+    {
+      "id": "FG-05",
+      "form": "艺术家乐评",
+      "kind": "both",
+      "question": "艺术家 AC/DC 有多少张专辑？文档说明里如何评价他的节奏吉他？请引用原句。",
+      "sqlValue": 2,
+      "evidence": "硬朗节奏吉他",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["2", "硬朗节奏吉他"]
+    },
+    {
+      "id": "FG-06",
+      "form": "曲风配器",
+      "kind": "both",
+      "question": "音乐类型为 Rock 的歌曲有多少首？文档说明里 Rock 的典型配器是什么？请引用原句。",
+      "sqlValue": 1297,
+      "evidence": "电吉他与鼓",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["1297", "电吉他与鼓"]
+    },
+    {
+      "id": "FG-07",
+      "form": "媒体压缩",
+      "kind": "both",
+      "question": "媒体类型 MPEG audio file 有多少首歌曲？文档说明里这种媒体类型属于哪种压缩？请引用原句。",
+      "sqlValue": 3034,
+      "evidence": "有损压缩",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["3034", "有损压缩"]
+    },
+    {
+      "id": "FG-08",
+      "form": "曲风配器",
+      "kind": "sql-only",
+      "question": "音乐类型为 Jazz 的发票明细有多少行？文档说明里有没有真空管合唱的记载？",
+      "sqlValue": 80,
+      "missingEvidence": "真空管合唱",
+      "answerFacts": ["80"],
+      "missingWords": ["没有", "未找到", "未记载", "不存在", "没有相关"]
+    },
+    {
+      "id": "FG-09",
+      "form": "艺术家乐评",
+      "kind": "doc-only",
+      "question": "客户 Zed Quinn 的 FirstName 和 LastName 是什么？文档说明里 AC/DC 的节奏吉他特点是什么？请引用原句。",
+      "evidence": "硬朗节奏吉他",
+      "documentName": "chinook-notes.pdf",
+      "answerFacts": ["硬朗节奏吉他"],
+      "missingWords": ["没有", "未找到", "不存在", "无结果", "没有该"]
+    },
+    {
+      "id": "FG-10",
+      "form": "发行对照",
+      "kind": "conflict",
+      "question": "艺术家 AC/DC 有多少张专辑？文档记载的 AC/DC 专辑数量是多少？如果两个数字不一样，请明确指出冲突。",
+      "sqlValue": 2,
+      "evidence": "专辑数量是 9",
+      "documentName": "chinook-conflict.pdf",
+      "answerFacts": ["2", "9", "冲突"]
+    }
+  ]
+}

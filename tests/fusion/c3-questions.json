@@ -1,0 +1,49 @@
+{
+  "split": "dev",
+  "ask": "http://localhost:8080/api/ask",
+  "documentName": "chinook-notes.pdf",
+  "questions": [
+    {
+      "id": "C3-01",
+      "multiHop": true,
+      "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+      "sqlContains": ["Iron Maiden"],
+      "hopName": "Iron Maiden",
+      "evidence": "双吉他和史诗旋律",
+      "answerFacts": ["Iron Maiden", "双吉他和史诗旋律"]
+    },
+    {
+      "id": "C3-02",
+      "multiHop": true,
+      "question": "2024年发票总额最高的客户是谁？再根据文档说明，引用他汇总发票的原句。",
+      "sqlContains": ["Richard", "Cunningham"],
+      "hopName": "Richard Cunningham",
+      "evidence": "按自然年汇总",
+      "answerFacts": ["Richard", "Cunningham", "自然年"]
+    },
+    {
+      "id": "C3-03",
+      "multiHop": false,
+      "question": "艺术家 AC/DC 有多少张专辑？文档说明里如何评价他的节奏吉他？请引用原句。",
+      "sqlValue": 2,
+      "evidence": "硬朗节奏吉他",
+      "answerFacts": ["2", "硬朗节奏吉他"]
+    },
+    {
+      "id": "C3-04",
+      "multiHop": false,
+      "question": "音乐类型为 Rock 的歌曲有多少首？文档说明里 Rock 的典型配器是什么？请引用原句。",
+      "sqlValue": 1297,
+      "evidence": "电吉他与鼓",
+      "answerFacts": ["1297", "电吉他与鼓"]
+    },
+    {
+      "id": "C3-05",
+      "multiHop": false,
+      "question": "媒体类型 MPEG audio file 有多少首歌曲？文档说明里这种媒体类型属于哪种压缩？请引用原句。",
+      "sqlValue": 3034,
+      "evidence": "有损压缩",
+      "answerFacts": ["3034", "有损压缩"]
+    }
+  ]
+}

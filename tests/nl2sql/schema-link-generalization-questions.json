@@ -1,0 +1,25 @@
+{
+  "split": "holdout",
+  "note": "问法不使用 business-words.json 的 from。不并入 B1。冻结后不根据结果改 Prompt、词表、阈值或 Top-K。只链接，不调用模型。",
+  "questions": [
+    {"id": "SL-01", "kind": "unseen", "question": "歌手一共有多少位？", "expectedTables": ["Artist"], "requiredColumns": ["Artist.Name"], "forbiddenTables": ["Employee", "Customer", "Album"]},
+    {"id": "SL-02", "kind": "unseen", "question": "乐队一共有多少支？", "expectedTables": ["Artist"], "requiredColumns": ["Artist.Name"], "forbiddenTables": ["Album", "Track"]},
+    {"id": "SL-03", "kind": "unseen", "question": "曲目一共有多少条？", "expectedTables": ["Track"], "requiredColumns": ["Track.Name"], "forbiddenTables": ["Playlist", "InvoiceLine"]},
+    {"id": "SL-04", "kind": "unseen", "question": "流派一共有多少种？", "expectedTables": ["Genre"], "requiredColumns": ["Genre.Name"], "forbiddenTables": ["MediaType", "Artist"]},
+    {"id": "SL-05", "kind": "unseen", "question": "音频格式一共有多少种？", "expectedTables": ["MediaType"], "requiredColumns": ["MediaType.Name"], "forbiddenTables": ["Genre", "Track"]},
+    {"id": "SL-06", "kind": "unseen", "question": "账单一共有多少张？", "expectedTables": ["Invoice"], "requiredColumns": ["Invoice.Total"], "forbiddenTables": ["Employee", "Artist", "InvoiceLine"]},
+    {"id": "SL-07", "kind": "unseen", "question": "歌单叫什么？", "expectedTables": ["Playlist"], "requiredColumns": ["Playlist.Name"], "forbiddenTables": ["Track", "PlaylistTrack"]},
+
+    {"id": "SL-08", "kind": "confusable", "question": "顾客一共有多少位？", "expectedTables": ["Customer"], "requiredColumns": ["Customer.CustomerId"], "forbiddenTables": ["Employee"]},
+    {"id": "SL-09", "kind": "confusable", "question": "职员一共有多少位？", "expectedTables": ["Employee"], "requiredColumns": ["Employee.EmployeeId"], "forbiddenTables": ["Customer"]},
+    {"id": "SL-10", "kind": "confusable", "question": "顾客的顾客邮箱和职员的员工邮箱分别是什么？", "expectedTables": ["Customer", "Employee"], "requiredColumns": ["Customer.Email", "Employee.Email"], "forbiddenTables": ["Artist", "Invoice"]},
+    {"id": "SL-11", "kind": "confusable", "question": "负责客户的员工是谁？", "expectedTables": ["Customer", "Employee"], "requiredColumns": ["Customer.SupportRepId", "Employee.FirstName"], "forbiddenTables": ["Artist", "Invoice"]},
+    {"id": "SL-12", "kind": "confusable", "question": "职员的上级是谁？", "expectedTables": ["Employee"], "requiredColumns": ["Employee.ReportsTo"], "forbiddenTables": ["Customer"]},
+
+    {"id": "SL-13", "kind": "nameId", "question": "曲目的歌曲名一共有多少个？", "expectedTables": ["Track"], "requiredColumns": ["Track.Name"], "forbiddenTables": ["Artist", "Genre", "Playlist", "MediaType"]},
+    {"id": "SL-14", "kind": "nameId", "question": "歌手的艺术家名字和曲目的歌曲名是否相同？", "expectedTables": ["Artist", "Album", "Track"], "requiredColumns": ["Artist.Name", "Track.Name"], "forbiddenTables": ["Customer", "Employee", "Playlist", "Genre"]},
+    {"id": "SL-15", "kind": "nameId", "question": "顾客编号和职员编号各有多少个？", "expectedTables": ["Customer", "Employee"], "requiredColumns": ["Customer.CustomerId", "Employee.EmployeeId"], "forbiddenTables": ["Artist", "Invoice"]},
+    {"id": "SL-16", "kind": "nameId", "question": "发票编号和发票明细编号是不是同一个字段？", "expectedTables": ["Invoice", "InvoiceLine"], "requiredColumns": ["Invoice.InvoiceId", "InvoiceLine.InvoiceLineId"], "forbiddenTables": ["Customer", "Track", "Artist"]},
+    {"id": "SL-17", "kind": "nameId", "question": "播放列表名和歌曲名是不是同一个字段？", "expectedTables": ["Playlist", "PlaylistTrack", "Track"], "requiredColumns": ["Playlist.Name", "Track.Name"], "forbiddenTables": ["Artist", "Invoice", "Customer"]}
+  ]
+}

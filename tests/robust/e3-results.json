@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-05",
+  "ocr": {
+    "engine": "PaddleOCR",
+    "lang": "en",
+    "use_doc_orientation_classify": false,
+    "use_doc_unwarping": false,
+    "use_textline_orientation": false,
+    "nativeTextCutoffChars": 20,
+    "threshold": 0.4,
+    "changedFlags": false
+  },
+  "typo": {
+    "cited": "tests/nl2sql/e1-sql-results.json",
+    "sqlCorrect": "15/15",
+    "rerun": false
+  },
+  "scanSuccess": {
+    "file": "data/ohr-bench/biz-47556.pdf_465.pdf",
+    "committed": false,
+    "nativeTextChars": 0,
+    "storedChunks": 4,
+    "question": "Which company now owns Ben & Jerry's?",
+    "answer": "Ben & Jerry's 现在由一家荷兰和英国公司拥有，资料没有写出具体公司名称",
+    "page": 1,
+    "similarity": 0.418209662224017,
+    "aboveThreshold": true,
+    "evidence": "Ben & Jerry's is now owned by a Dutch and British firm."
+  },
+  "straight70Degrees": {
+    "file": "tests/robust/tilt-severe.pdf",
+    "documentId": "880ba4f1-4448-41fb-86f3-f93a39628fba",
+    "nativeTextChars": 0,
+    "ocrText": "TILT-BOUNDARY-9042 upright token",
+    "tokenFound": true,
+    "parseMs": 19340
+  },
+  "failures": [
+    {
+      "file": "tests/robust/tilt-90.pdf",
+      "layout": "straight line rotated 90 degrees",
+      "visibleToken": "TILT90-BOUNDARY-2207",
+      "documentId": "83dff954-bc8f-45dd-8250-36c76a714e0f",
+      "storedChunks": 1,
+      "ocrText": "LNA20",
+      "tokenFound": false,
+      "parseMs": 4193,
+      "rag": "question did not retrieve tilt-90.pdf; top hit was tilt-severe.pdf at 0.4741"
+    },
+    {
+      "file": "tests/robust/tilt-180.pdf",
+      "layout": "straight line rotated 180 degrees",
+      "visibleToken": "TILT90-BOUNDARY-2207",
+      "ingested": false,
+      "parseEndpoint": "/documents/parse",
+      "ocrText": "LTNA220",
+      "tokenFound": false
+    },
+    {
+      "file": "tests/robust/arc-severe.pdf",
+      "layout": "readable arc, unwarping off",
+      "visibleToken": "ARC-BOUNDARY-6621",
+      "documentId": "9c9b9035-a592-43aa-9530-e5641bae910e",
+      "storedChunks": 0,
+      "ocrText": "",
+      "tokenFound": false,
+      "parseMs": 10184,
+      "rag": "没有检索到足够相关的文档内容; highest similarity 0.2868, below 0.4"
+    }
+  ],
+  "chineseProbe": {
+    "file": "tests/robust/chinese-scan.pdf",
+    "lang": "en",
+    "ingested": false,
+    "ocrText": "中文扫描边界 潮汐音箱",
+    "tokenFound": true,
+    "note": "this line was recognized; do not record it as a Chinese failure"
+  }
+}

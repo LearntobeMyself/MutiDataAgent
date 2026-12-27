@@ -1,0 +1,31 @@
+{
+  "note": "One upright Chinese scan page. Answers are not copied into the prompt.",
+  "file": "tests/ocr/pages/zh-upright-scan.pdf",
+  "questions": [
+    {
+      "id": "ZH-1",
+      "question": "请写明文档名。北库备用钥匙的位置是什么？",
+      "need": ["抽屉甲", "zh-upright-scan.pdf"]
+    },
+    {
+      "id": "ZH-2",
+      "question": "请写明文档名。南库闭馆的时间是什么？",
+      "need": ["二十一点", "zh-upright-scan.pdf"]
+    },
+    {
+      "id": "ZH-3",
+      "question": "请写明文档名。东门访客的上限是多少？",
+      "need": ["六人", "zh-upright-scan.pdf"]
+    },
+    {
+      "id": "ZH-4",
+      "question": "请写明文档名。西门停车位的编号是什么？",
+      "need": ["丁十二", "zh-upright-scan.pdf"]
+    },
+    {
+      "id": "ZH-5",
+      "question": "请写明文档名。中厅失物的招领处是什么？",
+      "need": ["一楼", "zh-upright-scan.pdf"]
+    }
+  ]
+}

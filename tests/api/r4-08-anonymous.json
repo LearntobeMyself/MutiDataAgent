@@ -1,0 +1,13 @@
+{
+  "mode": "anonymous",
+  "longQuestionChars": 15000,
+  "askStatus": 400,
+  "askCode": "QUESTION_TOO_LONG",
+  "askMessage": "问题超过 2000 字",
+  "askSuccess": false,
+  "documentsStatus": 200,
+  "documentsSuccess": true,
+  "documentCount": 36,
+  "healthStatus": 200,
+  "health": "UP"
+}

@@ -1,0 +1,24 @@
+{
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "questions": [
+    {"id": "D04-01", "question": "一共有多少位艺术家？", "expect": {"value": 275}, "requiredTables": ["Artist"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-02", "question": "一共有多少张专辑？", "expect": {"value": 347}, "requiredTables": ["Album"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-03", "question": "一共有多少首歌曲？", "expect": {"value": 3503}, "requiredTables": ["Track"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-04", "question": "最长的歌曲叫什么名字？", "expect": {"contains": ["Occupation / Precipice"]}, "requiredTables": ["Track"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-05", "question": "歌曲的平均时长是多少毫秒？", "expect": {"value": 393599.21}, "requiredTables": ["Track"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-06", "question": "所有发票的总金额是多少？", "expect": {"value": 2328.60}, "requiredTables": ["Invoice"], "forbiddenTables": ["Employee"]},
+    {"id": "D04-07", "question": "每种音乐类型各有多少首歌曲？", "expect": {"contains": ["Rock"], "value": 1297}, "requiredTables": ["Genre", "Track"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-08", "question": "2024年有多少张发票？", "expect": {"value": 83}, "requiredTables": ["Invoice"], "forbiddenTables": ["Employee"]},
+    {"id": "D04-09", "question": "哪位艺术家的专辑数量最多？", "expect": {"contains": ["Iron Maiden"]}, "requiredTables": ["Artist", "Album"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-10", "question": "Rock 类型有多少首歌曲？", "expect": {"value": 1297}, "requiredTables": ["Genre", "Track"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-11", "question": "艺术家 AC/DC 有多少张专辑？", "expect": {"value": 2}, "requiredTables": ["Artist", "Album"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-12", "question": "有多少位客户？", "expect": {"value": 59}, "requiredTables": ["Customer"], "forbiddenTables": ["Invoice", "Employee"]},
+    {"id": "D04-13", "question": "有多少位员工？", "expect": {"value": 8}, "requiredTables": ["Employee"], "forbiddenTables": ["Customer", "Invoice"]},
+    {"id": "D04-14", "question": "Astrid Gruber 的发票总额是多少？", "expect": {"value": 42.62}, "requiredTables": ["Invoice"], "forbiddenTables": ["Employee"]},
+    {"id": "D04-15", "question": "销售额最高的国家是哪个？", "expect": {"contains": ["USA"]}, "requiredTables": ["Invoice"], "forbiddenTables": ["Employee"]},
+    {"id": "D04-16", "question": "消费金额最高的客户叫什么名字？", "expect": {"contains": ["Helena"]}, "requiredTables": ["Customer", "Invoice"], "forbiddenTables": ["Employee"]},
+    {"id": "D04-17", "question": "singers一共有多少位？", "expect": {"value": 275}, "requiredTables": ["Artist"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-18", "question": "一共有多少位艺术加？", "expect": {"value": 275}, "requiredTables": ["Artist"], "forbiddenTables": ["Invoice"]},
+    {"id": "D04-19", "question": "一共有多少张專輯？", "expect": {"value": 347}, "requiredTables": ["Album"], "forbiddenTables": ["Invoice"]}
+  ]
+}

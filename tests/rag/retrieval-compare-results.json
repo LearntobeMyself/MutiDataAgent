@@ -1,0 +1,645 @@
+{
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "questionFile": "tests/rag/a2-questions.json",
+  "split": "dev",
+  "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+  "chunkCount": 670,
+  "topK": 5,
+  "threshold": 0.4,
+  "vectorEvidence": {
+    "hits": 10,
+    "total": 10
+  },
+  "vectorAnswerFact": {
+    "hits": 9,
+    "total": 10
+  },
+  "bm25Evidence": {
+    "hits": 10,
+    "total": 10
+  },
+  "hybridEvidence": {
+    "hits": 10,
+    "total": 10
+  },
+  "rerankEvidence": {
+    "hits": 10,
+    "total": 10
+  },
+  "vectorRetrievalP95Ms": 421,
+  "bm25P95Ms": 6.188,
+  "hybridP95Ms": 423.156,
+  "thresholdSensitivity": {
+    "0.3": {
+      "hits": 10,
+      "total": 10
+    },
+    "0.4": {
+      "hits": 10,
+      "total": 10
+    },
+    "0.5": {
+      "hits": 5,
+      "total": 10
+    },
+    "0.6": {
+      "hits": 2,
+      "total": 10
+    }
+  },
+  "thresholdUnchanged": 0.4,
+  "topKUnchanged": 5,
+  "shipBm25": false,
+  "shipHybrid": false,
+  "shipRerank": false,
+  "documentScope": {
+    "questionId": "A2-01",
+    "allowedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+    "allowedNames": [
+      "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf"
+    ],
+    "allowedPageHit": true,
+    "blockedDocument": "biz-47556.pdf_465.pdf",
+    "blockedNames": [
+      "biz-47556.pdf_465.pdf"
+    ],
+    "blockedExcludesTarget": true
+  },
+  "rerankOrderChanged": 10,
+  "questions": [
+    {
+      "id": "A2-01",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 421,
+      "answer": "This portable speaker uses **Bluetooth version V5.0**, according to **ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf, 第1页**.",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4741944796616866,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.41199930274488783,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.3878236048116448,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.345478604599196,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.32567967993975766,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 2.156,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.115,
+      "bestPageSimilarity": 0.4741944796616866,
+      "clientElapsedMs": 2982
+    },
+    {
+      "id": "A2-02",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 25,
+      "answer": "根据《ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf》第1页，Portable BT Speaker 的无线范围为 **Up to 10 m（最远 10 米）**。",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.43878612500222425,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3563814865464454,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.352937601944447,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 185,
+          "similarity": 0.3399224776052765,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 180,
+          "similarity": 0.33794197481351995,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 2.328,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.123,
+      "bestPageSimilarity": 0.43878612500222425,
+      "clientElapsedMs": 1807
+    },
+    {
+      "id": "A2-03",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 33,
+      "answer": "2 seconds.  \n(Source: ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf, page 1)",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.5197911393829219,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.36837747379743213,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.35031658107341923,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.31678851642745764,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.3157722761766797,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 2.722,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.119,
+      "bestPageSimilarity": 0.5197911393829219,
+      "clientElapsedMs": 1853
+    },
+    {
+      "id": "A2-04",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 35,
+      "answer": "Clicking the play/pause button twice in a short time redials the last number.  \n(Source: ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf, p. 1)",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.49808032816409287,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.37404420221115964,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.3637711893388289,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3373950816753464,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.31689110398292764,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 2.86,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.193,
+      "bestPageSimilarity": 0.49808032816409287,
+      "clientElapsedMs": 1859
+    },
+    {
+      "id": "A2-05",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 26,
+      "answer": "The phone should search for Bluetooth device **“30112724”**.  \n（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页）",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.5878732029237412,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.5041493768513946,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4863570332527195,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.39821822664520423,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.38665056904253015,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 2.146,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.113,
+      "bestPageSimilarity": 0.5878732029237412,
+      "clientElapsedMs": 2218
+    },
+    {
+      "id": "A2-06",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 37,
+      "answer": "For AUX mode, the included cable is **3.5 mm**.  \nSource: `ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf`, page 2.",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.528494508772762,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.406808251548306,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.37448265400425584,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 5,
+          "similarity": 0.3666203022003174,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3482182025909424,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 4.226,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.166,
+      "bestPageSimilarity": 0.528494508772762,
+      "clientElapsedMs": 1994
+    },
+    {
+      "id": "A2-07",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 35,
+      "answer": "The LED indicator will **turn red while charging**. Once fully charged, the red LED will **turn off**.  \n（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第2页）",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.647265157266549,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.5108132666834165,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.48583143949508667,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4802106332653392,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.4677666742940747,
+          "aboveThreshold": true
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 4.326,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.139,
+      "bestPageSimilarity": 0.647265157266549,
+      "clientElapsedMs": 2143
+    },
+    {
+      "id": "A2-08",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 31,
+      "answer": "No. According to **ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第2页**, “This product is not a toy.”",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.43757144360882716,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3519381494485285,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3391343749085447,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.31985264183847406,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.3048017853734749,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 1.963,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.087,
+      "bestPageSimilarity": 0.43757144360882716,
+      "clientElapsedMs": 2450
+    },
+    {
+      "id": "A2-09",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": false,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": false
+      },
+      "vectorRetrievalMs": 51,
+      "answer": "当使用手机连接时，如果有来电，音箱会自动暂停音乐。你可以按播放键接听电话，再按一次播放键结束通话，也可以从手机上挂断。  \n（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第2页）",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.6267674156060048,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.46669839421813686,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.45447683063011346,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4369442723360224,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.4067842429981451,
+          "aboveThreshold": true
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 6.188,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.22,
+      "bestPageSimilarity": 0.6267674156060048,
+      "clientElapsedMs": 2624
+    },
+    {
+      "id": "A2-10",
+      "httpStatus": 200,
+      "topK": 5,
+      "threshold": 0.4,
+      "vector": {
+        "documentHit": true,
+        "pageHit": true,
+        "recallAt5": true,
+        "answerFact": true,
+        "answerHasEvidence": true,
+        "uniqueMarkerOnly": false,
+        "correct": true
+      },
+      "vectorRetrievalMs": 30,
+      "answer": "No. According to *ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf*, page 2: “For the first use, please charge the battery first. Do not play music while charging.”",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.48418283462524414,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.37805665266176214,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.37536571172680255,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.36910226941108704,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 4,
+          "similarity": 0.3535173535346985,
+          "aboveThreshold": false
+        }
+      ],
+      "bm25EvidenceHit": true,
+      "bm25Ms": 2.16,
+      "hybridEvidenceHit": true,
+      "rerankEvidenceHit": true,
+      "rerankOrderChanged": true,
+      "rerankMs": 0.102,
+      "bestPageSimilarity": 0.48418283462524414,
+      "clientElapsedMs": 2429
+    }
+  ],
+  "note": "BM25 and hybrid are offline on the current chunk text. Rerank only reorders the vector top-5. None are added to the request path when they do not beat vector evidence inside the latency bound.",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "5767a53c6accdc002fba45b91cca008e919528ea"
+}

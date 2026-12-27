@@ -1,0 +1,661 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/holdout/chinook-questions.json",
+  "runsKept": 3,
+  "bestRunIsNotTheScore": true,
+  "correct": {
+    "min": 12,
+    "max": 12,
+    "mean": 12.0
+  },
+  "accuracy": {
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "correct": 12,
+      "total": 12,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "HO-01",
+          "kind": "filter-count",
+          "question": "住在加拿大的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Canada' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 8
+            }
+          ],
+          "answer": "住在加拿大的客户共有 **8 位**。",
+          "error": null,
+          "elapsedMs": 2911
+        },
+        {
+          "id": "HO-02",
+          "kind": "field",
+          "question": "员工 Margaret Park 的电子邮箱地址是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Email FROM Employee WHERE FirstName = 'Margaret' AND LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "Email": "margaret@chinookcorp.com"
+            }
+          ],
+          "answer": "员工 Margaret Park 的电子邮箱地址是 **margaret@chinookcorp.com**。",
+          "error": null,
+          "elapsedMs": 3392
+        },
+        {
+          "id": "HO-03",
+          "kind": "empty",
+          "question": "名叫周杰伦的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist WHERE Name = '周杰伦' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 0
+            }
+          ],
+          "answer": "数据库中没有名为“周杰伦”的艺术家，共 0 位。",
+          "error": null,
+          "elapsedMs": 3230
+        },
+        {
+          "id": "HO-04",
+          "kind": "null",
+          "question": "没有填写上级的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS EmployeeCount FROM Employee WHERE ReportsTo IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "EmployeeCount": 1
+            }
+          ],
+          "answer": "没有填写上级（ReportsTo 为空）的员工共有 **1 位**。",
+          "error": null,
+          "elapsedMs": 2807
+        },
+        {
+          "id": "HO-05",
+          "kind": "distinct",
+          "question": "至少发行过一张专辑的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT ArtistId) FROM Album LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(DISTINCT ArtistId)": 204
+            }
+          ],
+          "answer": "至少发行过一张专辑的艺术家共有 **204 位**。",
+          "error": null,
+          "elapsedMs": 2729
+        },
+        {
+          "id": "HO-06",
+          "kind": "anti-join",
+          "question": "一张专辑都没有的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist a WHERE NOT EXISTS (SELECT 1 FROM Album al WHERE al.ArtistId = a.ArtistId) LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 71
+            }
+          ],
+          "answer": "一张专辑都没有的艺术家共有 **71 位**。",
+          "error": null,
+          "elapsedMs": 2640
+        },
+        {
+          "id": "HO-07",
+          "kind": "aggregate",
+          "question": "账单城市是 London 的发票金额合计是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT SUM(Total) FROM Invoice WHERE BillingCity = 'London' LIMIT 100",
+          "actualRows": [
+            {
+              "SUM(Total)": 75.24
+            }
+          ],
+          "answer": "账单城市为 London 的发票金额合计是 **75.24**。",
+          "error": null,
+          "elapsedMs": 2823
+        },
+        {
+          "id": "HO-08",
+          "kind": "join",
+          "question": "Jane Peacock 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM Customer\nWHERE SupportRepId = (\n    SELECT EmployeeId\n    FROM Employee\n    WHERE FirstName = 'Jane' AND LastName = 'Peacock'\n) LIMIT 100",
+          "actualRows": [
+            {
+              "CustomerCount": 21
+            }
+          ],
+          "answer": "Jane Peacock 负责支持的客户共有 **21 位**。",
+          "error": null,
+          "elapsedMs": 15951
+        },
+        {
+          "id": "HO-09",
+          "kind": "join",
+          "question": "媒体类型 Protected MPEG-4 video file 下有多少条曲目？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS track_count\nFROM Track t\nJOIN MediaType m ON t.MediaTypeId = m.MediaTypeId\nWHERE m.Name = 'Protected MPEG-4 video file' LIMIT 100",
+          "actualRows": [
+            {
+              "track_count": 214
+            }
+          ],
+          "answer": "媒体类型 **Protected MPEG-4 video file** 下共有 **214 条曲目**。",
+          "error": null,
+          "elapsedMs": 2687
+        },
+        {
+          "id": "HO-10",
+          "kind": "join",
+          "question": "专辑标题为 Black Album 的专辑包含多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Album a ON t.AlbumId = a.AlbumId WHERE a.Title = 'Black Album' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 12
+            }
+          ],
+          "answer": "专辑标题为 **Black Album** 的专辑共包含 **12 首歌曲**。",
+          "error": null,
+          "elapsedMs": 3037
+        },
+        {
+          "id": "HO-11",
+          "kind": "date-filter",
+          "question": "2025 年开出的发票有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceCount FROM Invoice WHERE InvoiceDate >= '2025-01-01' AND InvoiceDate < '2026-01-01' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceCount": 80
+            }
+          ],
+          "answer": "2025 年开出的发票共有 **80 张**。",
+          "error": null,
+          "elapsedMs": 2632
+        },
+        {
+          "id": "HO-12",
+          "kind": "duplicate",
+          "question": "播放列表名称 Movies 出现了多少条播放列表记录？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS count FROM Playlist WHERE Name = 'Movies' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 2
+            }
+          ],
+          "answer": "播放列表名称 **Movies** 共有 **2** 条记录。",
+          "error": null,
+          "elapsedMs": 2633
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "correct": 12,
+      "total": 12,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "HO-01",
+          "kind": "filter-count",
+          "question": "住在加拿大的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Canada' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 8
+            }
+          ],
+          "answer": "住在加拿大的客户共有 **8 位**。",
+          "error": null,
+          "elapsedMs": 2449
+        },
+        {
+          "id": "HO-02",
+          "kind": "field",
+          "question": "员工 Margaret Park 的电子邮箱地址是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Email FROM Employee WHERE FirstName = 'Margaret' AND LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "Email": "margaret@chinookcorp.com"
+            }
+          ],
+          "answer": "员工 Margaret Park 的电子邮箱地址是 **margaret@chinookcorp.com**。",
+          "error": null,
+          "elapsedMs": 2350
+        },
+        {
+          "id": "HO-03",
+          "kind": "empty",
+          "question": "名叫周杰伦的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist WHERE Name = '周杰伦' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 0
+            }
+          ],
+          "answer": "数据库中没有名为“周杰伦”的艺术家，共 0 位。",
+          "error": null,
+          "elapsedMs": 2151
+        },
+        {
+          "id": "HO-04",
+          "kind": "null",
+          "question": "没有填写上级的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Employee WHERE ReportsTo IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 1
+            }
+          ],
+          "answer": "没有填写上级（ReportsTo 为空）的员工共有 **1 位**。",
+          "error": null,
+          "elapsedMs": 2951
+        },
+        {
+          "id": "HO-05",
+          "kind": "distinct",
+          "question": "至少发行过一张专辑的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT Artist.ArtistId) AS ArtistCount\nFROM Artist\nJOIN Album ON Artist.ArtistId = Album.ArtistId LIMIT 100",
+          "actualRows": [
+            {
+              "ArtistCount": 204
+            }
+          ],
+          "answer": "至少发行过一张专辑的艺术家共有 **204 位**。",
+          "error": null,
+          "elapsedMs": 3129
+        },
+        {
+          "id": "HO-06",
+          "kind": "anti-join",
+          "question": "一张专辑都没有的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist a LEFT JOIN Album al ON a.ArtistId = al.ArtistId WHERE al.AlbumId IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 71
+            }
+          ],
+          "answer": "共有 **71 位**艺术家一张专辑都没有。",
+          "error": null,
+          "elapsedMs": 2529
+        },
+        {
+          "id": "HO-07",
+          "kind": "aggregate",
+          "question": "账单城市是 London 的发票金额合计是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT SUM(Total) FROM Invoice WHERE BillingCity = 'London' LIMIT 100",
+          "actualRows": [
+            {
+              "SUM(Total)": 75.24
+            }
+          ],
+          "answer": "账单城市为 London 的发票金额合计是 **75.24**。",
+          "error": null,
+          "elapsedMs": 2404
+        },
+        {
+          "id": "HO-08",
+          "kind": "join",
+          "question": "Jane Peacock 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Customer c JOIN Employee e ON c.SupportRepId = e.EmployeeId WHERE e.FirstName = 'Jane' AND e.LastName = 'Peacock' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 21
+            }
+          ],
+          "answer": "Jane Peacock 负责支持的客户共有 **21 位**。",
+          "error": null,
+          "elapsedMs": 8143
+        },
+        {
+          "id": "HO-09",
+          "kind": "join",
+          "question": "媒体类型 Protected MPEG-4 video file 下有多少条曲目？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track\nJOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId\nWHERE MediaType.Name = 'Protected MPEG-4 video file' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 214
+            }
+          ],
+          "answer": "媒体类型 **Protected MPEG-4 video file** 下共有 **214 条曲目**。",
+          "error": null,
+          "elapsedMs": 2426
+        },
+        {
+          "id": "HO-10",
+          "kind": "join",
+          "question": "专辑标题为 Black Album 的专辑包含多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Album JOIN Track ON Album.AlbumId = Track.AlbumId WHERE Album.Title = 'Black Album' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 12
+            }
+          ],
+          "answer": "专辑标题为 **Black Album** 的专辑共包含 **12 首歌曲**。",
+          "error": null,
+          "elapsedMs": 3079
+        },
+        {
+          "id": "HO-11",
+          "kind": "date-filter",
+          "question": "2025 年开出的发票有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Invoice WHERE InvoiceDate >= '2025-01-01' AND InvoiceDate < '2026-01-01' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 80
+            }
+          ],
+          "answer": "2025 年开出的发票共有 **80 张**。",
+          "error": null,
+          "elapsedMs": 3309
+        },
+        {
+          "id": "HO-12",
+          "kind": "duplicate",
+          "question": "播放列表名称 Movies 出现了多少条播放列表记录？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Playlist WHERE Name = 'Movies' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 2
+            }
+          ],
+          "answer": "播放列表名称 **Movies** 共有 **2** 条播放列表记录。",
+          "error": null,
+          "elapsedMs": 2344
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "correct": 12,
+      "total": 12,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "HO-01",
+          "kind": "filter-count",
+          "question": "住在加拿大的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Canada' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 8
+            }
+          ],
+          "answer": "住在加拿大的客户共有 **8 位**。",
+          "error": null,
+          "elapsedMs": 2741
+        },
+        {
+          "id": "HO-02",
+          "kind": "field",
+          "question": "员工 Margaret Park 的电子邮箱地址是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Email FROM Employee WHERE FirstName = 'Margaret' AND LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "Email": "margaret@chinookcorp.com"
+            }
+          ],
+          "answer": "员工 Margaret Park 的电子邮箱地址是 **margaret@chinookcorp.com**。",
+          "error": null,
+          "elapsedMs": 2984
+        },
+        {
+          "id": "HO-03",
+          "kind": "empty",
+          "question": "名叫周杰伦的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist WHERE Name = '周杰伦' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 0
+            }
+          ],
+          "answer": "数据库中没有名为“周杰伦”的艺术家，共 0 位。",
+          "error": null,
+          "elapsedMs": 2572
+        },
+        {
+          "id": "HO-04",
+          "kind": "null",
+          "question": "没有填写上级的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Employee WHERE ReportsTo IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 1
+            }
+          ],
+          "answer": "没有填写上级（ReportsTo 为空）的员工共有 **1 位**。",
+          "error": null,
+          "elapsedMs": 2806
+        },
+        {
+          "id": "HO-05",
+          "kind": "distinct",
+          "question": "至少发行过一张专辑的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT ArtistId) FROM Album LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(DISTINCT ArtistId)": 204
+            }
+          ],
+          "answer": "至少发行过一张专辑的艺术家共有 **204 位**。",
+          "error": null,
+          "elapsedMs": 2970
+        },
+        {
+          "id": "HO-06",
+          "kind": "anti-join",
+          "question": "一张专辑都没有的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS ArtistCount\nFROM Artist a\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Album al\n    WHERE al.ArtistId = a.ArtistId\n) LIMIT 100",
+          "actualRows": [
+            {
+              "ArtistCount": 71
+            }
+          ],
+          "answer": "一张专辑都没有的艺术家共有 **71 位**。",
+          "error": null,
+          "elapsedMs": 3478
+        },
+        {
+          "id": "HO-07",
+          "kind": "aggregate",
+          "question": "账单城市是 London 的发票金额合计是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT SUM(Total) FROM Invoice WHERE BillingCity = 'London' LIMIT 100",
+          "actualRows": [
+            {
+              "SUM(Total)": 75.24
+            }
+          ],
+          "answer": "账单城市为 London 的发票金额合计是 **75.24**。",
+          "error": null,
+          "elapsedMs": 3101
+        },
+        {
+          "id": "HO-08",
+          "kind": "join",
+          "question": "Jane Peacock 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Jane' AND e.LastName = 'Peacock' LIMIT 100",
+          "actualRows": [
+            {
+              "CustomerCount": 21
+            }
+          ],
+          "answer": "Jane Peacock 负责支持的客户共有 **21 位**。",
+          "error": null,
+          "elapsedMs": 18189
+        },
+        {
+          "id": "HO-09",
+          "kind": "join",
+          "question": "媒体类型 Protected MPEG-4 video file 下有多少条曲目？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId WHERE MediaType.Name = 'Protected MPEG-4 video file' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 214
+            }
+          ],
+          "answer": "媒体类型 **Protected MPEG-4 video file** 下共有 **214 条曲目**。",
+          "error": null,
+          "elapsedMs": 3039
+        },
+        {
+          "id": "HO-10",
+          "kind": "join",
+          "question": "专辑标题为 Black Album 的专辑包含多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Black Album' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 12
+            }
+          ],
+          "answer": "专辑标题为 **Black Album** 的专辑共包含 **12 首歌曲**。",
+          "error": null,
+          "elapsedMs": 2446
+        },
+        {
+          "id": "HO-11",
+          "kind": "date-filter",
+          "question": "2025 年开出的发票有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceCount\nFROM Invoice\nWHERE InvoiceDate >= '2025-01-01' AND InvoiceDate < '2026-01-01' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceCount": 80
+            }
+          ],
+          "answer": "2025 年开出的发票共有 **80 张**。",
+          "error": null,
+          "elapsedMs": 2663
+        },
+        {
+          "id": "HO-12",
+          "kind": "duplicate",
+          "question": "播放列表名称 Movies 出现了多少条播放列表记录？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Playlist WHERE Name = 'Movies' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 2
+            }
+          ],
+          "answer": "播放列表名称 **Movies** 共有 **2 条**播放列表记录。",
+          "error": null,
+          "elapsedMs": 2859
+        }
+      ]
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-10-09",
+  "gitCommit": "e35f5eaab41cbb373c4c1626e1fdcf7432e96638"
+}

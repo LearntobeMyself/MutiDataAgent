@@ -1,0 +1,104 @@
+{
+  "split": "holdout",
+  "frozenOn": "2026-10-09",
+  "endpoint": "http://localhost:8080/api/ask",
+  "note": "Independent Chinook questions. Expected values were read from MySQL chinook on 2026-10-09, not from model output. After this file is frozen, do not change prompts, the business lexicon, thresholds, or Top-K to pass it.",
+  "questions": [
+    {
+      "id": "HO-01",
+      "kind": "filter-count",
+      "question": "住在加拿大的客户有多少位？",
+      "requiredTables": ["Customer"],
+      "forbiddenTables": ["Employee", "Invoice"],
+      "expected": {"value": 8}
+    },
+    {
+      "id": "HO-02",
+      "kind": "field",
+      "question": "员工 Margaret Park 的电子邮箱地址是什么？",
+      "requiredTables": ["Employee"],
+      "forbiddenTables": ["Customer"],
+      "expected": {"contains": ["margaret@chinookcorp.com"]}
+    },
+    {
+      "id": "HO-03",
+      "kind": "empty",
+      "question": "名叫周杰伦的艺术家有多少位？",
+      "requiredTables": ["Artist"],
+      "forbiddenTables": ["Album"],
+      "expected": {"value": 0}
+    },
+    {
+      "id": "HO-04",
+      "kind": "null",
+      "question": "没有填写上级的员工有多少位？",
+      "requiredTables": ["Employee"],
+      "forbiddenTables": ["Customer"],
+      "expected": {"value": 1}
+    },
+    {
+      "id": "HO-05",
+      "kind": "distinct",
+      "question": "至少发行过一张专辑的艺术家有多少位？",
+      "requiredTables": ["Album"],
+      "forbiddenTables": ["Customer", "Invoice"],
+      "expected": {"value": 204}
+    },
+    {
+      "id": "HO-06",
+      "kind": "anti-join",
+      "question": "一张专辑都没有的艺术家有多少位？",
+      "requiredTables": ["Artist", "Album"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"value": 71}
+    },
+    {
+      "id": "HO-07",
+      "kind": "aggregate",
+      "question": "账单城市是 London 的发票金额合计是多少？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["Customer", "Employee"],
+      "expected": {"value": 75.24}
+    },
+    {
+      "id": "HO-08",
+      "kind": "join",
+      "question": "Jane Peacock 负责支持的客户有多少位？",
+      "requiredTables": ["Customer", "Employee"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 21}
+    },
+    {
+      "id": "HO-09",
+      "kind": "join",
+      "question": "媒体类型 Protected MPEG-4 video file 下有多少条曲目？",
+      "requiredTables": ["Track", "MediaType"],
+      "forbiddenTables": ["Genre", "Invoice"],
+      "expected": {"value": 214}
+    },
+    {
+      "id": "HO-10",
+      "kind": "join",
+      "question": "专辑标题为 Black Album 的专辑包含多少首歌曲？",
+      "requiredTables": ["Track", "Album"],
+      "forbiddenTables": ["Artist", "Invoice"],
+      "expected": {"value": 12}
+    },
+    {
+      "id": "HO-11",
+      "kind": "date-filter",
+      "question": "2025 年开出的发票有多少张？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["Customer"],
+      "expected": {"value": 80}
+    },
+    {
+      "id": "HO-12",
+      "kind": "duplicate",
+      "question": "播放列表名称 Movies 出现了多少条播放列表记录？",
+      "requiredTables": ["Playlist"],
+      "forbiddenTables": ["PlaylistTrack", "Track"],
+      "expected": {"value": 2}
+    }
+  ]
+}

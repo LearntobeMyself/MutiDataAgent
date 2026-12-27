@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/declaration-of-independence.docx",
+  "uploadStatus": 200,
+  "documentId": "be9bbe05-0132-4c67-8467-33569a5471d1",
+  "pageCount": 1,
+  "chunkCount": 46,
+  "embeddingCount": 46,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 17948,
+  "question": "According to the Declaration of Independence, which three unalienable rights are listed?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": false,
+  "answer": "已入库的文档中没有《独立宣言》的内容，只有美国宪法相关文本，因此无法根据文档回答这个问题。\n\n不过，就常识而言，《独立宣言》中列出的三项不可剥夺的权利是：**生命（Life）、自由（Liberty）和追求幸福（the pursuit of Happiness）**。这一条不属于本次文档检索的结果，仅供参考。",
+  "sources": [
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5154141187667847,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.49253979325294495,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.490414023399353,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 5,
+      "section": null,
+      "similarity": 0.4831182658672333,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "us-constitution.pdf",
+      "page": 3,
+      "section": null,
+      "similarity": 0.48304502615466816,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 4143,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "25803bec180eb9632632b3bccf5fb5fdcd7ccb22"
+}

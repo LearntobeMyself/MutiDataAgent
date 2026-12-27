@@ -1,0 +1,25 @@
+{
+  "parquet": "data/ohr-bench/official/OHR-Bench_v2.parquet",
+  "rows": 8561,
+  "columns": [
+    "domain",
+    "doc_name",
+    "page_idx",
+    "gt_text",
+    "semantic_noise_GOT_mild",
+    "semantic_noise_GOT_moderate",
+    "semantic_noise_GOT_severe",
+    "semantic_noise_MinerU_mild",
+    "semantic_noise_MinerU_moderate",
+    "semantic_noise_MinerU_severe",
+    "semantic_noise_Qwen2.5-VL_mild",
+    "semantic_noise_Qwen2.5-VL_moderate",
+    "semantic_noise_Qwen2.5-VL_severe",
+    "formatting_noise_mild",
+    "formatting_noise_moderate",
+    "formatting_noise_severe"
+  ],
+  "qaFields": [],
+  "questions": 0,
+  "evidenceSource": {}
+}

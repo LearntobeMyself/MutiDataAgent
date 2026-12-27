@@ -1,0 +1,212 @@
+{
+  "split" : "holdout",
+  "hits" : 19,
+  "total" : 20,
+  "rate" : 95.0,
+  "unchangedOk" : 2,
+  "unchangedTotal" : 2,
+  "questions" : [ {
+    "id" : "H01",
+    "kind" : "简繁",
+    "before" : "單價最高的歌曲叫什么名字？",
+    "after" : "单价最高的歌曲叫什么名字？",
+    "hit" : true,
+    "expectTables" : [ "Track" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Track" ],
+    "replacements" : [ "normalize -> 简繁" ]
+  }, {
+    "id" : "H02",
+    "kind" : "简繁",
+    "before" : "購買數量大於1的明細有多少行？",
+    "after" : "购买数量大于1的明细有多少行？",
+    "hit" : true,
+    "expectTables" : [ "InvoiceLine" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "InvoiceLine" ],
+    "replacements" : [ "normalize -> 简繁" ]
+  }, {
+    "id" : "H03",
+    "kind" : "简繁",
+    "before" : "入職日期最早的职员是谁？",
+    "after" : "入职日期最早的职员是谁？",
+    "hit" : true,
+    "expectTables" : [ "Employee" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Employee" ],
+    "replacements" : [ "normalize -> 简繁" ]
+  }, {
+    "id" : "H04",
+    "kind" : "简繁",
+    "before" : "風格為 Rock 的歌曲有多少首？",
+    "after" : "风格为 Rock 的歌曲有多少首？",
+    "hit" : true,
+    "expectTables" : [ "Genre", "Track" ],
+    "forbiddenTables" : [ "Employee" ],
+    "tables" : [ "Track", "Genre" ],
+    "replacements" : [ "normalize -> 简繁" ]
+  }, {
+    "id" : "H05",
+    "kind" : "简繁",
+    "before" : "職稱為 Sales Support Agent 的职员有几位？",
+    "after" : "职称为 Sales Support Agent 的职员有几位？",
+    "hit" : true,
+    "expectTables" : [ "Employee" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Employee" ],
+    "replacements" : [ "normalize -> 简繁" ]
+  }, {
+    "id" : "H06",
+    "kind" : "简繁",
+    "before" : "作曲家不是空的歌曲有多少首？",
+    "after" : "作曲家不是空的歌曲有多少首？",
+    "hit" : true,
+    "expectTables" : [ "Track" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Track" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H07",
+    "kind" : "中英混写",
+    "before" : "albums一共有多少张？",
+    "after" : "albums一共有多少张？",
+    "hit" : true,
+    "expectTables" : [ "Album" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Album" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H08",
+    "kind" : "中英混写",
+    "before" : "customers一共有多少位？",
+    "after" : "customers一共有多少位？",
+    "hit" : true,
+    "expectTables" : [ "Customer" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Customer" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H09",
+    "kind" : "中英混写",
+    "before" : "employees一共有多少位？",
+    "after" : "employees一共有多少位？",
+    "hit" : true,
+    "expectTables" : [ "Employee" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Employee" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H10",
+    "kind" : "中英混写",
+    "before" : "tracks一共有多少条？",
+    "after" : "tracks一共有多少条？",
+    "hit" : true,
+    "expectTables" : [ "Track" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Track" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H11",
+    "kind" : "中英混写",
+    "before" : "invoices一共有多少张？",
+    "after" : "invoices一共有多少张？",
+    "hit" : true,
+    "expectTables" : [ "Invoice" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Invoice" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H12",
+    "kind" : "错别字",
+    "before" : "一共有多少位客户们？",
+    "after" : "一共有多少位客户们？",
+    "hit" : true,
+    "expectTables" : [ "Customer" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Customer" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H13",
+    "kind" : "错别字",
+    "before" : "请数一下艺术家的人数，急",
+    "after" : "请数一下艺术家的人数，急",
+    "hit" : true,
+    "expectTables" : [ "Artist" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Artist" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H14",
+    "kind" : "错别字",
+    "before" : "艺术佳一共有多少位？",
+    "after" : "艺术佳一共有多少位？",
+    "hit" : false,
+    "expectTables" : [ "Artist" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H15",
+    "kind" : "错别字",
+    "before" : "发票张数是多少呀",
+    "after" : "发票张数是多少呀",
+    "hit" : true,
+    "expectTables" : [ "Invoice" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Invoice", "InvoiceLine" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H16",
+    "kind" : "标准",
+    "before" : "一共有多少位艺术家？",
+    "after" : "一共有多少位艺术家？",
+    "hit" : true,
+    "expectTables" : [ "Artist" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Artist" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H17",
+    "kind" : "标准",
+    "before" : "有多少位客户？",
+    "after" : "有多少位客户？",
+    "hit" : true,
+    "expectTables" : [ "Customer" ],
+    "forbiddenTables" : [ "Invoice", "Employee" ],
+    "tables" : [ "Customer" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H18",
+    "kind" : "多表噪声",
+    "before" : "帮我查一下客户 Astrid Gruber 的发票总额是多少，谢谢",
+    "after" : "帮我查一下客户 Astrid Gruber 的发票总额是多少，谢谢",
+    "hit" : true,
+    "expectTables" : [ "Customer", "Invoice" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Customer", "Invoice", "InvoiceLine" ],
+    "replacements" : [ ]
+  }, {
+    "id" : "H19",
+    "kind" : "多表噪声",
+    "before" : "請統計 Rock 風格一共有多少首歌曲，结果只要数字",
+    "after" : "请统计 Rock 风格一共有多少首歌曲，结果只要数字",
+    "hit" : true,
+    "expectTables" : [ "Genre", "Track" ],
+    "forbiddenTables" : [ "Employee" ],
+    "tables" : [ "Track", "Genre" ],
+    "replacements" : [ "normalize -> 简繁" ]
+  }, {
+    "id" : "H20",
+    "kind" : "多表噪声",
+    "before" : "把每种音乐类型的歌曲数量列出来，不用解释",
+    "after" : "把每种音乐类型的歌曲数量列出来，不用解释",
+    "hit" : true,
+    "expectTables" : [ "Genre", "Track" ],
+    "forbiddenTables" : [ ],
+    "tables" : [ "Track", "Genre" ],
+    "replacements" : [ ]
+  } ],
+  "model" : "none",
+  "date" : "2026-12-02",
+  "gitCommit" : "10e29d8b24af8b896be5029985b6af6ecd228545"
+}

@@ -1,0 +1,628 @@
+{
+  "split": "holdout",
+  "linked": 19,
+  "executed": 19,
+  "total": 20,
+  "noisyOk": 3,
+  "noisyTotal": 3,
+  "unchangedOk": 2,
+  "unchangedTotal": 2,
+  "records": [
+    {
+      "id": "H01",
+      "kind": "简繁",
+      "question": "單價最高的歌曲叫什么名字？",
+      "rewritten": "单价最高的歌曲叫什么名字？",
+      "replacements": [
+        "normalize -> 简繁"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Track"
+      ],
+      "linkedTables": [
+        "Track"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "Name": "Battlestar Galactica: The Story So Far"
+        }
+      ],
+      "sql": "SELECT Name FROM Track ORDER BY UnitPrice DESC LIMIT 1",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 3436
+    },
+    {
+      "id": "H02",
+      "kind": "简繁",
+      "question": "購買數量大於1的明細有多少行？",
+      "rewritten": "购买数量大于1的明细有多少行？",
+      "replacements": [
+        "normalize -> 简繁"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "InvoiceLine"
+      ],
+      "linkedTables": [
+        "InvoiceLine"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "COUNT(*)": 0
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM InvoiceLine WHERE Quantity > 1 LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1256
+    },
+    {
+      "id": "H03",
+      "kind": "简繁",
+      "question": "入職日期最早的职员是谁？",
+      "rewritten": "入职日期最早的职员是谁？",
+      "replacements": [
+        "normalize -> 简繁"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Employee"
+      ],
+      "linkedTables": [
+        "Employee"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "EmployeeId": 3,
+          "FirstName": "Jane",
+          "LastName": "Peacock",
+          "HireDate": "2002-04-01T00:00:00"
+        }
+      ],
+      "sql": "SELECT EmployeeId, FirstName, LastName, HireDate FROM Employee WHERE HireDate = (SELECT MIN(HireDate) FROM Employee) LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2010
+    },
+    {
+      "id": "H04",
+      "kind": "简繁",
+      "question": "風格為 Rock 的歌曲有多少首？",
+      "rewritten": "风格为 Rock 的歌曲有多少首？",
+      "replacements": [
+        "normalize -> 简繁"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Genre",
+        "Track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "COUNT(*)": 1297
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 880
+    },
+    {
+      "id": "H05",
+      "kind": "简繁",
+      "question": "職稱為 Sales Support Agent 的职员有几位？",
+      "rewritten": "职称为 Sales Support Agent 的职员有几位？",
+      "replacements": [
+        "normalize -> 简繁"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Employee"
+      ],
+      "linkedTables": [
+        "Employee"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "COUNT(*)": 3
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Employee WHERE Title = 'Sales Support Agent' LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 938
+    },
+    {
+      "id": "H06",
+      "kind": "简繁",
+      "question": "作曲家不是空的歌曲有多少首？",
+      "rewritten": "作曲家不是空的歌曲有多少首？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Track"
+      ],
+      "linkedTables": [
+        "Track"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "COUNT(*)": 2526
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Track WHERE Composer IS NOT NULL LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 829
+    },
+    {
+      "id": "H07",
+      "kind": "中英混写",
+      "question": "albums一共有多少张？",
+      "rewritten": "albums一共有多少张？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Album"
+      ],
+      "linkedTables": [
+        "Album"
+      ],
+      "expectValue": 347,
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1309
+    },
+    {
+      "id": "H08",
+      "kind": "中英混写",
+      "question": "customers一共有多少位？",
+      "rewritten": "customers一共有多少位？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Customer"
+      ],
+      "linkedTables": [
+        "Customer"
+      ],
+      "expectValue": 59,
+      "rows": [
+        {
+          "total_customers": 59
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS total_customers FROM Customer LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1246
+    },
+    {
+      "id": "H09",
+      "kind": "中英混写",
+      "question": "employees一共有多少位？",
+      "rewritten": "employees一共有多少位？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Employee"
+      ],
+      "linkedTables": [
+        "Employee"
+      ],
+      "expectValue": 8,
+      "rows": [
+        {
+          "COUNT(*)": 8
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Employee LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 770
+    },
+    {
+      "id": "H10",
+      "kind": "中英混写",
+      "question": "tracks一共有多少条？",
+      "rewritten": "tracks一共有多少条？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Track"
+      ],
+      "linkedTables": [
+        "Track"
+      ],
+      "expectValue": 3503,
+      "rows": [
+        {
+          "COUNT(*)": 3503
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1032
+    },
+    {
+      "id": "H11",
+      "kind": "中英混写",
+      "question": "invoices一共有多少张？",
+      "rewritten": "invoices一共有多少张？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Invoice"
+      ],
+      "linkedTables": [
+        "Invoice"
+      ],
+      "expectValue": 412,
+      "rows": [
+        {
+          "COUNT(*)": 412
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Invoice LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 935
+    },
+    {
+      "id": "H12",
+      "kind": "错别字",
+      "question": "一共有多少位客户们？",
+      "rewritten": "一共有多少位客户们？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Customer"
+      ],
+      "linkedTables": [
+        "Customer"
+      ],
+      "expectValue": 59,
+      "rows": [
+        {
+          "customer_count": 59
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS customer_count FROM Customer LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1127
+    },
+    {
+      "id": "H13",
+      "kind": "错别字",
+      "question": "请数一下艺术家的人数，急",
+      "rewritten": "请数一下艺术家的人数，急",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Artist"
+      ],
+      "linkedTables": [
+        "Artist"
+      ],
+      "expectValue": 275,
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1237
+    },
+    {
+      "id": "H14",
+      "kind": "错别字",
+      "question": "艺术佳一共有多少位？",
+      "rewritten": "艺术佳一共有多少位？",
+      "replacements": [],
+      "success": false,
+      "linked": false,
+      "expectTables": [
+        "Artist"
+      ],
+      "linkedTables": [],
+      "expectValue": null,
+      "rows": [],
+      "sql": "",
+      "error": "无法从问题中定位相关表或字段",
+      "http": 200,
+      "elapsedMs": 35
+    },
+    {
+      "id": "H15",
+      "kind": "错别字",
+      "question": "发票张数是多少呀",
+      "rewritten": "发票张数是多少呀",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Invoice"
+      ],
+      "linkedTables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "expectValue": 412,
+      "rows": [
+        {
+          "invoice_count": 412
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS invoice_count FROM Invoice LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 815
+    },
+    {
+      "id": "H16",
+      "kind": "标准",
+      "question": "一共有多少位艺术家？",
+      "rewritten": "一共有多少位艺术家？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Artist"
+      ],
+      "linkedTables": [
+        "Artist"
+      ],
+      "expectValue": 275,
+      "rows": [
+        {
+          "ArtistCount": 275
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS ArtistCount FROM Artist LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1017
+    },
+    {
+      "id": "H17",
+      "kind": "标准",
+      "question": "有多少位客户？",
+      "rewritten": "有多少位客户？",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Customer"
+      ],
+      "linkedTables": [
+        "Customer"
+      ],
+      "expectValue": 59,
+      "rows": [
+        {
+          "COUNT(*)": 59
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Customer LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1195
+    },
+    {
+      "id": "H18",
+      "kind": "多表噪声",
+      "question": "帮我查一下客户 Astrid Gruber 的发票总额是多少，谢谢",
+      "rewritten": "帮我查一下客户 Astrid Gruber 的发票总额是多少，谢谢",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Customer",
+        "Invoice"
+      ],
+      "linkedTables": [
+        "Customer",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "expectValue": 42.62,
+      "rows": [
+        {
+          "TotalInvoiceAmount": 42.62
+        }
+      ],
+      "sql": "SELECT SUM(i.Total) AS TotalInvoiceAmount\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nWHERE c.FirstName = 'Astrid' AND c.LastName = 'Gruber' LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1425
+    },
+    {
+      "id": "H19",
+      "kind": "多表噪声",
+      "question": "請統計 Rock 風格一共有多少首歌曲，结果只要数字",
+      "rewritten": "请统计 Rock 风格一共有多少首歌曲，结果只要数字",
+      "replacements": [
+        "normalize -> 简繁"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Genre",
+        "Track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "COUNT(*)": 1297
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1314
+    },
+    {
+      "id": "H20",
+      "kind": "多表噪声",
+      "question": "把每种音乐类型的歌曲数量列出来，不用解释",
+      "rewritten": "把每种音乐类型的歌曲数量列出来，不用解释",
+      "replacements": [],
+      "success": true,
+      "linked": true,
+      "expectTables": [
+        "Genre",
+        "Track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "expectValue": null,
+      "rows": [
+        {
+          "Name": "Rock",
+          "SongCount": 1297
+        },
+        {
+          "Name": "Jazz",
+          "SongCount": 130
+        },
+        {
+          "Name": "Metal",
+          "SongCount": 374
+        },
+        {
+          "Name": "Alternative & Punk",
+          "SongCount": 332
+        },
+        {
+          "Name": "Rock And Roll",
+          "SongCount": 12
+        },
+        {
+          "Name": "Blues",
+          "SongCount": 81
+        },
+        {
+          "Name": "Latin",
+          "SongCount": 579
+        },
+        {
+          "Name": "Reggae",
+          "SongCount": 58
+        },
+        {
+          "Name": "Pop",
+          "SongCount": 48
+        },
+        {
+          "Name": "Soundtrack",
+          "SongCount": 43
+        },
+        {
+          "Name": "Bossa Nova",
+          "SongCount": 15
+        },
+        {
+          "Name": "Easy Listening",
+          "SongCount": 24
+        },
+        {
+          "Name": "Heavy Metal",
+          "SongCount": 28
+        },
+        {
+          "Name": "R&B/Soul",
+          "SongCount": 61
+        },
+        {
+          "Name": "Electronica/Dance",
+          "SongCount": 30
+        },
+        {
+          "Name": "World",
+          "SongCount": 28
+        },
+        {
+          "Name": "Hip Hop/Rap",
+          "SongCount": 35
+        },
+        {
+          "Name": "Science Fiction",
+          "SongCount": 13
+        },
+        {
+          "Name": "TV Shows",
+          "SongCount": 93
+        },
+        {
+          "Name": "Sci Fi & Fantasy",
+          "SongCount": 26
+        },
+        {
+          "Name": "Drama",
+          "SongCount": 64
+        },
+        {
+          "Name": "Comedy",
+          "SongCount": 17
+        },
+        {
+          "Name": "Alternative",
+          "SongCount": 40
+        },
+        {
+          "Name": "Classical",
+          "SongCount": 74
+        },
+        {
+          "Name": "Opera",
+          "SongCount": 1
+        }
+      ],
+      "sql": "SELECT g.Name, COUNT(t.TrackId) AS SongCount FROM Genre g LEFT JOIN Track t ON g.GenreId = t.GenreId GROUP BY g.GenreId, g.Name LIMIT 1000",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1826
+    }
+  ]
+}

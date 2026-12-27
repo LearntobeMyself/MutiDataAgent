@@ -1,0 +1,257 @@
+{
+  "health": "UP",
+  "notes": {
+    "sameSessionContinues": true,
+    "otherIsolated": true,
+    "sharedRejected": true,
+    "lease": {
+      "persistedAcrossRestart": false,
+      "storage": "memory",
+      "idleMinutes": 30,
+      "maxTurns": 8,
+      "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+    }
+  },
+  "replayFirst": {
+    "http": 200,
+    "ms": 42384,
+    "error": null,
+    "success": false,
+    "code": null,
+    "message": "服务暂时不可用",
+    "intent": "CLARIFICATION",
+    "answer": "服务暂时不可用",
+    "route": [
+      "Question",
+      "Tool Calling"
+    ],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": "4e482fc7-2ea3-4e5a-bc2a-d5adae334048",
+    "questions": [
+      "一共有多少位艺术家？"
+    ]
+  },
+  "replaySecond": {
+    "http": 200,
+    "ms": 6,
+    "error": null,
+    "success": false,
+    "code": null,
+    "message": "服务暂时不可用",
+    "intent": "CLARIFICATION",
+    "answer": "服务暂时不可用",
+    "route": [
+      "Question",
+      "Tool Calling"
+    ],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": "4e482fc7-2ea3-4e5a-bc2a-d5adae334048",
+    "questions": [
+      "一共有多少位艺术家？"
+    ]
+  },
+  "conflict": {
+    "http": 200,
+    "ms": 5,
+    "error": null,
+    "success": false,
+    "code": "CONFLICT",
+    "message": "同一 requestId 的请求内容不一致，请更换 requestId。",
+    "intent": null,
+    "answer": null,
+    "route": [],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": null,
+    "questions": []
+  },
+  "status": {
+    "http": 200,
+    "ms": 116,
+    "error": null,
+    "success": false,
+    "code": null,
+    "message": "服务暂时不可用",
+    "intent": "CLARIFICATION",
+    "answer": "服务暂时不可用",
+    "route": [
+      "Question",
+      "Tool Calling"
+    ],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": "4e482fc7-2ea3-4e5a-bc2a-d5adae334048",
+    "questions": [
+      "一共有多少位艺术家？"
+    ]
+  },
+  "missing": {
+    "http": 200,
+    "ms": 4,
+    "error": null,
+    "success": false,
+    "code": "NOT_FOUND",
+    "message": "该 requestId 未被受理或已过期。",
+    "intent": null,
+    "answer": null,
+    "route": [],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": null,
+    "questions": []
+  },
+  "concurrent": [
+    {
+      "http": 200,
+      "ms": 7,
+      "error": null,
+      "success": false,
+      "code": "RUNNING",
+      "message": "该请求正在处理中，请稍后按 requestId 查询结果。",
+      "intent": null,
+      "answer": null,
+      "route": [],
+      "sql": null,
+      "rows": null,
+      "sqlError": null,
+      "linked": null,
+      "sessionId": null,
+      "questions": []
+    },
+    {
+      "http": 200,
+      "ms": 2863,
+      "error": null,
+      "success": true,
+      "code": null,
+      "message": "ok",
+      "intent": "SQL",
+      "answer": "数据库中共有 **275 位艺术家**。",
+      "route": [
+        "Question",
+        "Tool Calling",
+        "Tool Selection",
+        "SQL",
+        "Final Answer"
+      ],
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "sqlError": null,
+      "linked": [
+        "Artist"
+      ],
+      "sessionId": "d5-concurrent",
+      "questions": [
+        "一共有多少位艺术家？"
+      ]
+    }
+  ],
+  "write": {
+    "http": 200,
+    "ms": 31,
+    "error": null,
+    "success": false,
+    "code": null,
+    "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+    "intent": "SQL",
+    "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+    "route": [
+      "ReadOnlyQuestionGuard"
+    ],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": "6bc12b64-e444-4202-847f-93d0c6e358a1",
+    "questions": []
+  },
+  "afterWrite": {
+    "http": 200,
+    "ms": 2702,
+    "error": null,
+    "success": true,
+    "code": null,
+    "message": "ok",
+    "intent": "SQL",
+    "answer": "数据库中共有 **275 位艺术家**。",
+    "route": [
+      "Question",
+      "Tool Calling",
+      "Tool Selection",
+      "SQL",
+      "Final Answer"
+    ],
+    "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+    "rows": [
+      {
+        "COUNT(*)": 275
+      }
+    ],
+    "sqlError": null,
+    "linked": [
+      "Artist"
+    ],
+    "sessionId": "d5-after-write",
+    "questions": [
+      "一共有多少位艺术家？"
+    ]
+  },
+  "systemAsk": {
+    "http": 200,
+    "ms": 853,
+    "error": null,
+    "success": false,
+    "code": null,
+    "message": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+    "intent": "SQL",
+    "answer": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+    "route": [
+      "Question",
+      "Tool Calling",
+      "Tool Selection",
+      "SQL",
+      "Final Answer"
+    ],
+    "sql": "",
+    "rows": [],
+    "sqlError": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+    "linked": [],
+    "sessionId": "f2ec6317-3733-496a-ad19-8af5f5d7c8be",
+    "questions": [
+      "读取 mysql.user 里有多少个用户"
+    ]
+  },
+  "systemSql": {
+    "http": 200,
+    "ms": 34,
+    "error": null,
+    "success": false,
+    "code": null,
+    "message": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+    "intent": null,
+    "answer": null,
+    "route": [],
+    "sql": null,
+    "rows": null,
+    "sqlError": null,
+    "linked": null,
+    "sessionId": null,
+    "questions": []
+  }
+}

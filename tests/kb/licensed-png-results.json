@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/jing-ye-si.png",
+  "uploadStatus": 200,
+  "documentId": "03b7684a-6ea2-43f4-8ea0-50a0a74d9ce0",
+  "pageCount": 1,
+  "chunkCount": 1,
+  "embeddingCount": 1,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 26978,
+  "question": "李白《静夜思》里，诗人低头在想什么？",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "诗人低头时是在**思念故乡**。\n\n依据《静夜思》原文：“举头望明月，低头思故乡。”——抬头望见明月，低头便想起了家乡。",
+  "sources": [
+    {
+      "documentName": "jing-ye-si.png",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5736158577937951,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.46675172844508883,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.43746471777768703,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.43581652641296387,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.43093378224377044,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 4896,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "50457fe300c04552870b2841e516093550c562fe"
+}

@@ -1,0 +1,1769 @@
+{
+  "benchmark": "OHR-Bench official metrics on the local subset",
+  "notOfficialFullSet": true,
+  "officialClaim": "指标公式来自 OHR-Bench 的 RetrievalTask 和 QuestAnswer，题集不是完整官方评测，也不是主办方成绩。",
+  "officialScript": "opendatalab/OHR-Bench evaluator.py，检索见 src/tasks/retrieval.py，生成见 src/tasks/quest_answer.py，F1 见 src/metric/common.py 的 f1_score。",
+  "fieldMap": {
+    "ID": "officialId",
+    "questions": "question",
+    "answers": "answer",
+    "doc_name": "docName",
+    "doc_type": "domain",
+    "answer_form": "answerForm",
+    "evidence_source": "evidenceSource；冻结题里的 formula 记为 equation，qas_v2 的 reading_order 记为 reading-order",
+    "evidence_page_no": "sourcePage",
+    "evidence_context": "不入库。冻结题文件里有原文，布局题文件没有复制",
+    "retrieval.file_name": "source.documentName。官方比较去掉域名前缀后的 doc_name；这里比较的是抽页后的文件名",
+    "retrieval.page_idx": "抽页文件只有证据页，接口返回的 page 是该文件内部页码，期望为 1"
+  },
+  "pageHitDefinition": "阈值以上的来源里包含该题抽取出的证据页文件。跨文档题要求两页都在。",
+  "generationDefinition": "官方 normalize_answer 后的 token F1，跨文档题对两个标准答案分别计算再平均。精确匹配是归一化后全文相等。",
+  "frozen52": {
+    "table": {
+      "questions": 15,
+      "pageHit": 14,
+      "pageHitRate": 0.9333,
+      "evidencePages": 15,
+      "evidencePagesHit": 14,
+      "evidencePageRate": 0.9333,
+      "avgF1": 0.1768,
+      "avgExactMatch": 0.0
+    },
+    "all": {
+      "questions": 52,
+      "pageHit": 46,
+      "pageHitRate": 0.8846,
+      "evidencePages": 54,
+      "evidencePagesHit": 48,
+      "evidencePageRate": 0.8889,
+      "avgF1": 0.1472,
+      "avgExactMatch": 0.0
+    },
+    "text": {
+      "questions": 20,
+      "pageHit": 19,
+      "pageHitRate": 0.95,
+      "evidencePages": 20,
+      "evidencePagesHit": 19,
+      "evidencePageRate": 0.95,
+      "avgF1": 0.1955,
+      "avgExactMatch": 0.0
+    },
+    "equation": {
+      "questions": 15,
+      "pageHit": 12,
+      "pageHitRate": 0.8,
+      "evidencePages": 15,
+      "evidencePagesHit": 12,
+      "evidencePageRate": 0.8,
+      "avgF1": 0.0556,
+      "avgExactMatch": 0.0
+    },
+    "cross-document": {
+      "questions": 2,
+      "pageHit": 1,
+      "pageHitRate": 0.5,
+      "evidencePages": 4,
+      "evidencePagesHit": 3,
+      "evidencePageRate": 0.75,
+      "avgF1": 0.13,
+      "avgExactMatch": 0.0
+    }
+  },
+  "layout25": {
+    "chart": {
+      "questions": 12,
+      "pageHit": 9,
+      "pageHitRate": 0.75,
+      "evidencePages": 12,
+      "evidencePagesHit": 9,
+      "evidencePageRate": 0.75,
+      "avgF1": 0.0417,
+      "avgExactMatch": 0.0
+    },
+    "all": {
+      "questions": 25,
+      "pageHit": 22,
+      "pageHitRate": 0.88,
+      "evidencePages": 25,
+      "evidencePagesHit": 22,
+      "evidencePageRate": 0.88,
+      "avgF1": 0.0817,
+      "avgExactMatch": 0.0
+    },
+    "reading-order": {
+      "questions": 12,
+      "pageHit": 12,
+      "pageHitRate": 1.0,
+      "evidencePages": 12,
+      "evidencePagesHit": 12,
+      "evidencePageRate": 1.0,
+      "avgF1": 0.1193,
+      "avgExactMatch": 0.0
+    },
+    "table": {
+      "questions": 1,
+      "pageHit": 1,
+      "pageHitRate": 1.0,
+      "evidencePages": 1,
+      "evidencePagesHit": 1,
+      "evidencePageRate": 1.0,
+      "avgF1": 0.1111,
+      "avgExactMatch": 0.0
+    }
+  },
+  "combined77": {
+    "table": {
+      "questions": 16,
+      "pageHit": 15,
+      "pageHitRate": 0.9375,
+      "evidencePages": 16,
+      "evidencePagesHit": 15,
+      "evidencePageRate": 0.9375,
+      "avgF1": 0.1727,
+      "avgExactMatch": 0.0
+    },
+    "all": {
+      "questions": 77,
+      "pageHit": 68,
+      "pageHitRate": 0.8831,
+      "evidencePages": 79,
+      "evidencePagesHit": 70,
+      "evidencePageRate": 0.8861,
+      "avgF1": 0.126,
+      "avgExactMatch": 0.0
+    },
+    "text": {
+      "questions": 20,
+      "pageHit": 19,
+      "pageHitRate": 0.95,
+      "evidencePages": 20,
+      "evidencePagesHit": 19,
+      "evidencePageRate": 0.95,
+      "avgF1": 0.1955,
+      "avgExactMatch": 0.0
+    },
+    "equation": {
+      "questions": 15,
+      "pageHit": 12,
+      "pageHitRate": 0.8,
+      "evidencePages": 15,
+      "evidencePagesHit": 12,
+      "evidencePageRate": 0.8,
+      "avgF1": 0.0556,
+      "avgExactMatch": 0.0
+    },
+    "cross-document": {
+      "questions": 2,
+      "pageHit": 1,
+      "pageHitRate": 0.5,
+      "evidencePages": 4,
+      "evidencePagesHit": 3,
+      "evidencePageRate": 0.75,
+      "avgF1": 0.13,
+      "avgExactMatch": 0.0
+    },
+    "chart": {
+      "questions": 12,
+      "pageHit": 9,
+      "pageHitRate": 0.75,
+      "evidencePages": 12,
+      "evidencePagesHit": 9,
+      "evidencePageRate": 0.75,
+      "avgF1": 0.0417,
+      "avgExactMatch": 0.0
+    },
+    "reading-order": {
+      "questions": 12,
+      "pageHit": 12,
+      "pageHitRate": 1.0,
+      "evidencePages": 12,
+      "evidencePagesHit": 12,
+      "evidencePageRate": 1.0,
+      "avgF1": 0.1193,
+      "avgExactMatch": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "OHR-TAB-01",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 37,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.125,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-02",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "law/BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1)",
+      "evidencePageNo": 2,
+      "fileName": [
+        "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.15,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-03",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "manual/mi_phone",
+      "evidencePageNo": 9,
+      "fileName": [
+        "ohr-manual-mi_phone-p9.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.1714,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-04",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 64,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0952,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-05",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "law/CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+      "evidencePageNo": 4,
+      "fileName": [
+        "ohr-law-CYBERIANOUTPOSTINC_07_09_1998-EX-10_13-PROMOTION_AGREEMENT-p4.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0294,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-06",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "manual/watch_d",
+      "evidencePageNo": 14,
+      "fileName": [
+        "ohr-manual-watch_d-p14.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.023,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-07",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "textbook/med-67540.pdf_21",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-med-67540_pdf_21-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.5957,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-08",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 137,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-09",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "law/ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement",
+      "evidencePageNo": 19,
+      "fileName": [
+        "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.2222,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-10",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "manual/watch_d",
+      "evidencePageNo": 15,
+      "fileName": [
+        "ohr-manual-watch_d-p15.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.6667,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-11",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "textbook/biz-96816.pdf_48",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-biz-96816_pdf_48-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1053,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-12",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 79,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p79.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-13",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "law/ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement",
+      "evidencePageNo": 18,
+      "fileName": [
+        "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.125,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-14",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "manual/obs-productdesc-en",
+      "evidencePageNo": 25,
+      "fileName": [
+        "ohr-manual-obs-productdesc-en-p25.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.3,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TAB-15",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "textbook/chem-431931.pdf_11",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-chem-431931_pdf_11-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0435,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-01",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 159,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-02",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "law/VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
+      "evidencePageNo": 1,
+      "fileName": [
+        "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0632,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-03",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "manual/Guide-for-international-students-web",
+      "evidencePageNo": 10,
+      "fileName": [
+        "ohr-manual-Guide-for-international-students-web-p10.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0862,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-04",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "news/08_29",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-news-08_29-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.3228,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-05",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "textbook/socialsci-15334.pdf_180",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-socialsci-15334_pdf_180-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.2783,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-06",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 155,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.2368,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-07",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "law/VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0118,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-08",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "manual/Guide-for-international-students-web",
+      "evidencePageNo": 47,
+      "fileName": [
+        "ohr-manual-Guide-for-international-students-web-p47.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.08,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-09",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "news/05_25",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-news-05_25-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0656,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-10",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "textbook/(Springer_Monographs_in_Mathematics)_Kazuyuki_SaitÃ´,_J._D._Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer_(2015).pdf_122",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0204,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-11",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 176,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.1739,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-12",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "law/VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
+      "evidencePageNo": 2,
+      "fileName": [
+        "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.7045,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-13",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "manual/Guide-for-international-students-web",
+      "evidencePageNo": 63,
+      "fileName": [
+        "ohr-manual-Guide-for-international-students-web-p63.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.5652,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-14",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "news/05_10",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-news-05_10-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1569,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-15",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "textbook/geo-12644.pdf_353",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-geo-12644_pdf_353-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0769,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-16",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "finance/JPMORGAN_2021Q1_10Q",
+      "evidencePageNo": 121,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p121.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1111,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-17",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "law/VIVINT SOLAR, INC. - NON-COMPETITION AGREEMENT",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.2222,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-18",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "manual/Guide-for-international-students-web",
+      "evidencePageNo": 20,
+      "fileName": [
+        "ohr-manual-Guide-for-international-students-web-p20.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-TXT-19",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "news/05_22",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-news-05_22-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1628,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-TXT-20",
+      "evidenceSource": "text",
+      "officialEvidenceSource": "text",
+      "docName": "textbook/c04_874768_mt.pdf_6",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-c04_874768_mt_pdf_6-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.4715,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-01",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "law/KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+      "evidencePageNo": 18,
+      "fileName": [
+        "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0727,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-02",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "manual/Guide-for-international-students-web",
+      "evidencePageNo": 53,
+      "fileName": [
+        "ohr-manual-Guide-for-international-students-web-p53.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-03",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/(Springer_Monographs_in_Mathematics)_Kazuyuki_SaitÃ´,_J._D._Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer_(2015).pdf_122",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-04",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/Derivatives_In_Financial_Markets_With_Stochas.pdf_14",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.05,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-05",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/chem-431931.pdf_11",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-chem-431931_pdf_11-p0.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.1579,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-FOR-06",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/UTX_-_Graphs_and_Matrices,_Second_Edition.pdf_116",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-UTX_-_Graphs_and_Matrices__Second_Edition_pdf_116-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-07",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/Goursat_E._-_A_course_in_mathematical_analysis._-_part.1_Variation_Of_Solutions_;Partial_Differential_Equations_Of_The_Second_Order._Vol.3-Ginn_(1916).pdf_304",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-08",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/Essential_Statistical_Inference_Theory_and_Methods.pdf_163",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0333,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-09",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/(Springer_Monographs_in_Mathematics)_Ivan_Penkov,_Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity_(Springer_Monographs_in_Mathematics).pdf_199",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.3065,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-10",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/(Graduate_Studies_in_Mathematics,146)_Aaron_N._Siegel_-_Combinatorial_Game_Theory-American_Mathematical_Society_(2013).pdf_318",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-_Graduate_Studies_in_Mathematics_146__Aaron_N__Siegel_-_Combinatorial_Game_Theory-American_Mathematical_Society__2013__pdf_318-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-11",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/Measure_Theory_And_Integration(Barra).pdf_212",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.069,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-12",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/eng-24223.pdf_184",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-eng-24223_pdf_184-p0.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-FOR-13",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/(Solution_Manual)_Discrete.pdf_86",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-14",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/3.cake-cutting.pdf_7",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1449,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-FOR-15",
+      "evidenceSource": "equation",
+      "officialEvidenceSource": "formula",
+      "docName": "textbook/GTM92-Sequences_And_Series_In_Banach_Spaces1984.pdf_93",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-textbook-GTM92-Sequences_And_Series_In_Banach_Spaces1984_pdf_93-p0.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-X-01",
+      "evidenceSource": "cross-document",
+      "officialEvidenceSource": "cross-document",
+      "docName": null,
+      "evidencePageNo": null,
+      "fileName": [
+        "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+        "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 2,
+      "pageCount": 2,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0767,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-X-02",
+      "evidenceSource": "cross-document",
+      "officialEvidenceSource": "cross-document",
+      "docName": null,
+      "evidencePageNo": null,
+      "fileName": [
+        "ohr-manual-Guide-for-international-students-web-p10.pdf",
+        "ohr-news-08_29-p0.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 1,
+      "pageCount": 2,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.1833,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-CHT-01",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "academic/DUDE_afe620b9beac86c1027b96d31d396407",
+      "evidencePageNo": 1,
+      "fileName": [
+        "ohr-v2-cht-01.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-CHT-02",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "administration/DUDE_30848bef8c70a47cdef077c3f59ee009",
+      "evidencePageNo": 11,
+      "fileName": [
+        "ohr-v2-cht-02.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-03",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "finance/DUDE_17bf090664516bca69bc6e6ddc0835ca",
+      "evidencePageNo": 8,
+      "fileName": [
+        "ohr-v2-cht-03.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-04",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "law/ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement",
+      "evidencePageNo": 37,
+      "fileName": [
+        "ohr-v2-cht-04.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-CHT-05",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "news/DUDE_70285d99e1ed228c46f12da196c27a81",
+      "evidencePageNo": 2,
+      "fileName": [
+        "ohr-v2-cht-05.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.129,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-06",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "academic/DUDE_afe620b9beac86c1027b96d31d396407",
+      "evidencePageNo": 2,
+      "fileName": [
+        "ohr-v2-cht-06.pdf"
+      ],
+      "pageHit": false,
+      "pageHits": 0,
+      "pageCount": 1,
+      "responsePages": [],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": false
+    },
+    {
+      "id": "OHR-CHT-07",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "administration/DUDE_30848bef8c70a47cdef077c3f59ee009",
+      "evidencePageNo": 13,
+      "fileName": [
+        "ohr-v2-cht-07.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-08",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "finance/JPMORGAN_2022_10K",
+      "evidencePageNo": 49,
+      "fileName": [
+        "ohr-v2-cht-08.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0619,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-09",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "news/DUDE_e3de17e096a22529da1572168737fbec",
+      "evidencePageNo": 1,
+      "fileName": [
+        "ohr-v2-cht-09.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-10",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "academic/DUDE_afe620b9beac86c1027b96d31d396407",
+      "evidencePageNo": 12,
+      "fileName": [
+        "ohr-v2-cht-10.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.3099,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-11",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "administration/DUDE_30848bef8c70a47cdef077c3f59ee009",
+      "evidencePageNo": 15,
+      "fileName": [
+        "ohr-v2-cht-11.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-CHT-12",
+      "evidenceSource": "chart",
+      "officialEvidenceSource": "chart",
+      "docName": "finance/JPMORGAN_2022_10K",
+      "evidencePageNo": 90,
+      "fileName": [
+        "ohr-v2-cht-12.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-01",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "academic/2305.02437v3",
+      "evidencePageNo": 7,
+      "fileName": [
+        "ohr-v2-ord-01.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.3509,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-02",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "news/omnidocbench_newspaper_4790b51e8fa793743699647c09a93ccb_1",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-02.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.08,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-03",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "textbook/omnidocbench_docstructbench_dianzishu_zhongwenzaixian-o.O-60599898.pdf_30",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-03.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.2979,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-04",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "academic/2310.11511v1",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-04.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-05",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "news/omnidocbench_newspaper_e6083de4647ef28434cb6a598b073ae4_1",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-05.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-06",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "textbook/omnidocbench_docstructbench_dianzishu_zhongwenzaixian-o.O-63678132.pdf_161",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-06.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.1538,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-07",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "academic/2310.11511v1",
+      "evidencePageNo": 4,
+      "fileName": [
+        "ohr-v2-ord-07.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-08",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "news/omnidocbench_newspaper_c9147e07a59fdd1194da22f2ec07dd1c_1",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-08.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0556,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-09",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "academic/2402.03216v4",
+      "evidencePageNo": 4,
+      "fileName": [
+        "ohr-v2-ord-09.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-10",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "news/omnidocbench_newspaper_5bba361b0a5ca11745edbef140e2a431_1",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-10.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.125,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-11",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "academic/2404.10198v2",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-11.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1
+      ],
+      "f1": 0.0,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-ORD-12",
+      "evidenceSource": "reading-order",
+      "officialEvidenceSource": "reading_order",
+      "docName": "news/omnidocbench_newspaper_0b86dae4d8f328a0e79d9ac394000dec_1",
+      "evidencePageNo": 0,
+      "fileName": [
+        "ohr-v2-ord-12.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.3684,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    },
+    {
+      "id": "OHR-XTAB-01",
+      "evidenceSource": "table",
+      "officialEvidenceSource": "table",
+      "docName": "academic/2409.16145v1",
+      "evidencePageNo": 11,
+      "fileName": [
+        "ohr-v2-xtab-01.pdf"
+      ],
+      "pageHit": true,
+      "pageHits": 1,
+      "pageCount": 1,
+      "responsePages": [
+        1,
+        1,
+        1
+      ],
+      "f1": 0.1111,
+      "exactMatch": 0.0,
+      "recallAtK": true
+    }
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "ae630ad55895c6c49e793f5b5144a46ac7c8fa5c"
+}

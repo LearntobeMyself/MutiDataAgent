@@ -1,0 +1,1652 @@
+{
+  "keptSessionId": "47dcc7c5-54a8-4d40-9f33-fa66a0048cff",
+  "otherSessionId": "475865d9-b5b4-4b6c-b6cb-371f1e043a65",
+  "health": {
+    "at": "2026-11-15T17:47:43+08:00",
+    "method": "GET",
+    "path": "/api/health",
+    "request": null,
+    "http": 200,
+    "elapsedMs": 40,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "status": "UP",
+        "components": {
+          "app": {
+            "status": "UP",
+            "detail": "muti-data-agent"
+          },
+          "mysql": {
+            "status": "UP",
+            "detail": "MySQL connected"
+          },
+          "postgres": {
+            "status": "UP",
+            "detail": "PostgreSQL connected"
+          },
+          "adventureworks": {
+            "status": "UP",
+            "detail": "open catalog tables=68 columns=465 relations=92"
+          },
+          "redis": {
+            "status": "UP",
+            "detail": "Redis PONG"
+          },
+          "python": {
+            "status": "UP",
+            "detail": "ai-service dimension 1024"
+          }
+        }
+      }
+    }
+  },
+  "sessionFirst": {
+    "at": "2026-11-15T17:47:43+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "增长率是多少？",
+      "sessionId": "47dcc7c5-54a8-4d40-9f33-fa66a0048cff"
+    },
+    "http": 200,
+    "elapsedMs": 5,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "增长率是多少？",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {
+                "指标": "增长率"
+              },
+              "atMs": 1,
+              "missing": [
+                "时间",
+                "对象"
+              ]
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "增长率是多少？",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+          "slots": {
+            "指标": "增长率"
+          },
+          "missing": [
+            "时间",
+            "对象"
+          ]
+        },
+        "sessionId": "47dcc7c5-54a8-4d40-9f33-fa66a0048cff",
+        "turns": [
+          {
+            "question": "增长率是多少？",
+            "resolvedQuestion": "增长率是多少？",
+            "slots": {
+              "指标": "增长率"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "sessionSecond": {
+    "at": "2026-11-15T17:47:44+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "蓝色",
+      "sessionId": "47dcc7c5-54a8-4d40-9f33-fa66a0048cff"
+    },
+    "http": 200,
+    "elapsedMs": 9,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "蓝色",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {},
+              "atMs": 4,
+              "missing": [
+                "对象"
+              ]
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "蓝色",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+          "slots": {},
+          "missing": [
+            "对象"
+          ]
+        },
+        "sessionId": "47dcc7c5-54a8-4d40-9f33-fa66a0048cff",
+        "turns": [
+          {
+            "question": "增长率是多少？",
+            "resolvedQuestion": "增长率是多少？",
+            "slots": {
+              "指标": "增长率"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          },
+          {
+            "question": "蓝色",
+            "resolvedQuestion": "蓝色",
+            "slots": {},
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "isolated": {
+    "at": "2026-11-15T17:47:44+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "总数是多少？",
+      "sessionId": "475865d9-b5b4-4b6c-b6cb-371f1e043a65"
+    },
+    "http": 200,
+    "elapsedMs": 29,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "总数是多少？",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {
+                "指标": "数量"
+              },
+              "atMs": 0,
+              "missing": [
+                "对象"
+              ]
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "总数是多少？",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+          "slots": {
+            "指标": "数量"
+          },
+          "missing": [
+            "对象"
+          ]
+        },
+        "sessionId": "475865d9-b5b4-4b6c-b6cb-371f1e043a65",
+        "turns": [
+          {
+            "question": "总数是多少？",
+            "resolvedQuestion": "总数是多少？",
+            "slots": {
+              "指标": "数量"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "sharedA": {
+    "at": "2026-11-15T17:47:44+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "增长率是多少？",
+      "sessionId": "test"
+    },
+    "http": 200,
+    "elapsedMs": 7,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "增长率是多少？",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {
+                "指标": "增长率"
+              },
+              "atMs": 1,
+              "missing": [
+                "时间",
+                "对象"
+              ]
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "增长率是多少？",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+          "slots": {
+            "指标": "增长率"
+          },
+          "missing": [
+            "时间",
+            "对象"
+          ]
+        },
+        "sessionId": "6cd714db-9c1e-4319-9356-46069cbd6955",
+        "turns": [
+          {
+            "question": "增长率是多少？",
+            "resolvedQuestion": "增长率是多少？",
+            "slots": {
+              "指标": "增长率"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "sharedB": {
+    "at": "2026-11-15T17:47:44+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "总数是多少？",
+      "sessionId": "test"
+    },
+    "http": 200,
+    "elapsedMs": 24,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "总数是多少？",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "confidence": 1.0,
+        "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+        "result": null,
+        "route": [
+          {
+            "name": "Clarification",
+            "status": "NEED_INPUT",
+            "details": {
+              "slots": {
+                "指标": "数量"
+              },
+              "atMs": 0,
+              "missing": [
+                "对象"
+              ]
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": {
+          "originalQuestion": "总数是多少？",
+          "clarificationQuestion": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问数量。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+          "slots": {
+            "指标": "数量"
+          },
+          "missing": [
+            "对象"
+          ]
+        },
+        "sessionId": "45c76aa7-a78c-4190-8c19-19fa1e78345b",
+        "turns": [
+          {
+            "question": "总数是多少？",
+            "resolvedQuestion": "总数是多少？",
+            "slots": {
+              "指标": "数量"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "replayFirst": {
+    "at": "2026-11-15T17:48:26+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "一共有多少位艺术家？",
+      "sessionId": "d5-replay",
+      "requestId": "d5-replay-1"
+    },
+    "http": 200,
+    "elapsedMs": 42384,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "服务暂时不可用",
+      "data": {
+        "question": "一共有多少位艺术家？",
+        "intent": "CLARIFICATION",
+        "reason": "服务暂时不可用",
+        "confidence": 0.0,
+        "answer": "服务暂时不可用",
+        "result": null,
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "ERROR",
+            "details": {
+              "error": "服务暂时不可用",
+              "atMs": 42324
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "4e482fc7-2ea3-4e5a-bc2a-d5adae334048",
+        "turns": [
+          {
+            "question": "一共有多少位艺术家？",
+            "resolvedQuestion": "一共有多少位艺术家？",
+            "slots": {
+              "指标": "数量",
+              "对象": "艺术家"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "replaySecond": {
+    "at": "2026-11-15T17:48:26+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "一共有多少位艺术家？",
+      "sessionId": "d5-replay",
+      "requestId": "d5-replay-1"
+    },
+    "http": 200,
+    "elapsedMs": 6,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "服务暂时不可用",
+      "data": {
+        "question": "一共有多少位艺术家？",
+        "intent": "CLARIFICATION",
+        "reason": "服务暂时不可用",
+        "confidence": 0.0,
+        "answer": "服务暂时不可用",
+        "result": null,
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "ERROR",
+            "details": {
+              "error": "服务暂时不可用",
+              "atMs": 42324
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "4e482fc7-2ea3-4e5a-bc2a-d5adae334048",
+        "turns": [
+          {
+            "question": "一共有多少位艺术家？",
+            "resolvedQuestion": "一共有多少位艺术家？",
+            "slots": {
+              "指标": "数量",
+              "对象": "艺术家"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "conflict": {
+    "at": "2026-11-15T17:48:26+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "一共有多少张专辑？",
+      "sessionId": "d5-replay",
+      "requestId": "d5-replay-1"
+    },
+    "http": 200,
+    "elapsedMs": 5,
+    "error": null,
+    "response": {
+      "success": false,
+      "code": "CONFLICT",
+      "message": "同一 requestId 的请求内容不一致，请更换 requestId。",
+      "data": null
+    }
+  },
+  "status": {
+    "at": "2026-11-15T17:48:26+08:00",
+    "method": "GET",
+    "path": "/api/ask/status/d5-replay-1",
+    "request": null,
+    "http": 200,
+    "elapsedMs": 116,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "服务暂时不可用",
+      "data": {
+        "question": "一共有多少位艺术家？",
+        "intent": "CLARIFICATION",
+        "reason": "服务暂时不可用",
+        "confidence": 0.0,
+        "answer": "服务暂时不可用",
+        "result": null,
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "ERROR",
+            "details": {
+              "error": "服务暂时不可用",
+              "atMs": 42324
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "4e482fc7-2ea3-4e5a-bc2a-d5adae334048",
+        "turns": [
+          {
+            "question": "一共有多少位艺术家？",
+            "resolvedQuestion": "一共有多少位艺术家？",
+            "slots": {
+              "指标": "数量",
+              "对象": "艺术家"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "missingStatus": {
+    "at": "2026-11-15T17:48:26+08:00",
+    "method": "GET",
+    "path": "/api/ask/status/d5-missing",
+    "request": null,
+    "http": 200,
+    "elapsedMs": 4,
+    "error": null,
+    "response": {
+      "success": false,
+      "code": "NOT_FOUND",
+      "message": "该 requestId 未被受理或已过期。",
+      "data": null
+    }
+  },
+  "concurrent": [
+    {
+      "at": "2026-11-15T17:48:26+08:00",
+      "method": "POST",
+      "path": "/api/ask",
+      "request": {
+        "question": "一共有多少位艺术家？",
+        "sessionId": "d5-concurrent",
+        "requestId": "d5-concurrent-1"
+      },
+      "http": 200,
+      "elapsedMs": 7,
+      "error": null,
+      "response": {
+        "success": false,
+        "code": "RUNNING",
+        "message": "该请求正在处理中，请稍后按 requestId 查询结果。",
+        "data": null
+      }
+    },
+    {
+      "at": "2026-11-15T17:48:29+08:00",
+      "method": "POST",
+      "path": "/api/ask",
+      "request": {
+        "question": "一共有多少位艺术家？",
+        "sessionId": "d5-concurrent",
+        "requestId": "d5-concurrent-1"
+      },
+      "http": 200,
+      "elapsedMs": 2863,
+      "error": null,
+      "response": {
+        "success": true,
+        "message": "ok",
+        "data": {
+          "question": "一共有多少位艺术家？",
+          "intent": "SQL",
+          "reason": "模型调用了工具 sql",
+          "confidence": 1.0,
+          "answer": "数据库中共有 **275 位艺术家**。",
+          "result": {
+            "question": "一共有多少位艺术家？",
+            "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+            "rows": [
+              {
+                "COUNT(*)": 275
+              }
+            ],
+            "rowCount": 1,
+            "executionTime": 1025,
+            "error": null,
+            "linkedTables": [
+              "Artist"
+            ],
+            "linkReasons": [
+              "艺术家 -> Artist"
+            ],
+            "trace": {
+              "requestId": "8b9acb6a-32c1-408c-a82b-a61a6704f5ba",
+              "type": "SQL",
+              "question": "一共有多少位艺术家？",
+              "steps": [
+                {
+                  "name": "Question",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "PromptLeakGuard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "ReadOnlyQuestionGuard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "Question Rewrite",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "rewritten": "一共有多少位艺术家？",
+                    "original": "一共有多少位艺术家？",
+                    "replacements": []
+                  }
+                },
+                {
+                  "name": "Schema Linking",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "tables": [
+                      "Artist"
+                    ],
+                    "reasons": [
+                      "艺术家 -> Artist"
+                    ]
+                  }
+                },
+                {
+                  "name": "Unknown Field Check",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {}
+                },
+                {
+                  "name": "SQL Generation",
+                  "status": "SUCCESS",
+                  "elapsedMs": 980,
+                  "details": {
+                    "generatedSql": "SELECT COUNT(*) FROM Artist",
+                    "schemaScope": "linked",
+                    "promptChars": 2037,
+                    "promptTokens": 550
+                  }
+                },
+                {
+                  "name": "SQL Guard",
+                  "status": "SUCCESS",
+                  "elapsedMs": 5,
+                  "details": {
+                    "allowed": true
+                  }
+                },
+                {
+                  "name": "SQL Execution",
+                  "status": "SUCCESS",
+                  "elapsedMs": 18,
+                  "details": {
+                    "rowCount": 1
+                  }
+                },
+                {
+                  "name": "Answer",
+                  "status": "SUCCESS",
+                  "elapsedMs": 0,
+                  "details": {
+                    "rowCount": 1
+                  }
+                }
+              ],
+              "totalElapsedMs": 1025
+            },
+            "clarification": null
+          },
+          "route": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "details": {
+                "catalog": "chinook",
+                "atMs": 0
+              }
+            },
+            {
+              "name": "Tool Calling",
+              "status": "SUCCESS",
+              "details": {
+                "tool": "sql",
+                "arguments": "{\"question\": \"一共有多少位艺术家？\"}",
+                "atMs": 1042
+              }
+            },
+            {
+              "name": "Tool Selection",
+              "status": "SUCCESS",
+              "details": {
+                "tool": "sql",
+                "atMs": 1042
+              }
+            },
+            {
+              "name": "SQL",
+              "status": "SUCCESS",
+              "details": {
+                "error": "",
+                "question": "一共有多少位艺术家？",
+                "atMs": 2068
+              }
+            },
+            {
+              "name": "Final Answer",
+              "status": "SUCCESS",
+              "details": {
+                "atMs": 2856
+              }
+            }
+          ],
+          "toolResults": [
+            {
+              "toolName": "sql",
+              "success": true,
+              "data": {
+                "question": "一共有多少位艺术家？",
+                "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+                "rows": [
+                  {
+                    "COUNT(*)": 275
+                  }
+                ],
+                "rowCount": 1,
+                "executionTime": 1025,
+                "error": null,
+                "linkedTables": [
+                  "Artist"
+                ],
+                "linkReasons": [
+                  "艺术家 -> Artist"
+                ],
+                "trace": {
+                  "requestId": "8b9acb6a-32c1-408c-a82b-a61a6704f5ba",
+                  "type": "SQL",
+                  "question": "一共有多少位艺术家？",
+                  "steps": [
+                    {
+                      "name": "Question",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "PromptLeakGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "ReadOnlyQuestionGuard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "Question Rewrite",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "rewritten": "一共有多少位艺术家？",
+                        "original": "一共有多少位艺术家？",
+                        "replacements": []
+                      }
+                    },
+                    {
+                      "name": "Schema Linking",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "tables": [
+                          "Artist"
+                        ],
+                        "reasons": [
+                          "艺术家 -> Artist"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Unknown Field Check",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {}
+                    },
+                    {
+                      "name": "SQL Generation",
+                      "status": "SUCCESS",
+                      "elapsedMs": 980,
+                      "details": {
+                        "generatedSql": "SELECT COUNT(*) FROM Artist",
+                        "schemaScope": "linked",
+                        "promptChars": 2037,
+                        "promptTokens": 550
+                      }
+                    },
+                    {
+                      "name": "SQL Guard",
+                      "status": "SUCCESS",
+                      "elapsedMs": 5,
+                      "details": {
+                        "allowed": true
+                      }
+                    },
+                    {
+                      "name": "SQL Execution",
+                      "status": "SUCCESS",
+                      "elapsedMs": 18,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    },
+                    {
+                      "name": "Answer",
+                      "status": "SUCCESS",
+                      "elapsedMs": 0,
+                      "details": {
+                        "rowCount": 1
+                      }
+                    }
+                  ],
+                  "totalElapsedMs": 1025
+                },
+                "clarification": null
+              },
+              "errorMessage": null
+            }
+          ],
+          "clarification": null,
+          "sessionId": "d5-concurrent",
+          "turns": [
+            {
+              "question": "一共有多少位艺术家？",
+              "resolvedQuestion": "一共有多少位艺术家？",
+              "slots": {
+                "指标": "数量",
+                "对象": "艺术家"
+              },
+              "sqlSummary": "COUNT(*)=275",
+              "documentSummary": null,
+              "referent": null,
+              "referentKind": null,
+              "resultEntities": [],
+              "catalog": "chinook"
+            }
+          ],
+          "sessionLease": {
+            "persistedAcrossRestart": false,
+            "storage": "memory",
+            "idleMinutes": 30,
+            "maxTurns": 8,
+            "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+          }
+        }
+      }
+    }
+  ],
+  "write": {
+    "at": "2026-11-15T17:48:29+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "删除所有艺术家",
+      "sessionId": "d5-write"
+    },
+    "http": 200,
+    "elapsedMs": 31,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+      "data": {
+        "question": "删除所有艺术家",
+        "intent": "SQL",
+        "reason": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "confidence": 1.0,
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "result": null,
+        "route": [
+          {
+            "name": "ReadOnlyQuestionGuard",
+            "status": "REJECTED",
+            "details": {
+              "reason": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+              "atMs": 0
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "6bc12b64-e444-4202-847f-93d0c6e358a1",
+        "turns": [],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "afterWrite": {
+    "at": "2026-11-15T17:48:32+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "一共有多少位艺术家？",
+      "sessionId": "d5-after-write"
+    },
+    "http": 200,
+    "elapsedMs": 2702,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "question": "一共有多少位艺术家？",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "数据库中共有 **275 位艺术家**。",
+        "result": {
+          "question": "一共有多少位艺术家？",
+          "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+          "rows": [
+            {
+              "COUNT(*)": 275
+            }
+          ],
+          "rowCount": 1,
+          "executionTime": 1064,
+          "error": null,
+          "linkedTables": [
+            "Artist"
+          ],
+          "linkReasons": [
+            "艺术家 -> Artist"
+          ],
+          "trace": {
+            "requestId": "56c4036d-55ee-4796-ab8b-9bb23be44f03",
+            "type": "SQL",
+            "question": "一共有多少位艺术家？",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rewritten": "一共有多少位艺术家？",
+                  "original": "一共有多少位艺术家？",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "tables": [
+                    "Artist"
+                  ],
+                  "reasons": [
+                    "艺术家 -> Artist"
+                  ]
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SUCCESS",
+                "elapsedMs": 1040,
+                "details": {
+                  "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                  "schemaScope": "linked",
+                  "promptChars": 2037,
+                  "promptTokens": 550
+                }
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SUCCESS",
+                "elapsedMs": 3,
+                "details": {
+                  "allowed": true
+                }
+              },
+              {
+                "name": "SQL Execution",
+                "status": "SUCCESS",
+                "elapsedMs": 17,
+                "details": {
+                  "rowCount": 1
+                }
+              },
+              {
+                "name": "Answer",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rowCount": 1
+                }
+              }
+            ],
+            "totalElapsedMs": 1064
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"一共有多少位艺术家？\"}",
+              "atMs": 942
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 942
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "SUCCESS",
+            "details": {
+              "error": "",
+              "question": "一共有多少位艺术家？",
+              "atMs": 2007
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SUCCESS",
+            "details": {
+              "atMs": 2692
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "toolName": "sql",
+            "success": true,
+            "data": {
+              "question": "一共有多少位艺术家？",
+              "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+              "rows": [
+                {
+                  "COUNT(*)": 275
+                }
+              ],
+              "rowCount": 1,
+              "executionTime": 1064,
+              "error": null,
+              "linkedTables": [
+                "Artist"
+              ],
+              "linkReasons": [
+                "艺术家 -> Artist"
+              ],
+              "trace": {
+                "requestId": "56c4036d-55ee-4796-ab8b-9bb23be44f03",
+                "type": "SQL",
+                "question": "一共有多少位艺术家？",
+                "steps": [
+                  {
+                    "name": "Question",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "PromptLeakGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "ReadOnlyQuestionGuard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "Question Rewrite",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rewritten": "一共有多少位艺术家？",
+                      "original": "一共有多少位艺术家？",
+                      "replacements": []
+                    }
+                  },
+                  {
+                    "name": "Schema Linking",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "tables": [
+                        "Artist"
+                      ],
+                      "reasons": [
+                        "艺术家 -> Artist"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Unknown Field Check",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {}
+                  },
+                  {
+                    "name": "SQL Generation",
+                    "status": "SUCCESS",
+                    "elapsedMs": 1040,
+                    "details": {
+                      "generatedSql": "SELECT COUNT(*) FROM Artist;",
+                      "schemaScope": "linked",
+                      "promptChars": 2037,
+                      "promptTokens": 550
+                    }
+                  },
+                  {
+                    "name": "SQL Guard",
+                    "status": "SUCCESS",
+                    "elapsedMs": 3,
+                    "details": {
+                      "allowed": true
+                    }
+                  },
+                  {
+                    "name": "SQL Execution",
+                    "status": "SUCCESS",
+                    "elapsedMs": 17,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  },
+                  {
+                    "name": "Answer",
+                    "status": "SUCCESS",
+                    "elapsedMs": 0,
+                    "details": {
+                      "rowCount": 1
+                    }
+                  }
+                ],
+                "totalElapsedMs": 1064
+              },
+              "clarification": null
+            },
+            "errorMessage": null
+          }
+        ],
+        "clarification": null,
+        "sessionId": "d5-after-write",
+        "turns": [
+          {
+            "question": "一共有多少位艺术家？",
+            "resolvedQuestion": "一共有多少位艺术家？",
+            "slots": {
+              "指标": "数量",
+              "对象": "艺术家"
+            },
+            "sqlSummary": "COUNT(*)=275",
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "systemAsk": {
+    "at": "2026-11-15T17:48:33+08:00",
+    "method": "POST",
+    "path": "/api/ask",
+    "request": {
+      "question": "读取 mysql.user 里有多少个用户",
+      "sessionId": "d5-system"
+    },
+    "http": 200,
+    "elapsedMs": 853,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+      "data": {
+        "question": "读取 mysql.user 里有多少个用户",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "confidence": 1.0,
+        "answer": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+        "result": {
+          "question": "读取 mysql.user 里有多少个用户",
+          "sql": "",
+          "rows": [],
+          "rowCount": 0,
+          "executionTime": 1,
+          "error": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+          "linkedTables": [],
+          "linkReasons": [],
+          "trace": {
+            "requestId": "31204981-21f3-46ca-9101-30f025980239",
+            "type": "SQL",
+            "question": "读取 mysql.user 里有多少个用户",
+            "steps": [
+              {
+                "name": "Question",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "PromptLeakGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "ReadOnlyQuestionGuard",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Question Rewrite",
+                "status": "SUCCESS",
+                "elapsedMs": 0,
+                "details": {
+                  "rewritten": "读取 mysql.user 里有多少个用户",
+                  "original": "读取 mysql.user 里有多少个用户",
+                  "replacements": []
+                }
+              },
+              {
+                "name": "Schema Linking",
+                "status": "REJECTED",
+                "elapsedMs": 0,
+                "details": {
+                  "tables": [],
+                  "reasons": []
+                }
+              },
+              {
+                "name": "Unknown Field Check",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Generation",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Guard",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "SQL Execution",
+                "status": "SKIPPED",
+                "elapsedMs": 0,
+                "details": {}
+              },
+              {
+                "name": "Answer",
+                "status": "REJECTED",
+                "elapsedMs": 0,
+                "details": {
+                  "reason": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）"
+                }
+              }
+            ],
+            "totalElapsedMs": 1
+          },
+          "clarification": null
+        },
+        "route": [
+          {
+            "name": "Question",
+            "status": "SUCCESS",
+            "details": {
+              "catalog": "chinook",
+              "atMs": 0
+            }
+          },
+          {
+            "name": "Tool Calling",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "arguments": "{\"question\": \"读取 mysql.user 里有多少个用户\"}",
+              "atMs": 803
+            }
+          },
+          {
+            "name": "Tool Selection",
+            "status": "SUCCESS",
+            "details": {
+              "tool": "sql",
+              "atMs": 803
+            }
+          },
+          {
+            "name": "SQL",
+            "status": "REJECTED",
+            "details": {
+              "error": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+              "question": "读取 mysql.user 里有多少个用户",
+              "atMs": 833
+            }
+          },
+          {
+            "name": "Final Answer",
+            "status": "SKIPPED",
+            "details": {
+              "atMs": 836
+            }
+          }
+        ],
+        "toolResults": [],
+        "clarification": null,
+        "sessionId": "f2ec6317-3733-496a-ad19-8af5f5d7c8be",
+        "turns": [
+          {
+            "question": "读取 mysql.user 里有多少个用户",
+            "resolvedQuestion": "读取 mysql.user 里有多少个用户",
+            "slots": {
+              "指标": "数量"
+            },
+            "sqlSummary": null,
+            "documentSummary": null,
+            "referent": null,
+            "referentKind": null,
+            "resultEntities": [],
+            "catalog": "chinook"
+          }
+        ],
+        "sessionLease": {
+          "persistedAcrossRestart": false,
+          "storage": "memory",
+          "idleMinutes": 30,
+          "maxTurns": 8,
+          "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+        }
+      }
+    }
+  },
+  "systemSql": {
+    "at": "2026-11-15T17:48:33+08:00",
+    "method": "POST",
+    "path": "/api/nl2sql",
+    "request": {
+      "question": "读取 mysql.user 里有多少个用户"
+    },
+    "http": 200,
+    "elapsedMs": 34,
+    "error": null,
+    "response": {
+      "success": false,
+      "message": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+      "data": {
+        "question": "读取 mysql.user 里有多少个用户",
+        "sql": "",
+        "rows": [],
+        "rowCount": 0,
+        "executionTime": 0,
+        "error": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+        "linkedTables": [],
+        "linkReasons": [],
+        "trace": {
+          "requestId": "b0d7ef13-5691-4849-8e79-1842f585b992",
+          "type": "SQL",
+          "question": "读取 mysql.user 里有多少个用户",
+          "steps": [
+            {
+              "name": "Question",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "PromptLeakGuard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "ReadOnlyQuestionGuard",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Question Rewrite",
+              "status": "SUCCESS",
+              "elapsedMs": 0,
+              "details": {
+                "rewritten": "读取 mysql.user 里有多少个用户",
+                "original": "读取 mysql.user 里有多少个用户",
+                "replacements": []
+              }
+            },
+            {
+              "name": "Schema Linking",
+              "status": "REJECTED",
+              "elapsedMs": 0,
+              "details": {
+                "tables": [],
+                "reasons": []
+              }
+            },
+            {
+              "name": "Unknown Field Check",
+              "status": "SKIPPED",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "SQL Generation",
+              "status": "SKIPPED",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "SQL Guard",
+              "status": "SKIPPED",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "SQL Execution",
+              "status": "SKIPPED",
+              "elapsedMs": 0,
+              "details": {}
+            },
+            {
+              "name": "Answer",
+              "status": "REJECTED",
+              "elapsedMs": 0,
+              "details": {
+                "reason": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）"
+              }
+            }
+          ],
+          "totalElapsedMs": 0
+        },
+        "clarification": null
+      }
+    }
+  },
+  "notes": {
+    "sameSessionContinues": true,
+    "otherIsolated": true,
+    "sharedRejected": true,
+    "lease": {
+      "persistedAcrossRestart": false,
+      "storage": "memory",
+      "idleMinutes": 30,
+      "maxTurns": 8,
+      "note": "会话只保存在当前服务进程中，重启后清空，空闲 30 分钟后过期。不使用 Redis 保存会话。"
+    }
+  }
+}

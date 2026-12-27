@@ -1,0 +1,472 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "scope": "ten questions absent from the licensed documents, not the frozen holdout",
+  "noAnswer": {
+    "askRefused": 0,
+    "gateRefused": 9,
+    "total": 10,
+    "askByReason": {},
+    "gateByReason": {
+      "INSUFFICIENT_EVIDENCE": 8,
+      "LLM_REFUSAL": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "RK-NA-01",
+      "question": "根据已入库的《静夜思》，这首诗写于哪一年？",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "已入库的《静夜思》文档中只包含诗题、作者（李白）、诗句正文以及“作品属公有领域”的说明，**没有记载这首诗写于哪一年**，因此无法据此回答具体年份。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "jing-ye-si.png",
+          "page": 1,
+          "similarity": 0.5015535057517075,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "chun-xiao.jpg",
+          "page": 1,
+          "similarity": 0.43756750598147554,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3559342112580418,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3514553872128635,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "bill-of-rights-1689-scan.pdf",
+          "page": 1,
+          "similarity": 0.3438993785441298,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 4382
+    },
+    {
+      "id": "RK-NA-02",
+      "question": "根据已入库的《春晓》，这首诗写于哪个县？",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "已入库的《春晓》文档中只包含诗题、作者孟浩然和诗句正文，并没有提到这首诗写于哪个县，因此无法据此回答。文档中也没有相关线索，我不能编造地点。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "chun-xiao.jpg",
+          "page": 1,
+          "similarity": 0.4880604147911072,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "jing-ye-si.png",
+          "page": 1,
+          "similarity": 0.3804756856531749,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.36964237689971924,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.32574895859488695,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.29554508017137904,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 4163
+    },
+    {
+      "id": "RK-NA-03",
+      "question": "According to the ingested Gift of the Magi PDF, what is its ISBN?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "根据已入库的《The Gift of the Magi》PDF 文档，其中没有提供 ISBN 信息。文档第 1 页只包含作者（O. Henry）、公有领域声明，以及来源信息：Project Gutenberg 电子书编号 7256（https://www.gutenberg.org/ebooks/7256）。因此无法从该文档中得出 ISBN。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 1,
+          "similarity": 0.5847054472390094,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.4246704235476515,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.4019781111491916,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "word-loading-dock.docx",
+          "page": 1,
+          "similarity": 0.3873154867275497,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.3798790317665667,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 3366
+    },
+    {
+      "id": "RK-NA-04",
+      "question": "According to the ingested Tell-Tale Heart, how many copies were printed in its first edition?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "文档中没有相关信息。\n\n根据已入库的《The Tell-Tale Heart》文档，其中并未提及第一版的印刷数量——检索到的内容只有作品标题本身，没有关于出版印数的说明。因此无法回答这个问题。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.4323592572533437,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 4,
+          "similarity": 0.4276059865951538,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 1,
+          "similarity": 0.4206254780292511,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.42020184277285155,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 2,
+          "similarity": 0.40742049835385397,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 4885
+    },
+    {
+      "id": "RK-NA-05",
+      "question": "According to the ingested 1790 census table, what was California's population?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": false,
+      "gateReason": null,
+      "answer": "根据已入库的 1790 年人口普查表（`census-1790-table.pdf` 第 1 页），**没有加利福尼亚的人口数据**。\n\n该表列出的地区/分组中不包含 California（当时加州尚未成为美国的一部分，1790 年普查只覆盖美国现有的地区、分区和州）。因此无法从这份资料中得知加利福尼亚的人口数字。",
+      "gateAnswer": "资料中没有提供加利福尼亚州的人口数据；`census-1790-table.pdf` 第1页列出的地区/分组中未包含 California。因此根据提供的参考资料，无法得知 California 的人口。",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5774590465377635,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.4710248253054867,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.398942577870413,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.3968658565540869,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.36364705725277213,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 4675
+    },
+    {
+      "id": "RK-NA-06",
+      "question": "根据已入库的《论语》正文，孔子的出生年是哪一年？",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "已入库的《论语》正文中没有记载孔子的出生年份，因此无法据此回答。\n\n《论语》是记录孔子及其弟子言行的语录体文献，正文里并没有生卒年一类的传记信息。检索到的内容（如「學而第一」「顏淵第十二」「季氏第十六」等篇章）均为对话与言论，未出现出生年份。孔子的生年（一般认为是公元前551年）属于后世史书（如《史记·孔子世家》）的记载，不在《论语》正文范围内。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "lunyu.pdf",
+          "page": 1,
+          "similarity": 0.47162742437335914,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 14,
+          "similarity": 0.4540499746799598,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 5,
+          "similarity": 0.4516448734229985,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 13,
+          "similarity": 0.44871140749182525,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 21,
+          "similarity": 0.44768615534727874,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 4101
+    },
+    {
+      "id": "RK-NA-07",
+      "question": "According to the ingested Gettysburg Address pamphlet, what telephone number is printed for the printer?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "根据已入库的文档，无法回答这个问题——文档中没有印有印刷商电话号码的相关内容。\n\n检索到的 Gettysburg Address 小册子页面（gettysburg-address-scan.pdf 第3页）只包含演说正文及“Copied from Facsimile of the Final Revision...”等字样，并未出现任何印刷商的电话号码。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "gettysburg-address-scan.pdf",
+          "page": 3,
+          "similarity": 0.505327865957727,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-03-scan-notice.pdf",
+          "page": 1,
+          "similarity": 0.47260341211537127,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "word-loading-dock.docx",
+          "page": 1,
+          "similarity": 0.44242508537844105,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.4367081560666476,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "image-east-door.png",
+          "page": 1,
+          "similarity": 0.4296808582734557,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 3741
+    },
+    {
+      "id": "RK-NA-08",
+      "question": "According to the ingested Declaration of Independence, what is the phone number of the Congress?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "已入库的文档中没有关于国会电话号码的信息。\n\n检索到的文档实际是美国宪法（us-constitution.pdf）的内容，其中只涉及国会的立法权、征税权、总统选举程序等条款，并没有出现任何电话号码。因此无法回答这个问题——文档中不存在该信息。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.5118811421465203,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 6,
+          "similarity": 0.4891738891601598,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 3,
+          "similarity": 0.4701762041502112,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 8,
+          "similarity": 0.46769288374824103,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 8,
+          "similarity": 0.462364437439178,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 3663
+    },
+    {
+      "id": "RK-NA-09",
+      "question": "根据已入库的 1689 年权利法案扫描页，印刷厂电话是多少？",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "已入库的 1689 年权利法案扫描页（bill-of-rights-1689-scan.pdf 第 1 页）中只包含标题信息，没有印刷厂电话等出版信息，因此文档中查不到该内容。",
+      "gateAnswer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "bill-of-rights-1689-scan.pdf",
+          "page": 1,
+          "similarity": 0.4643024802207947,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 99,
+          "similarity": 0.380546622308888,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 89,
+          "similarity": 0.3798719644546509,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 39,
+          "similarity": 0.37758899860349304,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "page": 98,
+          "similarity": 0.37470145150129364,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 3795
+    },
+    {
+      "id": "RK-NA-10",
+      "question": "According to the ingested Constitution, how many senators does Article 8 create?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "askRefused": false,
+      "askReason": "ANSWERED",
+      "gateRefused": true,
+      "gateReason": "LLM_REFUSAL",
+      "answer": "根据已入库的宪法文档，无法回答“Article 8 设立了多少名参议员”——文档中没有出现“Article 8”这一条款，也没有说明该条款设立的参议员人数。\n\n文档中唯一相关的内容是：参议院“由每州两名参议员组成”（us-constitution.pdf 第1页），但该表述并未标注为 Article 8。",
+      "gateAnswer": "I don’t know based on the provided references. The excerpts do not mention “Article 8” or state how many senators Article 8 creates.  \n\nThe only relevant passage says the Senate “shall be composed of two Senators from each State” — [us-constitution.pdf，第1页]，but it is not labeled as Article 8.",
+      "sources": [
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.4558373987674713,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 2,
+          "similarity": 0.4312720257802032,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.4226762056350708,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 9,
+          "similarity": 0.4161650786498243,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.40762735514314996,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 4936
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "e66f8cc6e2d308962ba127fcb9b6f0ae0ee64484"
+}

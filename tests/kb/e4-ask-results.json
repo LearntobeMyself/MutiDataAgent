@@ -1,0 +1,597 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/kb/e4-questions.json",
+  "questionCount": 10,
+  "correct": 10,
+  "accuracy": 1.0,
+  "filesWithACorrectQuestion": [
+    "kb-01-text-visitor.pdf",
+    "kb-02-table-stock.pdf",
+    "kb-03-scan-notice.pdf",
+    "kb-04-heading-long.pdf",
+    "kb-05-text-safety.pdf",
+    "kb-06-text-calendar.pdf",
+    "kb-07-text-vendor.pdf",
+    "kb-08-text-facility.pdf",
+    "kb-09-text-faq.pdf",
+    "kb-10-text-shipping.pdf"
+  ],
+  "note": "Uses documents already stored. This run does not upload files.",
+  "records": [
+    {
+      "id": "E4-01",
+      "file": "kb-01-text-visitor.pdf",
+      "type": "文字 PDF",
+      "question": "二楼西侧接待室的访客登记册编号是什么？",
+      "expectedPage": 2,
+      "expectedEvidence": "KB01-VISITOR-7301",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "二楼西侧接待室的访客登记册编号是 **KB01-VISITOR-7301**（见《kb-01-text-visitor.pdf》第2页）。",
+      "returnedCount": 2,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "page": 2,
+          "section": null,
+          "similarity": 0.7952902561080207,
+          "content": "接待室在二楼西侧。 访客登记册编号是KB01-VISITOR-7301。"
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.41531628370285034,
+          "content": "样本库访客须知。进入前要换鞋，并在前台领取临时卡。 本页不写登记册编号。"
+        }
+      ],
+      "topDocumentName": "kb-01-text-visitor.pdf",
+      "topPage": 2,
+      "topSimilarity": 0.7952902561080207,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3614
+    },
+    {
+      "id": "E4-02",
+      "file": "kb-02-table-stock.pdf",
+      "type": "含表格的 PDF",
+      "question": "冷藏箱库存台账标记是什么？",
+      "expectedPage": 1,
+      "expectedEvidence": "KB02-STOCK-14",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "冷藏箱库存台账标记是 **KB02-STOCK-14**（依据：kb-02-table-stock.pdf 第1页，库存表中冷藏箱 14 台对应此标记）。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-02-table-stock.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.6632195112007446,
+          "content": "样本库库存表。下表只统计在库数量。 物品 数量 台账标记 冷藏箱 14台 KB02-STOCK-14 干燥剂 6盒 本行不是冷藏箱台账 冷藏箱库存台账标记是KB02-STOCK-14。"
+        },
+        {
+          "documentName": "kb-10-text-shipping.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.5064014347315264,
+          "content": "样本库发运说明。包装前核对目的地。 发运温控标记是KB10-SHIP-2到8度。"
+        },
+        {
+          "documentName": "kb-04-heading-long.pdf",
+          "page": 2,
+          "section": "4 存放",
+          "similarity": 0.43586007142901073,
+          "content": "4 存放 样本库存放在阴凉柜。"
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.42150070795421124,
+          "content": "样本库安全说明。通道保持畅通。 急救箱位置标记是KB05-AID-东墙。"
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.41440100712779204,
+          "content": "样本库供应商说明。送货前要预约。 供应商回访标记是KB07-VENDOR-青禾。"
+        }
+      ],
+      "topDocumentName": "kb-02-table-stock.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.6632195112007446,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3794
+    },
+    {
+      "id": "E4-03",
+      "file": "kb-03-scan-notice.pdf",
+      "type": "扫描页 PDF",
+      "question": "What is the north gate spare key code?",
+      "expectedPage": 1,
+      "expectedEvidence": "KB03-GATE-4418",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "北门备用钥匙密码是 **KB03-GATE-4418**（来源：kb-03-scan-notice.pdf 第1页）。",
+      "returnedCount": 1,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-03-scan-notice.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.6807608794712509,
+          "content": "The north gate spare key code is KB03-GATE-4418."
+        }
+      ],
+      "topDocumentName": "kb-03-scan-notice.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.6807608794712509,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3832
+    },
+    {
+      "id": "E4-04",
+      "file": "kb-04-heading-long.pdf",
+      "type": "标题层级混乱的长 PDF",
+      "question": "样本库防潮剂更换标记是什么？",
+      "expectedPage": 3,
+      "expectedEvidence": "KB04-DRY-21",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "样本库防潮剂更换标记是 **KB04-DRY-21**（见《kb-04-heading-long.pdf》第3页“6.1 防潮”）。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-04-heading-long.pdf",
+          "page": 3,
+          "section": "6 搬运 / 6.1 防潮",
+          "similarity": 0.7023506164550831,
+          "content": "6.1 防潮 样本库防潮剂更换标记是KB04-DRY-21。"
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4561781909359588,
+          "content": "样本库访客须知。进入前要换鞋，并在前台领取临时卡。 本页不写登记册编号。"
+        },
+        {
+          "documentName": "kb-04-heading-long.pdf",
+          "page": 1,
+          "section": "3 验收",
+          "similarity": 0.4524563579287324,
+          "content": "3 验收 本页不写防潮剂更换标记。"
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4439710114019515,
+          "content": "样本库门禁说明。卡片丢失要立刻停用。 门禁失效标记是KB08-DOOR-午休。"
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.43085770515031674,
+          "content": "样本库供应商说明。送货前要预约。 供应商回访标记是KB07-VENDOR-青禾。"
+        }
+      ],
+      "topDocumentName": "kb-04-heading-long.pdf",
+      "topPage": 3,
+      "topSimilarity": 0.7023506164550831,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3397
+    },
+    {
+      "id": "E4-05",
+      "file": "kb-05-text-safety.pdf",
+      "type": "文字 PDF",
+      "question": "样本库急救箱位置标记是什么？",
+      "expectedPage": 1,
+      "expectedEvidence": "KB05-AID-东墙",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "样本库急救箱位置标记是 **KB05-AID-东墙**（见《样本库安全说明》）。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.6560868415884292,
+          "content": "样本库安全说明。通道保持畅通。 急救箱位置标记是KB05-AID-东墙。"
+        },
+        {
+          "documentName": "kb-02-table-stock.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.43430427619555256,
+          "content": "样本库库存表。下表只统计在库数量。 物品 数量 台账标记 冷藏箱 14台 KB02-STOCK-14 干燥剂 6盒 本行不是冷藏箱台账 冷藏箱库存台账标记是KB02-STOCK-14。"
+        },
+        {
+          "documentName": "kb-10-text-shipping.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4324481616153767,
+          "content": "样本库发运说明。包装前核对目的地。 发运温控标记是KB10-SHIP-2到8度。"
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.42980238795280457,
+          "content": "样本库门禁说明。卡片丢失要立刻停用。 门禁失效标记是KB08-DOOR-午休。"
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.426073951306163,
+          "content": "样本库供应商说明。送货前要预约。 供应商回访标记是KB07-VENDOR-青禾。"
+        }
+      ],
+      "topDocumentName": "kb-05-text-safety.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.6560868415884292,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 2617
+    },
+    {
+      "id": "E4-06",
+      "file": "kb-06-text-calendar.pdf",
+      "type": "文字 PDF",
+      "question": "样本库停机窗口标记是什么？",
+      "expectedPage": 2,
+      "expectedEvidence": "KB06-WINDOW-周五22点",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "根据已入库文档，样本库的停机窗口标记是 **KB06-WINDOW-周五22点**（出自《样本库开放日历》第2页，该页同时说明夜间不做常规接待）。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-06-text-calendar.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.5746490530565102,
+          "content": "样本库开放日历。工作日白天可以预约进入。 本页不写停机窗口。"
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.5556665062904358,
+          "content": "样本库门禁说明。卡片丢失要立刻停用。 门禁失效标记是KB08-DOOR-午休。"
+        },
+        {
+          "documentName": "kb-06-text-calendar.pdf",
+          "page": 2,
+          "section": null,
+          "similarity": 0.500244140625,
+          "content": "夜间不做常规接待。 停机窗口标记是KB06-WINDOW-周五22点。"
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4569797490227081,
+          "content": "样本库安全说明。通道保持畅通。 急救箱位置标记是KB05-AID-东墙。"
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4467057420821712,
+          "content": "样本库供应商说明。送货前要预约。 供应商回访标记是KB07-VENDOR-青禾。"
+        }
+      ],
+      "topDocumentName": "kb-06-text-calendar.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.5746490530565102,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 2612
+    },
+    {
+      "id": "E4-07",
+      "file": "kb-07-text-vendor.pdf",
+      "type": "文字 PDF",
+      "question": "样本库供应商回访标记是什么？",
+      "expectedPage": 1,
+      "expectedEvidence": "KB07-VENDOR-青禾",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "根据已入库文档，**样本库供应商回访标记是 KB07-VENDOR-青禾**。\n\n该信息来自《样本库供应商说明》（kb-07-text-vendor.pdf 第1页），同页还提到送货前需要预约。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.6568727297522831,
+          "content": "样本库供应商说明。送货前要预约。 供应商回访标记是KB07-VENDOR-青禾。"
+        },
+        {
+          "documentName": "kb-09-text-faq.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.5019426939555771,
+          "content": "样本库常见问题。借出样本需要登记。 复核规则标记是KB09-FAQ-双人复核。"
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.41495213419484367,
+          "content": "样本库访客须知。进入前要换鞋，并在前台领取临时卡。 本页不写登记册编号。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 465,
+          "section": null,
+          "similarity": 0.40976038575172713,
+          "content": "规模实验 SCALE-500-0465。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0465。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 466,
+          "section": null,
+          "similarity": 0.4096197187900572,
+          "content": "规模实验 SCALE-500-0466。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0466。"
+        }
+      ],
+      "topDocumentName": "kb-07-text-vendor.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.6568727297522831,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3043
+    },
+    {
+      "id": "E4-08",
+      "file": "kb-08-text-facility.pdf",
+      "type": "文字 PDF",
+      "question": "样本库门禁失效标记是什么？",
+      "expectedPage": 1,
+      "expectedEvidence": "KB08-DOOR-午休",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "根据已入库文档，样本库门禁失效标记是 **KB08-DOOR-午休**（出自 kb-08-text-facility.pdf 第1页的样本库门禁说明，其中提到卡片丢失要立刻停用）。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.7113009267270025,
+          "content": "样本库门禁说明。卡片丢失要立刻停用。 门禁失效标记是KB08-DOOR-午休。"
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4584555327892337,
+          "content": "样本库安全说明。通道保持畅通。 急救箱位置标记是KB05-AID-东墙。"
+        },
+        {
+          "documentName": "kb-09-text-faq.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4485991658450168,
+          "content": "样本库常见问题。借出样本需要登记。 复核规则标记是KB09-FAQ-双人复核。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 166,
+          "section": null,
+          "similarity": 0.4451713031326171,
+          "content": "规模实验 SCALE-500-0166。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0166。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 167,
+          "section": null,
+          "similarity": 0.4439159300277262,
+          "content": "规模实验 SCALE-500-0167。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0167。"
+        }
+      ],
+      "topDocumentName": "kb-08-text-facility.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.7113009267270025,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 2409
+    },
+    {
+      "id": "E4-09",
+      "file": "kb-09-text-faq.pdf",
+      "type": "文字 PDF",
+      "question": "样本库复核规则标记是什么？",
+      "expectedPage": 1,
+      "expectedEvidence": "KB09-FAQ-双人复核",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "根据已入库文档，样本库的复核规则标记是 **KB09-FAQ-双人复核**（出自《样本库常见问题》文档）。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-09-text-faq.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.6407621907960741,
+          "content": "样本库常见问题。借出样本需要登记。 复核规则标记是KB09-FAQ-双人复核。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 258,
+          "section": null,
+          "similarity": 0.507581606733251,
+          "content": "规模实验 SCALE-500-0258。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0258。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 251,
+          "section": null,
+          "similarity": 0.5070839683836672,
+          "content": "规模实验 SCALE-500-0251。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0251。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 281,
+          "section": null,
+          "similarity": 0.5063142331336212,
+          "content": "规模实验 SCALE-500-0281。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0281。"
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 256,
+          "section": null,
+          "similarity": 0.5062526170165906,
+          "content": "规模实验 SCALE-500-0256。 此页只用于耗时测量，不是知识库样本。 标记语是 SCALE-500-0256。"
+        }
+      ],
+      "topDocumentName": "kb-09-text-faq.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.6407621907960741,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 2771
+    },
+    {
+      "id": "E4-10",
+      "file": "kb-10-text-shipping.pdf",
+      "type": "文字 PDF",
+      "question": "样本库发运温控标记是什么？",
+      "expectedPage": 1,
+      "expectedEvidence": "KB10-SHIP-2到8度",
+      "httpStatus": 200,
+      "success": true,
+      "evidenceHit": true,
+      "answerHit": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "样本库发运温控标记是 **KB10-SHIP-2到8度**。\n\n依据：样本库发运说明（kb-10-text-shipping.pdf 第1页）中明确写明“发运温控标记是KB10-SHIP-2到8度”。",
+      "returnedCount": 5,
+      "topK": 5,
+      "threshold": 0.4,
+      "aboveThreshold": [
+        {
+          "documentName": "kb-10-text-shipping.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.7001205921316865,
+          "content": "样本库发运说明。包装前核对目的地。 发运温控标记是KB10-SHIP-2到8度。"
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.49017870309099076,
+          "content": "样本库供应商说明。送货前要预约。 供应商回访标记是KB07-VENDOR-青禾。"
+        },
+        {
+          "documentName": "kb-02-table-stock.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4748894229333561,
+          "content": "样本库库存表。下表只统计在库数量。 物品 数量 台账标记 冷藏箱 14台 KB02-STOCK-14 干燥剂 6盒 本行不是冷藏箱台账 冷藏箱库存台账标记是KB02-STOCK-14。"
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.4457667538176112,
+          "content": "样本库安全说明。通道保持畅通。 急救箱位置标记是KB05-AID-东墙。"
+        },
+        {
+          "documentName": "kb-09-text-faq.pdf",
+          "page": 1,
+          "section": null,
+          "similarity": 0.43388096791151554,
+          "content": "样本库常见问题。借出样本需要登记。 复核规则标记是KB09-FAQ-双人复核。"
+        }
+      ],
+      "topDocumentName": "kb-10-text-shipping.pdf",
+      "topPage": 1,
+      "topSimilarity": 0.7001205921316865,
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 2965
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-09",
+  "gitCommit": "3cf671d27e1c36a6dd03df5d64c649280ddf941c"
+}

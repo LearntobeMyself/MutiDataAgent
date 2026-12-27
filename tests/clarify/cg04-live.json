@@ -1,0 +1,32 @@
+[
+  {
+    "question": "销售额的趋势是什么？",
+    "http": 200,
+    "success": true,
+    "intent": "CLARIFICATION",
+    "missing": [
+      "时间"
+    ],
+    "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率；对象是销售额。缺『时间』：哪一年或哪段时间。例：2023 年。你可以这样补充，例如：2023 年；2013 年相对 2012 年。",
+    "sql": null,
+    "rows": [],
+    "error": null,
+    "elapsedMs": 287
+  },
+  {
+    "question": "2024年相对2023年，按全部发票总额计算增长率",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "missing": null,
+    "answer": "按全部发票总额计算，2024 年相对 2023 年的增长率为 **1.693%**（约 1.69%）。\n\n需要说明的是，这个结果只给出了两年的整体增长率，无法反映年度内的月度或季度趋势。如果你需要更细的趋势（例如按月、按季度或按产品线），可以告诉我，我再查询。",
+    "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) * 100 AS GrowthRate\nFROM Invoice\nWHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+    "rows": [
+      {
+        "GrowthRate": 1.693002
+      }
+    ],
+    "error": null,
+    "elapsedMs": 7042
+  }
+]

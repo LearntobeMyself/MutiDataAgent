@@ -1,0 +1,39 @@
+{
+  "split": "dev",
+  "chinook": [
+    {"id": "B1-01", "question": "有多少位艺术家？", "expectedTables": ["Artist"], "requiredColumns": ["Artist.Name"], "forbiddenTables": ["Employee", "Customer", "Album"]},
+    {"id": "B1-02", "question": "一共有多少张专辑？", "expectedTables": ["Album"], "requiredColumns": ["Album.Title"], "forbiddenTables": ["Customer", "Employee", "Invoice"]},
+    {"id": "B1-03", "question": "歌曲一共有多少首？", "expectedTables": ["Track"], "requiredColumns": ["Track.Name"], "forbiddenTables": ["InvoiceLine", "Playlist"]},
+    {"id": "B1-04", "question": "一共有多少种音乐类型？", "expectedTables": ["Genre"], "requiredColumns": ["Genre.Name"], "forbiddenTables": ["MediaType", "Artist"]},
+    {"id": "B1-05", "question": "有哪些摇滚音乐家？", "expectedTables": ["Artist", "Album", "Track", "Genre"], "requiredColumns": ["Artist.Name", "Genre.Name"], "forbiddenTables": ["Customer", "Employee", "Invoice"]},
+    {"id": "B1-06", "question": "统计每种音乐类型有多少首歌曲", "expectedTables": ["Genre", "Track"], "requiredColumns": ["Genre.Name", "Track.TrackId"], "forbiddenTables": ["Artist", "Album", "MediaType"]},
+    {"id": "B1-07", "question": "单价为 0.99 的歌曲有多少首？", "expectedTables": ["Track"], "requiredColumns": ["Track.UnitPrice"], "forbiddenTables": ["InvoiceLine", "Invoice"]},
+    {"id": "B1-08", "question": "歌曲的作曲者是谁？", "expectedTables": ["Track"], "requiredColumns": ["Track.Composer"], "forbiddenTables": ["Artist", "InvoiceLine"]},
+    {"id": "B1-09", "question": "有多少位客户？", "expectedTables": ["Customer"], "requiredColumns": ["Customer.CustomerId"], "forbiddenTables": ["Employee", "Artist"]},
+    {"id": "B1-10", "question": "客户来自哪些国家？", "expectedTables": ["Customer"], "requiredColumns": ["Customer.Country"], "forbiddenTables": ["Employee", "Invoice"]},
+    {"id": "B1-11", "question": "客户邮箱是什么？", "expectedTables": ["Customer"], "requiredColumns": ["Customer.Email"], "forbiddenTables": ["Employee", "Artist"]},
+    {"id": "B1-12", "question": "有多少位员工？", "expectedTables": ["Employee"], "requiredColumns": ["Employee.EmployeeId"], "forbiddenTables": ["Customer", "Artist"]},
+    {"id": "B1-13", "question": "员工的职位是什么？", "expectedTables": ["Employee"], "requiredColumns": ["Employee.Title"], "forbiddenTables": ["Album", "Customer"]},
+    {"id": "B1-14", "question": "员工的入职日期是什么时候？", "expectedTables": ["Employee"], "requiredColumns": ["Employee.HireDate"], "forbiddenTables": ["Customer"]},
+    {"id": "B1-15", "question": "发票的总金额是多少？", "expectedTables": ["Invoice", "InvoiceLine"], "requiredColumns": ["Invoice.Total", "InvoiceLine.Quantity"], "forbiddenTables": ["Artist", "Employee"]},
+    {"id": "B1-16", "question": "发票明细里的歌曲购买数量是多少？", "expectedTables": ["Invoice", "InvoiceLine", "Track"], "requiredColumns": ["InvoiceLine.Quantity", "Track.Name"], "forbiddenTables": ["Artist", "Employee", "Playlist"]},
+    {"id": "B1-17", "question": "这张发票是哪位客户的？", "expectedTables": ["Invoice", "InvoiceLine", "Customer"], "requiredColumns": ["Invoice.CustomerId", "Customer.LastName"], "forbiddenTables": ["Artist", "Employee"]},
+    {"id": "B1-18", "question": "客户的支持员工是谁？", "expectedTables": ["Customer", "Employee"], "requiredColumns": ["Customer.SupportRepId", "Employee.FirstName"], "forbiddenTables": ["Artist", "Invoice"]},
+    {"id": "B1-19", "question": "播放列表里有哪些歌曲？", "expectedTables": ["Playlist", "PlaylistTrack", "Track"], "requiredColumns": ["Playlist.Name", "Track.Name"], "forbiddenTables": ["Invoice", "Customer"]},
+    {"id": "B1-20", "question": "播放列表叫什么名字？", "expectedTables": ["Playlist"], "requiredColumns": ["Playlist.Name"], "forbiddenTables": ["Track", "Invoice"]},
+    {"id": "B1-21", "question": "有哪些媒体类型？", "expectedTables": ["MediaType"], "requiredColumns": ["MediaType.Name"], "forbiddenTables": ["Genre", "Track"]},
+    {"id": "B1-22", "question": "专辑属于哪位艺术家？", "expectedTables": ["Album", "Artist"], "requiredColumns": ["Album.ArtistId", "Artist.Name"], "forbiddenTables": ["Customer", "Employee", "Invoice"]}
+  ],
+  "adventureWorks": [
+    {"id": "AW-01", "question": "有多少客户？", "expectedTop": "Sales.Customer", "forbiddenTables": ["HumanResources.Employee"]},
+    {"id": "AW-02", "question": "有多少员工？", "expectedTop": "HumanResources.Employee", "forbiddenTables": ["Sales.Customer"]},
+    {"id": "AW-03", "question": "销售订单的总额是多少？", "expectedTop": "Sales.SalesOrderHeader", "forbiddenTables": ["Purchasing.PurchaseOrderHeader"]},
+    {"id": "AW-04", "question": "采购订单的总额是多少？", "expectedTop": "Purchasing.PurchaseOrderHeader", "forbiddenTables": ["Sales.SalesOrderHeader"]},
+    {"id": "AW-05", "question": "销售明细的数量是多少？", "expectedTop": "Sales.SalesOrderDetail", "forbiddenTables": ["Purchasing.PurchaseOrderDetail"]},
+    {"id": "AW-06", "question": "采购明细的数量是多少？", "expectedTop": "Purchasing.PurchaseOrderDetail", "forbiddenTables": ["Sales.SalesOrderDetail"]},
+    {"id": "AW-07", "question": "有哪些产品类别？", "expectedTop": "Production.ProductCategory", "forbiddenTables": ["HumanResources.Department"]},
+    {"id": "AW-08", "question": "产品标价是多少？", "expectedTop": "Production.Product", "forbiddenTables": ["Production.ProductCategory"]},
+    {"id": "AW-09", "question": "有哪些供应商？", "expectedTop": "Purchasing.Vendor", "forbiddenTables": ["Sales.Store"]},
+    {"id": "AW-10", "question": "购物车里有多少件？", "expectedTop": "Sales.ShoppingCartItem", "forbiddenTables": ["Production.Product"]}
+  ]
+}

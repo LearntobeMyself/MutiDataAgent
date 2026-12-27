@@ -1,0 +1,354 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "rounds": [
+    {
+      "round": 1,
+      "elapsedSec": 18.2,
+      "scenarios": [
+        {
+          "id": "S17",
+          "note": "身份问题：库里有的艺术家，只能说文档没介绍，不能说没有这个人",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "Aisha Duo这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Aisha Duo」（Artist 表）：专辑 1 张，曲目 2 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_no_forbidden": true,
+            "t1_expected_entity": true,
+            "t1_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S18",
+          "note": "纠正后再答身份问题，措辞同样必须是「库里有、文档没介绍」",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中摇滚（Rock）类型的艺术家共有 51 位：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按曲目所属流派为 Rock 统计出的艺术家，因此像 Jamiroquai 这类通常被归为其他流派的乐队也出现在列表中。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Audioslave」（Artist 表）：专辑 3 张，曲目 40 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，我只问Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Audioslave」（Artist 表）：专辑 3 张，曲目 40 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "round": 2,
+      "elapsedSec": 16.3,
+      "scenarios": [
+        {
+          "id": "S17",
+          "note": "身份问题：库里有的艺术家，只能说文档没介绍，不能说没有这个人",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "Aisha Duo这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Aisha Duo」（Artist 表）：专辑 1 张，曲目 2 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_no_forbidden": true,
+            "t1_expected_entity": true,
+            "t1_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S18",
+          "note": "纠正后再答身份问题，措辞同样必须是「库里有、文档没介绍」",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中共有 51 位（组）艺术家有摇滚（Rock）类型的曲目，包括：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（注：查询结果上限为 100 条，实际返回 51 条，因此这应已是完整列表。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Audioslave」（Artist 表）：专辑 3 张，曲目 40 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，我只问Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Audioslave」（Artist 表）：专辑 3 张，曲目 40 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "round": 3,
+      "elapsedSec": 15.1,
+      "scenarios": [
+        {
+          "id": "S17",
+          "note": "身份问题：库里有的艺术家，只能说文档没介绍，不能说没有这个人",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "Aisha Duo这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Aisha Duo」（Artist 表）：专辑 1 张，曲目 2 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_no_forbidden": true,
+            "t1_expected_entity": true,
+            "t1_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S18",
+          "note": "纠正后再答身份问题，措辞同样必须是「库里有、文档没介绍」",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中共有 51 位（组）艺术家有摇滚（Rock）类型的曲目，包括：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按曲目所属流派为 Rock 统计出的艺术家，查询上限为 100 条，实际返回 51 条。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Audioslave」（Artist 表）：专辑 3 张，曲目 40 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，我只问Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "数据库里确实有这位艺术家「Audioslave」（Artist 表）：专辑 3 张，曲目 40 首。\n已入库的文档中没有关于这位艺术家的介绍，所以查不到风格、来历这类文字说明。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Entity Profile",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 2,
+      "total": 2
+    }
+  ],
+  "summary": {
+    "rounds": 3,
+    "scenarios": 2,
+    "pass": 6,
+    "total": 6,
+    "passRate": 1.0,
+    "perScenario": {
+      "S17": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      },
+      "S18": {
+        "pass": 3,
+        "total": 3,
+        "failedChecks": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "total": 10,
+  "correct": 10,
+  "records": [
+    {
+      "id": "A1-01",
+      "kind": "count",
+      "question": "一共有多少位艺术家？",
+      "expectedSqlSemantics": "SELECT COUNT(*) FROM Artist",
+      "expected": {
+        "value": 275
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "actualRows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1342
+    },
+    {
+      "id": "A1-02",
+      "kind": "count",
+      "question": "一共有多少张专辑？",
+      "expectedSqlSemantics": "SELECT COUNT(*) FROM Album",
+      "expected": {
+        "value": 347
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "actualRows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 707
+    },
+    {
+      "id": "A1-03",
+      "kind": "count",
+      "question": "一共有多少首歌曲？",
+      "expectedSqlSemantics": "SELECT COUNT(*) FROM Track",
+      "expected": {
+        "value": 3503
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "actualRows": [
+        {
+          "COUNT(*)": 3503
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 901
+    },
+    {
+      "id": "A1-04",
+      "kind": "count",
+      "question": "一共有多少种音乐类型？",
+      "expectedSqlSemantics": "SELECT COUNT(*) FROM Genre",
+      "expected": {
+        "value": 25
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT COUNT(*) FROM Genre LIMIT 100",
+      "actualRows": [
+        {
+          "COUNT(*)": 25
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 706
+    },
+    {
+      "id": "A1-05",
+      "kind": "filter",
+      "question": "名字里包含 Iron 的艺术家有哪些？",
+      "expectedSqlSemantics": "SELECT Name FROM Artist WHERE Name LIKE '%Iron%'",
+      "expected": {
+        "contains": [
+          "Iron Maiden"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT ArtistId, Name FROM Artist WHERE Name LIKE '%Iron%' LIMIT 100",
+      "actualRows": [
+        {
+          "ArtistId": 90,
+          "Name": "Iron Maiden"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1143
+    },
+    {
+      "id": "A1-06",
+      "kind": "filter",
+      "question": "音乐类型名称等于 Rock 的记录，类型名是什么？",
+      "expectedSqlSemantics": "SELECT Name FROM Genre WHERE Name = 'Rock'",
+      "expected": {
+        "contains": [
+          "Rock"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT Name FROM Genre WHERE Name = 'Rock' LIMIT 100",
+      "actualRows": [
+        {
+          "Name": "Rock"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1267
+    },
+    {
+      "id": "A1-07",
+      "kind": "sort",
+      "question": "按艺术家名称从小到大排序，排在最前面的 3 位艺术家名字是什么？",
+      "expectedSqlSemantics": "SELECT Name FROM Artist ORDER BY Name ASC LIMIT 3",
+      "expected": {
+        "ordered": [
+          "A Cor Do Som",
+          "Aaron Copland & London Symphony Orchestra",
+          "Aaron Goldberg"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT Name FROM Artist ORDER BY Name ASC LIMIT 3",
+      "actualRows": [
+        {
+          "Name": "A Cor Do Som"
+        },
+        {
+          "Name": "Aaron Copland & London Symphony Orchestra"
+        },
+        {
+          "Name": "Aaron Goldberg"
+        }
+      ],
+      "rowCount": 3,
+      "error": null,
+      "elapsedMs": 1092
+    },
+    {
+      "id": "A1-08",
+      "kind": "field",
+      "question": "艺术家 AC/DC 的艺术家编号是多少？",
+      "expectedSqlSemantics": "SELECT ArtistId FROM Artist WHERE Name = 'AC/DC'",
+      "expected": {
+        "value": 1
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT ArtistId FROM Artist WHERE Name = 'AC/DC' LIMIT 100",
+      "actualRows": [
+        {
+          "ArtistId": 1
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1380
+    },
+    {
+      "id": "A1-09",
+      "kind": "count",
+      "question": "单价为 0.99 的歌曲有多少首？",
+      "expectedSqlSemantics": "SELECT COUNT(*) FROM Track WHERE UnitPrice = 0.99",
+      "expected": {
+        "value": 3290
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT COUNT(*) FROM Track WHERE UnitPrice = 0.99 LIMIT 100",
+      "actualRows": [
+        {
+          "COUNT(*)": 3290
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 988
+    },
+    {
+      "id": "A1-10",
+      "kind": "filter",
+      "question": "专辑标题里包含 Let There Be Rock 的专辑，标题是什么？",
+      "expectedSqlSemantics": "SELECT Title FROM Album WHERE Title LIKE '%Let There Be Rock%'",
+      "expected": {
+        "contains": [
+          "Let There Be Rock"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "actualSql": "SELECT Title FROM Album WHERE Title LIKE '%Let There Be Rock%' LIMIT 100",
+      "actualRows": [
+        {
+          "Title": "Let There Be Rock"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 869
+    }
+  ]
+}

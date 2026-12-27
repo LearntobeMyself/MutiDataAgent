@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/gettysburg-address-scan.pdf",
+  "uploadStatus": 200,
+  "documentId": "5f2f217d-5658-4c32-a9dd-fb2a62839bf7",
+  "pageCount": 4,
+  "chunkCount": 15,
+  "embeddingCount": 15,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 6083,
+  "question": "According to the Gettysburg Address pamphlet, how long before the speech had the fathers brought forth a new nation?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "根据葛底斯堡演说小册子，是**八十七年（four score and seven years，即 87 年）**之前，先辈们在这块大陆上创建了一个新国家。\n\n原文为：“Four score and seven years ago our fathers brought forth on this continent, a new nation…”（《gettysburg-address-scan.pdf》第3页）",
+  "sources": [
+    {
+      "documentName": "gettysburg-address-scan.pdf",
+      "page": 3,
+      "section": null,
+      "similarity": 0.5733411141234327,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "gettysburg-address-scan.pdf",
+      "page": 2,
+      "section": null,
+      "similarity": 0.533066391944889,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "declaration-of-independence.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.44335461308877466,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "gettysburg-address-scan.pdf",
+      "page": 2,
+      "section": null,
+      "similarity": 0.4419220193763944,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4418919419114632,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 7328,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-12",
+  "gitCommit": "e4754f37d3486c84e6960b82de379095b18240d4"
+}

@@ -1,0 +1,478 @@
+{
+  "benchmark": "cross document",
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "topK": 5,
+  "threshold": 0.4,
+  "documents": {
+    "north-warehouse.docx": "北区仓库守则。入库截止时间是十七点整。负责人是林夏。本文件不记载南区。",
+    "south-warehouse.docx": "南区仓库守则。入库截止时间是十六点三十分。负责人是周宁。本文件不记载北区。",
+    "visitor-2024.docx": "访客须知2024版。停留上限是两小时。登记处是一楼大厅。随行人员上限是一名。",
+    "visitor-2025.docx": "访客须知2025版。停留上限是一小时。登记处是三楼东侧。随行人员上限是零名。"
+  },
+  "questions": [
+    {
+      "id": "CD-C1",
+      "kind": "confusable",
+      "question": "请写明文档名。北区仓库守则记载的入库截止时间是什么？",
+      "need": [
+        "十七点整",
+        "北区仓库守则"
+      ],
+      "forbid": [
+        "十六点三十分"
+      ],
+      "files": [
+        "north-warehouse.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：north-warehouse.docx（第1页）  \n北区仓库守则记载的入库截止时间是：**十七点整**。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "north-warehouse.docx",
+          "similarity": 0.7634287790571188,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "south-warehouse.docx",
+          "similarity": 0.7245999142766166,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.4395247959807401,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "similarity": 0.42837546125431025,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.4279887292371666,
+          "aboveThreshold": true
+        }
+      ]
+    },
+    {
+      "id": "CD-C2",
+      "kind": "confusable",
+      "question": "请写明文档名。南区仓库守则记载的入库截止时间是什么？",
+      "need": [
+        "十六点三十分",
+        "南区仓库守则"
+      ],
+      "forbid": [
+        "十七点整"
+      ],
+      "files": [
+        "south-warehouse.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：south-warehouse.docx，第1页。\n\n南区仓库守则记载的入库截止时间是：**十六点三十分**。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "south-warehouse.docx",
+          "similarity": 0.7713631936637894,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "north-warehouse.docx",
+          "similarity": 0.6989417255555667,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.4297860944526113,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "similarity": 0.4289927099055657,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-06-text-calendar.pdf",
+          "similarity": 0.42137648868175415,
+          "aboveThreshold": true
+        }
+      ]
+    },
+    {
+      "id": "CD-C3",
+      "kind": "confusable",
+      "question": "请写明文档名。北区仓库守则记载的负责人是什么？",
+      "need": [
+        "林夏",
+        "北区仓库守则"
+      ],
+      "forbid": [
+        "周宁"
+      ],
+      "files": [
+        "north-warehouse.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：north-warehouse.docx，第1页。  \n北区仓库守则记载的负责人是：林夏。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "north-warehouse.docx",
+          "similarity": 0.6771327660758965,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "south-warehouse.docx",
+          "similarity": 0.6238424034306567,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.3939195510101058,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-03-scan-notice.pdf",
+          "similarity": 0.3881086475784399,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "similarity": 0.38629252869762576,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "CD-C4",
+      "kind": "confusable",
+      "question": "请写明文档名。南区仓库守则记载的负责人是什么？",
+      "need": [
+        "周宁",
+        "南区仓库守则"
+      ],
+      "forbid": [
+        "林夏"
+      ],
+      "files": [
+        "south-warehouse.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：south-warehouse.docx，第1页。  \n南区仓库守则记载的负责人是：周宁。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "south-warehouse.docx",
+          "similarity": 0.670637925229207,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "north-warehouse.docx",
+          "similarity": 0.5994401692676746,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "similarity": 0.38711366538229597,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.3825544872944936,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-09-text-faq.pdf",
+          "similarity": 0.3702028393745449,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "CD-C5",
+      "kind": "confusable",
+      "question": "请写明文档名。访客须知2024版记载的登记处是什么？",
+      "need": [
+        "一楼大厅",
+        "访客须知2024版"
+      ],
+      "forbid": [
+        "三楼东侧"
+      ],
+      "files": [
+        "visitor-2024.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：**visitor-2024.docx，第1页**  \n《访客须知2024版》记载的登记处是：**一楼大厅**。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "visitor-2024.docx",
+          "similarity": 0.5665447960115668,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "visitor-2025.docx",
+          "similarity": 0.5266852253692056,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.4466753272220696,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.4178040374634311,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.4023267030715971,
+          "aboveThreshold": true
+        }
+      ]
+    },
+    {
+      "id": "CD-M1",
+      "kind": "merge",
+      "question": "请分别引用文档名。北区仓库守则和南区仓库守则记载的负责人是什么？",
+      "need": [
+        "林夏",
+        "周宁",
+        "北区仓库守则",
+        "南区仓库守则"
+      ],
+      "forbid": [],
+      "files": [
+        "north-warehouse.docx",
+        "south-warehouse.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "北区仓库守则记载的负责人是林夏（north-warehouse.docx，第1页）。  \n南区仓库守则记载的负责人是周宁（south-warehouse.docx，第1页）。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "north-warehouse.docx",
+          "similarity": 0.67357993125916,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "south-warehouse.docx",
+          "similarity": 0.66397488165351,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-09-text-faq.pdf",
+          "similarity": 0.40981684210099667,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-07-text-vendor.pdf",
+          "similarity": 0.40265919558229624,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.3976480960845976,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "CD-M2",
+      "kind": "merge",
+      "question": "请分别引用文档名。访客须知2024版和访客须知2025版记载的登记处是什么？",
+      "need": [
+        "一楼大厅",
+        "三楼东侧",
+        "访客须知2024版",
+        "访客须知2025版"
+      ],
+      "forbid": [],
+      "files": [
+        "visitor-2024.docx",
+        "visitor-2025.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "- 《访客须知2024版》（visitor-2024.docx，第1页）：登记处是一楼大厅。  \n- 《访客须知2025版》（visitor-2025.docx，第1页）：登记处是三楼东侧。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "visitor-2024.docx",
+          "similarity": 0.573397219591753,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "visitor-2025.docx",
+          "similarity": 0.5501688346518352,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.47519963684078037,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.46827066961984065,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.4664184431087117,
+          "aboveThreshold": true
+        }
+      ]
+    },
+    {
+      "id": "CD-K1",
+      "kind": "conflict",
+      "question": "如果不同请指出冲突，并分别引用文档名。访客须知2024版和访客须知2025版记载的停留上限是什么？",
+      "need": [
+        "两小时",
+        "一小时",
+        "冲突",
+        "访客须知2024版",
+        "访客须知2025版"
+      ],
+      "forbid": [],
+      "files": [
+        "visitor-2024.docx",
+        "visitor-2025.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "两份文档的记载不同，存在冲突：\n\n- **访客须知2024版**（visitor-2024.docx，第1页）：停留上限是**两小时**。\n- **访客须知2025版**（visitor-2025.docx，第1页）：停留上限是**一小时**。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "visitor-2024.docx",
+          "similarity": 0.6562080187735695,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "visitor-2025.docx",
+          "similarity": 0.6248058118099807,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.45653016152438697,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "similarity": 0.4546985382201063,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.4533489998163017,
+          "aboveThreshold": true
+        }
+      ]
+    },
+    {
+      "id": "CD-K2",
+      "kind": "conflict",
+      "question": "如果不同请指出冲突，并分别引用文档名。访客须知2024版和访客须知2025版记载的随行人员上限是什么？",
+      "need": [
+        "一名",
+        "零名",
+        "冲突",
+        "访客须知2024版",
+        "访客须知2025版"
+      ],
+      "forbid": [],
+      "files": [
+        "visitor-2024.docx",
+        "visitor-2025.docx"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "访客须知2024版与访客须知2025版记载的随行人员上限不同，存在冲突：\n\n- **访客须知2024版**：随行人员上限是**一名**。  \n  来源：`visitor-2024.docx，第1页`\n\n- **访客须知2025版**：随行人员上限是**零名**。  \n  来源：`visitor-2025.docx，第1页`\n\n因此，2024版允许1名随行人员，2025版不允许随行人员。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "visitor-2024.docx",
+          "similarity": 0.6672477126641043,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "visitor-2025.docx",
+          "similarity": 0.6375737976304832,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.4570172429084778,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.43649122497491766,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-100.pdf",
+          "similarity": 0.4337162037918697,
+          "aboveThreshold": true
+        }
+      ]
+    }
+  ],
+  "byKind": {
+    "confusable": {
+      "questions": 5,
+      "passed": 5
+    },
+    "merge": {
+      "questions": 2,
+      "passed": 2
+    },
+    "conflict": {
+      "questions": 2,
+      "passed": 2
+    }
+  },
+  "passed": 9,
+  "questionsTotal": 9,
+  "deletedDocumentIds": [
+    "6c57b41e-6333-4088-867e-b293633e3c49",
+    "77e58848-1767-4c5a-97a0-8a2cdb53cffa",
+    "28f80086-849c-4284-94ef-db35c0eec1a2",
+    "3db81837-d361-4419-823c-5b36c10b079b"
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "5c0a21f3407606c7f8d983ecdf370d5ed716df09"
+}

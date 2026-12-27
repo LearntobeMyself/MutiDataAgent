@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/chun-xiao.jpg",
+  "uploadStatus": 200,
+  "documentId": "fd985956-62ab-4014-8a46-5e99f90b9992",
+  "pageCount": 1,
+  "chunkCount": 1,
+  "embeddingCount": 1,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 24669,
+  "question": "孟浩然《春晓》里，夜来是什么声音？",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "《春晓》中“夜来”指的是**风雨声**——原句是“夜来风雨声，花落知多少”。",
+  "sources": [
+    {
+      "documentName": "chun-xiao.jpg",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5347593385268085,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "jing-ye-si.png",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4211686849594236,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4198148596397193,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.3990310313050103,
+      "aboveThreshold": false
+    },
+    {
+      "documentName": "kb-06-text-calendar.pdf",
+      "page": 2,
+      "section": null,
+      "similarity": 0.3726853880065244,
+      "aboveThreshold": false
+    }
+  ],
+  "askMs": 4464,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "a02e73097af61f506ccc7b0913728f188a15d92e"
+}

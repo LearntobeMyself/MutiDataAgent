@@ -1,0 +1,2900 @@
+{
+  "benchmark": "OHR-Bench subset",
+  "source": "data/ohr-bench/official/OHR-Bench.parquet",
+  "notOfficialFullSet": true,
+  "officialClaim": "这是本地 OHR-Bench.parquet 的子集，不是完整官方评测，也不是主办方成绩。",
+  "gaps": [
+    {
+      "evidenceSource": "chart",
+      "status": "GAP",
+      "reason": "下载里没有 qas_v2.json，OHR-Bench.parquet 的题目没有 chart。"
+    },
+    {
+      "evidenceSource": "reading-order",
+      "status": "GAP",
+      "reason": "下载里没有 qas_v2.json，OHR-Bench.parquet 的题目没有 reading order。"
+    }
+  ],
+  "topK": 5,
+  "threshold": 0.4,
+  "byEvidence": {
+    "table": {
+      "questions": 15,
+      "recallAt5": 15,
+      "answerHit": 9,
+      "both": 9,
+      "recallAt5Rate": 1.0,
+      "answerRate": 0.6
+    },
+    "text": {
+      "questions": 20,
+      "recallAt5": 19,
+      "answerHit": 10,
+      "both": 10,
+      "recallAt5Rate": 0.95,
+      "answerRate": 0.5
+    },
+    "equation": {
+      "questions": 15,
+      "recallAt5": 12,
+      "answerHit": 2,
+      "both": 2,
+      "recallAt5Rate": 0.8,
+      "answerRate": 0.1333
+    },
+    "cross-document": {
+      "questions": 2,
+      "recallAt5": 1,
+      "answerHit": 0,
+      "both": 0,
+      "recallAt5Rate": 0.5,
+      "answerRate": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "OHR-TAB-01",
+      "evidenceSource": "table",
+      "question": "What was the total stockholders' equity as of March 31, 2021?",
+      "expectedAnswer": "280,714",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "Total stockholders’ equity as of March 31, 2021 was **$280,714 million**.\n\nSource: `ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf`, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf",
+          "page": 1,
+          "similarity": 0.5494466856286939,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf",
+          "page": 1,
+          "similarity": 0.5371143453512776,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5359928884510474,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf",
+          "page": 1,
+          "similarity": 0.514168351044158,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.49270001097321536,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3160
+    },
+    {
+      "id": "OHR-TAB-02",
+      "evidenceSource": "table",
+      "question": "How many months after the Effective Date is the Target Date for achieving Milestone 3: CB1 Strain Optimization?",
+      "expectedAnswer": "42 months",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The Target Date for achieving **Milestone 3: CB1 Strain Optimization** is **42 months after the Effective Date**.\n\nSource: *ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf*, 第1页.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf",
+          "page": 1,
+          "similarity": 0.7214772271229503,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf",
+          "page": 1,
+          "similarity": 0.672224760055542,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf",
+          "page": 1,
+          "similarity": 0.5616264343261719,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf",
+          "page": 1,
+          "similarity": 0.560896780437424,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf",
+          "page": 1,
+          "similarity": 0.504612147808075,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2214
+    },
+    {
+      "id": "OHR-TAB-03",
+      "evidenceSource": "table",
+      "question": "What does the symbol with a checkmark indicate about the phone's settings?",
+      "expectedAnswer": "\"Do Not Disturb\" is turned on.",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "I don’t know based on the provided materials. Neither document mentions a symbol with a checkmark or what it indicates about the phone’s settings.  \n（参考资料：ohr-textbook-biz-96816_pdf_48-p0.pdf，第1页；ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页）",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 2,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.4158659949182866,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4014598490112886,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-mi_phone-p9.pdf",
+          "page": 1,
+          "similarity": 0.3945673468966937,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3933162327597287,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.38873208559729266,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 2781
+    },
+    {
+      "id": "OHR-TAB-04",
+      "evidenceSource": "table",
+      "question": "What was the total carrying value of the principal investment portfolios as of March 31, 2021?",
+      "expectedAnswer": "25.8 billion",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "As of March 31, 2021, the total carrying value of the principal investment portfolios was **$25.3 billion**.\n\nSource: `ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf`, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.6441478729248047,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.6327003836631775,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5638394875717814,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5480455160140991,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf",
+          "page": 1,
+          "similarity": 0.5449311083637386,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2182
+    },
+    {
+      "id": "OHR-TAB-05",
+      "evidenceSource": "table",
+      "question": "Who is the President and CEO of Cyberian Outpost as per the agreement execution?",
+      "expectedAnswer": "Darryl Peck",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "无法根据提供的资料确定。相关资料只显示签署栏中的职务为“President and CEO”，但没有给出对应的人名：  \n[ohr-law-CYBERIANOUTPOSTINC_07_09_1998-EX-10_13-PROMOTION_AGREEMENT-p4.pdf，第1页]。\n\n因此，按现有资料，我不知道 Cyberian Outpost 的 President and CEO 具体是谁。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf",
+          "page": 1,
+          "similarity": 0.481458904569283,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.481248140335083,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-CYBERIANOUTPOSTINC_07_09_1998-EX-10_13-PROMOTION_AGREEMENT-p4.pdf",
+          "page": 1,
+          "similarity": 0.47884407513404426,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.44173906222633263,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.43642965338053463,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 4701
+    },
+    {
+      "id": "OHR-TAB-06",
+      "evidenceSource": "table",
+      "question": "What icon is used to represent the scenario where the measuring posture was not standard in the blood pressure measurement document?",
+      "expectedAnswer": "$$1$$",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据提供的资料，无法确定该图标是什么。\n\n资料中仅在 **ohr-manual-watch_d-p14.pdf，第1页** 的 **Table 2-1 Inaccurate measurement results** 中提到有 **“Icon”** 列，对应 **“Not using the standard measuring posture”** 场景，但没有给出该图标的具体名称、描述或图像内容。因此无法依据现有资料回答该图标是什么。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-manual-watch_d-p14.pdf",
+          "page": 1,
+          "similarity": 0.6214872147425713,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p14.pdf",
+          "page": 1,
+          "similarity": 0.609967506525965,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p15.pdf",
+          "page": 1,
+          "similarity": 0.6080517768859863,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p14.pdf",
+          "page": 1,
+          "similarity": 0.5690441727638245,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p15.pdf",
+          "page": 1,
+          "similarity": 0.4824223816394806,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 6489
+    },
+    {
+      "id": "OHR-TAB-07",
+      "evidenceSource": "table",
+      "question": "According to the self-check activity table, what role is assigned to an occupational therapist?",
+      "expectedAnswer": "Teaches a patient to use assistive or adaptive devices so they may perform activities of daily living.",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to the self-check activity table, the Occupational Therapist is assigned role **d**:  \n**“Teaches a patient to use assistive or adaptive devices so they may perform activities of daily living.”**  \nSource: *ohr-textbook-med-67540_pdf_21-p0.pdf*, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.62519451229606,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.5043469667434728,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.4585993885993991,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.4583567008417915,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.4524148078212036,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3504
+    },
+    {
+      "id": "OHR-TAB-08",
+      "evidenceSource": "table",
+      "question": "What was the total unpaid principal amount of assets held by securitization VIEs as of March 31, 2021?",
+      "expectedAnswer": "182,840 million",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "I don’t know from the provided references. The excerpt from **ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf, page 1** includes the table heading for March 31, 2021, but it does not show the total unpaid principal amount of assets held by securitization VIEs as of that date.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf",
+          "page": 1,
+          "similarity": 0.6415458748881966,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf",
+          "page": 1,
+          "similarity": 0.5619687699098138,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf",
+          "page": 1,
+          "similarity": 0.55768026870246,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf",
+          "page": 1,
+          "similarity": 0.5201506900697545,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5181675840516348,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 4948
+    },
+    {
+      "id": "OHR-TAB-09",
+      "evidenceSource": "table",
+      "question": "What is the application number for the US patent that was granted on January 22, 2013?",
+      "expectedAnswer": "12/425,560",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The application number is **12/425,560**.\n\nSource: *ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf*, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.5559393100810873,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.5253443091697324,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf",
+          "page": 1,
+          "similarity": 0.5176136781207524,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf",
+          "page": 1,
+          "similarity": 0.513800828826379,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.508544831958722,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1924
+    },
+    {
+      "id": "OHR-TAB-10",
+      "evidenceSource": "table",
+      "question": "What should be done if measurements are taken immediately after exercise according to the blood pressure management document?",
+      "expectedAnswer": "Rest for at least half an hour after exercise, then measure your blood pressure.",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to **ohr-manual-watch_d-p15.pdf, page 1**, if a measurement is taken after exercise, you should **rest for at least half an hour after exercise, then measure your blood pressure**.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-manual-watch_d-p14.pdf",
+          "page": 1,
+          "similarity": 0.6436759192364083,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p15.pdf",
+          "page": 1,
+          "similarity": 0.6385953806993604,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p14.pdf",
+          "page": 1,
+          "similarity": 0.6077882179961465,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p15.pdf",
+          "page": 1,
+          "similarity": 0.51240816786338,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-watch_d-p15.pdf",
+          "page": 1,
+          "similarity": 0.511882632262558,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2267
+    },
+    {
+      "id": "OHR-TAB-11",
+      "evidenceSource": "table",
+      "question": "What example is given in the document to demonstrate a scenario where multiple facts need to be considered for determining whether an entity is self-propelled?",
+      "expectedAnswer": "Motor scooters have an engine and can move without 'manpower' & Can also move with only manpower, meaning the rider can use their feet to get it to move.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The example is a **motor scooter**. The document says you may need to spend more time on the issue of **whether a motor scooter is self-propelled** than on whether it runs over land.  \nSource: **ohr-textbook-biz-96816_pdf_48-p0.pdf, p.1**.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.5510161190619407,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.5349766570357493,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.525007649510873,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.5146269644908043,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf",
+          "page": 1,
+          "similarity": 0.5143008385390351,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3794
+    },
+    {
+      "id": "OHR-TAB-12",
+      "evidenceSource": "table",
+      "question": "What was the net income for JPMorgan Chase & Co. for the three months ended March 31, 2021?",
+      "expectedAnswer": "14,300",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The provided references do not contain JPMorgan Chase & Co.’s net income amount for the three months ended March 31, 2021. The closest reference is [ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf，第1页], which mentions segment results for that period, but it does not provide the net income figure. Therefore, I don’t know based on the provided documents.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.5724595698762494,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5627149268728622,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.5444330520113684,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf",
+          "page": 1,
+          "similarity": 0.5329248230636542,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p79.pdf",
+          "page": 1,
+          "similarity": 0.5259932844646867,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3010
+    },
+    {
+      "id": "OHR-TAB-13",
+      "evidenceSource": "table",
+      "question": "What is the patent number for the US patent application with the application number 10/459,977?",
+      "expectedAnswer": "7381474",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The patent number is **7,381,474**.\n\nSource: `ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf，第1页`",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.5367940344337214,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf",
+          "page": 1,
+          "similarity": 0.5154719948768616,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf",
+          "page": 1,
+          "similarity": 0.4662089029675076,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-10.pdf",
+          "page": 7,
+          "similarity": 0.45082319075923105,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.44509616821431197,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1749
+    },
+    {
+      "id": "OHR-TAB-14",
+      "evidenceSource": "table",
+      "question": "Which feature allows binding a domain name to an OBS bucket in OBS 3.0?",
+      "expectedAnswer": "Userdefined domain names",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "**User-defined domain names** allows binding a domain name to an OBS bucket in OBS 3.0.  \nSource: *ohr-manual-obs-productdesc-en-p25.pdf*, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 2,
+      "sources": [
+        {
+          "documentName": "ohr-manual-obs-productdesc-en-p25.pdf",
+          "page": 1,
+          "similarity": 0.5452891263193422,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-obs-productdesc-en-p25.pdf",
+          "page": 1,
+          "similarity": 0.45662906765937805,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-obs-productdesc-en-p25.pdf",
+          "page": 1,
+          "similarity": 0.38654617827580506,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.33136093616485596,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-law-CYBERIANOUTPOSTINC_07_09_1998-EX-10_13-PROMOTION_AGREEMENT-p4.pdf",
+          "page": 1,
+          "similarity": 0.33020474494724006,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 2234
+    },
+    {
+      "id": "OHR-TAB-15",
+      "evidenceSource": "table",
+      "question": "According to the Student's t table, what is the t value for a 95% confidence interval when the degrees of freedom are 6?",
+      "expectedAnswer": "2.447",
+      "tableCellOnly": true,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to the Student’s t table in **ohr-textbook-chem-431931_pdf_11-p0.pdf，第1页**, for a 95% confidence interval with **6 degrees of freedom**, the t value is **2.447**.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-chem-431931_pdf_11-p0.pdf",
+          "page": 1,
+          "similarity": 0.8537435277180847,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-chem-431931_pdf_11-p0.pdf",
+          "page": 1,
+          "similarity": 0.658808848439343,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-chem-431931_pdf_11-p0.pdf",
+          "page": 1,
+          "similarity": 0.6115202489948349,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.5048716218731293,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.4903751757852788,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1768
+    },
+    {
+      "id": "OHR-TXT-01",
+      "evidenceSource": "text",
+      "question": "What are the four major reportable business segments of JPMorgan Chase as mentioned in the document?",
+      "expectedAnswer": "Consumer & Community Banking, Corporate & Investment Bank, Commercial Banking, and Asset & Wealth Management",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据提供的参考资料，无法确定四个主要报告业务板块的名称。资料只提到“Segment results”以及可参考 Note 32 等，但未在给出的摘录中列出这些业务板块的具体名称。（参考：ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf，第1页）",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.6126522056667693,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf",
+          "page": 1,
+          "similarity": 0.603244077579247,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.5474571259345347,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.540128453370083,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5344118157379747,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5800
+    },
+    {
+      "id": "OHR-TXT-02",
+      "evidenceSource": "text",
+      "question": "How many shares of VNUE common stock will the Promoter receive if five music venues sign a contract with VNUE?",
+      "expectedAnswer": "600,000 shares",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "如果五（5）家音乐场馆与 VNUE 签约，Promoter 将获得 **600,000 股** VNUE 普通股。\n\n依据：  \n[ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf，第1页] 中写明：“For every Five (5) music venues that sign a contract with VNUE, Six Hundred Thousand (600,000) shares of VNUE common stock shall be awarded to Promoter”。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf",
+          "page": 1,
+          "similarity": 0.7998948812390789,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.7132480357065291,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.6218350940395999,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf",
+          "page": 1,
+          "similarity": 0.5675220739129299,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.5609819867275332,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1907
+    },
+    {
+      "id": "OHR-TXT-03",
+      "evidenceSource": "text",
+      "question": "Where can you meet an advisor or education counsellor from NTU for advice?",
+      "expectedAnswer": "in your country",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "You can meet an advisor or education counsellor from NTU **online** by requesting an **online counselling session** with your country advisor or an NTU education counsellor. You can also meet NTU **in your country**—check the schedule of events on their website. They say they’d love to meet you **in person or online** for advice.  \n— *ohr-manual-Guide-for-international-students-web-p10.pdf，第1页*",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p10.pdf",
+          "page": 1,
+          "similarity": 0.6087286575921801,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p63.pdf",
+          "page": 1,
+          "similarity": 0.49081388225390277,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p53.pdf",
+          "page": 1,
+          "similarity": 0.47456393403889796,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p63.pdf",
+          "page": 1,
+          "similarity": 0.4677189030982405,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p10.pdf",
+          "page": 1,
+          "similarity": 0.463800462257842,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2604
+    },
+    {
+      "id": "OHR-TXT-04",
+      "evidenceSource": "text",
+      "question": "What action led to the arrest of Telegram's founder, Pavel Durov, in France?",
+      "expectedAnswer": "Pavel Durov was charged on Wednesday in France with a wide range of crimes for failing to prevent illicit activity on the app, and barred from leaving the country.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to *ohr-news-08_29-p0.pdf*, p. 1, Pavel Durov was detained by French authorities after a flight from Azerbaijan. The document says the charges against him were for **failing to prevent illicit activity on Telegram** and **refusing to cooperate with law enforcement**. It also states he was charged with **complicity in enabling child sexual abuse material, drug trafficking, and fraud**, and with **complicity in managing an online platform to enable illegal transactions by an organized group**.  \n\nSo, as described in the provided reference, the conduct leading to his arrest/charges was Telegram-related failure to prevent illegal activity and lack of cooperation with law enforcement, rather than a single specific action. *[ohr-news-08_29-p0.pdf，第1页]*",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.5714464102451353,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.4945901940005679,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.44482968244021925,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.4368822129053562,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.41871799007440025,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 8002
+    },
+    {
+      "id": "OHR-TXT-05",
+      "evidenceSource": "text",
+      "question": "What was unique about the print edition of TV Guide’s 'TV's Top 50 Families' story published in March 2010?",
+      "expectedAnswer": "The print edition included only the top 20 families, and readers needed to go online to discover the rest of the list.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据资料，它的独特之处在于：TV Guide 的印刷版虽然报道了“TV's Top 50 Families”（电视界 Top 50 家庭），但印刷版只列出了前 20 个家庭；读者必须上网才能看到其余名单。资料还提到，这一做法让读者感到震惊。\n\n来源：`ohr-textbook-socialsci-15334_pdf_180-p0.pdf`，第 1 页。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-socialsci-15334_pdf_180-p0.pdf",
+          "page": 1,
+          "similarity": 0.7932581418685447,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-socialsci-15334_pdf_180-p0.pdf",
+          "page": 1,
+          "similarity": 0.5296790284109779,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-socialsci-15334_pdf_180-p0.pdf",
+          "page": 1,
+          "similarity": 0.5030803980279215,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.4771947549101573,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.46159247710637563,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2904
+    },
+    {
+      "id": "OHR-TXT-06",
+      "evidenceSource": "text",
+      "question": "What is the estimated aggregate range of reasonably possible losses for JPMorgan Chase's legal proceedings as of March 31, 2021?",
+      "expectedAnswer": "$0 to approximately $1.5 billion",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The estimated aggregate range of reasonably possible losses, in excess of reserves established, for JPMorgan Chase’s legal proceedings as of March 31, 2021 was **from $0 to approximately $1.5 billion**.  \n(Source: `ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf`, 第1页)",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.6957790670263322,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.6671853859910151,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.5852059373136806,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.572139322757725,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.5707624810479602,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2135
+    },
+    {
+      "id": "OHR-TXT-07",
+      "evidenceSource": "text",
+      "question": "What is the compensation VNUE will provide to BookingEntertainment.com for securing a one-year contract per venue?",
+      "expectedAnswer": "$2,500.00",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to the provided agreement excerpt, VNUE will compensate the **Promoter** **$2,500.00 for each One (1) Year contract** the Promoter secures **per venue**, with payment due within **30 days** from the date the contract is countersigned. The agreement also mentions additional compensation through issuance of VNUE common stock.\n\nSource: `ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf`, 第1页.\n\nNote: the provided excerpts do not explicitly identify **BookingEntertainment.com** as the “Promoter” in that compensation clause; another excerpt separately states that VNUE “does not agree to use BookingEntertainment.” If BookingEntertainment.com is the Promoter referenced, the one-year per-venue cash compensation is **$2,500.00**.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.6323290686411321,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf",
+          "page": 1,
+          "similarity": 0.6300036686661057,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf",
+          "page": 1,
+          "similarity": 0.6146024006131173,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.6032280808499014,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.589443575077483,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 11590
+    },
+    {
+      "id": "OHR-TXT-08",
+      "evidenceSource": "text",
+      "question": "What year was the Nottingham School of Art & Design at City Campus established?",
+      "expectedAnswer": "1843",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "1843. According to *ohr-manual-Guide-for-international-students-web-p47.pdf*, page 1, under “Nottingham School of Art & Design City Campus,” it states: “We’ve been teaching art and design since 1843.”",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 3,
+      "sources": [
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p47.pdf",
+          "page": 1,
+          "similarity": 0.5967665555020251,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p47.pdf",
+          "page": 1,
+          "similarity": 0.5515128209736124,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.4160647392272978,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_10-p0.pdf",
+          "page": 1,
+          "similarity": 0.3857750892639187,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-news-08_29-p0.pdf",
+          "page": 1,
+          "similarity": 0.3712119238846354,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 2343
+    },
+    {
+      "id": "OHR-TXT-09",
+      "evidenceSource": "text",
+      "question": "How many pro-Trump posts were found on TikTok since the last presidential election, according to the internal analysis within TikTok?",
+      "expectedAnswer": "1.2 million",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据参考资料，TikTok 内部分析发现，自去年 11 月以来，平台上有 **129 万条**（1.29 million）亲特朗普帖子；相比之下，亲拜登帖子为 **65.1 万条**（651,000）。  \n来源：`ohr-news-05_25-p0.pdf`，第 1 页。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.7698712074603145,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.6450430154800415,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.6235587968563328,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.6097434163093567,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.5921947603109632,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2160
+    },
+    {
+      "id": "OHR-TXT-10",
+      "evidenceSource": "text",
+      "question": "Who does the Loomis-Sikorski theorem apply to when specialized in Theorem 5.4.5?",
+      "expectedAnswer": "commutative algebras",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "不知道。提供的资料中没有出现 Loomis-Sikorski theorem 或 Theorem 5.4.5 的具体陈述，因此无法依据资料判断它在该定理中适用于谁。\n\n可核对：  \n- 第一份资料仅显示第113页证明片段，涉及 \\(N\\)、\\(W\\)、\\(A''\\)、弱算子拓扑等，但未提到 Loomis-Sikorski theorem 或 Theorem 5.4.5。  \n- 第二份资料为测度论/积分相关内容，也未涉及该问题。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 2,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.41955214738846125,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf",
+          "page": 1,
+          "similarity": 0.4101287669020164,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.39437100836971495,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.39292312306624544,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.3893167972564725,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 9624
+    },
+    {
+      "id": "OHR-TXT-11",
+      "evidenceSource": "text",
+      "question": "Who is the Chairman and Chief Executive Officer of JPMorgan Chase & Co. as of May 4, 2021?",
+      "expectedAnswer": "James Dimon",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "James Dimon is the Chairman and Chief Executive Officer of JPMorgan Chase & Co. as of May 4, 2021.\n\nSource: `ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf`, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p79.pdf",
+          "page": 1,
+          "similarity": 0.6130751967430115,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf",
+          "page": 1,
+          "similarity": 0.5711973990437309,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.52778160572052,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.5276295857208729,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.5161152039800647,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1598
+    },
+    {
+      "id": "OHR-TXT-12",
+      "evidenceSource": "text",
+      "question": "What legal right does the Promoter covenant and warrant to have in the agreement with VNUE?",
+      "expectedAnswer": "The Promoter covenants and warrants that Promoter has the unlimited legal right to enter into this Agreement and to perform in accordance with its terms without violating the rights of others or any applicable law.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The Promoter covenants and warrants that it has **the unlimited legal right to enter into this Agreement and to perform in accordance with its terms**, without violating the rights of others or any applicable law, and that it has not and shall not become a party to any other agreement that conflicts with this Agreement.\n\nSource: `ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf`, 第1页, Section 9.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf",
+          "page": 1,
+          "similarity": 0.7005389541548181,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.574072539806366,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf",
+          "page": 1,
+          "similarity": 0.5739675760269165,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf",
+          "page": 1,
+          "similarity": 0.5457484126091003,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf",
+          "page": 1,
+          "similarity": 0.5360400996232102,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2418
+    },
+    {
+      "id": "OHR-TXT-13",
+      "evidenceSource": "text",
+      "question": "How much can NTU international scholarships be worth?",
+      "expectedAnswer": "up to half of your tuition fee",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "NTU international scholarships can be worth **up to half of your tuition fee**.\n\nSource: *ohr-manual-Guide-for-international-students-web-p63.pdf*, 第1页.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p63.pdf",
+          "page": 1,
+          "similarity": 0.6524454355239868,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p63.pdf",
+          "page": 1,
+          "similarity": 0.5970655857642172,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p63.pdf",
+          "page": 1,
+          "similarity": 0.5970441102981567,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p10.pdf",
+          "page": 1,
+          "similarity": 0.5050248798713168,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p53.pdf",
+          "page": 1,
+          "similarity": 0.4469231462020088,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1590
+    },
+    {
+      "id": "OHR-TXT-14",
+      "evidenceSource": "text",
+      "question": "How many giant batteries did California install worldwide compared to other regions by 2020?",
+      "expectedAnswer": "California has installed more giant batteries than anywhere in the world apart from China.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "资料没有提供“到 2020 年加州安装了多少巨型电池”的具体数量。  \n资料仅说明：自 2020 年以来，加州安装的巨型电池数量超过除中国以外的世界任何地区（ohr-news-05_10-p0.pdf，第1页）。\n\n因此，无法根据提供的资料回答具体数量或“到 2020 年”的完整比较。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-news-05_10-p0.pdf",
+          "page": 1,
+          "similarity": 0.5667989164709079,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_10-p0.pdf",
+          "page": 1,
+          "similarity": 0.46215823067177797,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_10-p0.pdf",
+          "page": 1,
+          "similarity": 0.4549010965169138,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_10-p0.pdf",
+          "page": 1,
+          "similarity": 0.44552722248597365,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_10-p0.pdf",
+          "page": 1,
+          "similarity": 0.44083717818039303,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3242
+    },
+    {
+      "id": "OHR-TXT-15",
+      "evidenceSource": "text",
+      "question": "What causes Neptune's blue color?",
+      "expectedAnswer": "Frozen methane",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据参考资料，海王星的蓝色主要来自冰冻甲烷（CH4）。  \n来源：`ohr-textbook-geo-12644_pdf_353-p0.pdf`，第1页。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 1,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-geo-12644_pdf_353-p0.pdf",
+          "page": 1,
+          "similarity": 0.45004206895828247,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-geo-12644_pdf_353-p0.pdf",
+          "page": 1,
+          "similarity": 0.3846859931945801,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-geo-12644_pdf_353-p0.pdf",
+          "page": 1,
+          "similarity": 0.28864583373069763,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-geo-12644_pdf_353-p0.pdf",
+          "page": 1,
+          "similarity": 0.28767473771126695,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.2823536694049835,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 1589
+    },
+    {
+      "id": "OHR-TXT-16",
+      "evidenceSource": "text",
+      "question": "What was the net gain or loss on sales of loans and lending-related commitments for the three months ended March 31, 2021?",
+      "expectedAnswer": "$132 million",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据 [ohr-finance-JPMORGAN_2021Q1_10Q-p121.pdf，第1页]，截至 2021 年 3 月 31 日的三个月，贷款和与贷款相关的承诺销售净收益为 **$132 million**，其中 **$135 million** 与贷款相关。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p121.pdf",
+          "page": 1,
+          "similarity": 0.723017351447503,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p121.pdf",
+          "page": 1,
+          "similarity": 0.6866073199148596,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p79.pdf",
+          "page": 1,
+          "similarity": 0.5836283812744401,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p121.pdf",
+          "page": 1,
+          "similarity": 0.5392989194811044,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.5348561724934766,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2257
+    },
+    {
+      "id": "OHR-TXT-17",
+      "evidenceSource": "text",
+      "question": "What is the effective date of the Non-Competition Agreement Amendment No. 1 between Vivint Solar, Inc. and Vivint, Inc.?",
+      "expectedAnswer": "August 16, 2017",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The Non-Competition Agreement Amendment No. 1 between Vivint Solar, Inc. and Vivint, Inc. is entered into as of **August 16, 2017** (source: `ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf`, p. 1).",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf",
+          "page": 1,
+          "similarity": 0.7901073444017582,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf",
+          "page": 1,
+          "similarity": 0.7295009493827872,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf",
+          "page": 1,
+          "similarity": 0.692668619096454,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf",
+          "page": 1,
+          "similarity": 0.5777740981848287,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.5758139834293128,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2014
+    },
+    {
+      "id": "OHR-TXT-18",
+      "evidenceSource": "text",
+      "question": "What is the name of the one-year top-up program in horticulture offered in the document?",
+      "expectedAnswer": "BSc (Hons) Horticulture",
+      "tableCellOnly": false,
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "没有检索到足够相关的文档内容",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 0,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf",
+          "page": 1,
+          "similarity": 0.3519035666046407,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.33192312717437744,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-news-05_25-p0.pdf",
+          "page": 1,
+          "similarity": 0.32375179670761867,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.31920892951515123,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-socialsci-15334_pdf_180-p0.pdf",
+          "page": 1,
+          "similarity": 0.31616585658003826,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 464
+    },
+    {
+      "id": "OHR-TXT-19",
+      "evidenceSource": "text",
+      "question": "Who benefited from the Baja energy executive luncheon organized by three oil executives, including Kelcy Lee Warren and Harold G. Hamm?",
+      "expectedAnswer": "Former President Donald Trump",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据参考资料，该午宴旨在使 **MAGA Inc.** 受益，并且“will benefit former President Donald J. Trump”（将使前总统唐纳德·J·特朗普受益）。  \n因此，受益者是 **前总统唐纳德·J·特朗普（Donald J. Trump）**，以及 **MAGA Inc.**。  \n来源：`ohr-news-05_22-p0.pdf`，第1页。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.6666803757357833,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.5512914986188122,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.49422863091401137,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.48505750298500405,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-news-05_22-p0.pdf",
+          "page": 1,
+          "similarity": 0.47874603848845365,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2828
+    },
+    {
+      "id": "OHR-TXT-20",
+      "evidenceSource": "text",
+      "question": "What are some important questions to consider when faced with an ethical decision, particularly regarding the legality and impact on others?",
+      "expectedAnswer": "[\"Is it against the law?\", \"Does it violate company or professional policies?\", \"Even if everyone is doing it, how would I feel if someone did this to me?\", \"Am I sacrificing long-term benefits for short-term gains?\"]",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to *ohr-textbook-c04_874768_mt_pdf_6-p0.pdf*, page 1, when faced with an ethical decision, important questions include:\n\n- “Is it against the law? Does it violate company or professional policies?”\n- “Even if everyone is doing it, how would I feel if someone did this to me?”\n- “Am I sacrificing long-term benefits for short-term gains?”\n\nThe same document also outlines an ethical decision-making process that addresses impact on others:\n\n1. Identify the ethical dilemma.\n2. Discover alternative actions.\n3. Decide who might be affected.\n4. List the probable effects of the alternatives.\n5. Select the best alternative.\n\n**Source:** *ohr-textbook-c04_874768_mt_pdf_6-p0.pdf*, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-c04_874768_mt_pdf_6-p0.pdf",
+          "page": 1,
+          "similarity": 0.6116785273935209,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-c04_874768_mt_pdf_6-p0.pdf",
+          "page": 1,
+          "similarity": 0.5980619192123413,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-c04_874768_mt_pdf_6-p0.pdf",
+          "page": 1,
+          "similarity": 0.5927055058689569,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.5378657579421997,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf",
+          "page": 1,
+          "similarity": 0.5130754097610261,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3890
+    },
+    {
+      "id": "OHR-FOR-01",
+      "evidenceSource": "equation",
+      "question": "What percentage of ownership do Dexcel and Kitov each have in the Joint IP resulting from developments related to the Product?",
+      "expectedAnswer": "50% / 50%",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "Dexcel and Kitov each have **50%** ownership in the Joint IP.\n\n依据：*ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf*，第1页：该等权利应“jointly and equally (50%/50%) owned by Dexcel and Kitov”。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.6440426303160978,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.625260591506958,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.5283822102318886,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf",
+          "page": 1,
+          "similarity": 0.5269049720111482,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf",
+          "page": 1,
+          "similarity": 0.4755537807941437,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2864
+    },
+    {
+      "id": "OHR-FOR-02",
+      "evidenceSource": "equation",
+      "question": "Which professional accrediting body is associated with advancing chemical sciences at the School of Science and Technology?",
+      "expectedAnswer": "RSCl",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "不知道。  \n根据提供的《ohr-manual-Guide-for-international-students-web-p53.pdf》第1页，只提到 School of Science and Technology 有“Professional accreditations:”，但资料中没有列出与 advancing chemical sciences 相关的具体专业认证机构名称。其他资料也未提供该信息。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 3,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.4449004663497351,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.4183561330543798,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p53.pdf",
+          "page": 1,
+          "similarity": 0.40288545437715917,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.39749376207664744,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-textbook-med-67540_pdf_21-p0.pdf",
+          "page": 1,
+          "similarity": 0.3970271708353067,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 3781
+    },
+    {
+      "id": "OHR-FOR-03",
+      "evidenceSource": "equation",
+      "question": "What is the expression for the value of $k$ at the limit $\\operatorname*{lim}w_{n}$ in terms of $c_{n}$ when $\\operatorname*{lim}c_{n}$ is in $W$?",
+      "expectedAnswer": "$k(\\operatorname*{lim}w_{n})=c=\\bigvee_{n\\geq1}c_{n}=\\bigvee_{n\\geq1}k(w_{n})$",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to [ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf，第1页], when \\(\\lim c_n\\) is in \\(W\\),\n\n\\[\nk(\\lim w_n)=k(\\lim c_n)=c=\\bigvee_{n\\ge 1} c_n=\\bigvee_{n\\ge 1} k(w_n).\n\\]\n\nSo the value of \\(k\\) at \\(\\lim w_n\\) is expressed in terms of \\(c_n\\) as\n\n\\[\nk(\\lim w_n)=\\bigvee_{n\\ge 1} c_n.\n\\]\n\nDocument: ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf, 第1页.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.5575075413282201,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.5491166114807129,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.5344729104952279,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf",
+          "page": 1,
+          "similarity": 0.527870237827301,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.5265274047851562,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3803
+    },
+    {
+      "id": "OHR-FOR-04",
+      "evidenceSource": "equation",
+      "question": "What is the formula for the discounted value of a self-financing portfolio, given its undiscounted value and interest rate?",
+      "expectedAnswer": "$\\widetilde{V}_{t} = e^{-r t} V_{t}$",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The discounted value of the portfolio is given by  \n\\[\n\\tilde{V}_t = e^{-rt}V_t\n\\]\nwhere \\(V_t\\) is the undiscounted portfolio value and \\(r\\) is the interest rate. The excerpt also states that this discounted value is a martingale under the risk-neutral probability.\n\nSource: *ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf*, page 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.6871742419704453,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.6475947709325104,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.6199941718588771,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.5766507387161296,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.55052956637564,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5060
+    },
+    {
+      "id": "OHR-FOR-05",
+      "evidenceSource": "equation",
+      "question": "What is the equation for calculating the Relative Standard Deviation?",
+      "expectedAnswer": "R S D=100\times\\frac{\\sigma}{\\bar{x}}",
+      "tableCellOnly": false,
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据提供的参考资料，未找到关于 Relative Standard Deviation（相对标准偏差）计算公式的内容，因此我无法依据这些资料回答该问题。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.5254098929586977,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.4989009649544147,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf",
+          "page": 1,
+          "similarity": 0.4968710093757813,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.49635745574109147,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.49486006781041847,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2368
+    },
+    {
+      "id": "OHR-FOR-06",
+      "evidenceSource": "equation",
+      "question": "What is the expression for the second smallest eigenvalue of a symmetric matrix \\( A \\) in terms of a nonzero vector \\( x \\) orthogonal to the eigenvector corresponding to the smallest eigenvalue?",
+      "expectedAnswer": "\\(\\lambda_{n-1}=\\operatorname*{min}\\left\\{\frac{x^{\\prime}A x}{x^{\\prime}x}\right\\}\\)",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to *ohr-textbook-UTX_-_Graphs_and_Matrices__Second_Edition_pdf_116-p0.pdf*, p. 1, for a symmetric \\(n \\times n\\) matrix \\(A\\) with eigenvalues\n\n\\[\n\\lambda_1 \\ge \\cdots \\ge \\lambda_{n-1} \\ge \\lambda_n,\n\\]\n\nif \\(u\\) is an eigenvector corresponding to \\(\\lambda_n\\) (the smallest eigenvalue), then the second smallest eigenvalue is given by\n\n\\[\n\\lambda_{n-1}\n=\n\\min \\frac{x'Ax}{x'x},\n\\]\n\nwhere the minimum is taken over all nonzero vectors \\(x\\) that are orthogonal to \\(u\\).",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-UTX_-_Graphs_and_Matrices__Second_Edition_pdf_116-p0.pdf",
+          "page": 1,
+          "similarity": 0.5637746973306341,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-UTX_-_Graphs_and_Matrices__Second_Edition_pdf_116-p0.pdf",
+          "page": 1,
+          "similarity": 0.5538935597069827,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5398696565938814,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf",
+          "page": 1,
+          "similarity": 0.5361490206540837,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.5351021407453351,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2714
+    },
+    {
+      "id": "OHR-FOR-07",
+      "evidenceSource": "equation",
+      "question": "What is the formula for the polynomial $V_n(x, y)$ as it appears in the expansion of the integral $e^{\u0007lpha x+a^{2}y}$?",
+      "expectedAnswer": "$V_{n}(x,y)\\,=\\,x^{n}\\,+\\,n(n-1)\\,x^{n-2}y\\,+\\ldots$",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to the cited Goursat document, the expansion is\n\n\\[\ne^{a x+a^2y}=1+\\sum_{n=1}^{\\infty}\\frac{a^n}{n!}V_n(x,y).\n\\]\n\nThe polynomial is given by\n\n\\[\nV_n(x,y)=x^n+n(n-1)x^{n-2}y+\\cdots+\n\\frac{n(n-1)\\cdots(n-2p+1)}{p!}x^{n-2p}y^p+\\cdots,\n\\]\n\nequivalently,\n\n\\[\nV_n(x,y)=\\sum_{p=0}^{\\lfloor n/2\\rfloor}\n\\frac{n!}{(n-2p)!\\,p!}\\,x^{n-2p}y^p.\n\\]\n\nIt terminates with \\(y^n\\) if \\(n\\) is even and with \\(x y^{(n-1)/2}\\) if \\(n\\) is odd.\n\nSource: `ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf`, 第1页.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.6376322075882206,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf",
+          "page": 1,
+          "similarity": 0.6328332363664941,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.5978207348478289,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5938768386840863,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5779102100187508,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 24349
+    },
+    {
+      "id": "OHR-FOR-08",
+      "evidenceSource": "equation",
+      "question": "What are the ANOVA $P$-values for samples with means 2, 6, and 8 in the given table?",
+      "expectedAnswer": "0.036",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "For sample means **2, 6, and 8**, the ANOVA \\(P\\)-value in the table is **0.036**.  \nThe same row also lists ISO \\(P\\)-value = **0.011** and Reg \\(P\\)-value = **0.006**.\n\nSource: [ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf，第1页], Table 3.3.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.5388720196149415,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf",
+          "page": 1,
+          "similarity": 0.4924967431274144,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf",
+          "page": 1,
+          "similarity": 0.48729656674575184,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p79.pdf",
+          "page": 1,
+          "similarity": 0.4843417243070971,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.4821947073282493,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5590
+    },
+    {
+      "id": "OHR-FOR-09",
+      "evidenceSource": "equation",
+      "question": "What are the sections H⁰ and H¹ of O(λ₁, λ₂) on 𝒫(V) when λ₂ - λ₁ ≤ -2?",
+      "expectedAnswer": "For λ₂ - λ₁ ≤ -2, H⁰(𝒫(V), S₁^{λ₁} ⊗ (V/S₁)^{λ₂}) = 0, and H¹(𝒫(V), S₁^{λ₁} ⊗ (V/S₁)^{λ₂}) = S^{λ₁ - λ₂ - 2}(V) ⊗ (Λ²(V))^{⊗λ₂ + 1}.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据参考资料（`ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf`，第1页），当  \n\\[\n\\lambda_2-\\lambda_1\\le -2\n\\]\n时，有：\n\n\\[\nH^0(\\mathcal P(V),\\,O(\\lambda_1,\\lambda_2))=0,\n\\]\n\n以及\n\n\\[\nH^1(\\mathcal P(V),\\,O(\\lambda_1,\\lambda_2))\n=\nS_{\\lambda_1-\\lambda_2-2}(V)\\otimes\n(\\Delta^2(V))^{\\otimes(\\lambda_2+1)}.\n\\]\n\n即：\\(H^0=0\\)，而 \\(H^1\\) 为该 \\(S_{\\lambda_1-\\lambda_2-2}(V)\\) 与 \\((\\Delta^2(V))^{\\otimes(\\lambda_2+1)}\\) 的张量积。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf",
+          "page": 1,
+          "similarity": 0.5629875231679539,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.5509870216544578,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.543162838910903,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5374785181154205,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.5095865878339587,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 9105
+    },
+    {
+      "id": "OHR-FOR-10",
+      "evidenceSource": "equation",
+      "question": "What does the sequence $X_{0}^{\\prime},X_{1}^{\\prime},X_{2}^{\\prime},\\ldots$ represent when proving Theorem 3.5 for a stopper $G$?",
+      "expectedAnswer": "An infinite alternating run.",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "Based only on the provided references, I don’t know what the sequence \\(X_{0}^{\\prime},X_{1}^{\\prime},X_{2}^{\\prime},\\ldots\\) represents.\n\nThe only relevant excerpt, from *Combinatorial Game Theory* (Siegel), p. 318 / provided PDF page 1, discusses a stopper \\(G\\), defines \\(G'\\) by replacing moves to \\(J\\) with moves to \\(H\\), and says “Step 1: We first show that \\(G'\\) is a stopper.” However, it does **not** define or explain the sequence \\(X_{0}^{\\prime},X_{1}^{\\prime},X_{2}^{\\prime},\\ldots\\). Therefore, the provided materials do not contain the answer.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.6035781559129285,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Graduate_Studies_in_Mathematics_146__Aaron_N__Siegel_-_Combinatorial_Game_Theory-American_Mathematical_Society__2013__pdf_318-p0.pdf",
+          "page": 1,
+          "similarity": 0.5998791813778389,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.5986375151846574,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-chem-431931_pdf_11-p0.pdf",
+          "page": 1,
+          "similarity": 0.5850382868934212,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf",
+          "page": 1,
+          "similarity": 0.5771360569338818,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 24609
+    },
+    {
+      "id": "OHR-FOR-11",
+      "evidenceSource": "equation",
+      "question": "What does the Minkowski's inequality imply about the norms of functions f and f_n?",
+      "expectedAnswer": "Minkowski's inequality gives $ |\\left\\|f\\right\\|_{2}-\\left\\|f_{n}\\right\\|_{2}|\\leqslant\\left\\|f\\!-\\!f_{n}\\right\\|_{2}$",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to *Measure Theory and Integration (Barra)*, p. 1, Minkowski’s inequality gives\n\n\\[\n\\left|\\|f\\|_2-\\|f_n\\|_2\\right|\\le \\|f-f_n\\|_2\n\\]\n\nand, more generally,\n\n\\[\n\\left|\\|f_n\\|_p-\\|f\\|_p\\right|\\le \\|f_n-f\\|_p \\to 0.\n\\]\n\nSo it implies that the absolute difference between the norms of \\(f\\) and \\(f_n\\) is bounded by the norm of their difference. In particular, if \\(f_n\\to f\\) in \\(L^p\\), then \\(\\|f_n\\|_p\\to \\|f\\|_p\\).  \nSource: *ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf*, p. 1.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf",
+          "page": 1,
+          "similarity": 0.6365263028772283,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf",
+          "page": 1,
+          "similarity": 0.4997774660189398,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.4462906122207768,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.4390207122005314,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf",
+          "page": 1,
+          "similarity": 0.4290236532688263,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5750
+    },
+    {
+      "id": "OHR-FOR-12",
+      "evidenceSource": "equation",
+      "question": "What is the resulting expression when summing the transfer functions $S$ and $T$ over all complex (Laplace domain) frequencies $s$?",
+      "expectedAnswer": "$S+T=I$",
+      "tableCellOnly": false,
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据提供的参考资料，无法回答该问题。资料中没有提到传递函数 \\(S\\) 和 \\(T\\)、Laplace 域频率 \\(s\\)，也没有给出对 \\(s\\) 求和的表达式。因此，我不知道结果是什么。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5519527196884155,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5287299121940279,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf",
+          "page": 1,
+          "similarity": 0.5249292880212449,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Graduate_Studies_in_Mathematics_146__Aaron_N__Siegel_-_Combinatorial_Game_Theory-American_Mathematical_Society__2013__pdf_318-p0.pdf",
+          "page": 1,
+          "similarity": 0.5217535495758057,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf",
+          "page": 1,
+          "similarity": 0.5151176452636719,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2814
+    },
+    {
+      "id": "OHR-FOR-13",
+      "evidenceSource": "equation",
+      "question": "What is the result of computing $f(x-1,1)+1$ in the formula provided for $f(x,y)$?",
+      "expectedAnswer": "${\frac{(x-1)x}{2}}+1=f(1,x)$",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to the referenced solution manual,  \n\\[\nf(x-1,1)+1=f(1,x)\n\\]\nand the computed result is\n\\[\n\\frac{x^2-x+2}{2}.\n\\]\n\nSource: `ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf`, 第1页.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf",
+          "page": 1,
+          "similarity": 0.6063959490768829,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf",
+          "page": 1,
+          "similarity": 0.5864961496887307,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf",
+          "page": 1,
+          "similarity": 0.5351379396144696,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf",
+          "page": 1,
+          "similarity": 0.520655248282299,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf",
+          "page": 1,
+          "similarity": 0.5127329535921198,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5677
+    },
+    {
+      "id": "OHR-FOR-14",
+      "evidenceSource": "equation",
+      "question": "In the CutCake procedure, what is done with the endpoints of maximal intervals of minimum density $H_{\\ell}$? Provide the step as described.",
+      "expectedAnswer": "cut cake $D$ at both endpoints $h_{\\ell}^{\\prime}, h_{\\ell}^{\\prime\\prime}$ of $H_{\\ell}$",
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据提供的参考资料，无法确定该步骤。资料中 `Procedure CutCake` 只显示到：\n\n> “Find all the maximal intervals of minimum density ρmin ... Let H1 = [h′, h′), H2 = [h2, h2), . . . , HL = [h′L , hZ) be all the maximal intervals of minimum density ρmin;”\n\n但没有说明之后对这些极大区间的端点具体做什么处理。  \n因此，依据现有资料，答案应为：不知道／资料未提供。[ohr-textbook-3_cake-cutting_pdf_7-p0.pdf，第1页]",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf",
+          "page": 1,
+          "similarity": 0.7211302948671768,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf",
+          "page": 1,
+          "similarity": 0.7211302948671768,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf",
+          "page": 1,
+          "similarity": 0.691551387310033,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf",
+          "page": 1,
+          "similarity": 0.691551387310033,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf",
+          "page": 1,
+          "similarity": 0.6815088797514975,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 34593
+    },
+    {
+      "id": "OHR-FOR-15",
+      "evidenceSource": "equation",
+      "question": "What is the equation that represents the condition on $\\mu_{k_{p}}$ and $\\bigcup_{n} E_{j_{k_{n}}}$ that holds for all $p$?",
+      "expectedAnswer": "$|\\mu_{j_{k_{p}}}|\\left({\\bigcup_{n}E_{j_{k_{n}}}}\\right)\\le1-2\\varepsilon$",
+      "tableCellOnly": false,
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "我不知道。所提供的参考资料中没有出现涉及 \\(\\mu_{k_p}\\) 和 \\(\\bigcup_n E_{j_{k_n}}\\) 的方程或条件。\n\n已查阅的文档片段包括：\n- Goursat, *A Course in Mathematical Analysis*, 第1页\n- Penkov, *Classical Lie Algebras at Infinity*, 第1页\n- Sait & Maitland-Wright, *Monotone Complete C*-algebras and Generic Dynamics*, 第1页/第122页\n\n这些片段均未包含该问题所询问的方程。因此，根据现有资料无法回答。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5875559203360043,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5776698841053409,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf",
+          "page": 1,
+          "similarity": 0.5484967558680041,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf",
+          "page": 1,
+          "similarity": 0.5458730784578976,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf",
+          "page": 1,
+          "similarity": 0.5373925175357639,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 11885
+    },
+    {
+      "id": "OHR-X-01",
+      "evidenceSource": "cross-document",
+      "question": "Answer both questions from the documents. First: What are the four major reportable business segments of JPMorgan Chase as mentioned in the document? Second: How many shares of VNUE common stock will the Promoter receive if five music venues sign a contract with VNUE?",
+      "expectedAnswer": [
+        "Consumer & Community Banking, Corporate & Investment Bank, Commercial Banking, and Asset & Wealth Management",
+        "600,000 shares"
+      ],
+      "tableCellOnly": false,
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "**First question:** I cannot determine the four major reportable business segments of JPMorgan Chase from the provided documents. The JPMorgan Chase excerpts mention “each segment” and “LOBs” but do not list the names of the four segments.  \nSource: `ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf，第1页`\n\n**Second question:** If five music venues sign a contract with VNUE, the Promoter will receive **600,000 shares** of VNUE common stock.  \nSource: `ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf，第1页`  \nThe document states: “For every Five (5) music venues that sign a contract with VNUE, Six Hundred Thousand (600,000) shares of VNUE common stock shall be awarded to Promoter.”",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf",
+          "page": 1,
+          "similarity": 0.6910855152232561,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf",
+          "page": 1,
+          "similarity": 0.6866196598595282,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.6735797129148162,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf",
+          "page": 1,
+          "similarity": 0.6628515127732071,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf",
+          "page": 1,
+          "similarity": 0.6523583324169119,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5574
+    },
+    {
+      "id": "OHR-X-02",
+      "evidenceSource": "cross-document",
+      "question": "Answer both questions from the documents. First: Where can you meet an advisor or education counsellor from NTU for advice? Second: What action led to the arrest of Telegram's founder, Pavel Durov, in France?",
+      "expectedAnswer": [
+        "in your country",
+        "Pavel Durov was charged on Wednesday in France with a wide range of crimes for failing to prevent illicit activity on the app, and barred from leaving the country."
+      ],
+      "tableCellOnly": false,
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "1. **Where can you meet an advisor or education counsellor from NTU for advice?**  \nAccording to *ohr-manual-Guide-for-international-students-web-p10.pdf*, 第1页, you can meet them **in person or online**. You can also **request an online counselling session with your country advisor or an NTU education counsellor**, and you can **meet us in your country** by checking the schedule of events on the website.\n\n2. **What action led to the arrest of Telegram's founder, Pavel Durov, in France?**  \nThe provided documents do not contain any information about Telegram’s founder, Pavel Durov, or his arrest in France. Therefore, based only on the given materials, I **不知道**.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-textbook-biz-96816_pdf_48-p0.pdf",
+          "page": 1,
+          "similarity": 0.5812035452602191,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p10.pdf",
+          "page": 1,
+          "similarity": 0.5762446866181317,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p10.pdf",
+          "page": 1,
+          "similarity": 0.5725935356263209,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-manual-Guide-for-international-students-web-p63.pdf",
+          "page": 1,
+          "similarity": 0.5493726894072503,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scenic-guide.pdf",
+          "page": 1,
+          "similarity": 0.5355819782961604,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 4131
+    }
+  ],
+  "deletedDocumentIds": [
+    "03cd50ee-6b92-41fd-b9fe-588f506c0b53",
+    "f6b99f01-512c-4ea1-961e-687ec29e15be",
+    "195a9ab4-34bb-451f-adfa-1b6075e71013",
+    "db49cbd2-7354-4f7d-8a13-ea5fb3778630",
+    "f892469f-6f56-4891-b4bf-2f38ad296857",
+    "1761e244-60b7-4f87-8e11-c9033625a357",
+    "ddc3820f-2aa9-45fa-85d9-d6a1694c9301",
+    "e4ac7086-6a7c-4c21-8254-35d7481ab35c",
+    "b56d9341-eae9-4243-90dd-e70fb099c956",
+    "b40c585d-4360-47e0-956f-cef6105e956b",
+    "ed22258d-f61c-48d7-addd-8a853f8283a8",
+    "1de9b43a-b1b2-4251-8a81-6fa411eda72c",
+    "d9496091-7149-4fa8-a25c-53bae1a4ebab",
+    "2aef1f53-f091-4c6b-aaf1-7dbc6b416ef6",
+    "9b844efe-db42-4d51-b838-bdd413c623ea",
+    "ba3fd0ed-794c-476a-b79a-c0f8db9ff0ec",
+    "0a7d20b9-38c5-4111-b4af-691d71b33c9d",
+    "ad0f6c06-a129-4200-8cb9-bde036dfd124",
+    "9e4b46bb-bd8e-4df7-a474-208952601c82",
+    "c5492694-fa00-48ee-a7d3-3360ea293dba",
+    "6d682c4b-eaba-4b5b-af2c-b91f20c9a992",
+    "c556319a-b02a-47f0-95d2-d187510a1ae5",
+    "1ac30249-6404-4b21-9770-21f350791119",
+    "360cacc1-1f02-4bac-804d-e062d847e27b",
+    "49f1127a-5c4e-478e-bf11-3b8aa5c9a46d",
+    "e52b92b8-c61e-4096-a49b-550cb4ed9649",
+    "88265b50-9d30-4c3d-9d20-981d7afeb97c",
+    "24db4c3c-60c0-42ac-86bc-0b78d77a68f3",
+    "32eb5419-4c47-4438-b075-3cc1310a0ea1",
+    "84806320-4491-4e7c-8ed1-3c7211d5f5a9",
+    "0e967402-bc63-4d80-af94-43921179ddda",
+    "cf21726a-1683-453e-9561-2da82e917c88",
+    "ff65fdfb-db61-45af-abd1-6bf7334b1a2e",
+    "b2242b16-6cbc-46bf-af7a-8c20dc40c6fc",
+    "08988114-28ec-449d-9986-fa207bf33c57",
+    "6ef52ffa-fe40-48c1-aaf5-4c4a70c12bf8",
+    "e188ebfb-35b5-4b71-abae-d0e3dabe4beb",
+    "052e1639-e123-4824-8f11-4df04cbe46c8",
+    "268d7270-74a6-4b9f-b615-9efd1411bc1e",
+    "c15649c2-b341-4e33-83ea-14c4d87aee82",
+    "21524e90-0a9a-42ca-aa2b-ef82176bdced",
+    "7d76c229-7532-4a32-918f-101110307f6f",
+    "3c646b50-f9b1-4488-9501-9ee2e45905ab",
+    "ad81b7aa-9ce4-4ad1-8769-4c3eca50eebf",
+    "56ed55ad-8e4e-44a6-9ef1-706da06c6214",
+    "92d7c430-1d76-4e3d-b34c-1177d726b56a"
+  ],
+  "ingest": {
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p37.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "03cd50ee-6b92-41fd-b9fe-588f506c0b53"
+    },
+    "ohr-law-BIOAMBERINC_04_10_2013-EX-10_34-DEVELOPMENT_AGREEMENT__1_-p2.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "f6b99f01-512c-4ea1-961e-687ec29e15be"
+    },
+    "ohr-manual-mi_phone-p9.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "195a9ab4-34bb-451f-adfa-1b6075e71013"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p64.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "db49cbd2-7354-4f7d-8a13-ea5fb3778630"
+    },
+    "ohr-law-CYBERIANOUTPOSTINC_07_09_1998-EX-10_13-PROMOTION_AGREEMENT-p4.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "f892469f-6f56-4891-b4bf-2f38ad296857"
+    },
+    "ohr-manual-watch_d-p14.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "1761e244-60b7-4f87-8e11-c9033625a357"
+    },
+    "ohr-textbook-med-67540_pdf_21-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "ddc3820f-2aa9-45fa-85d9-d6a1694c9301"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p137.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "e4ac7086-6a7c-4c21-8254-35d7481ab35c"
+    },
+    "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p19.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "b56d9341-eae9-4243-90dd-e70fb099c956"
+    },
+    "ohr-manual-watch_d-p15.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "b40c585d-4360-47e0-956f-cef6105e956b"
+    },
+    "ohr-textbook-biz-96816_pdf_48-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "ed22258d-f61c-48d7-addd-8a853f8283a8"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p79.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "1de9b43a-b1b2-4251-8a81-6fa411eda72c"
+    },
+    "ohr-law-ArmstrongFlooringInc_20190107_8-K_EX-10_2_11471795_EX-10_2_Intellectual_Property_Agreement-p18.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "d9496091-7149-4fa8-a25c-53bae1a4ebab"
+    },
+    "ohr-manual-obs-productdesc-en-p25.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "2aef1f53-f091-4c6b-aaf1-7dbc6b416ef6"
+    },
+    "ohr-textbook-chem-431931_pdf_11-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "9b844efe-db42-4d51-b838-bdd413c623ea"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p159.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "ba3fd0ed-794c-476a-b79a-c0f8db9ff0ec"
+    },
+    "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p1.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "0a7d20b9-38c5-4111-b4af-691d71b33c9d"
+    },
+    "ohr-manual-Guide-for-international-students-web-p10.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "ad0f6c06-a129-4200-8cb9-bde036dfd124"
+    },
+    "ohr-news-08_29-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "9e4b46bb-bd8e-4df7-a474-208952601c82"
+    },
+    "ohr-textbook-socialsci-15334_pdf_180-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "c5492694-fa00-48ee-a7d3-3360ea293dba"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p155.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "6d682c4b-eaba-4b5b-af2c-b91f20c9a992"
+    },
+    "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "c556319a-b02a-47f0-95d2-d187510a1ae5"
+    },
+    "ohr-manual-Guide-for-international-students-web-p47.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "1ac30249-6404-4b21-9770-21f350791119"
+    },
+    "ohr-news-05_25-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "360cacc1-1f02-4bac-804d-e062d847e27b"
+    },
+    "ohr-textbook-_Springer_Monographs_in_Mathematics__Kazuyuki_SaitA____J__D__Maitland_Wright_-_Monotone_Complete_C_-algebras_and_Generic_Dynamics-Springer__2015__pdf_122-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "49f1127a-5c4e-478e-bf11-3b8aa5c9a46d"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p176.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "e52b92b8-c61e-4096-a49b-550cb4ed9649"
+    },
+    "ohr-law-VnueInc_20150914_8-K_EX-10_1_9259571_EX-10_1_Promotion_Agreement-p2.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "88265b50-9d30-4c3d-9d20-981d7afeb97c"
+    },
+    "ohr-manual-Guide-for-international-students-web-p63.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "24db4c3c-60c0-42ac-86bc-0b78d77a68f3"
+    },
+    "ohr-news-05_10-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "32eb5419-4c47-4438-b075-3cc1310a0ea1"
+    },
+    "ohr-textbook-geo-12644_pdf_353-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "84806320-4491-4e7c-8ed1-3c7211d5f5a9"
+    },
+    "ohr-finance-JPMORGAN_2021Q1_10Q-p121.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "0e967402-bc63-4d80-af94-43921179ddda"
+    },
+    "ohr-law-VIVINT_SOLAR__INC__-_NON-COMPETITION_AGREEMENT-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "cf21726a-1683-453e-9561-2da82e917c88"
+    },
+    "ohr-manual-Guide-for-international-students-web-p20.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "ff65fdfb-db61-45af-abd1-6bf7334b1a2e"
+    },
+    "ohr-news-05_22-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "b2242b16-6cbc-46bf-af7a-8c20dc40c6fc"
+    },
+    "ohr-textbook-c04_874768_mt_pdf_6-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "08988114-28ec-449d-9986-fa207bf33c57"
+    },
+    "ohr-law-KitovPharmaLtd_20190326_20-F_EX-4_15_11584449_EX-4_15_Manufacturing_Agreement-p18.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "6ef52ffa-fe40-48c1-aaf5-4c4a70c12bf8"
+    },
+    "ohr-manual-Guide-for-international-students-web-p53.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "e188ebfb-35b5-4b71-abae-d0e3dabe4beb"
+    },
+    "ohr-textbook-Derivatives_In_Financial_Markets_With_Stochas_pdf_14-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "052e1639-e123-4824-8f11-4df04cbe46c8"
+    },
+    "ohr-textbook-UTX_-_Graphs_and_Matrices__Second_Edition_pdf_116-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "268d7270-74a6-4b9f-b615-9efd1411bc1e"
+    },
+    "ohr-textbook-Goursat_E__-_A_course_in_mathematical_analysis__-_part_1_Variation_Of_Solutions__Partial_Differential_Equations_Of_The_Second_Order__Vol_3-Ginn__1916__pdf_304-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "c15649c2-b341-4e33-83ea-14c4d87aee82"
+    },
+    "ohr-textbook-Essential_Statistical_Inference_Theory_and_Methods_pdf_163-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "21524e90-0a9a-42ca-aa2b-ef82176bdced"
+    },
+    "ohr-textbook-_Springer_Monographs_in_Mathematics__Ivan_Penkov__Crystal_Hoyt_-_Classical_Lie_Algebras_at_Infinity__Springer_Monographs_in_Mathematics__pdf_199-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "7d76c229-7532-4a32-918f-101110307f6f"
+    },
+    "ohr-textbook-_Graduate_Studies_in_Mathematics_146__Aaron_N__Siegel_-_Combinatorial_Game_Theory-American_Mathematical_Society__2013__pdf_318-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "3c646b50-f9b1-4488-9501-9ee2e45905ab"
+    },
+    "ohr-textbook-Measure_Theory_And_Integration_Barra__pdf_212-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "ad81b7aa-9ce4-4ad1-8769-4c3eca50eebf"
+    },
+    "ohr-textbook-eng-24223_pdf_184-p0.pdf": {
+      "success": false,
+      "status": "MISSING",
+      "documentId": null
+    },
+    "ohr-textbook-_Solution_Manual__Discrete_pdf_86-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "56ed55ad-8e4e-44a6-9ef1-706da06c6214"
+    },
+    "ohr-textbook-3_cake-cutting_pdf_7-p0.pdf": {
+      "success": true,
+      "status": "ALREADY_STORED",
+      "documentId": "92d7c430-1d76-4e3d-b34c-1177d726b56a"
+    },
+    "ohr-textbook-GTM92-Sequences_And_Series_In_Banach_Spaces1984_pdf_93-p0.pdf": {
+      "success": false,
+      "status": "MISSING",
+      "documentId": null
+    }
+  }
+}

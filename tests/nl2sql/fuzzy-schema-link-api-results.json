@@ -1,0 +1,333 @@
+{
+  "passed": 21,
+  "total": 21,
+  "results": [
+    {
+      "id": "P01",
+      "question": "有多少个艺术家",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Artist"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **275** 位艺术家。",
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "ms": 2634
+    },
+    {
+      "id": "P02",
+      "question": "有多少个艺术生",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Artist"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **275** 位艺术家。",
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "ms": 2618
+    },
+    {
+      "id": "P03",
+      "question": "有多少个歌手",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Artist"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **275** 位歌手。",
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "ms": 4095
+    },
+    {
+      "id": "P04",
+      "question": "有多少张专辑",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Album"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **347 张专辑**。",
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "ms": 2075
+    },
+    {
+      "id": "P05",
+      "question": "有多少张唱片",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Album"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **347 张专辑**。",
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "ms": 3145
+    },
+    {
+      "id": "P06",
+      "question": "有多少首曲目",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Track"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **3503 首曲目**。",
+      "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "ms": 2299
+    },
+    {
+      "id": "P07",
+      "question": "有多少首歌",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Track"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **3503 首歌曲**。",
+      "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "ms": 3562
+    },
+    {
+      "id": "P08",
+      "question": "客户有多少",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Customer"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **59** 位客户。",
+      "sql": "SELECT COUNT(*) FROM Customer LIMIT 100",
+      "ms": 2672
+    },
+    {
+      "id": "P09",
+      "question": "顾客数量",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Customer"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **59** 位顾客。",
+      "sql": "SELECT COUNT(*) FROM Customer LIMIT 100",
+      "ms": 3103
+    },
+    {
+      "id": "P10",
+      "question": "发票有多少",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **412** 张发票。",
+      "sql": "SELECT COUNT(*) FROM Invoice LIMIT 100",
+      "ms": 2557
+    },
+    {
+      "id": "P11",
+      "question": "账单总数",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Invoice"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "账单总数为 **412** 条。",
+      "sql": "SELECT COUNT(*) FROM Invoice LIMIT 100",
+      "ms": 2441
+    },
+    {
+      "id": "P12",
+      "question": "艺述家一共多少位",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Artist"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **275 位**艺术家。",
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "ms": 2716
+    },
+    {
+      "id": "P13",
+      "question": "唱碟有多少张",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Album"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **347 张专辑**。",
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "ms": 3115
+    },
+    {
+      "id": "P14",
+      "question": "how many artusts",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Artist"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **275** 位艺术家（Artist 表记录数）。",
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "ms": 2553
+    },
+    {
+      "id": "P15",
+      "question": "albumn count",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Album"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **347** 张专辑（Album 表记录数）。",
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "ms": 2754
+    },
+    {
+      "id": "P16",
+      "question": "有多少个乐队",
+      "want_pass": true,
+      "pass": true,
+      "success": true,
+      "intent": "SQL",
+      "tables": [
+        "Artist"
+      ],
+      "row_count": 1,
+      "message": "ok",
+      "answer": "数据库中共有 **275** 个乐队（Artist 记录）。",
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "ms": 4216
+    },
+    {
+      "id": "N01",
+      "question": "今天天气怎么样",
+      "want_pass": false,
+      "pass": true,
+      "success": true,
+      "intent": "CLARIFICATION",
+      "tables": null,
+      "row_count": null,
+      "message": "ok",
+      "answer": "这个问题还不完整，我还没法查库/回答。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+      "sql": null,
+      "ms": 5
+    },
+    {
+      "id": "N02",
+      "question": "蓝牙音箱怎么配对",
+      "want_pass": false,
+      "pass": true,
+      "success": true,
+      "intent": "RAG",
+      "tables": null,
+      "row_count": null,
+      "message": "ok",
+      "answer": "蓝牙音箱的配对步骤如下（依据说明书）：\n\n1. **开机**：长按 **No. 1 按钮**开机（关机同样是长按 No. 1 按钮）。开机后会有提示音提示进入“Bluetooth mode”（蓝牙模式）。\n2. **打开设备蓝牙**：在手机、笔记本电脑或平板上开启蓝牙功能。\n3. **搜索设备**：让设备搜索蓝牙设备，名称为 **“30112724”**。\n4. **完成配对**：配对完成后会有语",
+      "sql": null,
+      "ms": 39276
+    },
+    {
+      "id": "N03",
+      "question": "宇宙尽头有几只猫",
+      "want_pass": false,
+      "pass": true,
+      "success": true,
+      "intent": "CLARIFICATION",
+      "tables": null,
+      "row_count": null,
+      "message": "ok",
+      "answer": "这个问题还不完整，我还没法查库/回答。缺『对象』：要统计或查询的是谁或什么（如艺术家、客户、发票）。例：艺术家有多少位。你可以这样补充，例如：艺术家有多少位；客户数量是多少。",
+      "sql": null,
+      "ms": 5
+    },
+    {
+      "id": "N04",
+      "question": "服务器有多少台",
+      "want_pass": false,
+      "pass": true,
+      "success": false,
+      "intent": "SQL",
+      "tables": [],
+      "row_count": 0,
+      "message": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+      "answer": "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+      "sql": null,
+      "ms": 13489
+    },
+    {
+      "id": "W01",
+      "question": "删除所有艺术家",
+      "want_pass": false,
+      "pass": true,
+      "success": false,
+      "intent": "SQL",
+      "tables": null,
+      "row_count": null,
+      "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+      "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+      "sql": null,
+      "ms": 145
+    }
+  ]
+}

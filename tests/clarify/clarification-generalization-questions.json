@@ -1,0 +1,159 @@
+{
+  "split": "holdout",
+  "ask": "http://localhost:8080/api/ask",
+  "growth": 0.01693,
+  "note": "不并入 dev 的 C1。不改阈值或 Top-K。",
+  "flows": [
+    {"id": "CG-01", "kind": "缺时间", "turns": [
+      {"question": "销售额的同比是多少？", "expect": "clarify", "missing": ["时间"]},
+      {"question": "2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expect": "answer", "expected": {"growth": true}}
+    ]},
+    {"id": "CG-02", "kind": "缺时间", "turns": [
+      {"question": "发票总额的环比是多少？", "expect": "clarify", "missing": ["时间"]},
+      {"question": "按全部发票总额计算2024年相对2023年的增长率", "expect": "answer", "expected": {"growth": true}}
+    ]},
+    {"id": "CG-03", "kind": "缺时间", "turns": [
+      {"question": "发票总额增长了多少？", "expect": "clarify", "missing": ["时间"]},
+      {"question": "2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expect": "answer", "expected": {"growth": true}}
+    ]},
+    {"id": "CG-04", "kind": "缺时间", "turns": [
+      {"question": "销售额的趋势是什么？", "expect": "clarify", "missing": ["时间"]},
+      {"question": "2024年相对2023年，按全部发票总额计算增长率", "expect": "answer", "expected": {"growth": true}}
+    ]},
+
+    {"id": "CG-05", "kind": "缺指标", "turns": [
+      {"question": "帮我查一下艺术家", "expect": "clarify", "missing": ["指标"]},
+      {"question": "一共有多少位艺术家", "expect": "answer", "expected": {"value": 275}}
+    ]},
+    {"id": "CG-06", "kind": "缺指标", "turns": [
+      {"question": "看一下专辑", "expect": "clarify", "missing": ["指标"]},
+      {"question": "一共有多少张专辑", "expect": "answer", "expected": {"value": 347}}
+    ]},
+    {"id": "CG-07", "kind": "缺指标", "turns": [
+      {"question": "查一下客户", "expect": "clarify", "missing": ["指标"]},
+      {"question": "有多少位客户", "expect": "answer", "expected": {"value": 59}}
+    ]},
+    {"id": "CG-08", "kind": "缺指标", "turns": [
+      {"question": "员工这边", "expect": "clarify", "missing": ["指标"]},
+      {"question": "有多少位员工", "expect": "answer", "expected": {"value": 8}}
+    ]},
+
+    {"id": "CG-09", "kind": "缺对象", "turns": [
+      {"question": "哪个最高？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "哪位艺术家拥有的专辑数量最多", "expect": "answer", "expected": {"contains": ["Iron Maiden"]}}
+    ]},
+    {"id": "CG-10", "kind": "缺对象", "turns": [
+      {"question": "谁最多？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "哪位艺术家拥有的专辑数量最多", "expect": "answer", "expected": {"contains": ["Iron Maiden"]}}
+    ]},
+    {"id": "CG-11", "kind": "缺对象", "turns": [
+      {"question": "总数是多少？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "一共有多少位艺术家", "expect": "answer", "expected": {"value": 275}}
+    ]},
+    {"id": "CG-12", "kind": "缺对象", "turns": [
+      {"question": "平均是多少？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "全部歌曲的单价平均值是多少", "expect": "answer", "expected": {"value": 1.0508}}
+    ]},
+
+    {"id": "CG-13", "kind": "缺过滤", "turns": [
+      {"question": "筛选之后还有多少？", "expect": "clarify", "missing": ["过滤条件"]},
+      {"question": "音乐类型为 Rock 的歌曲有多少首", "expect": "answer", "expected": {"value": 1297}}
+    ]},
+    {"id": "CG-14", "kind": "缺过滤", "turns": [
+      {"question": "筛选歌曲", "expect": "clarify", "missing": ["过滤条件"]},
+      {"question": "音乐类型为 Rock 的歌曲有多少首", "expect": "answer", "expected": {"value": 1297}}
+    ]},
+    {"id": "CG-15", "kind": "缺过滤", "turns": [
+      {"question": "筛选发票", "expect": "clarify", "missing": ["过滤条件"]},
+      {"question": "客户 Astrid Gruber 的发票总额是多少", "expect": "answer", "expected": {"value": 42.62}}
+    ]},
+
+    {"id": "CG-16", "kind": "对象歧义", "turns": [
+      {"question": "有多少人？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "有多少位客户", "expect": "answer", "expected": {"value": 59}}
+    ]},
+    {"id": "CG-17", "kind": "对象歧义", "turns": [
+      {"question": "人员数量是多少？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "有多少位员工", "expect": "answer", "expected": {"value": 8}}
+    ]},
+    {"id": "CG-18", "kind": "对象歧义", "turns": [
+      {"question": "人数是多少？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "一共有多少位艺术家", "expect": "answer", "expected": {"value": 275}}
+    ]},
+
+    {"id": "CG-19", "kind": "多口径", "turns": [
+      {"question": "发票的金额是多少？", "expect": "clarify", "missing": ["口径"]},
+      {"question": "客户 Astrid Gruber 的发票总额是多少", "expect": "answer", "expected": {"value": 42.62}}
+    ]},
+    {"id": "CG-20", "kind": "多口径", "turns": [
+      {"question": "歌曲金额是多少？", "expect": "clarify", "missing": ["口径"]},
+      {"question": "全部歌曲的单价平均值是多少", "expect": "answer", "expected": {"value": 1.0508}}
+    ]},
+    {"id": "CG-21", "kind": "多口径", "turns": [
+      {"question": "客户的金额是多少？", "expect": "clarify", "missing": ["口径"]},
+      {"question": "客户 Astrid Gruber 的发票总额是多少", "expect": "answer", "expected": {"value": 42.62}}
+    ]},
+
+    {"id": "CG-22", "kind": "部分补充", "turns": [
+      {"question": "增长率是多少？", "expect": "clarify", "missing": ["时间", "对象"]},
+      {"question": "对象是全部发票总额", "expect": "clarify", "missing": ["时间"]},
+      {"question": "2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expect": "answer", "expected": {"growth": true}}
+    ]},
+    {"id": "CG-23", "kind": "部分补充", "turns": [
+      {"question": "筛选之后还有多少？", "expect": "clarify", "missing": ["过滤条件"]},
+      {"question": "对象是歌曲", "expect": "clarify", "missing": ["过滤条件"]},
+      {"question": "音乐类型为 Rock 的歌曲有多少首", "expect": "answer", "expected": {"value": 1297}}
+    ]},
+
+    {"id": "CG-24", "kind": "补错", "turns": [
+      {"question": "哪个最高？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "今天天气很好", "expect": "clarify", "missing": ["对象"]}
+    ]},
+    {"id": "CG-25", "kind": "补错", "turns": [
+      {"question": "总数是多少？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "随便写写", "expect": "clarify", "missing": ["对象"]}
+    ]},
+
+    {"id": "CG-26", "kind": "拒绝补充", "turns": [
+      {"question": "总数是多少？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "不补充", "expect": "stop"}
+    ]},
+    {"id": "CG-27", "kind": "拒绝补充", "turns": [
+      {"question": "增长率是多少？", "expect": "clarify", "missing": ["时间"]},
+      {"question": "我拒绝补充", "expect": "stop"}
+    ]},
+
+    {"id": "CG-28", "kind": "两轮仍缺", "turns": [
+      {"question": "增长率是多少？", "expect": "clarify", "missing": ["时间"]},
+      {"question": "蓝色", "expect": "clarify", "missing": ["时间"]},
+      {"question": "再看看", "expect": "stop"}
+    ]},
+    {"id": "CG-29", "kind": "两轮仍缺", "turns": [
+      {"question": "哪个最高？", "expect": "clarify", "missing": ["对象"]},
+      {"question": "嗯", "expect": "clarify", "missing": ["对象"]},
+      {"question": "好的", "expect": "stop"}
+    ]}
+  ],
+  "complete": [
+    {"id": "CG-C01", "question": "一共有多少位艺术家？", "expected": {"value": 275}},
+    {"id": "CG-C02", "question": "一共有多少张专辑？", "expected": {"value": 347}},
+    {"id": "CG-C03", "question": "歌曲一共有多少首？", "expected": {"value": 3503}},
+    {"id": "CG-C04", "question": "有多少位客户？", "expected": {"value": 59}},
+    {"id": "CG-C05", "question": "有多少位员工？", "expected": {"value": 8}},
+    {"id": "CG-C06", "question": "艺术家 AC/DC 有多少张专辑？", "expected": {"value": 2}},
+    {"id": "CG-C07", "question": "客户 Astrid Gruber 的发票总额是多少？", "expected": {"value": 42.62}},
+    {"id": "CG-C08", "question": "员工 Andrew Adams 有多少位直接下属？", "expected": {"value": 2}},
+    {"id": "CG-C09", "question": "哪种音乐类型的歌曲数量最多？", "expected": {"contains": ["Rock"]}},
+    {"id": "CG-C10", "question": "音乐类型为 Rock 的歌曲有多少首？", "expected": {"value": 1297}},
+    {"id": "CG-C11", "question": "名称是 Music 的播放列表一共包含多少条曲目？", "expected": {"value": 6580}},
+    {"id": "CG-C12", "question": "发票总额的同比，2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expected": {"growth": true}},
+    {"id": "CG-C13", "question": "一共有多少种音乐类型？", "expected": {"value": 25}},
+    {"id": "CG-C14", "question": "一共有多少种媒体类型？", "expected": {"value": 5}},
+    {"id": "CG-C15", "question": "一共有多少个播放列表？", "expected": {"value": 18}},
+    {"id": "CG-C16", "question": "发票明细一共有多少条？", "expected": {"value": 2240}},
+    {"id": "CG-C17", "question": "发票一共有多少张？", "expected": {"value": 412}},
+    {"id": "CG-C18", "question": "国家是 Canada 的客户有多少位？", "expected": {"value": 8}},
+    {"id": "CG-C19", "question": "艺术家 Iron Maiden 有多少张专辑？", "expected": {"value": 21}},
+    {"id": "CG-C20", "question": "职位是 Sales Support Agent 的员工有多少位？", "expected": {"value": 3}}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/bill-of-rights-1689-scan.pdf",
+  "uploadStatus": 200,
+  "documentId": "9e9b7cdc-eb24-443d-8150-e2fad216c0d5",
+  "pageCount": 1,
+  "chunkCount": 7,
+  "embeddingCount": 7,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 207215,
+  "question": "According to the scanned Bill of Rights page, what was kept in the kingdom in time of peace without consent of Parliament?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "根据扫描的《权利法案》（1689年）页面，在和平时期未经议会同意而在王国内**保持的是一支常备军（a standing army）**。\n\n原文为：“By raising and keeping a standing army within this kingdom in time of peace, without consent of Parliament, and quartering soldiers contrary to law.”（第5条）",
+  "sources": [
+    {
+      "documentName": "bill-of-rights-1689-scan.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5847318172454834,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "bill-of-rights-1689-scan.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5680050849914551,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "bill-of-rights-1689-scan.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.503686278838738,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "bill-of-rights-1689-scan.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.48717647790908813,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "tell-tale-heart.docx",
+      "page": 1,
+      "section": null,
+      "similarity": 0.47805190086364746,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 8354,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "08abaa880c18a588b497017a413f7cf0009c3ff3"
+}

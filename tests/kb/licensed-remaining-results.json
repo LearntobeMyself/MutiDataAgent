@@ -1,0 +1,581 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "scope": "final ten positives: five single-document, three cross-document, two version conflicts",
+  "earlierPositives": 20,
+  "positiveTotalWithThisRun": 30,
+  "byKind": {
+    "positive": {
+      "n": 5,
+      "documentHit": 5,
+      "pageHit": 5,
+      "factMatch": 3,
+      "evidenceSupport": 3
+    },
+    "cross-document": {
+      "n": 3,
+      "documentHit": 2,
+      "pageHit": 2,
+      "factMatch": 3,
+      "evidenceSupport": 2
+    },
+    "version-conflict": {
+      "n": 2,
+      "documentHit": 2,
+      "pageHit": 1,
+      "factMatch": 1,
+      "evidenceSupport": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "RK-P-01",
+      "kind": "positive",
+      "question": "According to the ingested Constitution, how old must a person be to serve in the House of Representatives?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "rank1Document": "us-constitution.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的宪法文档，担任众议员必须年满 **25 岁**。\n\n原文（us-constitution.pdf 第1页）：“No Person shall be a Representative who shall not have attained to the Age of twenty five Years…”（任何人未满二十五岁不得担任众议员），同时还须为美国公民满七年，并且当选时须为其所在州的居民。",
+      "sources": [
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.6095536765589347,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 6,
+          "similarity": 0.6003240287593653,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.5864101083538165,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 7,
+          "similarity": 0.586130100075314,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 3,
+          "similarity": 0.5761044631222263,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 3764
+    },
+    {
+      "id": "RK-P-02",
+      "kind": "positive",
+      "question": "根据已入库的《论语》，有朋自远方来，是怎样的心情？",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        true,
+        true
+      ],
+      "rank1Document": "lunyu.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的《论语》（lunyu.pdf 第1页，《学而第一》），原文是：\n\n> 有朋自遠方來，不亦樂乎？\n\n所以，有朋自远方来是一种**快乐、喜悦**的心情，即原文所说的“樂”。",
+      "sources": [
+        {
+          "documentName": "lunyu.pdf",
+          "page": 1,
+          "similarity": 0.4636216570074463,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 8,
+          "similarity": 0.45772922039032315,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 21,
+          "similarity": 0.4449617730092492,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 22,
+          "similarity": 0.4448626372300015,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "lunyu.pdf",
+          "page": 3,
+          "similarity": 0.44472989439964605,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 6378
+    },
+    {
+      "id": "RK-P-03",
+      "kind": "positive",
+      "question": "According to the ingested Gettysburg Address pamphlet, on what date was the address given?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": false,
+      "disclaimed": true,
+      "evidenceSupport": false,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        false,
+        false
+      ],
+      "rank1Document": "gettysburg-address-scan.pdf",
+      "rank1Page": 3,
+      "answer": "根据已入库的葛底斯堡演说小册子，文档中没有直接给出演说的具体日期。检索到的内容只显示该演说是在葛底斯堡公墓落成典礼上发表的（\"ADDRESS DELIVERED AT THE DEDICATION OF THE CEMETERY AT GETTYSBURG\"），并提到 1864 年的版本信息，但并未明确写出演说日期。因此，文档无法回答这个问题。",
+      "sources": [
+        {
+          "documentName": "gettysburg-address-scan.pdf",
+          "page": 3,
+          "similarity": 0.4242118082235897,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.414997485428533,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "bill-of-rights-1689-scan.pdf",
+          "page": 1,
+          "similarity": 0.4013212025165558,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.3970863582440408,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "gettysburg-address-scan.pdf",
+          "page": 1,
+          "similarity": 0.3957277058281812,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 4203
+    },
+    {
+      "id": "RK-P-04",
+      "kind": "positive",
+      "question": "According to the ingested Declaration of Independence, on what date was it adopted?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": false,
+      "disclaimed": true,
+      "evidenceSupport": false,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        false,
+        false,
+        false
+      ],
+      "rank1Document": "declaration-of-independence.docx",
+      "rank1Page": 1,
+      "answer": "根据已入库的文档，无法回答这个问题——检索到的《独立宣言》文档（declaration-of-independence.docx 第1页）中没有包含通过（adopted）日期的内容，其余来源均为美国宪法文本，与问题无关。因此文档中没有该日期信息，我不能凭空给出具体日期。",
+      "sources": [
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.5327639579772949,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 3,
+          "similarity": 0.47197049856185913,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 2,
+          "similarity": 0.4703924971584985,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.46238586530769754,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 2,
+          "similarity": 0.43994062780980114,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 3929
+    },
+    {
+      "id": "RK-P-05",
+      "kind": "positive",
+      "question": "According to the ingested 1790 census table, what was New York's total population?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        true
+      ],
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "According to the ingested 1790 census table (census-1790-table.pdf, page 2), New York's total population was **340,120**.",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5884011493207405,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5260141648654393,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.4775823924043655,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.41529341294487243,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.397852492268458,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 4003
+    },
+    {
+      "id": "RK-XD-01",
+      "kind": "cross-document",
+      "question": "Which ingested documents contain the phrase that all men are created equal?",
+      "intent": "RAG",
+      "documentHit": false,
+      "pageHit": false,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": false,
+      "docHits": [
+        true,
+        false
+      ],
+      "factHits": [
+        true
+      ],
+      "rank1Document": "declaration-of-independence.docx",
+      "rank1Page": 1,
+      "answer": "已入库文档中，包含“all men are created equal”这一短语的是：\n\n- **declaration-of-independence.docx**（第1页）\n\n原文为：“We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty, and the pursuit of Happiness.”",
+      "sources": [
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.4788191591285691,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 8,
+          "similarity": 0.3938964903354645,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.39295509457588196,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 9,
+          "similarity": 0.37642306089401245,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 2,
+          "similarity": 0.3647030672607985,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 18007
+    },
+    {
+      "id": "RK-XD-02",
+      "kind": "cross-document",
+      "question": "From the ingested documents, what was the 1790 United States population, and what year is on the Constitution title?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "docHits": [
+        true,
+        true
+      ],
+      "factHits": [
+        true,
+        true
+      ],
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的文档：\n\n- **1790 年美国人口**：**3,929,214**（来源：`census-1790-table.pdf` 第 1 页，美国人口普查局 Table A-26 的总人口列）。\n- **宪法标题上的年份**：**1787**（来源：`us-constitution.pdf` 第 1 页，标题为 \"THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787\"）。",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.6288330742369088,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5765491976410639,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.5146919760658792,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "bill-of-rights-1689-scan.pdf",
+          "page": 1,
+          "similarity": 0.4927529398946211,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.4835053682327305,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 3666
+    },
+    {
+      "id": "RK-XD-03",
+      "kind": "cross-document",
+      "question": "根据已入库的两首诗，静夜思里低头在想什么，春晓里夜来是什么声音？",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "docHits": [
+        true,
+        true
+      ],
+      "factHits": [
+        true,
+        true
+      ],
+      "rank1Document": "chun-xiao.jpg",
+      "rank1Page": 1,
+      "answer": "根据已入库的文档：\n\n- **《静夜思》**（李白）：\"举头望明月，低头思故乡。\"——低头时是在**思念故乡**。\n- **《春晓》**（孟浩然）：\"夜来风雨声，花落知多少。\"——\"夜来\"指的是**风雨声**（夜里传来的风雨之声）。\n\n两首诗原文均已入库，答案直接来自诗句本身。",
+      "sources": [
+        {
+          "documentName": "chun-xiao.jpg",
+          "page": 1,
+          "similarity": 0.4914732570334239,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "jing-ye-si.png",
+          "page": 1,
+          "similarity": 0.4815100696402921,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.40797125196114203,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3674087305421452,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.35974538326263683,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 19179
+    },
+    {
+      "id": "RK-VC-01",
+      "kind": "version-conflict",
+      "question": "According to the ingested 1790 census table, what two Virginia population totals are printed?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        true,
+        true
+      ],
+      "rank1Document": "census-1790-table.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库的 1790 年人口普查表（census-1790-table.pdf，第 3 页），印出的两个弗吉尼亚人口总数是：\n\n- **弗吉尼亚（按现今区域计算）：691,737**\n- **1790 年人口普查公布时的弗吉尼亚：747,610**\n\n后者包含了现今弗吉尼亚的 691,737 人以及西弗吉尼亚的 55,873 人（西弗吉尼亚于 1863 年从弗吉尼亚分出）。",
+      "sources": [
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.6356907459220983,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.5931793097746794,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.5850417613983154,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.5065986514091492,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 2,
+          "similarity": 0.4681145073277826,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 5260
+    },
+    {
+      "id": "RK-VC-02",
+      "kind": "version-conflict",
+      "question": "According to the ingested Gettysburg pamphlet, which two years are given for its copied facsimiles?",
+      "intent": "RAG",
+      "documentHit": true,
+      "pageHit": false,
+      "factMatch": false,
+      "disclaimed": true,
+      "evidenceSupport": false,
+      "docHits": [
+        true
+      ],
+      "factHits": [
+        false,
+        false
+      ],
+      "rank1Document": "gettysburg-address-scan.pdf",
+      "rank1Page": 1,
+      "answer": "文档中没有找到关于“复制摹本（copied facsimiles）”所标注的两个年份的信息。已入库的 Gettysburg 小册子（gettysburg-address-scan.pdf 第1页）只出现了 **1863** 年（NOVEMBER 19, 1863），并未给出两个年份，因此无法回答该问题。",
+      "sources": [
+        {
+          "documentName": "gettysburg-address-scan.pdf",
+          "page": 1,
+          "similarity": 0.42046451094535064,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.39558467759721383,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 3,
+          "similarity": 0.3850740675606127,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.3692945462044803,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 1,
+          "similarity": 0.36701379320066563,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 3858
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "a53a5f03604b0a3309473221ca111ceed13ea832"
+}

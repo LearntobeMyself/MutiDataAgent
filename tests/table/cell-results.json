@@ -1,0 +1,158 @@
+{
+  "benchmark": "table cell relation",
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "topK": 5,
+  "threshold": 0.4,
+  "parsedText": "门店季度经营表。下表是各区域的经营记录。\n\n华东 | 销售额/线上 | 销售额线上 线上销售额 = 18420\n华东 | 销售额/线下 | 销售额线下 线下销售额 = 9600\n华东 | 退货额/合计 | 退货额合计 合计退货额 = 310\n华南 | 销售额/线上 | 销售额线上 线上销售额 = 14210\n华南 | 销售额/线下 | 销售额线下 线下销售额 = 8800\n华南 | 退货额/合计 | 退货额合计 合计退货额 = 270\n\n阅读时请同时看行名和表头。",
+  "questions": [
+    {
+      "id": "CELL-ROW",
+      "kind": "cross-row",
+      "question": "华南区域的线上销售额是多少？",
+      "expectedAnswer": "14210",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "华南区域的线上销售额是 **14210**。  \n（来源：`store-quarters.docx`，第1页）",
+      "answerHit": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "store-quarters.docx",
+          "page": 1,
+          "similarity": 0.5029970707295588,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "store-quarters.docx",
+          "page": 1,
+          "similarity": 0.3838954269886017,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "biz-47556.pdf_465.pdf",
+          "page": 1,
+          "similarity": 0.31617856967981384,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "biz-47556.pdf_465.pdf",
+          "page": 1,
+          "similarity": 0.31128793954849243,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 169,
+          "similarity": 0.3011463104995309,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "CELL-COL",
+      "kind": "cross-column",
+      "question": "华东区域的线下销售额是多少？",
+      "expectedAnswer": "9600",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "根据《store-quarters.docx》第1页，华东区域的线下销售额为 **9600**。",
+      "answerHit": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "store-quarters.docx",
+          "page": 1,
+          "similarity": 0.4899700576049133,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "store-quarters.docx",
+          "page": 1,
+          "similarity": 0.43897294998168945,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "image-east-door.png",
+          "page": 1,
+          "similarity": 0.312924336616735,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "biz-47556.pdf_465.pdf",
+          "page": 1,
+          "similarity": 0.3013874292373657,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "biz-47556.pdf_465.pdf",
+          "page": 1,
+          "similarity": 0.29404655975242155,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "CELL-HEAD",
+      "kind": "multi-level-header",
+      "question": "华东区域的退货额合计是多少？",
+      "expectedAnswer": "310",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "根据参考资料《store-quarters.docx》第1页，华东区域的退货额合计是 **310**。",
+      "answerHit": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "store-quarters.docx",
+          "page": 1,
+          "similarity": 0.5477045235281615,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "store-quarters.docx",
+          "page": 1,
+          "similarity": 0.3325633604862315,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "discount-note.pdf",
+          "page": 1,
+          "similarity": 0.3045433137902601,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "heading-messy-manual.pdf",
+          "page": 1,
+          "similarity": 0.28235372445169626,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "page": 210,
+          "similarity": 0.2811356950483146,
+          "aboveThreshold": false
+        }
+      ]
+    }
+  ],
+  "ingest": {
+    "httpStatus": 200,
+    "success": true,
+    "status": "STORED",
+    "documentId": "9a98d4cf-dd2a-447b-9d45-48b7af21159f",
+    "error": "ok"
+  },
+  "answerHit": 3,
+  "questionsTotal": 3,
+  "answerRate": 1.0,
+  "deletedDocumentIds": [
+    "9a98d4cf-dd2a-447b-9d45-48b7af21159f"
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "08742b2ef62a5892a21949b4952252118333783f"
+}

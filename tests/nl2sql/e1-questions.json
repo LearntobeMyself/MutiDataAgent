@@ -1,0 +1,20 @@
+{
+  "split": "dev",
+  "questions": [
+    {"id": "E1-01", "kind": "别名", "question": "一共有多少张唱片？", "expectTable": "Album", "expectValue": 347},
+    {"id": "E1-02", "kind": "别名", "question": "一共有多少位买家？", "expectTable": "Customer", "expectValue": 59},
+    {"id": "E1-03", "kind": "别名", "question": "一共有多少位店员？", "expectTable": "Employee", "expectValue": 8},
+    {"id": "E1-04", "kind": "别名", "question": "一共有多少条音轨？", "expectTable": "Track", "expectValue": 3503},
+    {"id": "E1-05", "kind": "错别字", "question": "一共有多少位艺术加？", "expectTable": "Artist", "expectValue": 275},
+    {"id": "E1-06", "kind": "错别字", "question": "发飘一共有多少张？", "expectTable": "Invoice", "expectValue": 412},
+    {"id": "E1-07", "kind": "错别字", "question": "一共有多少张专缉？", "expectTable": "Album", "expectValue": 347},
+    {"id": "E1-08", "kind": "错别字", "question": "一共有多少位顾户？", "expectTable": "Customer", "expectValue": 59},
+    {"id": "E1-09", "kind": "错别字", "question": "一共有多少张专集？", "expectTable": "Album", "expectValue": 347},
+    {"id": "E1-10", "kind": "缺字", "question": "播放单一共有多少个？", "expectTable": "Playlist", "expectValue": 18},
+    {"id": "E1-11", "kind": "缺字", "question": "媒体类一共有多少种？", "expectTable": "MediaType", "expectValue": 5},
+    {"id": "E1-12", "kind": "简繁", "question": "發票一共有多少张？", "expectTable": "Invoice", "expectValue": 412},
+    {"id": "E1-13", "kind": "简繁", "question": "員工一共有多少位？", "expectTable": "Employee", "expectValue": 8},
+    {"id": "E1-14", "kind": "简繁", "question": "僱员一共有多少位？", "expectTable": "Employee", "expectValue": 8},
+    {"id": "E1-15", "kind": "中英混写", "question": "singers一共有多少位？", "expectTable": "Artist", "expectValue": 275}
+  ]
+}

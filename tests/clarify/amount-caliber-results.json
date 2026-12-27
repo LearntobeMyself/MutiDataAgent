@@ -1,0 +1,167 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "oracle": "MySQL chinook.Invoice AVG(Total)=5.651942 SUM(Total)=2328.60 COUNT=412",
+  "answered": 5,
+  "answeredCorrect": 4,
+  "stillClarified": 4,
+  "clarifyTotal": 4,
+  "records": [
+    {
+      "id": "AMT-01",
+      "question": "平均每张发票的金额是多少？",
+      "expect": "answer",
+      "ok": true,
+      "clarified": false,
+      "missing": [],
+      "valueOk": true,
+      "numbers": [
+        5.651942
+      ],
+      "sql": "SELECT AVG(Total) AS AverageInvoiceTotal FROM Invoice LIMIT 100",
+      "answer": "数据库中发票的平均金额为 **5.65**（即平均每张发票金额约 5.65）。",
+      "elapsedMs": 3601
+    },
+    {
+      "id": "AMT-02",
+      "question": "发票金额的平均值是多少？",
+      "expect": "answer",
+      "ok": true,
+      "clarified": false,
+      "missing": [],
+      "valueOk": true,
+      "numbers": [
+        5.651942
+      ],
+      "sql": "SELECT AVG(Total) AS AverageInvoiceAmount FROM Invoice LIMIT 100",
+      "answer": "发票金额的平均值为 **5.651942**（数据库 Invoice 表中 Total 字段的平均值）。",
+      "elapsedMs": 2796
+    },
+    {
+      "id": "AMT-03",
+      "question": "发票总金额是多少？",
+      "expect": "answer",
+      "ok": true,
+      "clarified": false,
+      "missing": [],
+      "valueOk": true,
+      "numbers": [
+        2328.6
+      ],
+      "sql": "SELECT SUM(Total) AS TotalAmount FROM Invoice LIMIT 100",
+      "answer": "发票总金额为 **2328.60**。",
+      "elapsedMs": 3059
+    },
+    {
+      "id": "AMT-04",
+      "question": "每位客户的平均消费金额是多少？",
+      "expect": "executed",
+      "ok": true,
+      "clarified": false,
+      "missing": [],
+      "valueOk": null,
+      "numbers": [
+        1.0,
+        5.66,
+        2.0,
+        5.374286,
+        3.0
+      ],
+      "sql": "SELECT c.CustomerId, c.FirstName, c.LastName, AVG(i.Total) AS AverageSpending\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.CustomerId, c.FirstName, c.LastName LIMIT 1000",
+      "answer": "根据数据库查询结果，每位客户的平均消费金额（按发票 Total 的平均值计算）如下（部分示例）：\n\n| 客户 | 平均消费金额 |\n|---|---|\n| Luís Gonçalves (ID 1) | 5.66 |\n| Leonie Köhler (ID 2) | 5.37 |\n| Helena Holá (ID 6) | 7.09 |\n| Astrid Gruber (ID 7) | 6.09 |\n| Richard Cunningham (ID 26) | 6.80 |\n| Luis Rojas (ID 57) | 6.66 |\n| Puja Srivastava (ID 59) | 6.11 |\n\n整体来看，绝大多数客户的平均消费金额集中在 **5.37 ~ 5.66** 之间，个别客户较高（如 Helena Holá 约 7.09、Richard Cunningham 约 6.8",
+      "elapsedMs": 3986
+    },
+    {
+      "id": "AMT-05",
+      "question": "平均每張發票的金額是多少？",
+      "expect": "answer",
+      "ok": true,
+      "clarified": false,
+      "missing": [],
+      "valueOk": true,
+      "numbers": [
+        5.651942
+      ],
+      "sql": "SELECT AVG(Total) AS AverageInvoiceTotal FROM Invoice LIMIT 100",
+      "answer": "平均每張發票的金額是 **5.651942**（依資料庫 Invoice 表的 Total 欄位平均值計算）。",
+      "elapsedMs": 2863
+    },
+    {
+      "id": "AMT-07",
+      "question": "发票的金额是多少？",
+      "expect": "clarify",
+      "ok": true,
+      "clarified": true,
+      "missing": [
+        "口径"
+      ],
+      "valueOk": null,
+      "numbers": [],
+      "sql": null,
+      "answer": "请补充口径。已识别：指标=金额；对象=发票；金额要说明是总额、单价还是销售额。",
+      "elapsedMs": 38
+    },
+    {
+      "id": "AMT-08",
+      "question": "歌曲金额是多少？",
+      "expect": "clarify",
+      "ok": true,
+      "clarified": true,
+      "missing": [
+        "口径"
+      ],
+      "valueOk": null,
+      "numbers": [],
+      "sql": null,
+      "answer": "请补充口径。已识别：指标=金额；对象=歌曲；金额要说明是总额、单价还是销售额。",
+      "elapsedMs": 18
+    },
+    {
+      "id": "AMT-09",
+      "question": "客户的金额是多少？",
+      "expect": "clarify",
+      "ok": true,
+      "clarified": true,
+      "missing": [
+        "口径"
+      ],
+      "valueOk": null,
+      "numbers": [],
+      "sql": null,
+      "answer": "请补充口径。已识别：指标=金额；对象=客户；金额要说明是总额、单价还是销售额。",
+      "elapsedMs": 16
+    },
+    {
+      "id": "AMT-10",
+      "question": "金额最高的是谁？",
+      "expect": "clarify",
+      "ok": true,
+      "clarified": true,
+      "missing": [
+        "口径"
+      ],
+      "valueOk": null,
+      "numbers": [],
+      "sql": null,
+      "answer": "请补充口径。已识别：指标=金额；金额要说明是总额、单价还是销售额。",
+      "elapsedMs": 33
+    },
+    {
+      "id": "AMT-06",
+      "question": "每张发票的 average amount 是多少？",
+      "expect": "answer",
+      "ok": false,
+      "clarified": false,
+      "missing": [],
+      "valueOk": false,
+      "numbers": [],
+      "sql": "SELECT InvoiceId, AVG(UnitPrice * Quantity) AS AverageAmount FROM InvoiceLine GROUP BY InvoiceId LIMIT 1000",
+      "answer": "",
+      "elapsedMs": null,
+      "note": "2026-10-10 17:55 未澄清，SQL 执行 412 行。随后回答模型连接重置，接口没有正常返回。"
+    }
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "b3c1ecb5955dce1f5a10263d401986cc7fcf1951"
+}

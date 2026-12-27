@@ -1,0 +1,38 @@
+[
+  {
+    "question": "发票增长率是多少？再看手册里的蓝牙版本。",
+    "http": 200,
+    "success": true,
+    "intent": "CLARIFICATION",
+    "missing": [
+      "时间"
+    ],
+    "hasClarification": true,
+    "clarification": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率；对象是发票。缺『时间』：哪一年或哪段时间。例：2023 年。你可以这样补充，例如：2023 年；2013 年相对 2012 年。",
+    "tools": [],
+    "sql": null,
+    "rows": [],
+    "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率；对象是发票。缺『时间』：哪一年或哪段时间。例：2023 年。你可以这样补充，例如：2023 年；2013 年相对 2012 年。",
+    "elapsedMs": 19
+  },
+  {
+    "question": "2024年销售额增长率是多少？再看文档里的蓝牙版本。",
+    "http": 200,
+    "success": false,
+    "intent": "RAG",
+    "missing": null,
+    "hasClarification": false,
+    "clarification": null,
+    "tools": [
+      "sql"
+    ],
+    "sql": "WITH yearly_sales AS (\n  SELECT YEAR(InvoiceDate) AS yr, SUM(Total) AS total_sales\n  FROM Invoice\n  WHERE YEAR(InvoiceDate) IN (2023, 2024)\n  GROUP BY YEAR(InvoiceDate)\n)\nSELECT\n  ((MAX(CASE WHEN yr = 2024 THEN total_sales END) - MAX(CASE WHEN yr = 2023 THEN total_sales END))\n   / NULLIF(MAX(CASE WHEN yr = 2023 THEN total_sales END), 0)) * 100 AS sales_growth_rate\nFROM yearly_sales LIMIT 1000",
+    "rows": [
+      {
+        "sales_growth_rate": 1.693002
+      }
+    ],
+    "answer": "数据库暂时不可用",
+    "elapsedMs": 6222
+  }
+]

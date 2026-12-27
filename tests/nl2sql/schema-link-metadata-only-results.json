@@ -1,0 +1,15 @@
+{
+  "addedTable" : "Venue",
+  "question" : "有多少个场馆？",
+  "productionCatalogContainsVenue" : false,
+  "linkedTables" : "Venue",
+  "linkedColumns" : "Venue.VenueId,Venue.Name",
+  "promptTemplateContainsVenue" : false,
+  "promptReceivesMetadata" : true,
+  "artistStillExcludesVenue" : true,
+  "note" : "场馆只加在测试用的目录元数据里，没有改 Prompt，也没有写入 Chinook 目录。",
+  "split" : "holdout",
+  "model" : "none",
+  "date" : "2026-12-02",
+  "gitCommit" : "10e29d8b24af8b896be5029985b6af6ecd228545"
+}

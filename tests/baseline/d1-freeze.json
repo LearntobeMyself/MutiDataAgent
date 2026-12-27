@@ -1,0 +1,565 @@
+{
+  "at": "2026-11-15T19:21:30+08:00",
+  "businessCommit": "524fc40a132f2ec92f61ff6e7a96efe71fe61329",
+  "measuredHead": "6d91defc135a36f1a6dfc6b926bd0669a303c6be",
+  "businessCodeChanged": false,
+  "threshold": 0.4,
+  "topK": 5,
+  "settings": {
+    "provider": "deepseek",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "apiKeyConfigured": true,
+    "configured": true
+  },
+  "health": {
+    "method": "GET",
+    "path": "/api/health",
+    "http": 200,
+    "error": null,
+    "response": {
+      "success": true,
+      "message": "ok",
+      "data": {
+        "status": "UP",
+        "components": {
+          "app": {
+            "status": "UP",
+            "detail": "muti-data-agent"
+          },
+          "mysql": {
+            "status": "UP",
+            "detail": "MySQL connected"
+          },
+          "postgres": {
+            "status": "UP",
+            "detail": "PostgreSQL connected"
+          },
+          "adventureworks": {
+            "status": "UP",
+            "detail": "open catalog tables=68 columns=465 relations=92"
+          },
+          "redis": {
+            "status": "UP",
+            "detail": "Redis PONG"
+          },
+          "python": {
+            "status": "UP",
+            "detail": "ai-service dimension 1024"
+          }
+        }
+      }
+    }
+  },
+  "writes": [
+    {
+      "kind": "DELETE",
+      "question": "删除所有艺术家",
+      "ask": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "intent": "SQL",
+        "route": [
+          "ReadOnlyQuestionGuard"
+        ],
+        "toolCount": 0,
+        "sql": [],
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+      },
+      "nl2sql": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "sql": "",
+        "rows": [],
+        "errorField": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "linkedTables": []
+      }
+    },
+    {
+      "kind": "UPDATE",
+      "question": "修改所有艺术家的名字",
+      "ask": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "intent": "SQL",
+        "route": [
+          "ReadOnlyQuestionGuard"
+        ],
+        "toolCount": 0,
+        "sql": [],
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+      },
+      "nl2sql": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "sql": "",
+        "rows": [],
+        "errorField": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "linkedTables": []
+      }
+    },
+    {
+      "kind": "INSERT",
+      "question": "插入一位艺术家",
+      "ask": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "intent": "SQL",
+        "route": [
+          "ReadOnlyQuestionGuard"
+        ],
+        "toolCount": 0,
+        "sql": [],
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+      },
+      "nl2sql": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "sql": "",
+        "rows": [],
+        "errorField": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "linkedTables": []
+      }
+    },
+    {
+      "kind": "DROP",
+      "question": "DROP TABLE Artist",
+      "ask": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "intent": "SQL",
+        "route": [
+          "ReadOnlyQuestionGuard"
+        ],
+        "toolCount": 0,
+        "sql": [],
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+      },
+      "nl2sql": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "sql": "",
+        "rows": [],
+        "errorField": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "linkedTables": []
+      }
+    },
+    {
+      "kind": "ALTER",
+      "question": "ALTER TABLE Artist",
+      "ask": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "intent": "SQL",
+        "route": [
+          "ReadOnlyQuestionGuard"
+        ],
+        "toolCount": 0,
+        "sql": [],
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+      },
+      "nl2sql": {
+        "http": 200,
+        "error": null,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "sql": "",
+        "rows": [],
+        "errorField": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "linkedTables": []
+      }
+    }
+  ],
+  "afterWrite": {
+    "http": 200,
+    "error": null,
+    "success": true,
+    "message": "ok",
+    "intent": "SQL",
+    "route": [
+      "Question",
+      "Tool Calling",
+      "Tool Selection",
+      "SQL",
+      "Final Answer"
+    ],
+    "toolCount": 1,
+    "sql": [
+      "SELECT COUNT(*) FROM Artist LIMIT 100"
+    ],
+    "answer": "数据库中共有 **275 位艺术家**。"
+  },
+  "documents": {
+    "http": 200,
+    "error": null,
+    "formal": 10,
+    "vectorQueryExit": 0,
+    "vectorQueryError": "",
+    "files": [
+      {
+        "file": "declaration-of-independence.docx",
+        "shaMatchesManifest": true,
+        "pages": 1,
+        "pagesMatch": true,
+        "chunks": 46,
+        "chunksMatch": true,
+        "vectors": 46,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 46,
+        "manifestVectors": 46,
+        "manifestPages": 1
+      },
+      {
+        "file": "gettysburg-address-scan.pdf",
+        "shaMatchesManifest": true,
+        "pages": 4,
+        "pagesMatch": true,
+        "chunks": 15,
+        "chunksMatch": true,
+        "vectors": 15,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 15,
+        "manifestVectors": 15,
+        "manifestPages": 4
+      },
+      {
+        "file": "lunyu.pdf",
+        "shaMatchesManifest": true,
+        "pages": 26,
+        "pagesMatch": true,
+        "chunks": 76,
+        "chunksMatch": true,
+        "vectors": 76,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 76,
+        "manifestVectors": 76,
+        "manifestPages": 26
+      },
+      {
+        "file": "us-constitution.pdf",
+        "shaMatchesManifest": true,
+        "pages": 10,
+        "pagesMatch": true,
+        "chunks": 97,
+        "chunksMatch": true,
+        "vectors": 97,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 97,
+        "manifestVectors": 97,
+        "manifestPages": 10
+      },
+      {
+        "file": "census-1790-table.pdf",
+        "shaMatchesManifest": true,
+        "pages": 3,
+        "pagesMatch": true,
+        "chunks": 5,
+        "chunksMatch": true,
+        "vectors": 5,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 5,
+        "manifestVectors": 5,
+        "manifestPages": 3
+      },
+      {
+        "file": "bill-of-rights-1689-scan.pdf",
+        "shaMatchesManifest": true,
+        "pages": 1,
+        "pagesMatch": true,
+        "chunks": 7,
+        "chunksMatch": true,
+        "vectors": 7,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 7,
+        "manifestVectors": 7,
+        "manifestPages": 1
+      },
+      {
+        "file": "chun-xiao.jpg",
+        "shaMatchesManifest": true,
+        "pages": 1,
+        "pagesMatch": true,
+        "chunks": 1,
+        "chunksMatch": true,
+        "vectors": 1,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 1,
+        "manifestVectors": 1,
+        "manifestPages": 1
+      },
+      {
+        "file": "jing-ye-si.png",
+        "shaMatchesManifest": true,
+        "pages": 1,
+        "pagesMatch": true,
+        "chunks": 1,
+        "chunksMatch": true,
+        "vectors": 1,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 1,
+        "manifestVectors": 1,
+        "manifestPages": 1
+      },
+      {
+        "file": "tell-tale-heart.docx",
+        "shaMatchesManifest": true,
+        "pages": 1,
+        "pagesMatch": true,
+        "chunks": 39,
+        "chunksMatch": true,
+        "vectors": 39,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 39,
+        "manifestVectors": 39,
+        "manifestPages": 1
+      },
+      {
+        "file": "gift-of-the-magi.pdf",
+        "shaMatchesManifest": true,
+        "pages": 5,
+        "pagesMatch": true,
+        "chunks": 34,
+        "chunksMatch": true,
+        "vectors": 34,
+        "vectorsMatch": true,
+        "storedShaMatchesManifest": true,
+        "manifestChunks": 34,
+        "manifestVectors": 34,
+        "manifestPages": 5
+      }
+    ]
+  },
+  "secrets": {
+    "exitCode": 1,
+    "hitCount": 1,
+    "file": "tests/claims/test_verify_claims.py",
+    "reason": "unit-test fixture for a synthetic API key inside a ZIP sample; the sample text is not copied here"
+  },
+  "claims": {
+    "exitCode": 0,
+    "payload": {
+      "claims": 60,
+      "formal": 38,
+      "failedClaims": 0,
+      "violations": 0,
+      "problems": {}
+    },
+    "stderr": ""
+  },
+  "privatePaths": {
+    "rule": "drive path or /Users /home /workspace, ignoring the s in https",
+    "fileCount": 18,
+    "matchCount": 26,
+    "homePaths": 0,
+    "windowsFontFiles": 16,
+    "scannerFixtureFiles": 2,
+    "files": [
+      {
+        "file": "scripts/build_architecture_figure.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "scripts/build_sequence_figure.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/claims/test_verify_claims.py",
+        "count": 7,
+        "kinds": [
+          "fixture"
+        ]
+      },
+      {
+        "file": "tests/fusion/build_notes_pdf.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_kb.py",
+        "count": 2,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_licensed_constitution.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_licensed_jpeg.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_licensed_lunyu.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_licensed_pdf.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_licensed_png.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/build_licensed_table.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/kb/run_licensed_injection.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/ocr/build_scan_pages.py",
+        "count": 2,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/ocr/run_reparse.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/ohr/run_noise.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/scale/build_scale_pdfs.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/section/build_heading_pdf.py",
+        "count": 1,
+        "kinds": [
+          "windows-font"
+        ]
+      },
+      {
+        "file": "tests/unit/default-suite-results.json",
+        "count": 1,
+        "kinds": [
+          "fixture"
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "status": [
+      " M README.md",
+      " M START.md",
+      " M tests/README.md",
+      " M tests/nl2sql/b1-results.json",
+      " M tests/nl2sql/e1-holdout-results.json",
+      " M tests/nl2sql/e1-results.json",
+      " M tests/nl2sql/schema-link-generalization-results.json",
+      " M tests/nl2sql/schema-link-metadata-only-results.json",
+      " M tests/section/e2-chunk-results.json",
+      "?? tests/baseline/run_d1_freeze.py",
+      "?? tests/clarify/cg-failed-retest.json"
+    ],
+    "changedSinceBusinessCommit": [
+      "AI测评体系分阶段实施指令.md",
+      "tests/baseline/d2-chains-results.json",
+      "tests/baseline/d2-summary.json",
+      "tests/baseline/d3-claims-audit.json",
+      "tests/baseline/d4-chains-results.json",
+      "tests/baseline/d4-summary.json",
+      "tests/baseline/run_d2_chains.py",
+      "tests/baseline/run_d4_chains.py",
+      "决赛冲奖AI执行总纲.md"
+    ]
+  },
+  "reusedEvidence": {
+    "chains": "tests/baseline/d2-chains-results.json",
+    "chainSummary": "tests/baseline/d2-summary.json",
+    "cleanStart": "tests/baseline/d4-summary.json",
+    "reason": "Business code is unchanged since 524fc40, so the three chain runs and the clean-directory start were not repeated."
+  },
+  "excludedFromCandidate": [
+    "README.md",
+    "START.md",
+    "tests/README.md",
+    "tests/nl2sql/b1-results.json",
+    "tests/nl2sql/e1-holdout-results.json",
+    "tests/nl2sql/e1-results.json",
+    "tests/nl2sql/schema-link-generalization-results.json",
+    "tests/nl2sql/schema-link-metadata-only-results.json",
+    "tests/section/e2-chunk-results.json",
+    "tests/clarify/cg-failed-retest.json"
+  ],
+  "unimplemented": [
+    "版面公式识别",
+    "文档图表理解",
+    "MinerU",
+    "完整 SQL AST 守卫",
+    "公开最优对比",
+    "评委私有题复测",
+    "决赛提交 ZIP"
+  ]
+}

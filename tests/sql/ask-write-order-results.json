@@ -1,0 +1,22 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "alsoChecked": "http://localhost:8080/api/nl2sql",
+  "date": "2026-10-10",
+  "model": "not called on rejected questions",
+  "questions": 14,
+  "rejectedBeforeClarification": 14,
+  "successTrue": 0,
+  "clarification": 0,
+  "toolResults": 0,
+  "answerContains口径": 0,
+  "nl2sqlRejected": "请修改发票金额",
+  "readBoundariesNotRejectedAsWrite": [
+    "统计更新后的记录数",
+    "查询删除标记"
+  ],
+  "readBoundaryOutcome": "进入问数后因无法定位表或字段失败，不是只读拒绝，也不是口径澄清",
+  "rowsBefore": {"Artist": 275, "Album": 347, "Customer": 59, "Invoice": 412},
+  "rowsAfter": {"Artist": 275, "Album": 347, "Customer": 59, "Invoice": 412},
+  "judgeTwelveNotRerun": true,
+  "unitTests": "ReadOnlyQuestionGuardTest, IntentRoutingBoundaryTest, AskWriteIntentOrderTest"
+}

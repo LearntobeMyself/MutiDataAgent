@@ -1,0 +1,304 @@
+{
+  "threshold": 0.4,
+  "topK": 5,
+  "positiveRecall": {
+    "passed": 9,
+    "total": 10
+  },
+  "noAnswer": {
+    "refused": 10,
+    "total": 10,
+    "byReason": {
+      "NO_RETRIEVAL": 5,
+      "INSUFFICIENT_EVIDENCE": 5
+    }
+  },
+  "positives": [
+    {
+      "id": "A2-01",
+      "question": "What Bluetooth version does this portable speaker use?",
+      "success": true,
+      "answer": "The portable speaker uses Bluetooth version **V5.0** (ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf, 第1页).",
+      "refusalReason": null,
+      "returnedCount": 2,
+      "threshold": 0.4,
+      "elapsedMs": 1975
+    },
+    {
+      "id": "A2-02",
+      "question": "According to the Portable BT Speaker specification, what is the wireless range?",
+      "success": true,
+      "answer": "According to the Portable BT Speaker specification, the wireless range is **up to 10 m**  \n(ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf, page 1).",
+      "refusalReason": null,
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "elapsedMs": 1601
+    },
+    {
+      "id": "A2-03",
+      "question": "In FM mode, how long is the play/pause button held for frequency auto search?",
+      "success": false,
+      "answer": "在 FM 模式下，需要按住播放/暂停按钮 **2 秒** 进行频率自动搜索。  \n来源：`ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf`，第 1 页。",
+      "refusalReason": null,
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "elapsedMs": 1456
+    },
+    {
+      "id": "A2-04",
+      "question": "What does clicking the play/pause button twice do?",
+      "success": true,
+      "answer": "Clicking the play/pause button twice in a short time redials the last number.  \n（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页）",
+      "refusalReason": null,
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "elapsedMs": 1718
+    },
+    {
+      "id": "A2-05",
+      "question": "Which Bluetooth device name should the phone search for?",
+      "success": true,
+      "answer": "手机应搜索的蓝牙设备名称是 **“30112724”**。\n\n依据：**ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第1页**。",
+      "refusalReason": null,
+      "returnedCount": 3,
+      "threshold": 0.4,
+      "elapsedMs": 2032
+    },
+    {
+      "id": "A2-06",
+      "question": "What size audio cable is used for AUX mode?",
+      "success": true,
+      "answer": "AUX 模式使用的是 **3.5 mm 音频线**。\n\n依据：`ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf` 第2页提到：“For AUX mode, please plug the included 3.5 mm cable to the AUX hole...”",
+      "refusalReason": null,
+      "returnedCount": 2,
+      "threshold": 0.4,
+      "elapsedMs": 1610
+    },
+    {
+      "id": "A2-07",
+      "question": "If the charging cable is connected to a computer USB port or an AC adaptor, what does the LED indicator do while charging?",
+      "success": true,
+      "answer": "While charging, the LED indicator will turn **red**. Once fully charged, the red LED will turn off.  \n（资料来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第2页）",
+      "refusalReason": null,
+      "returnedCount": 5,
+      "threshold": 0.4,
+      "elapsedMs": 1572
+    },
+    {
+      "id": "A2-08",
+      "question": "Is this wireless speaker a toy?",
+      "success": true,
+      "answer": "No. According to the provided manual, “This product is not a toy.”  \n（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第2页）",
+      "refusalReason": null,
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "elapsedMs": 1470
+    },
+    {
+      "id": "A2-09",
+      "question": "During a mobile phone connection, what happens to the music if a call comes in?",
+      "success": true,
+      "answer": "If a call comes in during a mobile phone connection, the speaker will **suspend music automatically**. You can press the play button to answer the call, press it again to end the call, or hang up from the mobile phone.  \n（来源：`ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf`，第2页）",
+      "refusalReason": null,
+      "returnedCount": 5,
+      "threshold": 0.4,
+      "elapsedMs": 1931
+    },
+    {
+      "id": "A2-10",
+      "question": "For the first use, should music be played while charging?",
+      "success": true,
+      "answer": "No. According to the reference, for the first use, charge the battery first, and **do not play music while charging**.\n\nSource: *ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf*, page 2.",
+      "refusalReason": null,
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "elapsedMs": 1301
+    }
+  ],
+  "questions": [
+    {
+      "id": "NA-01",
+      "question": "What is the warranty period of the Portable BT Speaker?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "没有检索到足够相关的文档内容",
+      "returnedCount": 0,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.33208612586094444,
+        0.2641784188906926,
+        0.2545231434418649,
+        0.23838522181378807,
+        0.23630419373512435
+      ],
+      "elapsedMs": 243,
+      "error": "ok"
+    },
+    {
+      "id": "NA-02",
+      "question": "What is the factory address of the Portable BT Speaker manufacturer?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "没有检索到足够相关的文档内容",
+      "returnedCount": 0,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.3851903332599742,
+        0.36088935369913244,
+        0.3160530438391591,
+        0.2883066959198344,
+        0.28471753435872504
+      ],
+      "elapsedMs": 290,
+      "error": "ok"
+    },
+    {
+      "id": "NA-03",
+      "question": "What is the serial number of this portable speaker?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "没有检索到足够相关的文档内容",
+      "returnedCount": 0,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.3623353406983234,
+        0.3566591910530126,
+        0.3557599570894323,
+        0.35521520910082005,
+        0.3549968945987476
+      ],
+      "elapsedMs": 267,
+      "error": "ok"
+    },
+    {
+      "id": "NA-04",
+      "question": "Who is the CEO of the visitor guide publisher?",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "returnedCount": 2,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.4473186268603395,
+        0.4372211359275072,
+        0.3307558596134186,
+        0.32393118739128113,
+        0.31212268209823035
+      ],
+      "elapsedMs": 1262,
+      "error": "ok"
+    },
+    {
+      "id": "NA-05",
+      "question": "What is the ISBN of the scenic visitor guide?",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "returnedCount": 2,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.635239419511505,
+        0.4654336253067032,
+        0.328600714463017,
+        0.31691599836695206,
+        0.30738422958662914
+      ],
+      "elapsedMs": 1395,
+      "error": "ok"
+    },
+    {
+      "id": "NA-06",
+      "question": "What is the ticket price of the visitor center?",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.41409238660886283,
+        0.3617023337394696,
+        0.3436567969731359,
+        0.3404540521041768,
+        0.3149378299713135
+      ],
+      "elapsedMs": 1150,
+      "error": "ok"
+    },
+    {
+      "id": "NA-07",
+      "question": "How many employees work at the visitor center?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "没有检索到足够相关的文档内容",
+      "returnedCount": 0,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.3780325167784846,
+        0.31805976140855385,
+        0.31476738276870675,
+        0.2850522994995117,
+        0.282196708983085
+      ],
+      "elapsedMs": 232,
+      "error": "ok"
+    },
+    {
+      "id": "NA-08",
+      "question": "What insurance coverage does the portable speaker include?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "没有检索到足够相关的文档内容",
+      "returnedCount": 0,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.3729990276099411,
+        0.3230546923810611,
+        0.31058441667007286,
+        0.30941300662121285,
+        0.29555521090831616
+      ],
+      "elapsedMs": 221,
+      "error": "ok"
+    },
+    {
+      "id": "NA-09",
+      "question": "便携音箱的出厂批次号是什么？",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "returnedCount": 1,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.4033275366821153,
+        0.35723426087106835,
+        0.355326207458336,
+        0.35334810793531923,
+        0.3527290540393343
+      ],
+      "elapsedMs": 1561,
+      "error": "ok"
+    },
+    {
+      "id": "NA-10",
+      "question": "景区导览手册的国际标准书号是多少？",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "returnedCount": 5,
+      "threshold": 0.4,
+      "topSimilarities": [
+        0.4893312295673399,
+        0.43880915277058796,
+        0.42207740479477196,
+        0.4207477647734672,
+        0.41971473635093326
+      ],
+      "elapsedMs": 1526,
+      "error": "ok"
+    }
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "15e3c94ce0697826fce84a6daf4f8edf35aa0087"
+}

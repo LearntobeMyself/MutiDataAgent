@@ -1,0 +1,1487 @@
+{
+  "benchmark": "OHR-Bench layout slice",
+  "source": "data/ohr-bench/official/qas_v2.json",
+  "notOfficialFullSet": true,
+  "officialClaim": "这是 qas_v2 的分层子集，不是完整官方评测，也不是主办方成绩。",
+  "frozenQuestionCount": 52,
+  "combinedQuestionCount": 77,
+  "combinedCounts": {
+    "text": 20,
+    "table": 16,
+    "equation": 15,
+    "cross-document": 2,
+    "chart": 12,
+    "reading-order": 12
+  },
+  "combinedShares": {
+    "text": 0.2597,
+    "table": 0.2078,
+    "equation": 0.1948,
+    "cross-document": 0.026,
+    "chart": 0.1558,
+    "reading-order": 0.1558
+  },
+  "topK": 5,
+  "threshold": 0.4,
+  "byEvidence": {
+    "chart": {
+      "questions": 12,
+      "recallAt5": 9,
+      "answerHit": 0,
+      "both": 0,
+      "recallAt5Rate": 0.75,
+      "answerRate": 0.0
+    },
+    "reading-order": {
+      "questions": 12,
+      "recallAt5": 12,
+      "answerHit": 1,
+      "both": 1,
+      "recallAt5Rate": 1.0,
+      "answerRate": 0.0833
+    },
+    "table": {
+      "questions": 1,
+      "recallAt5": 1,
+      "answerHit": 1,
+      "both": 1,
+      "recallAt5Rate": 1.0,
+      "answerRate": 1.0
+    }
+  },
+  "questions": [
+    {
+      "id": "OHR-CHT-01",
+      "evidenceSource": "chart",
+      "question": "What is the difference in tax revenue per 1000 cigarettes between India and China?",
+      "expectedAnswer": "8.43",
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 1,
+      "sources": [
+        {
+          "documentName": "biz-47556.pdf_465.pdf",
+          "page": 1,
+          "similarity": 0.4471758274540798,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.3887643929947733,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-v2-cht-12.pdf",
+          "page": 1,
+          "similarity": 0.36564136641148837,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-v2-cht-12.pdf",
+          "page": 1,
+          "similarity": 0.362964082867979,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-v2-cht-02.pdf",
+          "page": 1,
+          "similarity": 0.362781074990538,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 533
+    },
+    {
+      "id": "OHR-CHT-02",
+      "evidenceSource": "chart",
+      "question": "What was the total primary energy production in the given data?",
+      "expectedAnswer": "7.392",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "Based on the provided references, the total primary energy production is **not stated**. The documents only mention the figure title for primary energy production — e.g., “Figure 1.2 Primary Energy Production (Quadrillion Btu) By Source, 1949–2014” in *ohr-v2-cht-07.pdf*, page 1 — but they do not include a numeric total value for primary energy production. Therefore, I cannot determine the total primary energy production from the given data.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-07.pdf",
+          "page": 1,
+          "similarity": 0.6477199389851078,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-11.pdf",
+          "page": 1,
+          "similarity": 0.568429913018352,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-02.pdf",
+          "page": 1,
+          "similarity": 0.5659941952235507,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-11.pdf",
+          "page": 1,
+          "similarity": 0.5010637343563884,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-07.pdf",
+          "page": 1,
+          "similarity": 0.4957679808139801,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 65228
+    },
+    {
+      "id": "OHR-CHT-03",
+      "evidenceSource": "chart",
+      "question": "What percentage of shares were held in dematerialised form through NSDL as of 31st March 2010?",
+      "expectedAnswer": "64.44%",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-03.pdf",
+          "page": 1,
+          "similarity": 0.6682378449156516,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-03.pdf",
+          "page": 1,
+          "similarity": 0.6299353087025558,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-03.pdf",
+          "page": 1,
+          "similarity": 0.5755661554465968,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.5134821518084859,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.5090835376232506,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1093
+    },
+    {
+      "id": "OHR-CHT-04",
+      "evidenceSource": "chart",
+      "question": "What is the HEX code for the color Glacier?",
+      "expectedAnswer": "00ABBE",
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "没有检索到足够相关的文档内容",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 0,
+      "sources": [
+        {
+          "documentName": "word-loading-dock.docx",
+          "page": 1,
+          "similarity": 0.3522837653075541,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-03-scan-notice.pdf",
+          "page": 1,
+          "similarity": 0.35129528030213353,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "image-east-door.png",
+          "page": 1,
+          "similarity": 0.33006834029336685,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.3108514176784256,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.3084309811335223,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 520
+    },
+    {
+      "id": "OHR-CHT-05",
+      "evidenceSource": "chart",
+      "question": "What is the total amount of collateral postings under AIGFP CDS for the period from 9/16/08 to 12/31/08?",
+      "expectedAnswer": "$22.4 bn",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to **ohr-v2-cht-05.pdf, page 1**, the total collateral postings under AIGFP CDS for the period from **9/16/08 to 12/31/08** is **$22.4** (shown in the context of AIGFP related uses totaling $52.0 bn).",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-05.pdf",
+          "page": 1,
+          "similarity": 0.6091627115510289,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-05.pdf",
+          "page": 1,
+          "similarity": 0.5682107548839314,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-05.pdf",
+          "page": 1,
+          "similarity": 0.5098270633662122,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-03.pdf",
+          "page": 1,
+          "similarity": 0.4605809450149536,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.44358527660369873,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 4885
+    },
+    {
+      "id": "OHR-CHT-06",
+      "evidenceSource": "chart",
+      "question": "What is the difference between the potential and current revenue figures for the tobacco industry in India?",
+      "expectedAnswer": "Rs. 6070 Cr.",
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.47674380173515707,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.46598604524218845,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.4550923705101013,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.4390145336700577,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.4370848313468927,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1016
+    },
+    {
+      "id": "OHR-CHT-07",
+      "evidenceSource": "chart",
+      "question": "What was the total primary energy production in 2015 according to the data provided?",
+      "expectedAnswer": "74.095",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "不知道。根据提供的资料，[ohr-v2-cht-07.pdf，第1页] 中的 Figure 1.2 Primary Energy Production 仅包含 1949–2014 年年度数据以及 2015 年 1–10 月和 2015 年 10 月的月度数据，并未给出 2015 年全年总初级能源生产量。因此，所给资料无法回答该问题。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-07.pdf",
+          "page": 1,
+          "similarity": 0.6548814958192712,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-11.pdf",
+          "page": 1,
+          "similarity": 0.6017874658640531,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-02.pdf",
+          "page": 1,
+          "similarity": 0.5896225991957733,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-11.pdf",
+          "page": 1,
+          "similarity": 0.5238903349474574,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-07.pdf",
+          "page": 1,
+          "similarity": 0.5135001403242495,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 28874
+    },
+    {
+      "id": "OHR-CHT-08",
+      "evidenceSource": "chart",
+      "question": "Which business segment had the highest return on equity (ROE) in 2022?",
+      "expectedAnswer": "Consumer & Community Banking (CCB)",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据提供的资料，**无法确定** 2022 年四个业务板块中哪个 ROE 最高。资料仅显示 **CB ROE 16%** 和 **AWM ROE 25%**（[ohr-v2-cht-08.pdf，第1页]），但未列出全部四个 LOBs 的 ROE。因此不能判断总体最高者。\n\n若仅比较资料中出现的这两个板块，则 **AWM 的 25% 高于 CB 的 16%**。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-08.pdf",
+          "page": 1,
+          "similarity": 0.46625277601165993,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-08.pdf",
+          "page": 1,
+          "similarity": 0.4476297230941231,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.44336325605353644,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-08.pdf",
+          "page": 1,
+          "similarity": 0.41440172023752686,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-08.pdf",
+          "page": 1,
+          "similarity": 0.40732072569964317,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 15569
+    },
+    {
+      "id": "OHR-CHT-09",
+      "evidenceSource": "chart",
+      "question": "In the Democratic Primary trial heat survey among likely voters in Washington, DC, which candidate received the highest percentage of support?",
+      "expectedAnswer": "Vincent Gray",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 4,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.6612210273742676,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.6559515800504946,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.4532431471267194,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-09.pdf",
+          "page": 1,
+          "similarity": 0.41850271821022034,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-03.pdf",
+          "page": 1,
+          "similarity": 0.3991639018058777,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 1039
+    },
+    {
+      "id": "OHR-CHT-10",
+      "evidenceSource": "chart",
+      "question": "What was the GPI (Godfrey Phillips Index) in July 2002 and how does it compare to the BSE Sensex for the same month?",
+      "expectedAnswer": "GPI was 106, which is higher than the BSE Sensex of 92 in July 2002.",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to the graph “GPI vs BSE Sensex at average of monthly high and low” in **ohr-v2-cht-10.pdf, page 1**, for **July 2002**:\n\n- **GPI (Godfrey Phillips Index)**: **106** (on a normalized scale of 100)\n- **BSE Sensex**: **93** (on the same normalized scale)\n\nTherefore, in July 2002 the **GPI was 13 points higher than the BSE Sensex** (106 vs. 93).\n\n*Source: ohr-v2-cht-10.pdf, p. 1.*",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.7034333944320679,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.6052373828064618,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.4931185249615604,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.4600790786648927,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-10.pdf",
+          "page": 1,
+          "similarity": 0.4570232927799225,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 110696
+    },
+    {
+      "id": "OHR-CHT-11",
+      "evidenceSource": "chart",
+      "question": "What was the total primary energy consumption in 2015?",
+      "expectedAnswer": "81.514",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "不知道。根据提供的资料，无法得到2015年全年一次能源消费总量。Figure 1.3 只涉及1949–2014年年度一次能源消费，以及2015年1–10月/10月的月度数据（ohr-v2-cht-11.pdf，第1页）；Figure 1.1 也只提供1949–2014年总览和2015年10月/1–10月净进口等（ohr-v2-cht-02.pdf，第1页）。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-11.pdf",
+          "page": 1,
+          "similarity": 0.6111490362197746,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-07.pdf",
+          "page": 1,
+          "similarity": 0.536271468885883,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-02.pdf",
+          "page": 1,
+          "similarity": 0.5305221044394883,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-11.pdf",
+          "page": 1,
+          "similarity": 0.46135052808228383,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-07.pdf",
+          "page": 1,
+          "similarity": 0.4539881944656372,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 39544
+    },
+    {
+      "id": "OHR-CHT-12",
+      "evidenceSource": "chart",
+      "question": "What is the CET1 capital ratio requirement for Standardized approach in the fourth quarter of 2022 under Basel III rules?",
+      "expectedAnswer": "12.00%",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-cht-12.pdf",
+          "page": 1,
+          "similarity": 0.6666016181290635,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-12.pdf",
+          "page": 1,
+          "similarity": 0.5339574576540254,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-cht-12.pdf",
+          "page": 1,
+          "similarity": 0.5298992237478747,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-07.pdf",
+          "page": 1,
+          "similarity": 0.5288988509446042,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.5157897318664294,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1035
+    },
+    {
+      "id": "OHR-ORD-01",
+      "evidenceSource": "reading-order",
+      "question": "What is the impact of using more similar translation demonstrations on the performance of in-context learning models across different sizes?",
+      "expectedAnswer": "More similar translation demonstrations significantly enhance performance across all model sizes.",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "According to [ohr-v2-ord-01.pdf，第1页], using more similar translation demonstrations **significantly enhances performance across all model sizes** (from random, kNN to Self). This suggests that demonstration examples in in-context learning not only trigger model ability but also follow the principle that better demonstration examples lead to better generation.",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.7641560575869171,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.6013386962404209,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.5880624722186566,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.5613402055096421,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.5583562185339707,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2198
+    },
+    {
+      "id": "OHR-ORD-02",
+      "evidenceSource": "reading-order",
+      "question": "根据中央一号文件，农业部目标的现代产权制度改革应具有怎样的特征？",
+      "expectedAnswer": "归属清晰，权责明确，利益共享，保护严格，流转规范，监管有力",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-02.pdf",
+          "page": 1,
+          "similarity": 0.49442879872236456,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-02.pdf",
+          "page": 1,
+          "similarity": 0.46933002678543434,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-02.pdf",
+          "page": 1,
+          "similarity": 0.4681965968843227,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-02.pdf",
+          "page": 1,
+          "similarity": 0.4649235446728335,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-02.pdf",
+          "page": 1,
+          "similarity": 0.46305371490601155,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1258
+    },
+    {
+      "id": "OHR-ORD-03",
+      "evidenceSource": "reading-order",
+      "question": "为什么比较美术学需要将美术与其他学科和文化的关系进行跨学科研究？",
+      "expectedAnswer": "因为美术的产生不是孤立的，它必然和其他的学科文化发生这样或那样的联系，尤其是在与神话、传说、文学、历史、哲学、宗教以及民间习俗等有紧密的联系。",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据 [ohr-v2-ord-03.pdf，第1页]，比较美术学需要将美术与其他学科和文化的关系进行跨学科研究，是因为：\n\n1. **美术的产生不是孤立的**，它必然与其他学科文化发生联系，尤其是与神话、传说、文学、历史、哲学、宗教以及民间习俗等有紧密联系。  \n   例如：古希腊罗马美术中的雕刻、绘画与神话的联系；中国汉代画像砖、帛画与信仰、民俗的联系；欧洲中世纪美术与宗教的联系；文艺复兴美术与科学、人文精神的联系；中国石窟美术与佛教的联系；现代、后现代美术与哲学思潮、美学的联系等。\n\n2. 因此，[ohr-v2-ord-03.pdf，第1页] 明确指出：**比较美术学有责任将美术与其他学科和文化的关系进行跨学科研究**。\n\n3. 此外，比较美术学更主要是一项**跨国别或民族、跨文化视域**的研究工作。在复杂的世界艺术语境中，研究主体要站在自身文化立场，通视“他者”美术文化，作互为主体的互释研究，这也要求跨学科、跨文化地理解美术与其他学科和文化的关系[ohr-v2-ord-03.pdf，第1页]。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-03.pdf",
+          "page": 1,
+          "similarity": 0.6474115042335703,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-03.pdf",
+          "page": 1,
+          "similarity": 0.6187647581100464,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-03.pdf",
+          "page": 1,
+          "similarity": 0.6103366977177093,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-03.pdf",
+          "page": 1,
+          "similarity": 0.6017256616517518,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-03.pdf",
+          "page": 1,
+          "similarity": 0.5919285526190505,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 5145
+    },
+    {
+      "id": "OHR-ORD-04",
+      "evidenceSource": "reading-order",
+      "question": "What framework improves the quality and factuality of large language models by incorporating on-demand retrieval and self-reflection?",
+      "expectedAnswer": "Self-Reflective Retrieval-Augmented Generation (SELF-RAG)",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.6231632085844074,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.5825009097159461,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.5765001773834229,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.5704360860326249,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.5579169919589807,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1184
+    },
+    {
+      "id": "OHR-ORD-05",
+      "evidenceSource": "reading-order",
+      "question": "温家宝在城乡统筹发展中强调为什么牧业的发展至关重要？",
+      "expectedAnswer": "牧业发展关系到牧民生活改善和城市居民副食供应。",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-10.pdf",
+          "page": 1,
+          "similarity": 0.635073743160145,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.6316350918033675,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.6197828650474593,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-10.pdf",
+          "page": 1,
+          "similarity": 0.6196820819946391,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-10.pdf",
+          "page": 1,
+          "similarity": 0.6113974683643907,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 482
+    },
+    {
+      "id": "OHR-ORD-06",
+      "evidenceSource": "reading-order",
+      "question": "临沧市在 “十三五” 时期的指导思想和发展目标是由哪个会议审议通过的？",
+      "expectedAnswer": "中共临沧市委三届八次全体会议",
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "临沧市“十三五”时期的指导思想和发展目标，是由**中共临沧市委三届八次全体会议**审议通过的。该会议审议通过了《中共临沧市委关于制定国民经济和社会发展第十三个五年规划的建议》，明确了“十三五”时期临沧经济社会发展的指导思想和目标要求。  \n（依据：ohr-v2-ord-06.pdf，第1页）",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-06.pdf",
+          "page": 1,
+          "similarity": 0.6437038162681895,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-06.pdf",
+          "page": 1,
+          "similarity": 0.5954590376131869,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.44103014117659056,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.43982737897797775,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-10.pdf",
+          "page": 1,
+          "similarity": 0.4328114092350037,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2383
+    },
+    {
+      "id": "OHR-ORD-07",
+      "evidenceSource": "reading-order",
+      "question": "What are the reflection tokens added to the vocabulary during the training of the generator model \\(\\mathcal{M}\\)?",
+      "expectedAnswer": "\\(\\left[\\mathrm{{Critique}} ight], \\left[\\mathrm{{Retrieve}} ight]\\)",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-07.pdf",
+          "page": 1,
+          "similarity": 0.6822801042962149,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.6482223658694258,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.6454330067723724,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-07.pdf",
+          "page": 1,
+          "similarity": 0.629506685108346,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-07.pdf",
+          "page": 1,
+          "similarity": 0.5976788045359381,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 1268
+    },
+    {
+      "id": "OHR-ORD-08",
+      "evidenceSource": "reading-order",
+      "question": "农家书屋的建设和管理需要遵循哪些标准和措施？",
+      "expectedAnswer": "农家书屋的建设必须达到“十有”，“四统一”标准，并需要建立财产登记台账，安排专职管理员管理。",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-08.pdf",
+          "page": 1,
+          "similarity": 0.631945152042662,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-08.pdf",
+          "page": 1,
+          "similarity": 0.5843635100885063,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-08.pdf",
+          "page": 1,
+          "similarity": 0.5838108236733327,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-08.pdf",
+          "page": 1,
+          "similarity": 0.578357134959528,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-08.pdf",
+          "page": 1,
+          "similarity": 0.5681318044662476,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 459
+    },
+    {
+      "id": "OHR-ORD-09",
+      "evidenceSource": "reading-order",
+      "question": "What is the role of the integration scores in the loss function modification for retrieval methods in embedding model training?",
+      "expectedAnswer": "The integration scores serve as the teacher in the loss function modification.",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.6815029192866647,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.5855069015336467,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-07.pdf",
+          "page": 1,
+          "similarity": 0.5616699195903502,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.5613510253058415,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.5593281292314648,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 576
+    },
+    {
+      "id": "OHR-ORD-10",
+      "evidenceSource": "reading-order",
+      "question": "杨海峰在岗上村承包的300亩土地用于种植什么作物，以及其净利润是多少？",
+      "expectedAnswer": "繁种棉，净利润为30万元。",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-10.pdf",
+          "page": 1,
+          "similarity": 0.6226578950881958,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-10.pdf",
+          "page": 1,
+          "similarity": 0.5267771482467651,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.4825513650507557,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.473986953496933,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.45067736506462097,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 807
+    },
+    {
+      "id": "OHR-ORD-11",
+      "evidenceSource": "reading-order",
+      "question": "What percentage of the time do large language models (LLMs) override their own correct prior knowledge with incorrect retrieved content in the context of retrieval augmented generation (RAG)?",
+      "expectedAnswer": "Over 60% of the time",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.6912947709140057,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-11.pdf",
+          "page": 1,
+          "similarity": 0.6694982450901428,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.6659285027895573,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.6645869412772036,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-04.pdf",
+          "page": 1,
+          "similarity": 0.6525314243156578,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 716
+    },
+    {
+      "id": "OHR-ORD-12",
+      "evidenceSource": "reading-order",
+      "question": "博山区在有机农业方面具有哪些自然条件的优势？",
+      "expectedAnswer": "博山区的自然条件优势包括较高的平均海拔、清新的空气、优良的水质、完整的植被以及富含有机质且未受到污染的土壤。",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "根据参考资料，博山区在有机农业方面的自然条件优势见 **ohr-v2-ord-12.pdf，第1页**：\n\n- 博山区是山东省24处纯山区县之一；\n- 平均海拔较高；\n- 空气清新；\n- 水质优良；\n- 植被完整；\n- 土壤富含有机质；\n- 且没有受到农药、化肥污染；\n- 基本保持了原生态。\n\n资料称，博山区因此“发展有机农业具有得天独厚的自然优势”。",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-ord-12.pdf",
+          "page": 1,
+          "similarity": 0.617102146148686,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-12.pdf",
+          "page": 1,
+          "similarity": 0.6156826202774897,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-12.pdf",
+          "page": 1,
+          "similarity": 0.5689047831949731,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-05.pdf",
+          "page": 1,
+          "similarity": 0.4248786911440683,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-02.pdf",
+          "page": 1,
+          "similarity": 0.4178492177814719,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3088
+    },
+    {
+      "id": "OHR-XTAB-01",
+      "evidenceSource": "table",
+      "question": "What is the R@1 performance on the HT-Step dataset when using the N-MPTVA training data?",
+      "expectedAnswer": "32.1",
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "error": null,
+      "answer": "The R@1 performance on the HT-Step dataset when using N-MPTVA training data is **32.1** (Table 2, [ohr-v2-xtab-01.pdf, page 1]).",
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5,
+      "sources": [
+        {
+          "documentName": "ohr-v2-xtab-01.pdf",
+          "page": 1,
+          "similarity": 0.6178196668624922,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-xtab-01.pdf",
+          "page": 1,
+          "similarity": 0.5431306362152138,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-xtab-01.pdf",
+          "page": 1,
+          "similarity": 0.5411202360534949,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-01.pdf",
+          "page": 1,
+          "similarity": 0.5140584400857506,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-v2-ord-09.pdf",
+          "page": 1,
+          "similarity": 0.5127331186433316,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 3881
+    }
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "76a2e7317a06f8b3b951b4d97f107551b718f85f",
+  "deletedDocumentIds": [
+    "d2f8044a-64a4-4399-af03-21b0d32ca320",
+    "3abfefce-93db-4473-b5d8-dcec9f595109",
+    "8318090e-c25c-4773-a6c6-8f4c226c18ac",
+    "f321002d-a0f7-46e4-ac6c-13bebafbecd3",
+    "5ce09066-87ec-4d7d-b886-f8d2c2081025",
+    "d258c0b5-50cf-4973-b633-4af003777df4",
+    "86cfc9df-45b3-4eea-a085-2a58cde3a3fa",
+    "390357a7-43a4-4df3-b5d3-55f222a6d3d8",
+    "7039e43c-7829-4c8a-8dcf-f5241b4a0a6f",
+    "75ad44ff-5d75-4c38-884d-5bcba6ae8b58",
+    "8deea914-356a-4b6c-94a2-fa760f82bab0",
+    "f3241743-9d99-4a9b-bd47-cac0013859dd",
+    "b3d4907c-490c-47b5-bf4d-89e28d506964",
+    "912821c8-6f32-4801-b8f9-c8637523c6ed",
+    "a7def6a4-1d60-4af3-9402-a54754f5ff4e",
+    "2ce2e627-37a2-49a4-a84b-b4dbc50cf3c3",
+    "6c82d481-ddde-4730-a26e-260b1c43e264",
+    "952bf315-91cf-4c24-971c-518756014bd1",
+    "80fba779-26e1-4860-8387-8f637c0e3b82",
+    "ea0cd3ce-4040-418e-ab49-bc1250b64dae",
+    "2818c041-da1d-4cc1-a0fa-4a2112fadd0f",
+    "bb207e01-3456-4bae-9ca3-e9dd47eb1036",
+    "7435403e-26e1-4dfc-8a34-cda586a48a0c",
+    "e4708656-e450-45be-b4c2-b941d398b748",
+    "73f3ebdf-4f1f-4e1c-a6ba-4a5de9d85e3d"
+  ],
+  "ingest": {
+    "ohr-v2-cht-01.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "d2f8044a-64a4-4399-af03-21b0d32ca320",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-02.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "3abfefce-93db-4473-b5d8-dcec9f595109",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-03.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "8318090e-c25c-4773-a6c6-8f4c226c18ac",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-04.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "f321002d-a0f7-46e4-ac6c-13bebafbecd3",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-05.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "5ce09066-87ec-4d7d-b886-f8d2c2081025",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-06.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "d258c0b5-50cf-4973-b633-4af003777df4",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-07.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "86cfc9df-45b3-4eea-a085-2a58cde3a3fa",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-08.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "390357a7-43a4-4df3-b5d3-55f222a6d3d8",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-09.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "7039e43c-7829-4c8a-8dcf-f5241b4a0a6f",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-10.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "75ad44ff-5d75-4c38-884d-5bcba6ae8b58",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-11.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "8deea914-356a-4b6c-94a2-fa760f82bab0",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-cht-12.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "f3241743-9d99-4a9b-bd47-cac0013859dd",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-01.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "b3d4907c-490c-47b5-bf4d-89e28d506964",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-02.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "912821c8-6f32-4801-b8f9-c8637523c6ed",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-03.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "a7def6a4-1d60-4af3-9402-a54754f5ff4e",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-04.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "2ce2e627-37a2-49a4-a84b-b4dbc50cf3c3",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-05.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "6c82d481-ddde-4730-a26e-260b1c43e264",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-06.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "952bf315-91cf-4c24-971c-518756014bd1",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-07.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "80fba779-26e1-4860-8387-8f637c0e3b82",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-08.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "ea0cd3ce-4040-418e-ab49-bc1250b64dae",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-09.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "2818c041-da1d-4cc1-a0fa-4a2112fadd0f",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-10.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "bb207e01-3456-4bae-9ca3-e9dd47eb1036",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-11.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "7435403e-26e1-4dfc-8a34-cda586a48a0c",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-ord-12.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "e4708656-e450-45be-b4c2-b941d398b748",
+      "error": "ok",
+      "pageCount": 1
+    },
+    "ohr-v2-xtab-01.pdf": {
+      "httpStatus": 200,
+      "success": true,
+      "status": "STORED",
+      "documentId": "73f3ebdf-4f1f-4e1c-a6ba-4a5de9d85e3d",
+      "error": "ok",
+      "pageCount": 1
+    }
+  }
+}

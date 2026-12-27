@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/gift-of-the-magi.pdf",
+  "uploadStatus": 200,
+  "documentId": "84415374-7687-4778-a786-57ab506de2d6",
+  "pageCount": 5,
+  "chunkCount": 34,
+  "embeddingCount": 34,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 21825,
+  "question": "According to The Gift of the Magi, how much money had Della saved?",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "According to the document, Della had saved **one dollar and eighty-seven cents ($1.87)** — and sixty cents of it was in pennies. She had been saving every penny she could for months. (Source: gift-of-the-magi.pdf, page 1)",
+  "sources": [
+    {
+      "documentName": "gift-of-the-magi.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.5004597007954308,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "gift-of-the-magi.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4995215534878712,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "gift-of-the-magi.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.49207523512391926,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "gift-of-the-magi.pdf",
+      "page": 2,
+      "section": null,
+      "similarity": 0.47694557905197144,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "gift-of-the-magi.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.4750201404094696,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 4956,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "6daf3470e5e182f0def3c7128f1fcedba248a9e2"
+}

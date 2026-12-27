@@ -1,0 +1,77 @@
+{
+  "split": "dev",
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+  "questions": [
+    {
+      "id": "A2-01",
+      "question": "What Bluetooth version does this portable speaker use?",
+      "expectedPage": 1,
+      "evidence": "Bluetooth version: V5.0",
+      "answerFacts": ["V5.0"]
+    },
+    {
+      "id": "A2-02",
+      "question": "According to the Portable BT Speaker specification, what is the wireless range?",
+      "expectedPage": 1,
+      "evidence": "Wireless range: Up to 10 m",
+      "answerFacts": ["10 m", "10m"]
+    },
+    {
+      "id": "A2-03",
+      "question": "In FM mode, how long is the play/pause button held for frequency auto search?",
+      "expectedPage": 1,
+      "evidence": "hold the play/pause button 2 seconds",
+      "answerFacts": ["2 seconds", "2 second", "两秒"]
+    },
+    {
+      "id": "A2-04",
+      "question": "What does clicking the play/pause button twice do?",
+      "expectedPage": 1,
+      "evidence": "redial the last number",
+      "answerFacts": ["redial"]
+    },
+    {
+      "id": "A2-05",
+      "question": "Which Bluetooth device name should the phone search for?",
+      "expectedPage": 1,
+      "evidence": "30112724",
+      "answerFacts": ["30112724"]
+    },
+    {
+      "id": "A2-06",
+      "question": "What size audio cable is used for AUX mode?",
+      "expectedPage": 2,
+      "evidence": "3.5 mm",
+      "answerFacts": ["3.5"]
+    },
+    {
+      "id": "A2-07",
+      "question": "If the charging cable is connected to a computer USB port or an AC adaptor, what does the LED indicator do while charging?",
+      "expectedPage": 2,
+      "evidence": "turn red while charging",
+      "answerFacts": ["turn red", "红色"]
+    },
+    {
+      "id": "A2-08",
+      "question": "Is this wireless speaker a toy?",
+      "expectedPage": 2,
+      "evidence": "This product is not a toy",
+      "answerFacts": ["not a toy", "不是玩具"]
+    },
+    {
+      "id": "A2-09",
+      "question": "During a mobile phone connection, what happens to the music if a call comes in?",
+      "expectedPage": 2,
+      "evidence": "suspend music automatically",
+      "answerFacts": ["suspend"]
+    },
+    {
+      "id": "A2-10",
+      "question": "For the first use, should music be played while charging?",
+      "expectedPage": 2,
+      "evidence": "Do notplay music while charging",
+      "answerFacts": ["do not play", "don't play", "not play", "不要播放"]
+    }
+  ]
+}

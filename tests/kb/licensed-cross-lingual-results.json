@@ -1,0 +1,273 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "threshold": 0.4,
+  "topK": 5,
+  "scope": "five cross-lingual questions on licensed documents, not the frozen 30",
+  "n": 5,
+  "documentHit": 1,
+  "pageHit": 1,
+  "factMatch": 3,
+  "evidenceSupport": 1,
+  "questions": [
+    {
+      "id": "RK-XL-01",
+      "question": "根据已入库的文档《麦琪的礼物》，Della 攒下的钱是多少？",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "gift-of-the-magi.pdf",
+      "expectedPages": [
+        1
+      ],
+      "documentHit": true,
+      "pageHit": true,
+      "factMatch": true,
+      "disclaimed": false,
+      "evidenceSupport": true,
+      "rank1Document": "gift-of-the-magi.pdf",
+      "rank1Page": 1,
+      "answer": "根据已入库文档《麦琪的礼物》（gift-of-the-magi.pdf 第1页），Della 攒下的钱是 **1美元87美分（$1.87）**。\n\n原文写道她数了三次：“One dollar and eighty-seven cents.” 文中还提到，她为了给 Jim 买圣诞礼物，几个月来省下每一分钱，结果只有 $1.87。",
+      "sources": [
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 1,
+          "similarity": 0.46260586603845044,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 1,
+          "similarity": 0.44923779065834313,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 2,
+          "similarity": 0.442636307635088,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 1,
+          "similarity": 0.4373792447221737,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "gift-of-the-magi.pdf",
+          "page": 2,
+          "similarity": 0.4205884117414145,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 7469
+    },
+    {
+      "id": "RK-XL-02",
+      "question": "根据已入库的葛底斯堡演说文档，先辈是在多少年以前建立这个新国家的？",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "gettysburg-address-scan.pdf",
+      "expectedPages": [
+        2,
+        3
+      ],
+      "documentHit": false,
+      "pageHit": false,
+      "factMatch": false,
+      "disclaimed": false,
+      "evidenceSupport": false,
+      "rank1Document": "declaration-of-independence.docx",
+      "rank1Page": 1,
+      "answer": "已入库的文档中没有葛底斯堡演说的内容，因此无法据此回答“先辈是在多少年以前建立这个新国家”这个问题。\n\n检索到的文档只有《独立宣言》《美国宪法》《权利法案（1689）》《泄密的心》以及 1790 年人口普查表等，均未包含葛底斯堡演说的文本。",
+      "sources": [
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.4750266753208714,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.4223958505628027,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "census-1790-table.pdf",
+          "page": 1,
+          "similarity": 0.42238849735088624,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "us-constitution.pdf",
+          "page": 1,
+          "similarity": 0.4152563883593432,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "bill-of-rights-1689-scan.pdf",
+          "page": 1,
+          "similarity": 0.4134688921850267,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 4500
+    },
+    {
+      "id": "RK-XL-03",
+      "question": "In the ingested poem Jing Ye Si, what does the poet think of when he lowers his head?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "jing-ye-si.png",
+      "expectedPages": [
+        1
+      ],
+      "documentHit": false,
+      "pageHit": false,
+      "factMatch": true,
+      "disclaimed": true,
+      "evidenceSupport": false,
+      "rank1Document": "tell-tale-heart.docx",
+      "rank1Page": 1,
+      "answer": "文档中没有收录《静夜思》（Jing Ye Si）这首诗，因此无法根据已入库文档回答“低头时想到了什么”。\n\n（检索到的内容来自《The Tell-Tale Heart》，与《静夜思》无关。）\n\n按常识，诗中“举头望明月，低头思故乡”说的是低头时思念**故乡**——但这属于诗作本身的内容，并非来自本次入库文档。",
+      "sources": [
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.4427831803093454,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.41600279521892225,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3928805110717015,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3795010930448459,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.37924550833566606,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 3686
+    },
+    {
+      "id": "RK-XL-04",
+      "question": "In the ingested poem Chun Xiao, what sound came during the night?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "chun-xiao.jpg",
+      "expectedPages": [
+        1
+      ],
+      "documentHit": false,
+      "pageHit": false,
+      "factMatch": false,
+      "disclaimed": false,
+      "evidenceSupport": false,
+      "rank1Document": "tell-tale-heart.docx",
+      "rank1Page": 1,
+      "answer": "文档中没有检索到关于《春晓》的内容，因此无法根据已入库文档回答“夜里传来了什么声音”。",
+      "sources": [
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3861699585267929,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3680129678260955,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3279194035506072,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3240681492069928,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.3119129035446915,
+          "aboveThreshold": false
+        }
+      ],
+      "askMs": 2099
+    },
+    {
+      "id": "RK-XL-05",
+      "question": "In the ingested Analects, what feeling comes from reviewing what one has learned?",
+      "httpStatus": 200,
+      "intent": "RAG",
+      "document": "lunyu.pdf",
+      "expectedPages": [
+        1
+      ],
+      "documentHit": false,
+      "pageHit": false,
+      "factMatch": true,
+      "disclaimed": true,
+      "evidenceSupport": false,
+      "rank1Document": "tell-tale-heart.docx",
+      "rank1Page": 1,
+      "answer": "文档中没有相关内容。\n\n我检索了已入库的文档，返回的来源是《The Tell-Tale Heart》和《Declaration of Independence》等文本，并没有《论语》（Analects）的内容，因此无法回答“温习所学带来什么感受”这一问题。文档中也没有出现“学而时习之，不亦说乎”这类表述。\n\n如果你确认《论语》应当已入库，可能是入库时遗漏或文件名不同，可以再确认一下文档来源。",
+      "sources": [
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.46060423670398665,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.4398849475418065,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.4348406066047982,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "declaration-of-independence.docx",
+          "page": 1,
+          "similarity": 0.42703282833099676,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "tell-tale-heart.docx",
+          "page": 1,
+          "similarity": 0.4227920862684147,
+          "aboveThreshold": true
+        }
+      ],
+      "askMs": 4221
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "77372dfd4cf704045707d6e751dd2ede66e6f9ba"
+}

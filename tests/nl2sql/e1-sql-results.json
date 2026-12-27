@@ -1,0 +1,431 @@
+{
+  "linked": 15,
+  "executed": 15,
+  "total": 15,
+  "records": [
+    {
+      "id": "E1-01",
+      "kind": "别名",
+      "question": "一共有多少张唱片？",
+      "rewritten": "一共有多少张专辑？",
+      "replacements": [
+        "唱片 -> 专辑"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Album",
+      "linkedTables": [
+        "Album"
+      ],
+      "linkReasons": [
+        "专辑 -> Album"
+      ],
+      "expectValue": 347,
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 2156
+    },
+    {
+      "id": "E1-02",
+      "kind": "别名",
+      "question": "一共有多少位买家？",
+      "rewritten": "一共有多少位客户？",
+      "replacements": [
+        "买家 -> 客户"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Customer",
+      "linkedTables": [
+        "Customer"
+      ],
+      "linkReasons": [
+        "客户 -> Customer"
+      ],
+      "expectValue": 59,
+      "rows": [
+        {
+          "COUNT(*)": 59
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Customer LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 781
+    },
+    {
+      "id": "E1-03",
+      "kind": "别名",
+      "question": "一共有多少位店员？",
+      "rewritten": "一共有多少位员工？",
+      "replacements": [
+        "店员 -> 员工"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Employee",
+      "linkedTables": [
+        "Employee"
+      ],
+      "linkReasons": [
+        "员工 -> Employee"
+      ],
+      "expectValue": 8,
+      "rows": [
+        {
+          "COUNT(*)": 8
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Employee LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 753
+    },
+    {
+      "id": "E1-04",
+      "kind": "别名",
+      "question": "一共有多少条音轨？",
+      "rewritten": "一共有多少条歌曲？",
+      "replacements": [
+        "音轨 -> 歌曲"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Track",
+      "linkedTables": [
+        "Track"
+      ],
+      "linkReasons": [
+        "歌曲 -> Track"
+      ],
+      "expectValue": 3503,
+      "rows": [
+        {
+          "COUNT(*)": 3503
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Track LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 612
+    },
+    {
+      "id": "E1-05",
+      "kind": "错别字",
+      "question": "一共有多少位艺术加？",
+      "rewritten": "一共有多少位艺术家？",
+      "replacements": [
+        "艺术加 -> 艺术家"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Artist",
+      "linkedTables": [
+        "Artist"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist"
+      ],
+      "expectValue": 275,
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 643
+    },
+    {
+      "id": "E1-06",
+      "kind": "错别字",
+      "question": "发飘一共有多少张？",
+      "rewritten": "发票一共有多少张？",
+      "replacements": [
+        "发飘 -> 发票"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Invoice",
+      "linkedTables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "linkReasons": [
+        "发票 -> Invoice",
+        "发票 -> InvoiceLine"
+      ],
+      "expectValue": 412,
+      "rows": [
+        {
+          "COUNT(*)": 412
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Invoice LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 508
+    },
+    {
+      "id": "E1-07",
+      "kind": "错别字",
+      "question": "一共有多少张专缉？",
+      "rewritten": "一共有多少张专辑？",
+      "replacements": [
+        "专缉 -> 专辑"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Album",
+      "linkedTables": [
+        "Album"
+      ],
+      "linkReasons": [
+        "专辑 -> Album"
+      ],
+      "expectValue": 347,
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 768
+    },
+    {
+      "id": "E1-08",
+      "kind": "错别字",
+      "question": "一共有多少位顾户？",
+      "rewritten": "一共有多少位客户？",
+      "replacements": [
+        "顾户 -> 客户"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Customer",
+      "linkedTables": [
+        "Customer"
+      ],
+      "linkReasons": [
+        "客户 -> Customer"
+      ],
+      "expectValue": 59,
+      "rows": [
+        {
+          "COUNT(*)": 59
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Customer LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1191
+    },
+    {
+      "id": "E1-09",
+      "kind": "错别字",
+      "question": "一共有多少张专集？",
+      "rewritten": "一共有多少张专辑？",
+      "replacements": [
+        "专集 -> 专辑"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Album",
+      "linkedTables": [
+        "Album"
+      ],
+      "linkReasons": [
+        "专辑 -> Album"
+      ],
+      "expectValue": 347,
+      "rows": [
+        {
+          "COUNT(*)": 347
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Album LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 999
+    },
+    {
+      "id": "E1-10",
+      "kind": "缺字",
+      "question": "播放单一共有多少个？",
+      "rewritten": "播放列表一共有多少个？",
+      "replacements": [
+        "播放单 -> 播放列表"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Playlist",
+      "linkedTables": [
+        "Playlist"
+      ],
+      "linkReasons": [
+        "播放列表 -> Playlist"
+      ],
+      "expectValue": 18,
+      "rows": [
+        {
+          "COUNT(*)": 18
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Playlist LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 1011
+    },
+    {
+      "id": "E1-11",
+      "kind": "缺字",
+      "question": "媒体类一共有多少种？",
+      "rewritten": "媒体类型一共有多少种？",
+      "replacements": [
+        "媒体类 -> 媒体类型"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "MediaType",
+      "linkedTables": [
+        "MediaType"
+      ],
+      "linkReasons": [
+        "媒体类型 -> MediaType"
+      ],
+      "expectValue": 5,
+      "rows": [
+        {
+          "MediaTypeCount": 5
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS MediaTypeCount FROM MediaType LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 687
+    },
+    {
+      "id": "E1-12",
+      "kind": "简繁",
+      "question": "發票一共有多少张？",
+      "rewritten": "发票一共有多少张？",
+      "replacements": [
+        "發票 -> 发票"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Invoice",
+      "linkedTables": [
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "linkReasons": [
+        "发票 -> Invoice",
+        "发票 -> InvoiceLine"
+      ],
+      "expectValue": 412,
+      "rows": [
+        {
+          "invoice_count": 412
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS invoice_count FROM Invoice LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 699
+    },
+    {
+      "id": "E1-13",
+      "kind": "简繁",
+      "question": "員工一共有多少位？",
+      "rewritten": "员工一共有多少位？",
+      "replacements": [
+        "員工 -> 员工"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Employee",
+      "linkedTables": [
+        "Employee"
+      ],
+      "linkReasons": [
+        "员工 -> Employee"
+      ],
+      "expectValue": 8,
+      "rows": [
+        {
+          "COUNT(*)": 8
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Employee LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 873
+    },
+    {
+      "id": "E1-14",
+      "kind": "简繁",
+      "question": "僱员一共有多少位？",
+      "rewritten": "雇员一共有多少位？",
+      "replacements": [
+        "僱员 -> 雇员"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Employee",
+      "linkedTables": [
+        "Employee"
+      ],
+      "linkReasons": [
+        "雇员 -> Employee"
+      ],
+      "expectValue": 8,
+      "rows": [
+        {
+          "COUNT(*)": 8
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Employee LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 823
+    },
+    {
+      "id": "E1-15",
+      "kind": "中英混写",
+      "question": "singers一共有多少位？",
+      "rewritten": "艺术家一共有多少位？",
+      "replacements": [
+        "singers -> 艺术家"
+      ],
+      "success": true,
+      "linked": true,
+      "expectTable": "Artist",
+      "linkedTables": [
+        "Artist"
+      ],
+      "linkReasons": [
+        "艺术家 -> Artist"
+      ],
+      "expectValue": 275,
+      "rows": [
+        {
+          "COUNT(*)": 275
+        }
+      ],
+      "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+      "error": null,
+      "http": 200,
+      "elapsedMs": 983
+    }
+  ]
+}

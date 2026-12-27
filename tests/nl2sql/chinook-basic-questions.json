@@ -1,0 +1,253 @@
+{
+  "split": "holdout",
+  "frozenOn": "2026-10-09",
+  "endpoint": "http://localhost:8080/api/ask",
+  "note": "Chinook basic frozen set for all 11 tables. Expected values were read from MySQL chinook on 2026-10-09, not from model output. Separate from tests/holdout/chinook-questions.json and from the dev A1 set. After this file is frozen, do not change prompts, the business lexicon, thresholds, or Top-K to pass it.",
+  "questions": [
+    {
+      "id": "CB-01",
+      "kind": "locate",
+      "locates": ["Artist"],
+      "question": "艺术家编号为 50 的艺术家名字是什么？",
+      "requiredTables": ["Artist"],
+      "forbiddenTables": ["Album", "Customer", "Employee"],
+      "expected": {"contains": ["Metallica"]}
+    },
+    {
+      "id": "CB-02",
+      "kind": "locate",
+      "locates": ["Album"],
+      "question": "专辑编号为 10 的专辑标题是什么？",
+      "requiredTables": ["Album"],
+      "forbiddenTables": ["Artist", "Track"],
+      "expected": {"contains": ["Audioslave"]}
+    },
+    {
+      "id": "CB-03",
+      "kind": "locate",
+      "locates": ["Track"],
+      "question": "歌曲编号为 8 的歌曲名称是什么？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["Album", "Artist"],
+      "expected": {"contains": ["Inject The Venom"]}
+    },
+    {
+      "id": "CB-04",
+      "kind": "locate",
+      "locates": ["Genre"],
+      "question": "音乐类型编号为 6 的音乐类型名称是什么？",
+      "requiredTables": ["Genre"],
+      "forbiddenTables": ["Track", "MediaType"],
+      "expected": {"contains": ["Blues"]}
+    },
+    {
+      "id": "CB-05",
+      "kind": "locate",
+      "locates": ["MediaType"],
+      "question": "媒体类型编号为 5 的媒体类型名称是什么？",
+      "requiredTables": ["MediaType"],
+      "forbiddenTables": ["Track", "Genre"],
+      "expected": {"contains": ["AAC audio file"]}
+    },
+    {
+      "id": "CB-06",
+      "kind": "locate",
+      "locates": ["Playlist"],
+      "question": "播放列表编号为 16 的播放列表名称是什么？",
+      "requiredTables": ["Playlist"],
+      "forbiddenTables": ["PlaylistTrack", "Track"],
+      "expected": {"contains": ["Grunge"]}
+    },
+    {
+      "id": "CB-07",
+      "kind": "locate",
+      "locates": ["PlaylistTrack"],
+      "question": "播放列表编号为 16 的播放列表曲目对应关系有多少条？",
+      "requiredTables": ["PlaylistTrack"],
+      "forbiddenTables": ["Track", "Invoice"],
+      "expected": {"value": 15}
+    },
+    {
+      "id": "CB-08",
+      "kind": "locate",
+      "locates": ["Customer"],
+      "question": "客户编号为 16 的客户姓氏是什么？",
+      "requiredTables": ["Customer"],
+      "forbiddenTables": ["Employee"],
+      "expected": {"contains": ["Harris"]}
+    },
+    {
+      "id": "CB-09",
+      "kind": "locate",
+      "locates": ["Employee"],
+      "question": "员工编号为 6 的员工职位是什么？",
+      "requiredTables": ["Employee"],
+      "forbiddenTables": ["Customer"],
+      "expected": {"contains": ["IT Manager"]}
+    },
+    {
+      "id": "CB-10",
+      "kind": "locate",
+      "locates": ["Invoice"],
+      "question": "发票编号为 88 的发票金额是多少？",
+      "requiredTables": ["Invoice"],
+      "forbiddenTables": ["InvoiceLine", "Customer"],
+      "expected": {"value": 17.91}
+    },
+    {
+      "id": "CB-11",
+      "kind": "locate",
+      "locates": ["InvoiceLine"],
+      "question": "发票明细编号为 10 对应的歌曲编号是多少？",
+      "requiredTables": ["InvoiceLine"],
+      "forbiddenTables": ["Track", "Invoice"],
+      "expected": {"value": 28}
+    },
+    {
+      "id": "CB-12",
+      "kind": "join",
+      "locates": ["Album", "Artist"],
+      "fk": "Album.ArtistId->Artist.ArtistId",
+      "question": "艺术家 Audioslave 一共有多少张专辑？",
+      "requiredTables": ["Album", "Artist"],
+      "forbiddenTables": ["Track", "Customer"],
+      "expected": {"value": 3}
+    },
+    {
+      "id": "CB-13",
+      "kind": "join",
+      "locates": ["Track", "Album"],
+      "fk": "Track.AlbumId->Album.AlbumId",
+      "question": "专辑标题是 Big Ones 的专辑包含多少首歌曲？",
+      "requiredTables": ["Track", "Album"],
+      "forbiddenTables": ["Artist", "Invoice"],
+      "expected": {"value": 15}
+    },
+    {
+      "id": "CB-14",
+      "kind": "join",
+      "locates": ["Track", "Genre"],
+      "fk": "Track.GenreId->Genre.GenreId",
+      "question": "音乐类型名称等于 Metal 的歌曲有多少首？",
+      "requiredTables": ["Track", "Genre"],
+      "forbiddenTables": ["MediaType", "Invoice"],
+      "expected": {"value": 374}
+    },
+    {
+      "id": "CB-15",
+      "kind": "join",
+      "locates": ["Track", "MediaType"],
+      "fk": "Track.MediaTypeId->MediaType.MediaTypeId",
+      "question": "媒体类型名称等于 AAC audio file 的歌曲有多少首？",
+      "requiredTables": ["Track", "MediaType"],
+      "forbiddenTables": ["Genre", "Invoice"],
+      "expected": {"value": 11}
+    },
+    {
+      "id": "CB-16",
+      "kind": "join",
+      "locates": ["Customer", "Employee"],
+      "fk": "Customer.SupportRepId->Employee.EmployeeId",
+      "question": "员工 Steve Johnson 负责支持的客户有多少位？",
+      "requiredTables": ["Customer", "Employee"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 18}
+    },
+    {
+      "id": "CB-17",
+      "kind": "join",
+      "locates": ["Employee"],
+      "fk": "Employee.ReportsTo->Employee.EmployeeId",
+      "question": "员工 Nancy Edwards 有多少位直接下属？",
+      "requiredTables": ["Employee"],
+      "forbiddenTables": ["Customer", "Invoice"],
+      "expected": {"value": 3}
+    },
+    {
+      "id": "CB-18",
+      "kind": "join",
+      "locates": ["Invoice", "Customer"],
+      "fk": "Invoice.CustomerId->Customer.CustomerId",
+      "question": "客户 Frank Harris 开出了多少张发票？",
+      "requiredTables": ["Invoice", "Customer"],
+      "forbiddenTables": ["InvoiceLine", "Employee"],
+      "expected": {"value": 7}
+    },
+    {
+      "id": "CB-19",
+      "kind": "join",
+      "locates": ["InvoiceLine", "Invoice", "Customer"],
+      "fk": "InvoiceLine.InvoiceId->Invoice.InvoiceId",
+      "question": "客户 Frank Harris 的发票明细一共有多少行？",
+      "requiredTables": ["InvoiceLine", "Invoice", "Customer"],
+      "forbiddenTables": ["Track", "Artist"],
+      "expected": {"value": 38}
+    },
+    {
+      "id": "CB-20",
+      "kind": "join",
+      "locates": ["InvoiceLine", "Track"],
+      "fk": "InvoiceLine.TrackId->Track.TrackId",
+      "question": "歌曲名称是 Inject The Venom 的歌曲在发票明细里出现了多少行？",
+      "requiredTables": ["InvoiceLine", "Track"],
+      "forbiddenTables": ["Playlist", "Artist"],
+      "expected": {"value": 2}
+    },
+    {
+      "id": "CB-21",
+      "kind": "join",
+      "locates": ["Playlist", "PlaylistTrack"],
+      "fk": "PlaylistTrack.PlaylistId->Playlist.PlaylistId",
+      "question": "播放列表名称是 Grunge 的歌单收录了多少首歌曲？",
+      "requiredTables": ["Playlist", "PlaylistTrack"],
+      "forbiddenTables": ["Invoice", "Artist"],
+      "expected": {"value": 15}
+    },
+    {
+      "id": "CB-22",
+      "kind": "join",
+      "locates": ["PlaylistTrack", "Track"],
+      "fk": "PlaylistTrack.TrackId->Track.TrackId",
+      "question": "歌曲名称是 Inject The Venom 的歌曲被收录进多少个播放列表？",
+      "requiredTables": ["PlaylistTrack", "Track"],
+      "forbiddenTables": ["Invoice", "Album"],
+      "expected": {"value": 2}
+    },
+    {
+      "id": "CB-23",
+      "kind": "empty",
+      "locates": ["Artist"],
+      "question": "名叫 NoSuchBand999 的艺术家有多少位？",
+      "requiredTables": ["Artist"],
+      "forbiddenTables": ["Album", "Customer"],
+      "expected": {"value": 0}
+    },
+    {
+      "id": "CB-24",
+      "kind": "null",
+      "locates": ["Track"],
+      "question": "没有填写作曲者的歌曲有多少首？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["Artist", "Album"],
+      "expected": {"value": 977}
+    },
+    {
+      "id": "CB-25",
+      "kind": "duplicate",
+      "locates": ["Track"],
+      "question": "歌曲名称是 The Trooper 的歌曲记录有多少条？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["Playlist", "Invoice"],
+      "expected": {"value": 5}
+    },
+    {
+      "id": "CB-26",
+      "kind": "distinct",
+      "locates": ["Track"],
+      "question": "歌曲名称去重之后一共有多少个不同的歌曲名？",
+      "requiredTables": ["Track"],
+      "forbiddenTables": ["Artist", "Album"],
+      "expected": {"value": 3248}
+    }
+  ]
+}

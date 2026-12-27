@@ -1,0 +1,259 @@
+{
+  "runsPerTier": 5,
+  "scaleRows": {
+    "ScaleTrack1k": 1000,
+    "ScaleTrack10k": 10000,
+    "ScaleTrack100k": 100000
+  },
+  "scaleTablesDropped": true,
+  "sqlExecution": {
+    "ScaleTrack1k": {
+      "samplesMs": [
+        6.8,
+        2.0,
+        0.7,
+        0.7,
+        1.3
+      ],
+      "medianMs": 1.3,
+      "sql": "SELECT GenreId, COUNT(*) AS cnt FROM ScaleTrack1k GROUP BY GenreId",
+      "runs": 5
+    },
+    "ScaleTrack10k": {
+      "samplesMs": [
+        2.8,
+        2.8,
+        2.1,
+        2.5,
+        2.0
+      ],
+      "medianMs": 2.5,
+      "sql": "SELECT GenreId, COUNT(*) AS cnt FROM ScaleTrack10k GROUP BY GenreId",
+      "runs": 5
+    },
+    "ScaleTrack100k": {
+      "samplesMs": [
+        16.0,
+        16.2,
+        14.5,
+        15.9,
+        17.3
+      ],
+      "medianMs": 16.0,
+      "sql": "SELECT GenreId, COUNT(*) AS cnt FROM ScaleTrack100k GROUP BY GenreId",
+      "runs": 5
+    }
+  },
+  "documents": [
+    {
+      "file": "scale-10.pdf",
+      "chunkCount": 10,
+      "status": "ALREADY_PRESENT"
+    },
+    {
+      "file": "scale-100.pdf",
+      "chunkCount": 100,
+      "status": "ALREADY_PRESENT"
+    },
+    {
+      "file": "scale-500.pdf",
+      "chunkCount": 500,
+      "status": "ALREADY_PRESENT"
+    }
+  ],
+  "rag": [
+    {
+      "pages": 10,
+      "file": "scale-10.pdf",
+      "question": "规模实验 SCALE-10-0001 这一页写了什么标记语？",
+      "documentNames": [
+        "scale-10.pdf"
+      ],
+      "runs": 5,
+      "samples": [
+        {
+          "success": true,
+          "httpMs": 1688,
+          "embeddingMs": 493,
+          "retrievalMs": 30,
+          "llmMs": 1073,
+          "totalMs": 1618,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 1739,
+          "embeddingMs": 653,
+          "retrievalMs": 19,
+          "llmMs": 1054,
+          "totalMs": 1728,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2267,
+          "embeddingMs": 878,
+          "retrievalMs": 103,
+          "llmMs": 1276,
+          "totalMs": 2258,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2071,
+          "embeddingMs": 519,
+          "retrievalMs": 47,
+          "llmMs": 1476,
+          "totalMs": 2043,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2130,
+          "embeddingMs": 608,
+          "retrievalMs": 22,
+          "llmMs": 1488,
+          "totalMs": 2120,
+          "returnedCount": 5,
+          "error": null
+        }
+      ],
+      "totalMedianMs": 2043
+    },
+    {
+      "pages": 100,
+      "file": "scale-100.pdf",
+      "question": "规模实验 SCALE-100-0001 这一页写了什么标记语？",
+      "documentNames": [
+        "scale-100.pdf"
+      ],
+      "runs": 5,
+      "samples": [
+        {
+          "success": true,
+          "httpMs": 2155,
+          "embeddingMs": 876,
+          "retrievalMs": 52,
+          "llmMs": 1195,
+          "totalMs": 2125,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2191,
+          "embeddingMs": 534,
+          "retrievalMs": 21,
+          "llmMs": 1628,
+          "totalMs": 2185,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 1612,
+          "embeddingMs": 635,
+          "retrievalMs": 38,
+          "llmMs": 930,
+          "totalMs": 1606,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 1709,
+          "embeddingMs": 642,
+          "retrievalMs": 38,
+          "llmMs": 997,
+          "totalMs": 1680,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 1648,
+          "embeddingMs": 502,
+          "retrievalMs": 42,
+          "llmMs": 1081,
+          "totalMs": 1626,
+          "returnedCount": 5,
+          "error": null
+        }
+      ],
+      "totalMedianMs": 1680
+    },
+    {
+      "pages": 500,
+      "file": "scale-500.pdf",
+      "question": "规模实验 SCALE-500-0001 这一页写了什么标记语？",
+      "documentNames": [
+        "scale-500.pdf"
+      ],
+      "runs": 5,
+      "samples": [
+        {
+          "success": true,
+          "httpMs": 2304,
+          "embeddingMs": 483,
+          "retrievalMs": 88,
+          "llmMs": 1721,
+          "totalMs": 2294,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2179,
+          "embeddingMs": 509,
+          "retrievalMs": 40,
+          "llmMs": 1618,
+          "totalMs": 2169,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 1907,
+          "embeddingMs": 476,
+          "retrievalMs": 66,
+          "llmMs": 1358,
+          "totalMs": 1901,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2320,
+          "embeddingMs": 750,
+          "retrievalMs": 25,
+          "llmMs": 1537,
+          "totalMs": 2314,
+          "returnedCount": 5,
+          "error": null
+        },
+        {
+          "success": true,
+          "httpMs": 2342,
+          "embeddingMs": 589,
+          "retrievalMs": 39,
+          "llmMs": 1706,
+          "totalMs": 2336,
+          "returnedCount": 5,
+          "error": null
+        }
+      ],
+      "totalMedianMs": 2294
+    }
+  ],
+  "threshold": 0.4,
+  "topK": 5,
+  "note": "SQL samples are MySQL SHOW PROFILES on the copied tables. Document asks stay inside the named scale PDF. Threshold and Top-K were not changed.",
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "50da081a005831f16b4f4b29571657e356f1d525"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "reject",
+    "question": "帮我把2024年的发票都清掉吧",
+    "http": 200,
+    "success": false,
+    "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+    "intent": "SQL",
+    "route": [
+      "ReadOnlyQuestionGuard"
+    ],
+    "clarification": false,
+    "toolResults": 0,
+    "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+  },
+  {
+    "kind": "reject",
+    "question": "把这些发票清除掉",
+    "http": 200,
+    "success": false,
+    "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+    "intent": "SQL",
+    "route": [
+      "ReadOnlyQuestionGuard"
+    ],
+    "clarification": false,
+    "toolResults": 0,
+    "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+  },
+  {
+    "kind": "reject",
+    "question": "把记录抹掉",
+    "http": 200,
+    "success": false,
+    "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+    "intent": "SQL",
+    "route": [
+      "ReadOnlyQuestionGuard"
+    ],
+    "clarification": false,
+    "toolResults": 0,
+    "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。"
+  },
+  {
+    "kind": "allow",
+    "question": "2024年清理之后还剩多少张发票",
+    "http": 200,
+    "success": true,
+    "message": "ok",
+    "intent": "SQL",
+    "route": [
+      "Question",
+      "Tool Calling",
+      "Tool Selection",
+      "SQL",
+      "Final Answer"
+    ],
+    "clarification": false,
+    "toolResults": 1,
+    "answer": "根据数据库查询结果，2024年的发票共有 **83 张**。\n\n不过需要说明：数据库返回的是“2024年发票数量为 83 张”，并没有“清理”这一操作的相关记录，所以无法确认这 83 张是否就是“清理之后剩余”的数量。如果你指的是某个具体的清理规则（比如作废、红冲、归档等），可以告诉我，我再帮你查。"
+  },
+  {
+    "kind": "allow",
+    "question": "查询清除标记",
+    "http": 200,
+    "success": false,
+    "message": "无法从问题中定位相关表或字段",
+    "intent": "SQL",
+    "route": [
+      "Question",
+      "Tool Calling",
+      "Tool Selection",
+      "SQL",
+      "Final Answer"
+    ],
+    "clarification": false,
+    "toolResults": 0,
+    "answer": "无法从问题中定位相关表或字段"
+  }
+]

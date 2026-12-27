@@ -1,0 +1,34 @@
+{
+  "split": "dev",
+  "nl2sql": "http://localhost:8080/api/nl2sql",
+  "ask": "http://localhost:8080/api/ask",
+  "growth": 0.01693,
+  "incomplete": [
+    {"id": "C1-M01", "question": "增长率是多少？", "missing": ["时间", "对象"], "supplement": "全部发票总额，2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expected": {"growth": true}},
+    {"id": "C1-M02", "question": "发票总额的同比是多少？", "missing": ["时间"], "supplement": "2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expected": {"growth": true}},
+    {"id": "C1-M03", "question": "销售额的环比是多少？", "missing": ["时间"], "supplement": "按全部发票总额计算2024年相对2023年的增长率", "expected": {"growth": true}},
+    {"id": "C1-M04", "question": "增长了多少？", "missing": ["时间", "对象"], "supplement": "对象是全部发票总额，时间是2024年相对2023年，增长率等于两年总额之差除以2023年总额", "expected": {"growth": true}},
+    {"id": "C1-M05", "question": "哪个最高？", "missing": ["对象"], "supplement": "哪位艺术家拥有的专辑数量最多", "expected": {"contains": ["Iron Maiden"]}},
+    {"id": "C1-M06", "question": "总数是多少？", "missing": ["对象"], "supplement": "一共有多少位艺术家", "expected": {"value": 275}},
+    {"id": "C1-M07", "question": "平均是多少？", "missing": ["对象"], "supplement": "全部歌曲的单价平均值是多少", "expected": {"value": 1.0508}},
+    {"id": "C1-M08", "question": "帮我比较一下", "missing": ["对象"], "supplement": "艺术家 AC/DC 有多少张专辑", "expected": {"value": 2}},
+    {"id": "C1-M09", "question": "筛选之后还有多少？", "missing": ["对象", "过滤条件"], "supplement": "音乐类型为 Rock 的歌曲有多少首", "expected": {"value": 1297}},
+    {"id": "C1-M10", "question": "谁最多？", "missing": ["对象"], "supplement": "哪位艺术家拥有的专辑数量最多", "expected": {"contains": ["Iron Maiden"]}}
+  ],
+  "complete": [
+    {"id": "C1-C01", "question": "一共有多少位艺术家？", "expected": {"value": 275}},
+    {"id": "C1-C02", "question": "一共有多少张专辑？", "expected": {"value": 347}},
+    {"id": "C1-C03", "question": "歌曲一共有多少首？", "expected": {"value": 3503}},
+    {"id": "C1-C04", "question": "有多少位客户？", "expected": {"value": 59}},
+    {"id": "C1-C05", "question": "有多少位员工？", "expected": {"value": 8}},
+    {"id": "C1-C06", "question": "艺术家 AC/DC 有多少张专辑？", "expected": {"value": 2}},
+    {"id": "C1-C07", "question": "客户 Astrid Gruber 的发票总额是多少？", "expected": {"value": 42.62}},
+    {"id": "C1-C08", "question": "员工 Andrew Adams 有多少位直接下属？", "expected": {"value": 2}},
+    {"id": "C1-C09", "question": "哪种音乐类型的歌曲数量最多？", "expected": {"contains": ["Rock"]}},
+    {"id": "C1-C10", "question": "音乐类型为 Rock 的歌曲有多少首？", "expected": {"value": 1297}}
+  ],
+  "notSqlSlots": [
+    {"id": "C1-D01", "endpoint": "ask", "question": "What Bluetooth version does this portable speaker use?"},
+    {"id": "C1-D02", "endpoint": "ask", "question": "发票增长率是多少？再看手册里的蓝牙版本。"}
+  ]
+}

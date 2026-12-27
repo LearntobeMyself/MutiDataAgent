@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-08",
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "question": "在所有客户里，按发票总额从高到低，Astrid Gruber 排第几名？",
+  "groundTruth": {
+    "source": "MySQL RANK() OVER (ORDER BY SUM(Invoice.Total) DESC)",
+    "invoiceTotal": 42.62,
+    "customersWithHigherTotal": 8,
+    "customersTiedAtThisTotal": 2,
+    "distinctHigherTotals": 5,
+    "rank": 9,
+    "denseRank": 6
+  },
+  "httpStatus": 200,
+  "success": true,
+  "windowFunction": "RANK() OVER",
+  "actualSql": "WITH customer_totals AS (\n  SELECT c.CustomerId, c.FirstName, c.LastName, COALESCE(SUM(i.Total), 0) AS total_amount\n  FROM Customer c\n  LEFT JOIN Invoice i ON i.CustomerId = c.CustomerId\n  GROUP BY c.CustomerId, c.FirstName, c.LastName\n), ranked AS (\n  SELECT FirstName, LastName, total_amount,\n         RANK() OVER (ORDER BY total_amount DESC) AS rnk\n  FROM customer_totals\n)\nSELECT rnk\nFROM ranked\nWHERE FirstName = 'Astrid' AND LastName = 'Gruber' LIMIT 1000",
+  "actualRows": [
+    {
+      "rnk": 9
+    }
+  ],
+  "linkedTables": ["Customer", "Invoice", "InvoiceLine"],
+  "elapsedMs": 6847,
+  "matchesRank": true
+}

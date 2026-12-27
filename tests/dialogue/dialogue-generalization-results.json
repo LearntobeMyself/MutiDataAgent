@@ -1,0 +1,1387 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/dialogue/dialogue-generalization-questions.json",
+  "scripts": 3,
+  "passed": 19,
+  "total": 21,
+  "turnAccuracy": 0.905,
+  "records": [
+    {
+      "id": "DG-A1",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2562,
+      "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+      "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+      "answer": "LastName 为 Gruber 的客户是：FirstName = Astrid，LastName = Gruber。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        }
+      ],
+      "rows": [
+        {
+          "FirstName": "Astrid",
+          "LastName": "Gruber"
+        },
+        {
+          "FirstName": "Astrid",
+          "LastName": "Gruber"
+        }
+      ],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-A2",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 17335,
+      "question": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+      "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+      "answer": "Astrid Gruber 在 2025 年共有 **1 张**发票（按 Invoice 表计数，以 YEAR(InvoiceDate)=2025 判断，一张发票算一行）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        },
+        {
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2025"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "COUNT(*)": 1
+        },
+        {
+          "COUNT(*)": 1
+        }
+      ],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-A3",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 33503,
+      "question": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+      "resolvedQuestion": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+      "answer": "Astrid Gruber 在 2024 年共有 **3 张发票**（按 Invoice 表计数，以 YEAR(InvoiceDate) = 2024 判断年份，一张发票算一行）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        },
+        {
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2025"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=3",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "InvoiceCount": 3
+        },
+        {
+          "InvoiceCount": 3
+        }
+      ],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-A4",
+      "expect": "zero",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 27633,
+      "question": "Astrid Gruber在2026年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+      "resolvedQuestion": "Astrid Gruber在2026年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+      "answer": "Astrid Gruber 在 2026 年的发票数量为 **0 张**（按 Invoice 表计数，以 YEAR(InvoiceDate)=2026 判断，一张发票算一行）。\n\n补充说明：会话中已确认的 InvoiceCount=3 是她的发票总数（不限年份），而 2026 年这一年内没有发票记录。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        },
+        {
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2025"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=3",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "换成今年",
+          "resolvedQuestion": "Astrid Gruber在2026年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2026"
+          },
+          "sqlSummary": "COUNT(*)=0",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "COUNT(*)": 0
+        },
+        {
+          "COUNT(*)": 0
+        }
+      ],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-A5",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 15945,
+      "question": "Astrid Gruber的发票总额是多少？",
+      "resolvedQuestion": "Astrid Gruber的发票总额是多少？",
+      "answer": "Astrid Gruber 的发票总额是 **42.62**。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        },
+        {
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2025"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=3",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "换成今年",
+          "resolvedQuestion": "Astrid Gruber在2026年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2026"
+          },
+          "sqlSummary": "COUNT(*)=0",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "他的发票总额是多少？",
+          "resolvedQuestion": "Astrid Gruber的发票总额是多少？",
+          "slots": {
+            "指标": "金额",
+            "对象": "发票"
+          },
+          "sqlSummary": "TotalInvoiceAmount=42.62",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "TotalInvoiceAmount": 42.62
+        },
+        {
+          "TotalInvoiceAmount": 42.62
+        }
+      ],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-A6",
+      "expect": "contains",
+      "success": false,
+      "http": 200,
+      "elapsedMs": 58907,
+      "question": "Astrid Gruber的客服代表是谁？返回员工的 FirstName 和 LastName。",
+      "resolvedQuestion": "Astrid Gruber的客服代表是谁？返回员工的 FirstName 和 LastName。",
+      "answer": "查询结果显示：Astrid Gruber 没有对应的客服代表（上级）记录，即该员工没有 ReportsTo 指向的上级，因此无法返回员工的 FirstName 和 LastName。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        },
+        {
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2025"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=3",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "换成今年",
+          "resolvedQuestion": "Astrid Gruber在2026年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2026"
+          },
+          "sqlSummary": "COUNT(*)=0",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "他的发票总额是多少？",
+          "resolvedQuestion": "Astrid Gruber的发票总额是多少？",
+          "slots": {
+            "指标": "金额",
+            "对象": "发票"
+          },
+          "sqlSummary": "TotalInvoiceAmount=42.62",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "那个的客服代表是谁？返回员工的 FirstName 和 LastName。",
+          "resolvedQuestion": "Astrid Gruber的客服代表是谁？返回员工的 FirstName 和 LastName。",
+          "slots": {
+            "对象": "员工"
+          },
+          "sqlSummary": "无结果",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-A7",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2917,
+      "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+      "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+      "answer": "Portable BT Speaker 用户手册中标注的蓝牙版本是 **V5.0**（Bluetooth version: V5.0）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Astrid, LastName=Gruber",
+          "documentSummary": null,
+          "referent": "Astrid Gruber",
+          "referentKind": "person"
+        },
+        {
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "resolvedQuestion": "Astrid Gruber在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2025"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Astrid Gruber在2024年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=3",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "换成今年",
+          "resolvedQuestion": "Astrid Gruber在2026年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2026"
+          },
+          "sqlSummary": "COUNT(*)=0",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "他的发票总额是多少？",
+          "resolvedQuestion": "Astrid Gruber的发票总额是多少？",
+          "slots": {
+            "指标": "金额",
+            "对象": "发票"
+          },
+          "sqlSummary": "TotalInvoiceAmount=42.62",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "那个的客服代表是谁？返回员工的 FirstName 和 LastName。",
+          "resolvedQuestion": "Astrid Gruber的客服代表是谁？返回员工的 FirstName 和 LastName。",
+          "slots": {
+            "对象": "员工"
+          },
+          "sqlSummary": "无结果",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [],
+      "script": "DG-A",
+      "sessionId": "dg-a-7487e5d8"
+    },
+    {
+      "id": "DG-B1",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2395,
+      "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+      "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+      "answer": "查询结果：专辑名称为 **Let There Be Rock**。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "slots": {
+            "对象": "专辑",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "Title=Let There Be Rock",
+          "documentSummary": null,
+          "referent": "Let There Be Rock",
+          "referentKind": "album"
+        }
+      ],
+      "rows": [
+        {
+          "Title": "Let There Be Rock"
+        },
+        {
+          "Title": "Let There Be Rock"
+        }
+      ],
+      "script": "DG-B",
+      "sessionId": "dg-b-adcf265d"
+    },
+    {
+      "id": "DG-B2",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 17647,
+      "question": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+      "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+      "answer": "专辑《Let There Be Rock》在 Track 表中共有 **8 首**歌曲。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "slots": {
+            "对象": "专辑",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "Title=Let There Be Rock",
+          "documentSummary": null,
+          "referent": "Let There Be Rock",
+          "referentKind": "album"
+        },
+        {
+          "question": "这张专辑有多少首歌曲？按 Track 表计数。",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲"
+          },
+          "sqlSummary": "track_count=8",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "track_count": 8
+        },
+        {
+          "track_count": 8
+        }
+      ],
+      "script": "DG-B",
+      "sessionId": "dg-b-adcf265d"
+    },
+    {
+      "id": "DG-B3",
+      "expect": "value",
+      "success": false,
+      "http": 200,
+      "elapsedMs": 16379,
+      "question": "Let There Be Rock有多少首歌曲？按 Track 表计数。。再加一个条件：时长大于 300000 毫秒",
+      "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。。再加一个条件：时长大于 300000 毫秒",
+      "answer": "按 Track 表统计，专辑《Let There Be Rock》中时长大于 300000 毫秒（即 5 分钟）的歌曲有 **1 首**。\n\n（注：此前已确认该专辑共 8 首歌曲，本次条件筛选后为 1 首。）",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "slots": {
+            "对象": "专辑",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "Title=Let There Be Rock",
+          "documentSummary": null,
+          "referent": "Let There Be Rock",
+          "referentKind": "album"
+        },
+        {
+          "question": "这张专辑有多少首歌曲？按 Track 表计数。",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲"
+          },
+          "sqlSummary": "track_count=8",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：时长大于 300000 毫秒",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。。再加一个条件：时长大于 300000 毫秒",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "COUNT(*)": 1
+        },
+        {
+          "COUNT(*)": 1
+        }
+      ],
+      "script": "DG-B",
+      "sessionId": "dg-b-adcf265d"
+    },
+    {
+      "id": "DG-B4",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2494,
+      "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+      "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+      "answer": "Portable BT Speaker 用户手册中标注的蓝牙版本是 **V5.0**（Bluetooth version: V5.0）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "slots": {
+            "对象": "专辑",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "Title=Let There Be Rock",
+          "documentSummary": null,
+          "referent": "Let There Be Rock",
+          "referentKind": "album"
+        },
+        {
+          "question": "这张专辑有多少首歌曲？按 Track 表计数。",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲"
+          },
+          "sqlSummary": "track_count=8",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：时长大于 300000 毫秒",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。。再加一个条件：时长大于 300000 毫秒",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [],
+      "script": "DG-B",
+      "sessionId": "dg-b-adcf265d"
+    },
+    {
+      "id": "DG-B5",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 17365,
+      "question": "Let There Be Rock的艺术家是谁？只要艺术家名称。",
+      "resolvedQuestion": "Let There Be Rock的艺术家是谁？只要艺术家名称。",
+      "answer": "AC/DC",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "slots": {
+            "对象": "专辑",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "Title=Let There Be Rock",
+          "documentSummary": null,
+          "referent": "Let There Be Rock",
+          "referentKind": "album"
+        },
+        {
+          "question": "这张专辑有多少首歌曲？按 Track 表计数。",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲"
+          },
+          "sqlSummary": "track_count=8",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：时长大于 300000 毫秒",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。。再加一个条件：时长大于 300000 毫秒",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "这张专辑的艺术家是谁？只要艺术家名称。",
+          "resolvedQuestion": "Let There Be Rock的艺术家是谁？只要艺术家名称。",
+          "slots": {
+            "对象": "艺术家"
+          },
+          "sqlSummary": "Name=AC/DC",
+          "documentSummary": null,
+          "referent": "AC/DC",
+          "referentKind": "person"
+        }
+      ],
+      "rows": [
+        {
+          "Name": "AC/DC"
+        },
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "script": "DG-B",
+      "sessionId": "dg-b-adcf265d"
+    },
+    {
+      "id": "DG-B6",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 17740,
+      "question": "AC/DC有多少张专辑？按 Album 表计数。",
+      "resolvedQuestion": "AC/DC有多少张专辑？按 Album 表计数。",
+      "answer": "AC/DC 在 Album 表中共有 **2** 张专辑。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "resolvedQuestion": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "slots": {
+            "对象": "专辑",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "Title=Let There Be Rock",
+          "documentSummary": null,
+          "referent": "Let There Be Rock",
+          "referentKind": "album"
+        },
+        {
+          "question": "这张专辑有多少首歌曲？按 Track 表计数。",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲"
+          },
+          "sqlSummary": "track_count=8",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：时长大于 300000 毫秒",
+          "resolvedQuestion": "Let There Be Rock有多少首歌曲？按 Track 表计数。。再加一个条件：时长大于 300000 毫秒",
+          "slots": {
+            "指标": "数量",
+            "对象": "歌曲",
+            "过滤条件": "已给出"
+          },
+          "sqlSummary": "COUNT(*)=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "这张专辑的艺术家是谁？只要艺术家名称。",
+          "resolvedQuestion": "Let There Be Rock的艺术家是谁？只要艺术家名称。",
+          "slots": {
+            "对象": "艺术家"
+          },
+          "sqlSummary": "Name=AC/DC",
+          "documentSummary": null,
+          "referent": "AC/DC",
+          "referentKind": "person"
+        },
+        {
+          "question": "那个有多少张专辑？按 Album 表计数。",
+          "resolvedQuestion": "AC/DC有多少张专辑？按 Album 表计数。",
+          "slots": {
+            "指标": "数量",
+            "对象": "专辑"
+          },
+          "sqlSummary": "COUNT(*)=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "COUNT(*)": 2
+        },
+        {
+          "COUNT(*)": 2
+        }
+      ],
+      "script": "DG-B",
+      "sessionId": "dg-b-adcf265d"
+    },
+    {
+      "id": "DG-C1",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2003,
+      "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+      "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+      "answer": "Portable BT Speaker 用户手册中标注的蓝牙版本是 **V5.0**（Bluetooth version: V5.0）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C2",
+      "expect": "contains",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2238,
+      "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+      "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+      "answer": "FirstName：Richard，LastName：Cunningham。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        }
+      ],
+      "rows": [
+        {
+          "FirstName": "Richard",
+          "LastName": "Cunningham"
+        },
+        {
+          "FirstName": "Richard",
+          "LastName": "Cunningham"
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C3",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 12554,
+      "question": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+      "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+      "answer": "Richard Cunningham（CustomerId = 26）在 Invoice 表中共有 **7 张发票**。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "COUNT(*)": 7
+        },
+        {
+          "COUNT(*)": 7
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C4",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 41448,
+      "question": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+      "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+      "answer": "Richard Cunningham 在 2024 年的发票共有 **2 张**（按 Invoice 表计数，一张发票算一行）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "InvoiceCount": 2
+        },
+        {
+          "InvoiceCount": 2
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C5",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 16592,
+      "question": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2023",
+      "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2023",
+      "answer": "Richard Cunningham 在 2023 年的发票数量为 **1 张**（按 Invoice 表计数，一张发票算一行）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2023",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2023"
+          },
+          "sqlSummary": "InvoiceCount=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "InvoiceCount": 1
+        },
+        {
+          "InvoiceCount": 1
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C6",
+      "expect": "zero",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 30816,
+      "question": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2026",
+      "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2026",
+      "answer": "Richard Cunningham 在 2026 年的发票数量为 **0 张**（按 Invoice 表计数，一张发票算一行，条件为 YEAR(InvoiceDate) = 2026）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2023",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2023"
+          },
+          "sqlSummary": "InvoiceCount=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "换成今年",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2026",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2026"
+          },
+          "sqlSummary": "COUNT(*)=0",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "COUNT(*)": 0
+        },
+        {
+          "COUNT(*)": 0
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C7",
+      "expect": "value",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 35747,
+      "question": "Richard Cunningham的发票总额是多少？",
+      "resolvedQuestion": "Richard Cunningham的发票总额是多少？",
+      "answer": "Richard Cunningham 的发票总额是 **47.62**。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "resolvedQuestion": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "slots": {},
+          "sqlSummary": null,
+          "documentSummary": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第1页: page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range",
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "resolvedQuestion": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "slots": {
+            "对象": "客户"
+          },
+          "sqlSummary": "FirstName=Richard, LastName=Cunningham",
+          "documentSummary": null,
+          "referent": "Richard Cunningham",
+          "referentKind": "person"
+        },
+        {
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票"
+          },
+          "sqlSummary": "COUNT(*)=7",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2024"
+          },
+          "sqlSummary": "InvoiceCount=2",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "还是去年",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2023",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2023"
+          },
+          "sqlSummary": "InvoiceCount=1",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "换成今年",
+          "resolvedQuestion": "Richard Cunningham一共有多少张发票？按 Invoice 表计数，一张发票算一行。。再加一个条件：只统计 YEAR(InvoiceDate) = 2026",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票",
+            "时间": "2026"
+          },
+          "sqlSummary": "COUNT(*)=0",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        },
+        {
+          "question": "那个的发票总额是多少？",
+          "resolvedQuestion": "Richard Cunningham的发票总额是多少？",
+          "slots": {
+            "指标": "金额",
+            "对象": "发票"
+          },
+          "sqlSummary": "Total=47.62",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "Total": 47.62
+        },
+        {
+          "Total": 47.62
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-54c202d3"
+    },
+    {
+      "id": "DG-C8",
+      "expect": "new-session",
+      "success": true,
+      "http": 200,
+      "elapsedMs": 2975,
+      "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+      "resolvedQuestion": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+      "answer": "Invoice 表中共有 **412** 张发票（一张发票计一行）。",
+      "clarification": null,
+      "turns": [
+        {
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "resolvedQuestion": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "slots": {
+            "指标": "数量",
+            "对象": "发票"
+          },
+          "sqlSummary": "InvoiceCount=412",
+          "documentSummary": null,
+          "referent": null,
+          "referentKind": null
+        }
+      ],
+      "rows": [
+        {
+          "InvoiceCount": 412
+        },
+        {
+          "InvoiceCount": 412
+        }
+      ],
+      "script": "DG-C",
+      "sessionId": "dg-c-new-da559ff7"
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "6dd805de920eceed4694da66fc60f6afe4a71b0f"
+}

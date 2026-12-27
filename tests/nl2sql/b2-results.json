@@ -1,0 +1,707 @@
+{
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "total": 20,
+  "correct": 20,
+  "accuracy": 1.0,
+  "records": [
+    {
+      "id": "B2-01",
+      "kind": "join2",
+      "question": "艺术家 AC/DC 有多少张专辑？",
+      "requiredTables": [
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "value": 2
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 2
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 5131
+    },
+    {
+      "id": "B2-02",
+      "kind": "join2",
+      "question": "专辑标题是 Let There Be Rock 的专辑属于哪位艺术家？",
+      "requiredTables": [
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "contains": [
+          "AC/DC"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Let There Be Rock' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 968
+    },
+    {
+      "id": "B2-03",
+      "kind": "join3",
+      "question": "艺术家 AC/DC 一共有多少首歌曲？",
+      "requiredTables": [
+        "Track",
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "value": 18
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM Artist a JOIN Album al ON a.ArtistId = al.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId WHERE a.Name = 'AC/DC' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "track"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Track",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 18
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 955
+    },
+    {
+      "id": "B2-04",
+      "kind": "group",
+      "question": "哪种音乐类型的歌曲数量最多？",
+      "requiredTables": [
+        "Track",
+        "Genre"
+      ],
+      "expected": {
+        "contains": [
+          "Rock"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT Genre.Name, COUNT(*) AS SongCount\nFROM Track\nJOIN Genre ON Track.GenreId = Genre.GenreId\nGROUP BY Genre.GenreId, Genre.Name\nORDER BY SongCount DESC\nLIMIT 1",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "actualRows": [
+        {
+          "Name": "Rock",
+          "SongCount": 1297
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1628
+    },
+    {
+      "id": "B2-05",
+      "kind": "group",
+      "question": "哪位艺术家拥有的专辑数量最多？",
+      "requiredTables": [
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "contains": [
+          "Iron Maiden"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT a.Name\nFROM Artist a\nJOIN Album al ON a.ArtistId = al.ArtistId\nGROUP BY a.ArtistId, a.Name\nORDER BY COUNT(*) DESC\nLIMIT 1",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "Name": "Iron Maiden"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1644
+    },
+    {
+      "id": "B2-06",
+      "kind": "multi",
+      "question": "音乐类型为 Rock 且时长超过 300000 毫秒的歌曲有多少首？",
+      "requiredTables": [
+        "Track",
+        "Genre"
+      ],
+      "expected": {
+        "value": 407
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' AND Track.Milliseconds > 300000 LIMIT 100",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 407
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 834
+    },
+    {
+      "id": "B2-07",
+      "kind": "aggregate",
+      "question": "客户 Astrid Gruber 的发票总额是多少？",
+      "requiredTables": [
+        "Customer",
+        "Invoice"
+      ],
+      "expected": {
+        "value": 42.62
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount\nFROM Customer\nJOIN Invoice ON Customer.CustomerId = Invoice.CustomerId\nWHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "linkedTables": [
+        "Customer",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "actualRows": [
+        {
+          "TotalInvoiceAmount": 42.62
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1341
+    },
+    {
+      "id": "B2-08",
+      "kind": "join3",
+      "question": "音乐类型为 Jazz 的歌曲在发票明细中有多少行？",
+      "requiredTables": [
+        "InvoiceLine",
+        "Track",
+        "Genre"
+      ],
+      "expected": {
+        "value": 80
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Jazz' LIMIT 100",
+      "actualTables": [
+        "genre",
+        "invoiceline",
+        "track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 80
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 2198
+    },
+    {
+      "id": "B2-09",
+      "kind": "aggregate",
+      "question": "开过发票的客户一共来自多少个不同国家？",
+      "requiredTables": [
+        "Customer",
+        "Invoice"
+      ],
+      "expected": {
+        "value": 24
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(DISTINCT c.Country) FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "linkedTables": [
+        "Customer",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "actualRows": [
+        {
+          "COUNT(DISTINCT c.Country)": 24
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1826
+    },
+    {
+      "id": "B2-10",
+      "kind": "join2",
+      "question": "客户 Astrid Gruber 的支持员工叫什么？",
+      "requiredTables": [
+        "Customer",
+        "Employee"
+      ],
+      "expected": {
+        "contains": [
+          "Steve",
+          "Johnson"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT CONCAT(e.FirstName, ' ', e.LastName) AS SupportRepName\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE c.FirstName = 'Astrid' AND c.LastName = 'Gruber' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "employee"
+      ],
+      "linkedTables": [
+        "Customer",
+        "Employee"
+      ],
+      "actualRows": [
+        {
+          "SupportRepName": "Steve Johnson"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1671
+    },
+    {
+      "id": "B2-11",
+      "kind": "join2",
+      "question": "名称是 Music 的播放列表一共包含多少条曲目？",
+      "requiredTables": [
+        "Playlist",
+        "PlaylistTrack"
+      ],
+      "expected": {
+        "value": 6580
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM Playlist p JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId WHERE p.Name = 'Music' LIMIT 100",
+      "actualTables": [
+        "playlist",
+        "playlisttrack"
+      ],
+      "linkedTables": [
+        "Track",
+        "Playlist",
+        "PlaylistTrack"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 6580
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1543
+    },
+    {
+      "id": "B2-12",
+      "kind": "group",
+      "question": "哪种媒体类型对应的歌曲数量最多？",
+      "requiredTables": [
+        "Track",
+        "MediaType"
+      ],
+      "expected": {
+        "contains": [
+          "MPEG audio file"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT m.Name, COUNT(*) AS track_count\nFROM Track t\nJOIN MediaType m ON t.MediaTypeId = m.MediaTypeId\nGROUP BY m.MediaTypeId, m.Name\nORDER BY track_count DESC\nLIMIT 1",
+      "actualTables": [
+        "mediatype",
+        "track"
+      ],
+      "linkedTables": [
+        "Track",
+        "MediaType"
+      ],
+      "actualRows": [
+        {
+          "Name": "MPEG audio file",
+          "track_count": 3034
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1400
+    },
+    {
+      "id": "B2-13",
+      "kind": "multi",
+      "question": "艺术家 AC/DC 且音乐类型为 Rock 的歌曲有多少首？",
+      "requiredTables": [
+        "Artist",
+        "Album",
+        "Track",
+        "Genre"
+      ],
+      "expected": {
+        "value": 18
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track t\nJOIN Album al ON t.AlbumId = al.AlbumId\nJOIN Artist ar ON al.ArtistId = ar.ArtistId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE ar.Name = 'AC/DC' AND g.Name = 'Rock' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "genre",
+        "track"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Track",
+        "Genre",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "TrackCount": 18
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1183
+    },
+    {
+      "id": "B2-14",
+      "kind": "join3",
+      "question": "国家是 Brazil 的客户，其发票明细一共有多少行？",
+      "requiredTables": [
+        "Customer",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "expected": {
+        "value": 190
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) AS LineCount\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nWHERE c.Country = 'Brazil' LIMIT 100",
+      "actualTables": [
+        "customer",
+        "invoice",
+        "invoiceline"
+      ],
+      "linkedTables": [
+        "Customer",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "actualRows": [
+        {
+          "LineCount": 190
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1115
+    },
+    {
+      "id": "B2-15",
+      "kind": "join3",
+      "question": "歌曲名是 For Those About To Rock (We Salute You) 的歌曲属于哪位艺术家？",
+      "requiredTables": [
+        "Track",
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "contains": [
+          "AC/DC"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT Artist.Name\nFROM Track\nJOIN Album ON Track.AlbumId = Album.AlbumId\nJOIN Artist ON Album.ArtistId = Artist.ArtistId\nWHERE Track.Name = 'For Those About To Rock (We Salute You)' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist",
+        "track"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Track",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "Name": "AC/DC"
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1429
+    },
+    {
+      "id": "B2-16",
+      "kind": "join2",
+      "question": "员工 Andrew Adams 有多少位直接下属？",
+      "requiredTables": [
+        "Employee"
+      ],
+      "expected": {
+        "value": 2
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) AS DirectReports\nFROM Employee e\nJOIN Employee m ON e.ReportsTo = m.EmployeeId\nWHERE m.FirstName = 'Andrew' AND m.LastName = 'Adams' LIMIT 100",
+      "actualTables": [
+        "employee"
+      ],
+      "linkedTables": [
+        "Employee"
+      ],
+      "actualRows": [
+        {
+          "DirectReports": 2
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 2003
+    },
+    {
+      "id": "B2-17",
+      "kind": "multi",
+      "question": "音乐类型为 Rock、歌曲单价为 0.99 并且作曲者不为空的歌曲有多少首？",
+      "requiredTables": [
+        "Track",
+        "Genre"
+      ],
+      "expected": {
+        "value": 1130
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Rock' AND t.UnitPrice = 0.99 AND t.Composer IS NOT NULL LIMIT 100",
+      "actualTables": [
+        "genre",
+        "track"
+      ],
+      "linkedTables": [
+        "Track",
+        "Genre"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 1130
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1368
+    },
+    {
+      "id": "B2-18",
+      "kind": "multi",
+      "question": "名字以字母 A 开头的艺术家一共有多少张专辑？",
+      "requiredTables": [
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "value": 27
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT COUNT(*) FROM Album a JOIN Artist ar ON a.ArtistId = ar.ArtistId WHERE ar.Name LIKE 'A%' LIMIT 100",
+      "actualTables": [
+        "album",
+        "artist"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "COUNT(*)": 27
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1245
+    },
+    {
+      "id": "B2-19",
+      "kind": "subquery",
+      "question": "专辑数量高于平均专辑数量的艺术家有多少位？",
+      "requiredTables": [
+        "Album",
+        "Artist"
+      ],
+      "expected": {
+        "value": 56
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "WITH ArtistAlbumCounts AS (\n  SELECT a.ArtistId, COUNT(al.AlbumId) AS AlbumCount\n  FROM Artist a\n  LEFT JOIN Album al ON a.ArtistId = al.ArtistId\n  GROUP BY a.ArtistId\n)\nSELECT COUNT(*) AS ArtistCount\nFROM ArtistAlbumCounts\nWHERE AlbumCount > (\n  SELECT AVG(AlbumCount)\n  FROM ArtistAlbumCounts\n) LIMIT 1000",
+      "actualTables": [
+        "album",
+        "artist",
+        "artistalbumcounts"
+      ],
+      "linkedTables": [
+        "Artist",
+        "Album"
+      ],
+      "actualRows": [
+        {
+          "ArtistCount": 56
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 5149
+    },
+    {
+      "id": "B2-20",
+      "kind": "group",
+      "question": "按客户国家统计发票张数，发票最多的国家是哪个？",
+      "requiredTables": [
+        "Customer",
+        "Invoice"
+      ],
+      "expected": {
+        "contains": [
+          "USA"
+        ]
+      },
+      "httpStatus": 200,
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "actualSql": "SELECT c.Country, COUNT(i.InvoiceId) AS InvoiceCount\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nGROUP BY c.Country\nORDER BY InvoiceCount DESC\nLIMIT 1",
+      "actualTables": [
+        "customer",
+        "invoice"
+      ],
+      "linkedTables": [
+        "Customer",
+        "Invoice",
+        "InvoiceLine"
+      ],
+      "actualRows": [
+        {
+          "Country": "USA",
+          "InvoiceCount": 91
+        }
+      ],
+      "rowCount": 1,
+      "error": null,
+      "elapsedMs": 1577
+    }
+  ]
+}

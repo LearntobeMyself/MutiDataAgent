@@ -1,0 +1,24 @@
+{
+  "tables": [
+    {
+      "name": "Vessel",
+      "description": "一艘渔船",
+      "aliases": ["渔船"],
+      "columns": [
+        {
+          "name": "VesselId",
+          "dataType": "INT",
+          "description": "渔船主键",
+          "aliases": ["渔船编号"]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "渔船名称",
+          "aliases": ["渔船名称"]
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

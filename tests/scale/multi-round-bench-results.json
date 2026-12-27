@@ -1,0 +1,1470 @@
+{
+  "startedAt": "2026-11-21T20:10:15",
+  "rounds": 3,
+  "levels": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "sqlLevels": [
+    1,
+    5,
+    20,
+    50
+  ],
+  "ragRounds": [
+    {
+      "round": 1,
+      "startedAt": "2026-11-21T20:10:15",
+      "hot": [
+        {
+          "label": "hot",
+          "concurrency": 1,
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 4.714,
+          "okRps": 0.212,
+          "p50Ms": 4712.7,
+          "p95Ms": 4712.7,
+          "p99Ms": 4712.7,
+          "maxMs": 4712.7,
+          "meanMs": 4712.7,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 5,
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 4.262,
+          "okRps": 1.173,
+          "p50Ms": 4166.9,
+          "p95Ms": 4241.9,
+          "p99Ms": 4253.3,
+          "maxMs": 4256.1,
+          "meanMs": 3933.5,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 10,
+          "requests": 10,
+          "ok": 10,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.602,
+          "okRps": 1.785,
+          "p50Ms": 4304.0,
+          "p95Ms": 5319.9,
+          "p99Ms": 5539.4,
+          "maxMs": 5594.3,
+          "meanMs": 4306.7,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 20,
+          "requests": 20,
+          "ok": 20,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.214,
+          "okRps": 3.836,
+          "p50Ms": 4050.6,
+          "p95Ms": 5009.4,
+          "p99Ms": 5140.7,
+          "maxMs": 5173.5,
+          "meanMs": 4183.9,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        }
+      ],
+      "distinct": [
+        {
+          "label": "distinct",
+          "concurrency": 1,
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 3.417,
+          "okRps": 0.293,
+          "p50Ms": 3416.2,
+          "p95Ms": 3416.2,
+          "p99Ms": 3416.2,
+          "maxMs": 3416.2,
+          "meanMs": 3416.2,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "distinct",
+          "concurrency": 5,
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 8.022,
+          "okRps": 0.623,
+          "p50Ms": 5532.4,
+          "p95Ms": 7591.4,
+          "p99Ms": 7925.8,
+          "maxMs": 8009.4,
+          "meanMs": 5708.6,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "distinct",
+          "concurrency": 10,
+          "requests": 10,
+          "ok": 9,
+          "failed": 1,
+          "errorRate": 0.1,
+          "wallSeconds": 86.439,
+          "okRps": 0.104,
+          "p50Ms": 5005.8,
+          "p95Ms": 51747.6,
+          "p99Ms": 79487.2,
+          "maxMs": 86422.1,
+          "meanMs": 13926.4,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": [
+            "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）"
+          ]
+        },
+        {
+          "label": "distinct",
+          "concurrency": 20,
+          "requests": 20,
+          "ok": 18,
+          "failed": 2,
+          "errorRate": 0.1,
+          "wallSeconds": 25.454,
+          "okRps": 0.707,
+          "p50Ms": 4496.6,
+          "p95Ms": 13525.7,
+          "p99Ms": 23061.1,
+          "maxMs": 25444.9,
+          "meanMs": 5321.8,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": [
+            "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+            "证据不足，文档没有直接回答这个问题"
+          ]
+        }
+      ],
+      "finishedAt": "2026-11-21T20:12:54"
+    },
+    {
+      "round": 2,
+      "startedAt": "2026-11-21T20:12:59",
+      "hot": [
+        {
+          "label": "hot",
+          "concurrency": 1,
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.383,
+          "okRps": 0.186,
+          "p50Ms": 5381.7,
+          "p95Ms": 5381.7,
+          "p99Ms": 5381.7,
+          "maxMs": 5381.7,
+          "meanMs": 5381.7,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 5,
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.085,
+          "okRps": 0.983,
+          "p50Ms": 4204.8,
+          "p95Ms": 5026.5,
+          "p99Ms": 5071.2,
+          "maxMs": 5082.4,
+          "meanMs": 4397.2,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 10,
+          "requests": 10,
+          "ok": 10,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.142,
+          "okRps": 1.945,
+          "p50Ms": 4441.5,
+          "p95Ms": 5047.2,
+          "p99Ms": 5099.8,
+          "maxMs": 5113.0,
+          "meanMs": 4418.1,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 20,
+          "requests": 20,
+          "ok": 20,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 4.676,
+          "okRps": 4.277,
+          "p50Ms": 4125.8,
+          "p95Ms": 4610.1,
+          "p99Ms": 4645.5,
+          "maxMs": 4654.4,
+          "meanMs": 4120.2,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        }
+      ],
+      "distinct": [
+        {
+          "label": "distinct",
+          "concurrency": 1,
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 4.142,
+          "okRps": 0.241,
+          "p50Ms": 4141.3,
+          "p95Ms": 4141.3,
+          "p99Ms": 4141.3,
+          "maxMs": 4141.3,
+          "meanMs": 4141.3,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "distinct",
+          "concurrency": 5,
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 54.851,
+          "okRps": 0.091,
+          "p50Ms": 6204.2,
+          "p95Ms": 45496.2,
+          "p99Ms": 52975.2,
+          "maxMs": 54844.9,
+          "meanMs": 15542.2,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "distinct",
+          "concurrency": 10,
+          "requests": 10,
+          "ok": 9,
+          "failed": 1,
+          "errorRate": 0.1,
+          "wallSeconds": 20.616,
+          "okRps": 0.437,
+          "p50Ms": 4723.7,
+          "p95Ms": 15692.8,
+          "p99Ms": 19616.6,
+          "maxMs": 20597.6,
+          "meanMs": 6777.5,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": [
+            "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）"
+          ]
+        },
+        {
+          "label": "distinct",
+          "concurrency": 20,
+          "requests": 20,
+          "ok": 18,
+          "failed": 2,
+          "errorRate": 0.1,
+          "wallSeconds": 18.647,
+          "okRps": 0.965,
+          "p50Ms": 4813.7,
+          "p95Ms": 10484.3,
+          "p99Ms": 16987.6,
+          "maxMs": 18613.4,
+          "meanMs": 5335.6,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": [
+            "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+            "证据不足，文档没有直接回答这个问题"
+          ]
+        }
+      ],
+      "finishedAt": "2026-11-21T20:15:14"
+    },
+    {
+      "round": 3,
+      "startedAt": "2026-11-21T20:15:19",
+      "hot": [
+        {
+          "label": "hot",
+          "concurrency": 1,
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 4.223,
+          "okRps": 0.237,
+          "p50Ms": 4221.9,
+          "p95Ms": 4221.9,
+          "p99Ms": 4221.9,
+          "maxMs": 4221.9,
+          "meanMs": 4221.9,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 5,
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 4.798,
+          "okRps": 1.042,
+          "p50Ms": 4063.7,
+          "p95Ms": 4651.9,
+          "p99Ms": 4767.7,
+          "maxMs": 4796.6,
+          "meanMs": 4122.3,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 10,
+          "requests": 10,
+          "ok": 10,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.267,
+          "okRps": 1.899,
+          "p50Ms": 4290.9,
+          "p95Ms": 5088.7,
+          "p99Ms": 5212.6,
+          "maxMs": 5243.6,
+          "meanMs": 4430.7,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "hot",
+          "concurrency": 20,
+          "requests": 20,
+          "ok": 20,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 5.36,
+          "okRps": 3.732,
+          "p50Ms": 4326.0,
+          "p95Ms": 5284.2,
+          "p99Ms": 5330.1,
+          "maxMs": 5341.6,
+          "meanMs": 4353.0,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        }
+      ],
+      "distinct": [
+        {
+          "label": "distinct",
+          "concurrency": 1,
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 3.454,
+          "okRps": 0.29,
+          "p50Ms": 3452.7,
+          "p95Ms": 3452.7,
+          "p99Ms": 3452.7,
+          "maxMs": 3452.7,
+          "meanMs": 3452.7,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "distinct",
+          "concurrency": 5,
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 6.823,
+          "okRps": 0.733,
+          "p50Ms": 5365.2,
+          "p95Ms": 6671.2,
+          "p99Ms": 6789.7,
+          "maxMs": 6819.3,
+          "meanMs": 5436.5,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": []
+        },
+        {
+          "label": "distinct",
+          "concurrency": 10,
+          "requests": 10,
+          "ok": 9,
+          "failed": 1,
+          "errorRate": 0.1,
+          "wallSeconds": 17.288,
+          "okRps": 0.521,
+          "p50Ms": 6431.1,
+          "p95Ms": 14344.2,
+          "p99Ms": 16683.2,
+          "maxMs": 17268.0,
+          "meanMs": 7749.2,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": [
+            "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）"
+          ]
+        },
+        {
+          "label": "distinct",
+          "concurrency": 20,
+          "requests": 20,
+          "ok": 18,
+          "failed": 2,
+          "errorRate": 0.1,
+          "wallSeconds": 31.111,
+          "okRps": 0.579,
+          "p50Ms": 5055.5,
+          "p95Ms": 30727.3,
+          "p99Ms": 31019.5,
+          "maxMs": 31092.5,
+          "meanMs": 7101.0,
+          "embeddingP50Ms": null,
+          "embeddingP95Ms": null,
+          "retrievalP50Ms": null,
+          "retrievalP95Ms": null,
+          "llmP50Ms": null,
+          "llmP95Ms": null,
+          "sampleErrors": [
+            "没法把问题对应到库里的表或字段，请换个库里有的业务说法再试（例如艺术家、专辑、曲目、客户、发票）",
+            "证据不足，文档没有直接回答这个问题"
+          ]
+        }
+      ],
+      "finishedAt": "2026-11-21T20:16:53"
+    }
+  ],
+  "sqlRounds": [
+    {
+      "round": 1,
+      "levels": [
+        {
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 0.967,
+          "throughputRps": 1.034,
+          "okRps": 1.034,
+          "p50Ms": 965.5,
+          "p95Ms": 965.5,
+          "p99Ms": 965.5,
+          "maxMs": 965.5,
+          "meanMs": 965.5,
+          "sampleErrors": [],
+          "concurrency": 1,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.085,
+          "throughputRps": 4.609,
+          "okRps": 4.609,
+          "p50Ms": 1077.2,
+          "p95Ms": 1083.4,
+          "p99Ms": 1083.9,
+          "maxMs": 1084.0,
+          "meanMs": 1073.8,
+          "sampleErrors": [],
+          "concurrency": 5,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 20,
+          "ok": 20,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.294,
+          "throughputRps": 15.457,
+          "okRps": 15.457,
+          "p50Ms": 1077.7,
+          "p95Ms": 1175.0,
+          "p99Ms": 1263.9,
+          "maxMs": 1286.1,
+          "meanMs": 1041.0,
+          "sampleErrors": [],
+          "concurrency": 20,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 50,
+          "ok": 50,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.894,
+          "throughputRps": 26.393,
+          "okRps": 26.393,
+          "p50Ms": 1116.7,
+          "p95Ms": 1700.6,
+          "p99Ms": 1774.9,
+          "maxMs": 1803.9,
+          "meanMs": 1152.6,
+          "sampleErrors": [],
+          "concurrency": 50,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "levels": [
+        {
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 0.967,
+          "throughputRps": 1.034,
+          "okRps": 1.034,
+          "p50Ms": 965.3,
+          "p95Ms": 965.3,
+          "p99Ms": 965.3,
+          "maxMs": 965.3,
+          "meanMs": 965.3,
+          "sampleErrors": [],
+          "concurrency": 1,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.108,
+          "throughputRps": 4.513,
+          "okRps": 4.513,
+          "p50Ms": 976.0,
+          "p95Ms": 1088.2,
+          "p99Ms": 1103.2,
+          "maxMs": 1107.0,
+          "meanMs": 950.4,
+          "sampleErrors": [],
+          "concurrency": 5,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 20,
+          "ok": 15,
+          "failed": 5,
+          "rateLimited429": 0,
+          "errorRate": 0.25,
+          "wallSeconds": 1.684,
+          "throughputRps": 11.873,
+          "okRps": 8.905,
+          "p50Ms": 832.2,
+          "p95Ms": 1426.7,
+          "p99Ms": 1610.7,
+          "maxMs": 1656.6,
+          "meanMs": 747.5,
+          "sampleErrors": [
+            "500:服务暂时不可用",
+            "500:服务暂时不可用",
+            "500:服务暂时不可用",
+            "500:服务暂时不可用",
+            "500:服务暂时不可用"
+          ],
+          "concurrency": 20,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 50,
+          "ok": 50,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.749,
+          "throughputRps": 28.586,
+          "okRps": 28.586,
+          "p50Ms": 1140.7,
+          "p95Ms": 1561.7,
+          "p99Ms": 1652.5,
+          "maxMs": 1712.6,
+          "meanMs": 1105.7,
+          "sampleErrors": [],
+          "concurrency": 50,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "levels": [
+        {
+          "requests": 1,
+          "ok": 1,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 0.749,
+          "throughputRps": 1.335,
+          "okRps": 1.335,
+          "p50Ms": 748.2,
+          "p95Ms": 748.2,
+          "p99Ms": 748.2,
+          "maxMs": 748.2,
+          "meanMs": 748.2,
+          "sampleErrors": [],
+          "concurrency": 1,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 5,
+          "ok": 5,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.031,
+          "throughputRps": 4.85,
+          "okRps": 4.85,
+          "p50Ms": 873.2,
+          "p95Ms": 1018.3,
+          "p99Ms": 1026.0,
+          "maxMs": 1027.9,
+          "meanMs": 886.2,
+          "sampleErrors": [],
+          "concurrency": 5,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 20,
+          "ok": 20,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 1.341,
+          "throughputRps": 14.91,
+          "okRps": 14.91,
+          "p50Ms": 916.9,
+          "p95Ms": 1178.8,
+          "p99Ms": 1290.3,
+          "maxMs": 1318.2,
+          "meanMs": 930.4,
+          "sampleErrors": [],
+          "concurrency": 20,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        },
+        {
+          "requests": 50,
+          "ok": 50,
+          "failed": 0,
+          "rateLimited429": 0,
+          "errorRate": 0.0,
+          "wallSeconds": 2.308,
+          "throughputRps": 21.666,
+          "okRps": 21.666,
+          "p50Ms": 1286.9,
+          "p95Ms": 1881.5,
+          "p99Ms": 2190.6,
+          "maxMs": 2285.2,
+          "meanMs": 1328.8,
+          "sampleErrors": [],
+          "concurrency": 50,
+          "requestsPerWorker": 1,
+          "endpoint": "POST /api/ask",
+          "question": "有多少位艺术家？",
+          "bypassedIpRateLimit": true
+        }
+      ]
+    }
+  ],
+  "ragHotSummary": [
+    {
+      "concurrency": 1,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 4772.1,
+        "stdev": 582.2,
+        "min": 4221.9,
+        "max": 5381.7,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 4772.1,
+        "stdev": 582.2,
+        "min": 4221.9,
+        "max": 5381.7,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 3,
+      "requestSum": 3,
+      "perRound": [
+        {
+          "p50Ms": 4712.7,
+          "p95Ms": 4712.7,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        },
+        {
+          "p50Ms": 5381.7,
+          "p95Ms": 5381.7,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        },
+        {
+          "p50Ms": 4221.9,
+          "p95Ms": 4221.9,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        }
+      ]
+    },
+    {
+      "concurrency": 5,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 4145.1,
+        "stdev": 73.0,
+        "min": 4063.7,
+        "max": 4204.8,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 4640.1,
+        "stdev": 392.4,
+        "min": 4241.9,
+        "max": 5026.5,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 15,
+      "requestSum": 15,
+      "perRound": [
+        {
+          "p50Ms": 4166.9,
+          "p95Ms": 4241.9,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        },
+        {
+          "p50Ms": 4204.8,
+          "p95Ms": 5026.5,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        },
+        {
+          "p50Ms": 4063.7,
+          "p95Ms": 4651.9,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        }
+      ]
+    },
+    {
+      "concurrency": 10,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 4345.5,
+        "stdev": 83.4,
+        "min": 4290.9,
+        "max": 4441.5,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 5151.9,
+        "stdev": 146.9,
+        "min": 5047.2,
+        "max": 5319.9,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 30,
+      "requestSum": 30,
+      "perRound": [
+        {
+          "p50Ms": 4304.0,
+          "p95Ms": 5319.9,
+          "errorRate": 0.0,
+          "ok": 10,
+          "requests": 10
+        },
+        {
+          "p50Ms": 4441.5,
+          "p95Ms": 5047.2,
+          "errorRate": 0.0,
+          "ok": 10,
+          "requests": 10
+        },
+        {
+          "p50Ms": 4290.9,
+          "p95Ms": 5088.7,
+          "errorRate": 0.0,
+          "ok": 10,
+          "requests": 10
+        }
+      ]
+    },
+    {
+      "concurrency": 20,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 4167.5,
+        "stdev": 142.3,
+        "min": 4050.6,
+        "max": 4326.0,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 4967.9,
+        "stdev": 339.0,
+        "min": 4610.1,
+        "max": 5284.2,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 60,
+      "requestSum": 60,
+      "perRound": [
+        {
+          "p50Ms": 4050.6,
+          "p95Ms": 5009.4,
+          "errorRate": 0.0,
+          "ok": 20,
+          "requests": 20
+        },
+        {
+          "p50Ms": 4125.8,
+          "p95Ms": 4610.1,
+          "errorRate": 0.0,
+          "ok": 20,
+          "requests": 20
+        },
+        {
+          "p50Ms": 4326.0,
+          "p95Ms": 5284.2,
+          "errorRate": 0.0,
+          "ok": 20,
+          "requests": 20
+        }
+      ]
+    }
+  ],
+  "ragDistinctSummary": [
+    {
+      "concurrency": 1,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 3670.1,
+        "stdev": 408.5,
+        "min": 3416.2,
+        "max": 4141.3,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 3670.1,
+        "stdev": 408.5,
+        "min": 3416.2,
+        "max": 4141.3,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 3,
+      "requestSum": 3,
+      "perRound": [
+        {
+          "p50Ms": 3416.2,
+          "p95Ms": 3416.2,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        },
+        {
+          "p50Ms": 4141.3,
+          "p95Ms": 4141.3,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        },
+        {
+          "p50Ms": 3452.7,
+          "p95Ms": 3452.7,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        }
+      ]
+    },
+    {
+      "concurrency": 5,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 5700.6,
+        "stdev": 444.1,
+        "min": 5365.2,
+        "max": 6204.2,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 19919.6,
+        "stdev": 22154.8,
+        "min": 6671.2,
+        "max": 45496.2,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 15,
+      "requestSum": 15,
+      "perRound": [
+        {
+          "p50Ms": 5532.4,
+          "p95Ms": 7591.4,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        },
+        {
+          "p50Ms": 6204.2,
+          "p95Ms": 45496.2,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        },
+        {
+          "p50Ms": 5365.2,
+          "p95Ms": 6671.2,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        }
+      ]
+    },
+    {
+      "concurrency": 10,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 5386.9,
+        "stdev": 915.3,
+        "min": 4723.7,
+        "max": 6431.1,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 27261.5,
+        "stdev": 21216.3,
+        "min": 14344.2,
+        "max": 51747.6,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.1,
+        "stdev": 0.0,
+        "min": 0.1,
+        "max": 0.1,
+        "n": 3
+      },
+      "okSum": 27,
+      "requestSum": 30,
+      "perRound": [
+        {
+          "p50Ms": 5005.8,
+          "p95Ms": 51747.6,
+          "errorRate": 0.1,
+          "ok": 9,
+          "requests": 10
+        },
+        {
+          "p50Ms": 4723.7,
+          "p95Ms": 15692.8,
+          "errorRate": 0.1,
+          "ok": 9,
+          "requests": 10
+        },
+        {
+          "p50Ms": 6431.1,
+          "p95Ms": 14344.2,
+          "errorRate": 0.1,
+          "ok": 9,
+          "requests": 10
+        }
+      ]
+    },
+    {
+      "concurrency": 20,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 4788.6,
+        "stdev": 280.3,
+        "min": 4496.6,
+        "max": 5055.5,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 18245.8,
+        "stdev": 10915.8,
+        "min": 10484.3,
+        "max": 30727.3,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.1,
+        "stdev": 0.0,
+        "min": 0.1,
+        "max": 0.1,
+        "n": 3
+      },
+      "okSum": 54,
+      "requestSum": 60,
+      "perRound": [
+        {
+          "p50Ms": 4496.6,
+          "p95Ms": 13525.7,
+          "errorRate": 0.1,
+          "ok": 18,
+          "requests": 20
+        },
+        {
+          "p50Ms": 4813.7,
+          "p95Ms": 10484.3,
+          "errorRate": 0.1,
+          "ok": 18,
+          "requests": 20
+        },
+        {
+          "p50Ms": 5055.5,
+          "p95Ms": 30727.3,
+          "errorRate": 0.1,
+          "ok": 18,
+          "requests": 20
+        }
+      ]
+    }
+  ],
+  "sqlSummary": [
+    {
+      "concurrency": 1,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 893.0,
+        "stdev": 125.4,
+        "min": 748.2,
+        "max": 965.5,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 893.0,
+        "stdev": 125.4,
+        "min": 748.2,
+        "max": 965.5,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 3,
+      "requestSum": 3,
+      "perRound": [
+        {
+          "p50Ms": 965.5,
+          "p95Ms": 965.5,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        },
+        {
+          "p50Ms": 965.3,
+          "p95Ms": 965.3,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        },
+        {
+          "p50Ms": 748.2,
+          "p95Ms": 748.2,
+          "errorRate": 0.0,
+          "ok": 1,
+          "requests": 1
+        }
+      ]
+    },
+    {
+      "concurrency": 5,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 975.5,
+        "stdev": 102.0,
+        "min": 873.2,
+        "max": 1077.2,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 1063.3,
+        "stdev": 39.0,
+        "min": 1018.3,
+        "max": 1088.2,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 15,
+      "requestSum": 15,
+      "perRound": [
+        {
+          "p50Ms": 1077.2,
+          "p95Ms": 1083.4,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        },
+        {
+          "p50Ms": 976.0,
+          "p95Ms": 1088.2,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        },
+        {
+          "p50Ms": 873.2,
+          "p95Ms": 1018.3,
+          "errorRate": 0.0,
+          "ok": 5,
+          "requests": 5
+        }
+      ]
+    },
+    {
+      "concurrency": 20,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 942.3,
+        "stdev": 124.7,
+        "min": 832.2,
+        "max": 1077.7,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 1260.2,
+        "stdev": 144.2,
+        "min": 1175.0,
+        "max": 1426.7,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.1,
+        "stdev": 0.1,
+        "min": 0.0,
+        "max": 0.2,
+        "n": 3
+      },
+      "okSum": 55,
+      "requestSum": 60,
+      "perRound": [
+        {
+          "p50Ms": 1077.7,
+          "p95Ms": 1175.0,
+          "errorRate": 0.0,
+          "ok": 20,
+          "requests": 20
+        },
+        {
+          "p50Ms": 832.2,
+          "p95Ms": 1426.7,
+          "errorRate": 0.25,
+          "ok": 15,
+          "requests": 20
+        },
+        {
+          "p50Ms": 916.9,
+          "p95Ms": 1178.8,
+          "errorRate": 0.0,
+          "ok": 20,
+          "requests": 20
+        }
+      ]
+    },
+    {
+      "concurrency": 50,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 1181.4,
+        "stdev": 92.1,
+        "min": 1116.7,
+        "max": 1286.9,
+        "n": 3
+      },
+      "p95Ms": {
+        "mean": 1714.6,
+        "stdev": 160.4,
+        "min": 1561.7,
+        "max": 1881.5,
+        "n": 3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "okSum": 150,
+      "requestSum": 150,
+      "perRound": [
+        {
+          "p50Ms": 1116.7,
+          "p95Ms": 1700.6,
+          "errorRate": 0.0,
+          "ok": 50,
+          "requests": 50
+        },
+        {
+          "p50Ms": 1140.7,
+          "p95Ms": 1561.7,
+          "errorRate": 0.0,
+          "ok": 50,
+          "requests": 50
+        },
+        {
+          "p50Ms": 1286.9,
+          "p95Ms": 1881.5,
+          "errorRate": 0.0,
+          "ok": 50,
+          "requests": 50
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-21T20:17:53"
+}

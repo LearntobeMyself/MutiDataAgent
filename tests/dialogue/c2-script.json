@@ -1,0 +1,40 @@
+{
+  "split": "dev",
+  "ask": "http://localhost:8080/api/ask",
+  "sessionId": "c2-six-turn",
+  "customer": "Richard Cunningham",
+  "invoiceCount": 7,
+  "invoiceCount2024": 2,
+  "turns": [
+    {
+      "id": "C2-01",
+      "question": "发票总额增长率最高的客户是谁？",
+      "expect": "clarify-time"
+    },
+    {
+      "id": "C2-02",
+      "question": "只比较2024年和2023年。每位客户的发票总额增长率等于该客户2024年发票总额减去2023年发票总额，再除以2023年发票总额。只保留两年都有发票的客户。返回增长率最高的那一位客户的 FirstName 和 LastName，只要一行。",
+      "expect": "customer"
+    },
+    {
+      "id": "C2-03",
+      "question": "那个人这个客户一共有多少张发票？按 Invoice 表计数，一张发票算一行，不要统计发票明细。",
+      "expect": "count"
+    },
+    {
+      "id": "C2-04",
+      "question": "只统计2024年，那个人这个客户有多少张发票？按 Invoice 表计数，不要统计发票明细。",
+      "expect": "count-2024"
+    },
+    {
+      "id": "C2-05",
+      "question": "What Bluetooth version does this portable speaker use?",
+      "expect": "document"
+    },
+    {
+      "id": "C2-06",
+      "question": "结合那个人2024年的发票张数，以及手册里 Portable BT Speaker 的蓝牙版本，分别回答。发票张数按 Invoice 表计数。",
+      "expect": "both"
+    }
+  ]
+}

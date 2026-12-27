@@ -1,0 +1,24 @@
+{
+  "paused": {
+    "elapsedMs": 11519,
+    "http": 200,
+    "success": false,
+    "error": "数据库暂时不可用",
+    "rowCount": 0,
+    "sql": "SELECT COUNT(*) FROM Artist LIMIT 100"
+  },
+  "restored": {
+    "elapsedMs": 906,
+    "http": 200,
+    "success": true,
+    "error": null,
+    "rowCount": 1,
+    "sql": "SELECT COUNT(*) FROM Artist LIMIT 100"
+  },
+  "socketTimeoutMs": 10000,
+  "note": "MySQL was paused and then unpaused. Volumes and rows were not deleted.",
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "d595c8fb782785ceaf8b48ac1986f25309fcaabc"
+}

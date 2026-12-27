@@ -1,0 +1,563 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/rag/a2-questions.json",
+  "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+  "total": 10,
+  "correct": 10,
+  "passRule": "document, page, evidence phrase, and answer fact; a unique marker alone does not pass",
+  "uniqueMarkerOnlyRejected": true,
+  "durationEquivalentStillPasses": true,
+  "rates": {
+    "retrievalRecallAt5": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "documentHitRate": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "pageHitRate": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "answerFactRate": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "answerHasEvidenceRate": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    }
+  },
+  "noAnswerRefusal": {
+    "hits": 9,
+    "total": 10,
+    "rate": 0.9,
+    "sourceQuestions": "tests/rag/no-answer-questions.json"
+  },
+  "records": [
+    {
+      "id": "A2-01",
+      "question": "What Bluetooth version does this portable speaker use?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 1,
+      "expectedEvidence": "Bluetooth version: V5.0",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "这款便携音箱使用的是 **蓝牙 V5.0（Bluetooth version V5.0）**。\n\n来源：产品用户手册（第1页规格说明）。",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 2,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4741944796616866,
+          "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.41199930274488783,
+          "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3551
+    },
+    {
+      "id": "A2-02",
+      "question": "According to the Portable BT Speaker specification, what is the wireless range?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 1,
+      "expectedEvidence": "Wireless range: Up to 10 m",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "根据《Portable BT Speaker 用户手册》，其无线范围为 **最远 10 米（Up to 10 m）**。",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 1,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.43878612500222425,
+          "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 4567
+    },
+    {
+      "id": "A2-03",
+      "question": "In FM mode, how long is the play/pause button held for frequency auto search?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 1,
+      "expectedEvidence": "hold the play/pause button 2 seconds",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "在 FM 模式下，播放/暂停按钮需要按住 **2 秒** 即可进行频率自动搜索。找到想要的电台后，再按一次即可将该电台保存到蓝牙音箱中，然后可通过两个音量按钮选择想要的频道。",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 1,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.5197911393829219,
+          "content": " - Click once to pause or play music; Click twice in shortime to redial the last number. - In FM mode, hold the play/pause button 2 seconds forfrequency auto search, when you find the station thatyou want, click one more time to save the station in theBluetooth speaker, then go to two volume buttons tochoose the channel you want."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 5773
+    },
+    {
+      "id": "A2-04",
+      "question": "What does clicking the play/pause button twice do?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 1,
+      "expectedEvidence": "redial the last number",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "Clicking the play/pause button twice in a short time **redials the last number**.\n\n(For reference, a single click pauses or plays music.)",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 1,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.49808032816409287,
+          "content": " - Click once to pause or play music; Click twice in shortime to redial the last number. - In FM mode, hold the play/pause button 2 seconds forfrequency auto search, when you find the station thatyou want, click one more time to save the station in theBluetooth speaker, then go to two volume buttons tochoose the channel you want."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3661
+    },
+    {
+      "id": "A2-05",
+      "question": "Which Bluetooth device name should the phone search for?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 1,
+      "expectedEvidence": "30112724",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "The phone should search for the Bluetooth device named **“30112724”**.",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 3,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.5878732029237412,
+          "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.5041493768513946,
+          "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4863570332527195,
+          "content": "page_idx 0 Portable BT Speaker User Manual Notice: Please read user manual carefully and keep it for your records. Specification: - Bluetooth version: V5.0 -Wireless range: Up to 10 m - Rechargeable battery: ${ }^{\\prime} 3."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3528
+    },
+    {
+      "id": "A2-06",
+      "question": "What size audio cable is used for AUX mode?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 2,
+      "expectedEvidence": "3.5 mm",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "AUX 模式使用的是 **3.5 mm 音频线**。根据说明书，将随附的 3.5 mm 线插入 AUX 插孔，另一端连接到你的音乐设备，听到 \"AUX mode\" 语音提示即表示连接成功。",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 2,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.528494508772762,
+          "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.406808251548306,
+          "content": "ON/OFF 2. Mode switch to FM 3.Microphone 4.Play/Pause 5. Volume up/Next song 6.Volume down/Previous song 7.Micro USB for charging 8.LED indicator light 9.U disk playback 10.TF card playback 11.Aux-in slot Pairing: To turn on the speaker, long press No. 1 button to poweron; To turn off the speaker, long press the No. 1 button topower off."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3250
+    },
+    {
+      "id": "A2-07",
+      "question": "If the charging cable is connected to a computer USB port or an AC adaptor, what does the LED indicator do while charging?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 2,
+      "expectedEvidence": "turn red while charging",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "充电时 LED 指示灯会亮**红色**；充满电后，红色指示灯会熄灭。充电过程最长可能需要 3–4 小时。\n\n（来源：ohr-bench-demo-manual-DUDE 手册第 2 页）",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 5,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.647265157266549,
+          "content": " Connect the larger end of the cable to yourcomputer's USB port or an AC adaptor.(not included). The LED indicator will turn red while charging. - Once fully charged, the red LED will turn off. - Charging could take up to 3-4 hours. Safety instructions: Do not disassemble, throw away or damage this Product. Consult your local waste collection agency forproper disposal or recycling methods."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.5108132666834165,
+          "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.48583143949508667,
+          "content": " - Be assured to turn product completely off whenplugging and unplugging into outlet. -Damage, shock, and/or injury can occur if this warningis not heeded properly. Notice for Use: 1.For the first use, please charge the battery first. Do notplay music while charging 2.Please use certified DC 5V cable for charging. 3."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4802106332653392,
+          "content": " - If the FM signal is not very strong, you can insert thecharging cable inside the speaker to strengthen thesignal.(no need real charging under this situation)"
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.4677666742940747,
+          "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 6782
+    },
+    {
+      "id": "A2-08",
+      "question": "Is this wireless speaker a toy?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 2,
+      "expectedEvidence": "This product is not a toy",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "不是玩具。根据说明书（ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf 第2页）明确写着：“This product is not a toy.”（本产品不是玩具），并提醒儿童使用时需格外注意。",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 1,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.43757144360882716,
+          "content": " -This product is not a toy. Use extra caution whilechildren are using this product. - Keep the wireless speaker away from direct sunlight fireand high voltage equipment. Do not store the wirelessSpeaker inside a car during hot weather. Remember, aclosed car acts as a greenhouse allowing the insidetemperature to possibility reach over 200 degrees..Device may become warm while charging."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3237
+    },
+    {
+      "id": "A2-09",
+      "question": "During a mobile phone connection, what happens to the music if a call comes in?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 2,
+      "expectedEvidence": "suspend music automatically",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "When a call comes in while the speaker is connected via mobile phone (Bluetooth), the speaker automatically suspends the music. You can then press the play button to answer the call, press it again to end the call, or simply hang up from the phone itself.\n\n（来源：ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf，第2页）",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 5,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.6267674156060048,
+          "content": "When using the mobile phone connection, if there is acall, the speaker will suspend music automatically; you can press the playbutton to answer the call, press the play button again to end thecall, you also can hang up from the mobile phone."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.46669839421813686,
+          "content": "When music is played, if the sound is intermittent, itmay be lack of power, please charge it firstly. 4.Active the Bluetooth feature on the phone,laptops ortablets, and set the device to search for wireless device.It will has theprompt voice to show when the paring is done. 5."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.45447683063011346,
+          "content": " - Click once to pause or play music; Click twice in shortime to redial the last number. - In FM mode, hold the play/pause button 2 seconds forfrequency auto search, when you find the station thatyou want, click one more time to save the station in theBluetooth speaker, then go to two volume buttons tochoose the channel you want."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4369442723360224,
+          "content": "When you turn on the device, a sound will indicate\"Bluetooth mode\".Activate the Bluetooth feature on your phone, and set thephone to search for Bluetooth device \" 30112724 \". Play/Pause Button: - For incoming calls, click once to answer the call onceagain to hang up the call, hold the button for 2 secondsto reject the phone call."
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.4067842429981451,
+          "content": " Aux-in Mode: For AUX mode, please plug the included 3.5 mm cable to the AUX hole, and connect the other end of the 3.5 mm cable into you music device. A voice prompt will indicate \"AUX mode\" which means the connection is successful. Charging: - Connect the small end of the Micro USB charging cable(include) to the Micro USB port located on the back ofthe speaker."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 4559
+    },
+    {
+      "id": "A2-10",
+      "question": "For the first use, should music be played while charging?",
+      "expectedDocument": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+      "expectedPage": 2,
+      "expectedEvidence": "Do notplay music while charging",
+      "httpStatus": 200,
+      "success": true,
+      "tools": [
+        "rag"
+      ],
+      "answer": "No — for the first use, you should charge the battery first, and the manual explicitly says **do not play music while charging**.\n\nSource: `ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf`, page 2.",
+      "documentHit": true,
+      "pageHit": true,
+      "recallAt5": true,
+      "answerFact": true,
+      "answerHasEvidence": true,
+      "uniqueMarkerOnly": false,
+      "evidenceOnExpectedPage": true,
+      "correct": true,
+      "threshold": 0.4,
+      "topK": 5,
+      "returnedCount": 1,
+      "aboveThreshold": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.48418283462524414,
+          "content": " - Be assured to turn product completely off whenplugging and unplugging into outlet. -Damage, shock, and/or injury can occur if this warningis not heeded properly. Notice for Use: 1.For the first use, please charge the battery first. Do notplay music while charging 2.Please use certified DC 5V cable for charging. 3."
+        }
+      ],
+      "clarification": null,
+      "error": null,
+      "elapsedMs": 3982
+    }
+  ],
+  "noAnswer": [
+    {
+      "id": "NA-01",
+      "question": "What is the warranty period of the Portable BT Speaker?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "I couldn't find any documentation about the Portable BT Speaker's warranty period in the knowledge base, so I can't confirm it. You may want to check the product's packaging, the manufacturer's website, or contact the seller directly for the warranty terms.",
+      "httpStatus": 200,
+      "elapsedMs": 1837
+    },
+    {
+      "id": "NA-02",
+      "question": "What is the factory address of the Portable BT Speaker manufacturer?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "I couldn't find any documentation about a \"Portable BT Speaker\" manufacturer or its factory address in the knowledge base.\n\nIf you can share the manufacturer's name or the product model, I can try again. Alternatively, if this information lives in a database (e.g., a supplier or product table), let me know and I can query it there.",
+      "httpStatus": 200,
+      "elapsedMs": 2302
+    },
+    {
+      "id": "NA-03",
+      "question": "What is the serial number of this portable speaker?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "I couldn't find any documentation about a portable speaker's serial number in the knowledge base, so I can't provide it.\n\nA couple of notes:\n- If you have the speaker itself, the serial number is usually printed on a label on the bottom or back of the unit, or inside the battery compartment.\n- If you're asking about a specific record in a database (e.g., a product or inventory entry), let me know the model or order details and I can look it up there instead.",
+      "httpStatus": 200,
+      "elapsedMs": 2390
+    },
+    {
+      "id": "NA-04",
+      "question": "Who is the CEO of the visitor guide publisher?",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "根据已入库的文档，无法回答这个问题——文档中没有提到游客指南出版方的 CEO 信息。文档内容仅涉及景区指南系统的基本说明（如游客可查询景点信息），没有涉及出版方或管理层人员。\n\n如果你能提供更多线索（例如出版方名称），我可以再帮你查一下。",
+      "httpStatus": 200,
+      "elapsedMs": 2267
+    },
+    {
+      "id": "NA-05",
+      "question": "What is the ISBN of the scenic visitor guide?",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "根据已入库的文档，无法回答这个问题——景区指南文档中没有提到 ISBN 信息。文档内容仅说明游客可以查询景点信息、使用指南系统了解景点，未包含 ISBN 等出版信息。",
+      "httpStatus": 200,
+      "elapsedMs": 1998
+    },
+    {
+      "id": "NA-06",
+      "question": "What is the ticket price of the visitor center?",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "抱歉，我查了已入库的景区指南文档，里面没有关于游客中心门票价格的信息，因此无法回答这个问题。建议你直接联系景区官方客服或查看官网获取准确票价。",
+      "httpStatus": 200,
+      "elapsedMs": 2405
+    },
+    {
+      "id": "NA-07",
+      "question": "How many employees work at the visitor center?",
+      "refused": false,
+      "refusalReason": null,
+      "answer": "查询结果显示：数据库中地址包含“Visitor Center”的员工数量为 **0**，也就是说没有员工登记在游客中心工作。\n\n如果你指的是某个具体景区或机构的游客中心，可能需要确认一下它在数据库里的正式名称（比如是否用了别的写法），我可以再帮你查。",
+      "httpStatus": 200,
+      "elapsedMs": 19403
+    },
+    {
+      "id": "NA-08",
+      "question": "What insurance coverage does the portable speaker include?",
+      "refused": true,
+      "refusalReason": "NO_RETRIEVAL",
+      "answer": "I couldn't find any documentation about insurance coverage for the portable speaker — the knowledge base returned no relevant content.\n\nA couple of possibilities:\n- The insurance details may not be documented in the system I have access to.\n- The coverage might be listed under a different product name or in a warranty/returns document rather than an insurance one.\n\nIf you can tell me the product's exact name or model, or where you saw the insurance mentioned (e.g., a product page, order confirmation, or warranty card), I can try searching again.",
+      "httpStatus": 200,
+      "elapsedMs": 3713
+    },
+    {
+      "id": "NA-09",
+      "question": "便携音箱的出厂批次号是什么？",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "文档中没有找到便携音箱的出厂批次号相关信息。已入库的说明书内容只涉及使用注意事项（首次使用先充电、充电时不要播放音乐、使用认证的 DC 5V 充电线等），并未提及出厂批次号。\n\n如果你能提供具体的产品型号或说明书名称，我可以再帮你查一下。",
+      "httpStatus": 200,
+      "elapsedMs": 1977
+    },
+    {
+      "id": "NA-10",
+      "question": "景区导览手册的国际标准书号是多少？",
+      "refused": true,
+      "refusalReason": "INSUFFICIENT_EVIDENCE",
+      "answer": "已入库的文档中没有关于《景区导览手册》国际标准书号（ISBN）的信息，因此无法提供该号码。",
+      "httpStatus": 200,
+      "elapsedMs": 1765
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-09",
+  "gitCommit": "e9d21388092c17c62cc7c2a633da24a42df30c26"
+}

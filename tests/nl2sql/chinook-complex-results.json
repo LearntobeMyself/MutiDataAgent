@@ -1,0 +1,1818 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/nl2sql/chinook-complex-questions.json",
+  "runsKept": 3,
+  "bestRunIsNotTheScore": true,
+  "scoreBy": "execution result, required tables, forbidden tables, join path",
+  "sqlTextNeedNotMatch": true,
+  "kindCounts": {
+    "join2": 7,
+    "join3": 5,
+    "group": 3,
+    "having": 2,
+    "topn": 3,
+    "subquery": 3,
+    "cte": 3,
+    "window": 3,
+    "tie": 1,
+    "multi": 3
+  },
+  "correct": {
+    "min": 33,
+    "max": 33,
+    "mean": 33.0
+  },
+  "accuracy": {
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "correct": 33,
+      "total": 33,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "CX-01",
+          "kind": "join2",
+          "question": "艺术家 Deep Purple 名下有多少张专辑？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(Album.AlbumId) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Deep Purple' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(Album.AlbumId)": 11
+            }
+          ],
+          "answer": "艺术家 Deep Purple 名下共有 **11 张专辑**。",
+          "error": null,
+          "elapsedMs": 3385
+        },
+        {
+          "id": "CX-02",
+          "kind": "join2",
+          "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN MediaType m ON t.MediaTypeId = m.MediaTypeId WHERE m.Name = 'Protected AAC audio file' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 237
+            }
+          ],
+          "answer": "媒体类型名称为 **Protected AAC audio file** 的歌曲共有 **237 首**。",
+          "error": null,
+          "elapsedMs": 2558
+        },
+        {
+          "id": "CX-03",
+          "kind": "join2",
+          "question": "员工 Margaret Park 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "CustomerCount": 20
+            }
+          ],
+          "answer": "Margaret Park 负责支持的客户共有 **20 位**。",
+          "error": null,
+          "elapsedMs": 2893
+        },
+        {
+          "id": "CX-04",
+          "kind": "join2",
+          "question": "播放列表名称是 Classical 的歌单收录了多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Playlist p JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId WHERE p.Name = 'Classical' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 75
+            }
+          ],
+          "answer": "播放列表名称为 **Classical** 的歌单共收录了 **75 首**歌曲。",
+          "error": null,
+          "elapsedMs": 2577
+        },
+        {
+          "id": "CX-05",
+          "kind": "join2",
+          "question": "音乐类型名称是 Blues 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Blues' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 81
+            }
+          ],
+          "answer": "音乐类型名称为 Blues 的歌曲共有 **81 首**。",
+          "error": null,
+          "elapsedMs": 2408
+        },
+        {
+          "id": "CX-06",
+          "kind": "join2",
+          "question": "专辑标题是 Big Ones 的专辑属于哪位艺术家？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Big Ones' LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Aerosmith"
+            }
+          ],
+          "answer": "专辑标题为 **Big Ones** 的专辑属于艺术家 **Aerosmith**。",
+          "error": null,
+          "elapsedMs": 2509
+        },
+        {
+          "id": "CX-07",
+          "kind": "join3",
+          "question": "艺术家 Deep Purple 一共有多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Album al ON t.AlbumId = al.AlbumId JOIN Artist ar ON al.ArtistId = ar.ArtistId WHERE ar.Name = 'Deep Purple' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 92
+            }
+          ],
+          "answer": "Deep Purple 一共有 92 首歌曲。",
+          "error": null,
+          "elapsedMs": 3291
+        },
+        {
+          "id": "CX-08",
+          "kind": "join3",
+          "question": "音乐类型为 Latin 的歌曲在发票明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*)\nFROM InvoiceLine\nJOIN Track ON InvoiceLine.TrackId = Track.TrackId\nJOIN Genre ON Track.GenreId = Genre.GenreId\nWHERE Genre.Name = 'Latin' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 386
+            }
+          ],
+          "answer": "音乐类型为 Latin 的歌曲在发票明细里共出现了 **386 行**。",
+          "error": null,
+          "elapsedMs": 3059
+        },
+        {
+          "id": "CX-09",
+          "kind": "join3",
+          "question": "员工 Margaret Park 负责的客户一共开出了多少张发票？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceCount\nFROM Employee e\nJOIN Customer c ON c.SupportRepId = e.EmployeeId\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceCount": 140
+            }
+          ],
+          "answer": "员工 Margaret Park 负责的客户一共开出了 **140 张发票**。",
+          "error": null,
+          "elapsedMs": 3424
+        },
+        {
+          "id": "CX-10",
+          "kind": "join3",
+          "question": "播放列表名称是 Grunge 的歌单里，音乐类型为 Rock 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*)\nFROM Playlist p\nJOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId\nJOIN Track t ON pt.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE p.Name = 'Grunge' AND g.Name = 'Rock' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 14
+            }
+          ],
+          "answer": "播放列表 **Grunge** 中，音乐类型为 **Rock** 的歌曲共有 **14 首**。",
+          "error": null,
+          "elapsedMs": 3883
+        },
+        {
+          "id": "CX-11",
+          "kind": "join2",
+          "question": "播放列表编号为 3 的播放列表里，时长超过 300000 毫秒的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM PlaylistTrack pt JOIN Track t ON pt.TrackId = t.TrackId WHERE pt.PlaylistId = 3 AND t.Milliseconds > 300000 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 212
+            }
+          ],
+          "answer": "播放列表编号为 3 的播放列表中，时长超过 300000 毫秒的歌曲共有 **212 首**。",
+          "error": null,
+          "elapsedMs": 2295
+        },
+        {
+          "id": "CX-12",
+          "kind": "group",
+          "question": "负责支持的客户人数最多的员工是谁？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT e.EmployeeId, e.FirstName, e.LastName, COUNT(c.CustomerId) AS CustomerCount\nFROM Employee e\nJOIN Customer c ON c.SupportRepId = e.EmployeeId\nGROUP BY e.EmployeeId, e.FirstName, e.LastName\nORDER BY CustomerCount DESC\nLIMIT 1",
+          "actualRows": [
+            {
+              "EmployeeId": 3,
+              "FirstName": "Jane",
+              "LastName": "Peacock",
+              "CustomerCount": 21
+            }
+          ],
+          "answer": "负责支持的客户人数最多的员工是 **Jane Peacock**（员工 ID 3），她一共支持 **21** 位客户。",
+          "error": null,
+          "elapsedMs": 4429
+        },
+        {
+          "id": "CX-13",
+          "kind": "group",
+          "question": "歌曲数量最少的媒体类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT m.Name\nFROM MediaType m\nJOIN Track t ON m.MediaTypeId = t.MediaTypeId\nGROUP BY m.MediaTypeId, m.Name\nORDER BY COUNT(t.TrackId) ASC\nLIMIT 1",
+          "actualRows": [
+            {
+              "Name": "Purchased AAC audio file"
+            }
+          ],
+          "answer": "歌曲数量最少的媒体类型是 **Purchased AAC audio file**。",
+          "error": null,
+          "elapsedMs": 41391
+        },
+        {
+          "id": "CX-14",
+          "kind": "group",
+          "question": "发票张数正好是 14 的账单城市有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM (SELECT BillingCity FROM Invoice GROUP BY BillingCity HAVING COUNT(*) = 14) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 6
+            }
+          ],
+          "answer": "发票张数正好是 14 的账单城市共有 **6 个**。",
+          "error": null,
+          "elapsedMs": 2975
+        },
+        {
+          "id": "CX-15",
+          "kind": "having",
+          "question": "专辑数量超过 3 张的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM (SELECT ArtistId FROM Album GROUP BY ArtistId HAVING COUNT(*) > 3) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 12
+            }
+          ],
+          "answer": "专辑数量超过 3 张的艺术家共有 **12 位**。",
+          "error": null,
+          "elapsedMs": 3323
+        },
+        {
+          "id": "CX-16",
+          "kind": "having",
+          "question": "歌曲数量超过 200 首的音乐类型有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS GenreCount\nFROM (\n  SELECT GenreId\n  FROM Track\n  GROUP BY GenreId\n  HAVING COUNT(*) > 200\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "GenreCount": 4
+            }
+          ],
+          "answer": "歌曲数量超过 200 首的音乐类型共有 **4 种**。",
+          "error": null,
+          "elapsedMs": 3705
+        },
+        {
+          "id": "CX-17",
+          "kind": "topn",
+          "question": "时长最长的 3 首歌曲，按从长到短，名称分别是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 3",
+          "actualRows": [
+            {
+              "Name": "Occupation / Precipice"
+            },
+            {
+              "Name": "Through a Looking Glass"
+            },
+            {
+              "Name": "Greetings from Earth, Pt. 1"
+            }
+          ],
+          "answer": "时长最长的 3 首歌曲，按从长到短依次是：\n\n1. Occupation / Precipice\n2. Through a Looking Glass\n3. Greetings from Earth, Pt. 1",
+          "error": null,
+          "elapsedMs": 2898
+        },
+        {
+          "id": "CX-18",
+          "kind": "topn",
+          "question": "按发票张数从多到少，发票最多的 3 个客户国家依次是哪些？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT c.Country, COUNT(i.InvoiceId) AS InvoiceCount\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.Country\nORDER BY InvoiceCount DESC\nLIMIT 3",
+          "actualRows": [
+            {
+              "Country": "USA",
+              "InvoiceCount": 91
+            },
+            {
+              "Country": "Canada",
+              "InvoiceCount": 56
+            },
+            {
+              "Country": "Brazil",
+              "InvoiceCount": 35
+            }
+          ],
+          "answer": "按发票张数从多到少，发票最多的 3 个客户国家依次是：\n\n1. **USA（美国）** — 91 张\n2. **Canada（加拿大）** — 56 张\n3. **Brazil（巴西）** — 35 张",
+          "error": null,
+          "elapsedMs": 3942
+        },
+        {
+          "id": "CX-19",
+          "kind": "topn",
+          "question": "按发票金额从高到低，金额最高的 3 张发票的发票编号依次是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT InvoiceId FROM Invoice ORDER BY Total DESC LIMIT 3",
+          "actualRows": [
+            {
+              "InvoiceId": 404
+            },
+            {
+              "InvoiceId": 299
+            },
+            {
+              "InvoiceId": 96
+            }
+          ],
+          "answer": "按发票金额从高到低，金额最高的 3 张发票编号依次是：**404、299、96**。",
+          "error": null,
+          "elapsedMs": 2841
+        },
+        {
+          "id": "CX-20",
+          "kind": "subquery",
+          "question": "时长高于全部歌曲平均时长的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track) LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 494
+            }
+          ],
+          "answer": "时长高于全部歌曲平均时长的歌曲共有 **494 首**。",
+          "error": null,
+          "elapsedMs": 3099
+        },
+        {
+          "id": "CX-21",
+          "kind": "subquery",
+          "question": "先算出每位客户的发票总额，再找出高于这些总额平均值的客户，这样的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH CustomerTotals AS (\n    SELECT CustomerId, SUM(Total) AS TotalAmount\n    FROM Invoice\n    GROUP BY CustomerId\n)\nSELECT COUNT(*) AS CustomerCount\nFROM CustomerTotals\nWHERE TotalAmount > (SELECT AVG(TotalAmount) FROM CustomerTotals) LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 22
+            }
+          ],
+          "answer": "共有 **22 位**客户。\n\n计算方式：先按客户汇总发票总额，再取这些客户总额的平均值，最后统计总额高于该平均值的客户数，结果为 22 位。",
+          "error": null,
+          "elapsedMs": 4809
+        },
+        {
+          "id": "CX-22",
+          "kind": "subquery",
+          "question": "没有负责任何客户的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Employee e WHERE NOT EXISTS (SELECT 1 FROM Customer c WHERE c.SupportRepId = e.EmployeeId) LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 5
+            }
+          ],
+          "answer": "没有负责任何客户的员工共有 **5 位**。",
+          "error": null,
+          "elapsedMs": 3466
+        },
+        {
+          "id": "CX-23",
+          "kind": "cte",
+          "question": "至少有 2 张专辑的艺术家，他们的专辑加在一起一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT SUM(album_count) AS total_albums\nFROM (\n  SELECT ArtistId, COUNT(*) AS album_count\n  FROM Album\n  GROUP BY ArtistId\n  HAVING COUNT(*) >= 2\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "total_albums": 199
+            }
+          ],
+          "answer": "至少有 2 张专辑的艺术家，他们的专辑总数合计为 **199 张**。",
+          "error": null,
+          "elapsedMs": 3515
+        },
+        {
+          "id": "CX-24",
+          "kind": "cte",
+          "question": "把同一位客户名下的发票金额全部相加，总和超过 40 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM (\n    SELECT CustomerId\n    FROM Invoice\n    GROUP BY CustomerId\n    HAVING SUM(Total) > 40\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 14
+            }
+          ],
+          "answer": "共有 **14 位**客户名下的发票金额总和超过 40。",
+          "error": null,
+          "elapsedMs": 2807
+        },
+        {
+          "id": "CX-25",
+          "kind": "cte",
+          "question": "按播放列表编号统计，曲目条数超过 10 的播放列表有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM (SELECT PlaylistId FROM PlaylistTrack GROUP BY PlaylistId HAVING COUNT(*) > 10) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 12
+            }
+          ],
+          "answer": "按播放列表编号统计，曲目条数超过 10 的播放列表共有 **12 个**。",
+          "error": null,
+          "elapsedMs": 3400
+        },
+        {
+          "id": "CX-26",
+          "kind": "window",
+          "question": "按歌曲数量从高到低，排名第 2 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH genre_counts AS (\n  SELECT g.GenreId, g.Name, COUNT(t.TrackId) AS song_count\n  FROM Genre g\n  JOIN Track t ON t.GenreId = g.GenreId\n  GROUP BY g.GenreId, g.Name\n), ranked AS (\n  SELECT Name, RANK() OVER (ORDER BY song_count DESC) AS rnk\n  FROM genre_counts\n)\nSELECT Name\nFROM ranked\nWHERE rnk = 2 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Latin"
+            }
+          ],
+          "answer": "按歌曲数量从高到低排名，第 2 的音乐类型是 **Latin**。",
+          "error": null,
+          "elapsedMs": 7841
+        },
+        {
+          "id": "CX-27",
+          "kind": "window",
+          "question": "按专辑数量从高到低，排名第 2 的艺术家名字是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH ArtistAlbumCounts AS (\n  SELECT Artist.ArtistId, Artist.Name, COUNT(Album.AlbumId) AS AlbumCount\n  FROM Artist\n  LEFT JOIN Album ON Artist.ArtistId = Album.ArtistId\n  GROUP BY Artist.ArtistId, Artist.Name\n),\nRankedArtists AS (\n  SELECT Name, RANK() OVER (ORDER BY AlbumCount DESC) AS rnk\n  FROM ArtistAlbumCounts\n)\nSELECT Name\nFROM RankedArtists\nWHERE rnk = 2 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Led Zeppelin"
+            }
+          ],
+          "answer": "按专辑数量从高到低排名，第 2 名的艺术家是 **Led Zeppelin**。",
+          "error": null,
+          "elapsedMs": 12455
+        },
+        {
+          "id": "CX-28",
+          "kind": "window",
+          "question": "按歌曲数量从高到低，排名第 3 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH genre_counts AS (\n  SELECT g.GenreId, g.Name, COUNT(t.TrackId) AS song_count,\n         RANK() OVER (ORDER BY COUNT(t.TrackId) DESC) AS rnk\n  FROM Genre g\n  JOIN Track t ON t.GenreId = g.GenreId\n  GROUP BY g.GenreId, g.Name\n)\nSELECT Name\nFROM genre_counts\nWHERE rnk = 3 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Metal"
+            }
+          ],
+          "answer": "按歌曲数量从高到低排名，第 3 的音乐类型是 **Metal（金属乐）**。",
+          "error": null,
+          "elapsedMs": 4103
+        },
+        {
+          "id": "CX-29",
+          "kind": "tie",
+          "question": "按客户人数排名，并列第一的城市有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH CityCounts AS (\n  SELECT City, COUNT(*) AS CustomerCount\n  FROM Customer\n  GROUP BY City\n),\nMaxCount AS (\n  SELECT MAX(CustomerCount) AS MaxCustomerCount\n  FROM CityCounts\n)\nSELECT COUNT(*) AS TiedFirstCityCount\nFROM CityCounts\nWHERE CustomerCount = (SELECT MaxCustomerCount FROM MaxCount) LIMIT 1000",
+          "actualRows": [
+            {
+              "TiedFirstCityCount": 6
+            }
+          ],
+          "answer": "按客户人数排名，并列第一的城市共有 **6 个**。",
+          "error": null,
+          "elapsedMs": 4740
+        },
+        {
+          "id": "CX-30",
+          "kind": "multi",
+          "question": "音乐类型为 Latin、单价为 0.99 并且时长超过 200000 毫秒的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track\nJOIN Genre ON Track.GenreId = Genre.GenreId\nWHERE Genre.Name = 'Latin'\n  AND Track.UnitPrice = 0.99\n  AND Track.Milliseconds > 200000 LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 400
+            }
+          ],
+          "answer": "符合条件的歌曲共有 **400 首**（音乐类型为 Latin、单价 0.99、时长超过 200000 毫秒）。",
+          "error": null,
+          "elapsedMs": 2418
+        },
+        {
+          "id": "CX-31",
+          "kind": "multi",
+          "question": "国家是 Canada、2024 年开出且发票金额不低于 1 的发票有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceCount\nFROM Invoice\nWHERE BillingCountry = 'Canada'\n  AND InvoiceDate >= '2024-01-01'\n  AND InvoiceDate < '2025-01-01'\n  AND Total >= 1 LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceCount": 8
+            }
+          ],
+          "answer": "符合条件的发票共有 **8 张**（国家为 Canada、2024 年开出、发票金额不低于 1）。",
+          "error": null,
+          "elapsedMs": 2713
+        },
+        {
+          "id": "CX-32",
+          "kind": "multi",
+          "question": "媒体类型是 MPEG audio file 并且音乐类型是 Jazz 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track t\nJOIN MediaType mt ON t.MediaTypeId = mt.MediaTypeId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE mt.Name = 'MPEG audio file'\n  AND g.Name = 'Jazz' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 127
+            }
+          ],
+          "answer": "媒体类型为 MPEG audio file 且音乐类型为 Jazz 的歌曲共有 **127 首**。",
+          "error": null,
+          "elapsedMs": 2927
+        },
+        {
+          "id": "CX-33",
+          "kind": "join3",
+          "question": "员工 Margaret Park 负责的、国家是 USA 的客户，发票明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceLineCount\nFROM InvoiceLine il\nJOIN Invoice i ON il.InvoiceId = i.InvoiceId\nJOIN Customer c ON i.CustomerId = c.CustomerId\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' AND c.Country = 'USA' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceLineCount": 228
+            }
+          ],
+          "answer": "员工 Margaret Park 负责的、国家为 USA 的客户，其发票明细共有 **228 行**。",
+          "error": null,
+          "elapsedMs": 3980
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "correct": 33,
+      "total": 33,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "CX-01",
+          "kind": "join2",
+          "question": "艺术家 Deep Purple 名下有多少张专辑？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS AlbumCount FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Deep Purple' LIMIT 100",
+          "actualRows": [
+            {
+              "AlbumCount": 11
+            }
+          ],
+          "answer": "艺术家 Deep Purple 名下共有 **11 张专辑**。",
+          "error": null,
+          "elapsedMs": 2921
+        },
+        {
+          "id": "CX-02",
+          "kind": "join2",
+          "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN MediaType m ON t.MediaTypeId = m.MediaTypeId WHERE m.Name = 'Protected AAC audio file' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 237
+            }
+          ],
+          "answer": "媒体类型名称为 **Protected AAC audio file** 的歌曲共有 **237 首**。",
+          "error": null,
+          "elapsedMs": 2740
+        },
+        {
+          "id": "CX-03",
+          "kind": "join2",
+          "question": "员工 Margaret Park 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "CustomerCount": 20
+            }
+          ],
+          "answer": "Margaret Park 负责支持的客户共有 **20 位**。",
+          "error": null,
+          "elapsedMs": 3321
+        },
+        {
+          "id": "CX-04",
+          "kind": "join2",
+          "question": "播放列表名称是 Classical 的歌单收录了多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Playlist p JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId WHERE p.Name = 'Classical' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 75
+            }
+          ],
+          "answer": "播放列表名称为 **Classical** 的歌单共收录了 **75 首**歌曲。",
+          "error": null,
+          "elapsedMs": 2155
+        },
+        {
+          "id": "CX-05",
+          "kind": "join2",
+          "question": "音乐类型名称是 Blues 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS Count FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Blues' LIMIT 100",
+          "actualRows": [
+            {
+              "Count": 81
+            }
+          ],
+          "answer": "音乐类型名称为 Blues 的歌曲共有 **81 首**。",
+          "error": null,
+          "elapsedMs": 2381
+        },
+        {
+          "id": "CX-06",
+          "kind": "join2",
+          "question": "专辑标题是 Big Ones 的专辑属于哪位艺术家？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Big Ones' LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Aerosmith"
+            }
+          ],
+          "answer": "专辑标题为 **Big Ones** 的专辑属于艺术家 **Aerosmith**。",
+          "error": null,
+          "elapsedMs": 2743
+        },
+        {
+          "id": "CX-07",
+          "kind": "join3",
+          "question": "艺术家 Deep Purple 一共有多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Album al ON t.AlbumId = al.AlbumId JOIN Artist ar ON al.ArtistId = ar.ArtistId WHERE ar.Name = 'Deep Purple' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 92
+            }
+          ],
+          "answer": "Deep Purple 一共有 92 首歌曲。",
+          "error": null,
+          "elapsedMs": 2650
+        },
+        {
+          "id": "CX-08",
+          "kind": "join3",
+          "question": "音乐类型为 Latin 的歌曲在发票明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM InvoiceLine JOIN Track ON InvoiceLine.TrackId = Track.TrackId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Latin' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 386
+            }
+          ],
+          "answer": "音乐类型为 Latin 的歌曲在发票明细中共出现了 **386 行**。",
+          "error": null,
+          "elapsedMs": 3227
+        },
+        {
+          "id": "CX-09",
+          "kind": "join3",
+          "question": "员工 Margaret Park 负责的客户一共开出了多少张发票？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*)\nFROM Invoice i\nJOIN Customer c ON i.CustomerId = c.CustomerId\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 140
+            }
+          ],
+          "answer": "员工 Margaret Park 负责的客户一共开出了 **140 张发票**。",
+          "error": null,
+          "elapsedMs": 3164
+        },
+        {
+          "id": "CX-10",
+          "kind": "join3",
+          "question": "播放列表名称是 Grunge 的歌单里，音乐类型为 Rock 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT t.TrackId)\nFROM Playlist p\nJOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId\nJOIN Track t ON pt.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE p.Name = 'Grunge' AND g.Name = 'Rock' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(DISTINCT t.TrackId)": 14
+            }
+          ],
+          "answer": "播放列表 **Grunge** 中，音乐类型为 **Rock** 的歌曲共有 **14 首**。",
+          "error": null,
+          "elapsedMs": 3670
+        },
+        {
+          "id": "CX-11",
+          "kind": "join2",
+          "question": "播放列表编号为 3 的播放列表里，时长超过 300000 毫秒的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM PlaylistTrack pt JOIN Track t ON pt.TrackId = t.TrackId WHERE pt.PlaylistId = 3 AND t.Milliseconds > 300000 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 212
+            }
+          ],
+          "answer": "播放列表编号为 3 的播放列表中，时长超过 300000 毫秒的歌曲共有 **212 首**。",
+          "error": null,
+          "elapsedMs": 3234
+        },
+        {
+          "id": "CX-12",
+          "kind": "group",
+          "question": "负责支持的客户人数最多的员工是谁？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT e.EmployeeId, e.FirstName, e.LastName, COUNT(c.CustomerId) AS CustomerCount\nFROM Employee e\nJOIN Customer c ON c.SupportRepId = e.EmployeeId\nGROUP BY e.EmployeeId, e.FirstName, e.LastName\nORDER BY CustomerCount DESC\nLIMIT 1",
+          "actualRows": [
+            {
+              "EmployeeId": 3,
+              "FirstName": "Jane",
+              "LastName": "Peacock",
+              "CustomerCount": 21
+            }
+          ],
+          "answer": "负责支持客户人数最多的员工是 **Jane Peacock**（员工 ID 3），她一共负责支持 **21** 位客户。",
+          "error": null,
+          "elapsedMs": 5259
+        },
+        {
+          "id": "CX-13",
+          "kind": "group",
+          "question": "歌曲数量最少的媒体类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT mt.Name\nFROM MediaType mt\nJOIN Track t ON mt.MediaTypeId = t.MediaTypeId\nGROUP BY mt.MediaTypeId, mt.Name\nORDER BY COUNT(*) ASC\nLIMIT 1",
+          "actualRows": [
+            {
+              "Name": "Purchased AAC audio file"
+            }
+          ],
+          "answer": "歌曲数量最少的媒体类型是 **Purchased AAC audio file**。",
+          "error": null,
+          "elapsedMs": 9551
+        },
+        {
+          "id": "CX-14",
+          "kind": "group",
+          "question": "发票张数正好是 14 的账单城市有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CityCount\nFROM (\n    SELECT BillingCity\n    FROM Invoice\n    WHERE BillingCity IS NOT NULL\n    GROUP BY BillingCity\n    HAVING COUNT(*) = 14\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "CityCount": 6
+            }
+          ],
+          "answer": "发票张数正好是 14 的账单城市共有 **6 个**。",
+          "error": null,
+          "elapsedMs": 3574
+        },
+        {
+          "id": "CX-15",
+          "kind": "having",
+          "question": "专辑数量超过 3 张的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS artist_count\nFROM (\n  SELECT ArtistId\n  FROM Album\n  GROUP BY ArtistId\n  HAVING COUNT(*) > 3\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "artist_count": 12
+            }
+          ],
+          "answer": "专辑数量超过 3 张的艺术家共有 **12 位**。",
+          "error": null,
+          "elapsedMs": 3432
+        },
+        {
+          "id": "CX-16",
+          "kind": "having",
+          "question": "歌曲数量超过 200 首的音乐类型有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS GenreCount\nFROM (\n    SELECT g.GenreId\n    FROM Genre g\n    JOIN Track t ON t.GenreId = g.GenreId\n    GROUP BY g.GenreId\n    HAVING COUNT(*) > 200\n) AS genre_counts LIMIT 1000",
+          "actualRows": [
+            {
+              "GenreCount": 4
+            }
+          ],
+          "answer": "歌曲数量超过 200 首的音乐类型共有 **4 种**。",
+          "error": null,
+          "elapsedMs": 3466
+        },
+        {
+          "id": "CX-17",
+          "kind": "topn",
+          "question": "时长最长的 3 首歌曲，按从长到短，名称分别是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 3",
+          "actualRows": [
+            {
+              "Name": "Occupation / Precipice"
+            },
+            {
+              "Name": "Through a Looking Glass"
+            },
+            {
+              "Name": "Greetings from Earth, Pt. 1"
+            }
+          ],
+          "answer": "时长最长的 3 首歌曲，按从长到短依次是：\n\n1. Occupation / Precipice\n2. Through a Looking Glass\n3. Greetings from Earth, Pt. 1",
+          "error": null,
+          "elapsedMs": 3275
+        },
+        {
+          "id": "CX-18",
+          "kind": "topn",
+          "question": "按发票张数从多到少，发票最多的 3 个客户国家依次是哪些？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT c.Country, COUNT(i.InvoiceId) AS invoice_count\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nGROUP BY c.Country\nORDER BY invoice_count DESC\nLIMIT 3",
+          "actualRows": [
+            {
+              "Country": "USA",
+              "invoice_count": 91
+            },
+            {
+              "Country": "Canada",
+              "invoice_count": 56
+            },
+            {
+              "Country": "Brazil",
+              "invoice_count": 35
+            }
+          ],
+          "answer": "按发票张数从多到少，发票最多的 3 个客户国家依次是：\n\n1. **USA** — 91 张\n2. **Canada** — 56 张\n3. **Brazil** — 35 张",
+          "error": null,
+          "elapsedMs": 5002
+        },
+        {
+          "id": "CX-19",
+          "kind": "topn",
+          "question": "按发票金额从高到低，金额最高的 3 张发票的发票编号依次是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT InvoiceId FROM Invoice ORDER BY Total DESC LIMIT 3",
+          "actualRows": [
+            {
+              "InvoiceId": 404
+            },
+            {
+              "InvoiceId": 299
+            },
+            {
+              "InvoiceId": 96
+            }
+          ],
+          "answer": "按发票金额从高到低，金额最高的 3 张发票编号依次是：**404、299、96**。",
+          "error": null,
+          "elapsedMs": 2814
+        },
+        {
+          "id": "CX-20",
+          "kind": "subquery",
+          "question": "时长高于全部歌曲平均时长的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track) LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 494
+            }
+          ],
+          "answer": "时长高于全部歌曲平均时长的歌曲共有 **494 首**。",
+          "error": null,
+          "elapsedMs": 2349
+        },
+        {
+          "id": "CX-21",
+          "kind": "subquery",
+          "question": "先算出每位客户的发票总额，再找出高于这些总额平均值的客户，这样的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH CustomerTotals AS (\n  SELECT CustomerId, SUM(Total) AS CustomerTotal\n  FROM Invoice\n  GROUP BY CustomerId\n)\nSELECT COUNT(*) AS CustomerCount\nFROM CustomerTotals\nWHERE CustomerTotal > (SELECT AVG(CustomerTotal) FROM CustomerTotals) LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 22
+            }
+          ],
+          "answer": "共有 **22 位**客户。\n\n计算方式：先按客户汇总发票总额，再取这些客户总额的平均值，最后统计总额高于该平均值的客户数量，结果为 22 位。",
+          "error": null,
+          "elapsedMs": 6965
+        },
+        {
+          "id": "CX-22",
+          "kind": "subquery",
+          "question": "没有负责任何客户的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS EmployeeCount\nFROM Employee e\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Customer c\n    WHERE c.SupportRepId = e.EmployeeId\n) LIMIT 100",
+          "actualRows": [
+            {
+              "EmployeeCount": 5
+            }
+          ],
+          "answer": "共有 **5 位**员工没有负责任何客户。",
+          "error": null,
+          "elapsedMs": 3097
+        },
+        {
+          "id": "CX-23",
+          "kind": "cte",
+          "question": "至少有 2 张专辑的艺术家，他们的专辑加在一起一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Album WHERE ArtistId IN (SELECT ArtistId FROM Album GROUP BY ArtistId HAVING COUNT(*) >= 2) LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 199
+            }
+          ],
+          "answer": "至少有 2 张专辑的艺术家，他们的专辑加在一起共有 **199 张**。",
+          "error": null,
+          "elapsedMs": 2538
+        },
+        {
+          "id": "CX-24",
+          "kind": "cte",
+          "question": "把同一位客户名下的发票金额全部相加，总和超过 40 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM (\n  SELECT CustomerId\n  FROM Invoice\n  GROUP BY CustomerId\n  HAVING SUM(Total) > 40\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 14
+            }
+          ],
+          "answer": "共有 **14 位**客户的发票金额总和超过 40。",
+          "error": null,
+          "elapsedMs": 3742
+        },
+        {
+          "id": "CX-25",
+          "kind": "cte",
+          "question": "按播放列表编号统计，曲目条数超过 10 的播放列表有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS playlist_count FROM (SELECT PlaylistId FROM PlaylistTrack GROUP BY PlaylistId HAVING COUNT(*) > 10) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "playlist_count": 12
+            }
+          ],
+          "answer": "按播放列表编号统计，曲目条数超过 10 的播放列表共有 **12 个**。",
+          "error": null,
+          "elapsedMs": 3613
+        },
+        {
+          "id": "CX-26",
+          "kind": "window",
+          "question": "按歌曲数量从高到低，排名第 2 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH GenreSongCounts AS (\n  SELECT g.Name, COUNT(t.TrackId) AS SongCount\n  FROM Genre g\n  JOIN Track t ON g.GenreId = t.GenreId\n  GROUP BY g.GenreId, g.Name\n), RankedGenres AS (\n  SELECT Name, RANK() OVER (ORDER BY SongCount DESC) AS rnk\n  FROM GenreSongCounts\n)\nSELECT Name\nFROM RankedGenres\nWHERE rnk = 2 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Latin"
+            }
+          ],
+          "answer": "按歌曲数量从高到低排名，第 2 的音乐类型是 **Latin**。",
+          "error": null,
+          "elapsedMs": 11924
+        },
+        {
+          "id": "CX-27",
+          "kind": "window",
+          "question": "按专辑数量从高到低，排名第 2 的艺术家名字是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH ArtistAlbumCounts AS (\n  SELECT a.Name, COUNT(al.AlbumId) AS AlbumCount\n  FROM Artist a\n  JOIN Album al ON a.ArtistId = al.ArtistId\n  GROUP BY a.ArtistId, a.Name\n),\nRankedArtists AS (\n  SELECT Name, RANK() OVER (ORDER BY AlbumCount DESC) AS rnk\n  FROM ArtistAlbumCounts\n)\nSELECT Name\nFROM RankedArtists\nWHERE rnk = 2 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Led Zeppelin"
+            }
+          ],
+          "answer": "按专辑数量从高到低排名，第 2 名的艺术家是 **Led Zeppelin**。",
+          "error": null,
+          "elapsedMs": 13843
+        },
+        {
+          "id": "CX-28",
+          "kind": "window",
+          "question": "按歌曲数量从高到低，排名第 3 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH GenreTrackCounts AS (\n  SELECT g.GenreId, g.Name, COUNT(t.TrackId) AS TrackCount\n  FROM Genre g\n  JOIN Track t ON t.GenreId = g.GenreId\n  GROUP BY g.GenreId, g.Name\n), RankedGenres AS (\n  SELECT Name, TrackCount, RANK() OVER (ORDER BY TrackCount DESC) AS rnk\n  FROM GenreTrackCounts\n)\nSELECT Name\nFROM RankedGenres\nWHERE rnk = 3 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Metal"
+            }
+          ],
+          "answer": "按歌曲数量从高到低排名，第 3 的音乐类型是 **Metal（金属乐）**。",
+          "error": null,
+          "elapsedMs": 5113
+        },
+        {
+          "id": "CX-29",
+          "kind": "tie",
+          "question": "按客户人数排名，并列第一的城市有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH CityCustomerCounts AS (\n  SELECT City, COUNT(*) AS CustomerCount\n  FROM Customer\n  WHERE City IS NOT NULL\n  GROUP BY City\n),\nRankedCities AS (\n  SELECT City, CustomerCount, RANK() OVER (ORDER BY CustomerCount DESC) AS CityRank\n  FROM CityCustomerCounts\n)\nSELECT COUNT(*) AS TiedFirstCityCount\nFROM RankedCities\nWHERE CityRank = 1 LIMIT 1000",
+          "actualRows": [
+            {
+              "TiedFirstCityCount": 6
+            }
+          ],
+          "answer": "按客户人数排名，并列第一的城市共有 **6 个**。",
+          "error": null,
+          "elapsedMs": 7779
+        },
+        {
+          "id": "CX-30",
+          "kind": "multi",
+          "question": "音乐类型为 Latin、单价为 0.99 并且时长超过 200000 毫秒的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Latin' AND Track.UnitPrice = 0.99 AND Track.Milliseconds > 200000 LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 400
+            }
+          ],
+          "answer": "共有 **400 首**歌曲满足条件：音乐类型为 Latin、单价 0.99、时长超过 200000 毫秒。",
+          "error": null,
+          "elapsedMs": 3343
+        },
+        {
+          "id": "CX-31",
+          "kind": "multi",
+          "question": "国家是 Canada、2024 年开出且发票金额不低于 1 的发票有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Invoice WHERE BillingCountry = 'Canada' AND InvoiceDate >= '2024-01-01' AND InvoiceDate < '2025-01-01' AND Total >= 1 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 8
+            }
+          ],
+          "answer": "国家为 Canada、2024 年开出且发票金额不低于 1 的发票共有 **8 张**。",
+          "error": null,
+          "elapsedMs": 2889
+        },
+        {
+          "id": "CX-32",
+          "kind": "multi",
+          "question": "媒体类型是 MPEG audio file 并且音乐类型是 Jazz 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track JOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE MediaType.Name = 'MPEG audio file' AND Genre.Name = 'Jazz' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 127
+            }
+          ],
+          "answer": "媒体类型为 MPEG audio file 且音乐类型为 Jazz 的歌曲共有 **127 首**。",
+          "error": null,
+          "elapsedMs": 2354
+        },
+        {
+          "id": "CX-33",
+          "kind": "join3",
+          "question": "员工 Margaret Park 负责的、国家是 USA 的客户，发票明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceLineCount\nFROM Employee e\nJOIN Customer c ON c.SupportRepId = e.EmployeeId\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' AND c.Country = 'USA' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceLineCount": 228
+            }
+          ],
+          "answer": "Margaret Park 负责的、国家为 USA 的客户，其发票明细共有 **228 行**。",
+          "error": null,
+          "elapsedMs": 3807
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "correct": 33,
+      "total": 33,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "CX-01",
+          "kind": "join2",
+          "question": "艺术家 Deep Purple 名下有多少张专辑？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS album_count FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Deep Purple' LIMIT 100",
+          "actualRows": [
+            {
+              "album_count": 11
+            }
+          ],
+          "answer": "艺术家 Deep Purple 名下共有 **11 张专辑**。",
+          "error": null,
+          "elapsedMs": 2690
+        },
+        {
+          "id": "CX-02",
+          "kind": "join2",
+          "question": "媒体类型名称是 Protected AAC audio file 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN MediaType m ON t.MediaTypeId = m.MediaTypeId WHERE m.Name = 'Protected AAC audio file' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 237
+            }
+          ],
+          "answer": "媒体类型名称为 **Protected AAC audio file** 的歌曲共有 **237 首**。",
+          "error": null,
+          "elapsedMs": 2350
+        },
+        {
+          "id": "CX-03",
+          "kind": "join2",
+          "question": "员工 Margaret Park 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS customer_count FROM Customer c JOIN Employee e ON c.SupportRepId = e.EmployeeId WHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "customer_count": 20
+            }
+          ],
+          "answer": "员工 Margaret Park 负责支持的客户共有 **20 位**。",
+          "error": null,
+          "elapsedMs": 2795
+        },
+        {
+          "id": "CX-04",
+          "kind": "join2",
+          "question": "播放列表名称是 Classical 的歌单收录了多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS SongCount\nFROM Playlist p\nJOIN PlaylistTrack pt ON pt.PlaylistId = p.PlaylistId\nWHERE p.Name = 'Classical' LIMIT 100",
+          "actualRows": [
+            {
+              "SongCount": 75
+            }
+          ],
+          "answer": "播放列表名称是 Classical 的歌单共收录了 **75 首**歌曲。",
+          "error": null,
+          "elapsedMs": 4954
+        },
+        {
+          "id": "CX-05",
+          "kind": "join2",
+          "question": "音乐类型名称是 Blues 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Blues' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 81
+            }
+          ],
+          "answer": "音乐类型名称为 Blues 的歌曲共有 **81 首**。",
+          "error": null,
+          "elapsedMs": 2069
+        },
+        {
+          "id": "CX-06",
+          "kind": "join2",
+          "question": "专辑标题是 Big Ones 的专辑属于哪位艺术家？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Artist.Name FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Big Ones' LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Aerosmith"
+            }
+          ],
+          "answer": "专辑标题为 **Big Ones** 的专辑属于艺术家 **Aerosmith**。",
+          "error": null,
+          "elapsedMs": 2986
+        },
+        {
+          "id": "CX-07",
+          "kind": "join3",
+          "question": "艺术家 Deep Purple 一共有多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Album al ON t.AlbumId = al.AlbumId JOIN Artist ar ON al.ArtistId = ar.ArtistId WHERE ar.Name = 'Deep Purple' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 92
+            }
+          ],
+          "answer": "Deep Purple 一共有 92 首歌曲。",
+          "error": null,
+          "elapsedMs": 2312
+        },
+        {
+          "id": "CX-08",
+          "kind": "join3",
+          "question": "音乐类型为 Latin 的歌曲在发票明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Latin' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 386
+            }
+          ],
+          "answer": "音乐类型为 Latin 的歌曲在发票明细里共出现了 **386 行**。",
+          "error": null,
+          "elapsedMs": 2533
+        },
+        {
+          "id": "CX-09",
+          "kind": "join3",
+          "question": "员工 Margaret Park 负责的客户一共开出了多少张发票？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceCount\nFROM Employee e\nJOIN Customer c ON c.SupportRepId = e.EmployeeId\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nWHERE e.FirstName = 'Margaret' AND e.LastName = 'Park' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceCount": 140
+            }
+          ],
+          "answer": "员工 Margaret Park 负责的客户一共开出了 **140 张发票**。",
+          "error": null,
+          "elapsedMs": 3330
+        },
+        {
+          "id": "CX-10",
+          "kind": "join3",
+          "question": "播放列表名称是 Grunge 的歌单里，音乐类型为 Rock 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT t.TrackId) AS track_count\nFROM Playlist p\nJOIN PlaylistTrack pt ON pt.PlaylistId = p.PlaylistId\nJOIN Track t ON t.TrackId = pt.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nWHERE p.Name = 'Grunge' AND g.Name = 'Rock' LIMIT 100",
+          "actualRows": [
+            {
+              "track_count": 14
+            }
+          ],
+          "answer": "播放列表 **Grunge** 中，音乐类型为 **Rock** 的歌曲共有 **14 首**。",
+          "error": null,
+          "elapsedMs": 3513
+        },
+        {
+          "id": "CX-11",
+          "kind": "join2",
+          "question": "播放列表编号为 3 的播放列表里，时长超过 300000 毫秒的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM PlaylistTrack pt JOIN Track t ON pt.TrackId = t.TrackId WHERE pt.PlaylistId = 3 AND t.Milliseconds > 300000 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 212
+            }
+          ],
+          "answer": "播放列表编号为 3 的播放列表中，时长超过 300000 毫秒的歌曲共有 **212 首**。",
+          "error": null,
+          "elapsedMs": 2525
+        },
+        {
+          "id": "CX-12",
+          "kind": "group",
+          "question": "负责支持的客户人数最多的员工是谁？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH EmployeeCustomerCounts AS (\n  SELECT e.EmployeeId, e.FirstName, e.LastName, COUNT(c.CustomerId) AS CustomerCount\n  FROM Employee e\n  LEFT JOIN Customer c ON c.SupportRepId = e.EmployeeId\n  GROUP BY e.EmployeeId, e.FirstName, e.LastName\n), RankedEmployees AS (\n  SELECT EmployeeId, FirstName, LastName, CustomerCount,\n         RANK() OVER (ORDER BY CustomerCount DESC) AS rnk\n  FROM EmployeeCustomerCounts\n)\nSELECT EmployeeId, FirstName, LastName, CustomerCount\nFROM RankedEmployees\nWHERE rnk = 1 LIMIT 1000",
+          "actualRows": [
+            {
+              "EmployeeId": 3,
+              "FirstName": "Jane",
+              "LastName": "Peacock",
+              "CustomerCount": 21
+            }
+          ],
+          "answer": "负责支持客户人数最多的员工是 **Jane Peacock**（员工 ID 3），她一共负责支持 **21 位客户**。",
+          "error": null,
+          "elapsedMs": 7432
+        },
+        {
+          "id": "CX-13",
+          "kind": "group",
+          "question": "歌曲数量最少的媒体类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT MediaType.Name\nFROM Track\nJOIN MediaType ON Track.MediaTypeId = MediaType.MediaTypeId\nGROUP BY MediaType.MediaTypeId, MediaType.Name\nORDER BY COUNT(*) ASC\nLIMIT 1",
+          "actualRows": [
+            {
+              "Name": "Purchased AAC audio file"
+            }
+          ],
+          "answer": "歌曲数量最少的媒体类型是 **Purchased AAC audio file**。",
+          "error": null,
+          "elapsedMs": 3936
+        },
+        {
+          "id": "CX-14",
+          "kind": "group",
+          "question": "发票张数正好是 14 的账单城市有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM (SELECT BillingCity FROM Invoice GROUP BY BillingCity HAVING COUNT(*) = 14) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 6
+            }
+          ],
+          "answer": "发票张数正好是 14 的账单城市共有 **6 个**。",
+          "error": null,
+          "elapsedMs": 2825
+        },
+        {
+          "id": "CX-15",
+          "kind": "having",
+          "question": "专辑数量超过 3 张的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM (SELECT ArtistId FROM Album GROUP BY ArtistId HAVING COUNT(*) > 3) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 12
+            }
+          ],
+          "answer": "专辑数量超过 3 张的艺术家共有 **12 位**。",
+          "error": null,
+          "elapsedMs": 3220
+        },
+        {
+          "id": "CX-16",
+          "kind": "having",
+          "question": "歌曲数量超过 200 首的音乐类型有多少种？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS genre_count\nFROM Genre g\nWHERE g.GenreId IN (\n    SELECT t.GenreId\n    FROM Track t\n    GROUP BY t.GenreId\n    HAVING COUNT(*) > 200\n) LIMIT 1000",
+          "actualRows": [
+            {
+              "genre_count": 4
+            }
+          ],
+          "answer": "歌曲数量超过 200 首的音乐类型共有 **4 种**。",
+          "error": null,
+          "elapsedMs": 3473
+        },
+        {
+          "id": "CX-17",
+          "kind": "topn",
+          "question": "时长最长的 3 首歌曲，按从长到短，名称分别是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 3",
+          "actualRows": [
+            {
+              "Name": "Occupation / Precipice"
+            },
+            {
+              "Name": "Through a Looking Glass"
+            },
+            {
+              "Name": "Greetings from Earth, Pt. 1"
+            }
+          ],
+          "answer": "时长最长的 3 首歌曲，按从长到短依次是：\n\n1. Occupation / Precipice\n2. Through a Looking Glass\n3. Greetings from Earth, Pt. 1",
+          "error": null,
+          "elapsedMs": 2476
+        },
+        {
+          "id": "CX-18",
+          "kind": "topn",
+          "question": "按发票张数从多到少，发票最多的 3 个客户国家依次是哪些？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT c.Country, COUNT(i.InvoiceId) AS InvoiceCount\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.Country\nORDER BY InvoiceCount DESC\nLIMIT 3",
+          "actualRows": [
+            {
+              "Country": "USA",
+              "InvoiceCount": 91
+            },
+            {
+              "Country": "Canada",
+              "InvoiceCount": 56
+            },
+            {
+              "Country": "Brazil",
+              "InvoiceCount": 35
+            }
+          ],
+          "answer": "按发票张数从多到少，发票最多的 3 个客户国家依次是：\n\n1. **USA（美国）** — 91 张\n2. **Canada（加拿大）** — 56 张\n3. **Brazil（巴西）** — 35 张",
+          "error": null,
+          "elapsedMs": 4594
+        },
+        {
+          "id": "CX-19",
+          "kind": "topn",
+          "question": "按发票金额从高到低，金额最高的 3 张发票的发票编号依次是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT InvoiceId FROM Invoice ORDER BY Total DESC LIMIT 3",
+          "actualRows": [
+            {
+              "InvoiceId": 404
+            },
+            {
+              "InvoiceId": 299
+            },
+            {
+              "InvoiceId": 96
+            }
+          ],
+          "answer": "按发票金额从高到低，金额最高的 3 张发票编号依次是：**404、299、96**。",
+          "error": null,
+          "elapsedMs": 2971
+        },
+        {
+          "id": "CX-20",
+          "kind": "subquery",
+          "question": "时长高于全部歌曲平均时长的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track) LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 494
+            }
+          ],
+          "answer": "时长高于全部歌曲平均时长的歌曲共有 **494 首**。",
+          "error": null,
+          "elapsedMs": 2774
+        },
+        {
+          "id": "CX-21",
+          "kind": "subquery",
+          "question": "先算出每位客户的发票总额，再找出高于这些总额平均值的客户，这样的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH CustomerTotals AS (\n  SELECT CustomerId, SUM(Total) AS TotalAmount\n  FROM Invoice\n  GROUP BY CustomerId\n)\nSELECT COUNT(*) AS CustomerCount\nFROM CustomerTotals\nWHERE TotalAmount > (SELECT AVG(TotalAmount) FROM CustomerTotals) LIMIT 1000",
+          "actualRows": [
+            {
+              "CustomerCount": 22
+            }
+          ],
+          "answer": "共有 **22 位**客户。\n\n计算方式：先按客户汇总发票总额，再取这些客户总额的平均值，最后统计总额高于该平均值的客户数量，结果为 22 位。",
+          "error": null,
+          "elapsedMs": 8107
+        },
+        {
+          "id": "CX-22",
+          "kind": "subquery",
+          "question": "没有负责任何客户的员工有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS EmployeeCount\nFROM Employee e\nLEFT JOIN Customer c ON e.EmployeeId = c.SupportRepId\nWHERE c.CustomerId IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "EmployeeCount": 5
+            }
+          ],
+          "answer": "没有负责任何客户的员工共有 **5 位**。",
+          "error": null,
+          "elapsedMs": 3470
+        },
+        {
+          "id": "CX-23",
+          "kind": "cte",
+          "question": "至少有 2 张专辑的艺术家，他们的专辑加在一起一共有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Album WHERE ArtistId IN (SELECT ArtistId FROM Album GROUP BY ArtistId HAVING COUNT(*) >= 2) LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 199
+            }
+          ],
+          "answer": "至少有 2 张专辑的艺术家，他们的专辑加在一起共有 **199 张**。",
+          "error": null,
+          "elapsedMs": 3181
+        },
+        {
+          "id": "CX-24",
+          "kind": "cte",
+          "question": "把同一位客户名下的发票金额全部相加，总和超过 40 的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM (SELECT CustomerId FROM Invoice GROUP BY CustomerId HAVING SUM(Total) > 40) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "COUNT(*)": 14
+            }
+          ],
+          "answer": "共有 **14 位**客户的发票金额总和超过 40。",
+          "error": null,
+          "elapsedMs": 4029
+        },
+        {
+          "id": "CX-25",
+          "kind": "cte",
+          "question": "按播放列表编号统计，曲目条数超过 10 的播放列表有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS PlaylistCount\nFROM (\n    SELECT PlaylistId\n    FROM PlaylistTrack\n    GROUP BY PlaylistId\n    HAVING COUNT(*) > 10\n) AS t LIMIT 1000",
+          "actualRows": [
+            {
+              "PlaylistCount": 12
+            }
+          ],
+          "answer": "按播放列表编号统计，曲目条数超过 10 的播放列表共有 **12 个**。",
+          "error": null,
+          "elapsedMs": 4128
+        },
+        {
+          "id": "CX-26",
+          "kind": "window",
+          "question": "按歌曲数量从高到低，排名第 2 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH genre_song_counts AS (\n  SELECT g.GenreId, g.Name, COUNT(t.TrackId) AS song_count\n  FROM Genre g\n  LEFT JOIN Track t ON g.GenreId = t.GenreId\n  GROUP BY g.GenreId, g.Name\n),\nranked_genres AS (\n  SELECT Name, DENSE_RANK() OVER (ORDER BY song_count DESC) AS rnk\n  FROM genre_song_counts\n)\nSELECT Name\nFROM ranked_genres\nWHERE rnk = 2 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Latin"
+            }
+          ],
+          "answer": "按歌曲数量从高到低排名，第 2 的音乐类型是 **Latin（拉丁）**。",
+          "error": null,
+          "elapsedMs": 10670
+        },
+        {
+          "id": "CX-27",
+          "kind": "window",
+          "question": "按专辑数量从高到低，排名第 2 的艺术家名字是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name\nFROM (\n  SELECT Artist.Name,\n         DENSE_RANK() OVER (ORDER BY COUNT(Album.AlbumId) DESC) AS rnk\n  FROM Artist\n  JOIN Album ON Artist.ArtistId = Album.ArtistId\n  GROUP BY Artist.ArtistId, Artist.Name\n) AS t\nWHERE rnk = 2 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Led Zeppelin"
+            }
+          ],
+          "answer": "按专辑数量从高到低排名，第 2 名的艺术家是 **Led Zeppelin**。",
+          "error": null,
+          "elapsedMs": 21617
+        },
+        {
+          "id": "CX-28",
+          "kind": "window",
+          "question": "按歌曲数量从高到低，排名第 3 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH GenreTrackCount AS (\n  SELECT g.GenreId, g.Name, COUNT(*) AS track_count\n  FROM Genre g\n  JOIN Track t ON t.GenreId = g.GenreId\n  GROUP BY g.GenreId, g.Name\n), RankedGenres AS (\n  SELECT Name, DENSE_RANK() OVER (ORDER BY track_count DESC) AS rnk\n  FROM GenreTrackCount\n)\nSELECT Name\nFROM RankedGenres\nWHERE rnk = 3 LIMIT 1000",
+          "actualRows": [
+            {
+              "Name": "Metal"
+            }
+          ],
+          "answer": "按歌曲数量从高到低排名，第 3 的音乐类型是 **Metal**。",
+          "error": null,
+          "elapsedMs": 9005
+        },
+        {
+          "id": "CX-29",
+          "kind": "tie",
+          "question": "按客户人数排名，并列第一的城市有多少个？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "WITH CityCounts AS (\n  SELECT City, COUNT(*) AS CustomerCount\n  FROM Customer\n  WHERE City IS NOT NULL\n  GROUP BY City\n),\nRankedCities AS (\n  SELECT City, CustomerCount, RANK() OVER (ORDER BY CustomerCount DESC) AS rnk\n  FROM CityCounts\n)\nSELECT COUNT(*) AS TiedFirstCityCount\nFROM RankedCities\nWHERE rnk = 1 LIMIT 1000",
+          "actualRows": [
+            {
+              "TiedFirstCityCount": 6
+            }
+          ],
+          "answer": "按客户人数排名，并列第一的城市共有 **6 个**。",
+          "error": null,
+          "elapsedMs": 6160
+        },
+        {
+          "id": "CX-30",
+          "kind": "multi",
+          "question": "音乐类型为 Latin、单价为 0.99 并且时长超过 200000 毫秒的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Latin' AND Track.UnitPrice = 0.99 AND Track.Milliseconds > 200000 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 400
+            }
+          ],
+          "answer": "共有 **400 首**歌曲满足条件：音乐类型为 Latin、单价 0.99、时长超过 200000 毫秒。",
+          "error": null,
+          "elapsedMs": 2936
+        },
+        {
+          "id": "CX-31",
+          "kind": "multi",
+          "question": "国家是 Canada、2024 年开出且发票金额不低于 1 的发票有多少张？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Invoice WHERE BillingCountry = 'Canada' AND InvoiceDate >= '2024-01-01' AND InvoiceDate < '2025-01-01' AND Total >= 1 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 8
+            }
+          ],
+          "answer": "国家为 Canada、2024 年开出且发票金额不低于 1 的发票共有 **8 张**。",
+          "error": null,
+          "elapsedMs": 3112
+        },
+        {
+          "id": "CX-32",
+          "kind": "multi",
+          "question": "媒体类型是 MPEG audio file 并且音乐类型是 Jazz 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS count FROM Track t JOIN MediaType m ON t.MediaTypeId = m.MediaTypeId JOIN Genre g ON t.GenreId = g.GenreId WHERE m.Name = 'MPEG audio file' AND g.Name = 'Jazz' LIMIT 100",
+          "actualRows": [
+            {
+              "count": 127
+            }
+          ],
+          "answer": "媒体类型为 MPEG audio file 且音乐类型为 Jazz 的歌曲共有 **127 首**。",
+          "error": null,
+          "elapsedMs": 2923
+        },
+        {
+          "id": "CX-33",
+          "kind": "join3",
+          "question": "员工 Margaret Park 负责的、国家是 USA 的客户，发票明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceLineCount\nFROM Employee e\nJOIN Customer c ON c.SupportRepId = e.EmployeeId\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nWHERE e.FirstName = 'Margaret'\n  AND e.LastName = 'Park'\n  AND c.Country = 'USA' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceLineCount": 228
+            }
+          ],
+          "answer": "员工 Margaret Park 负责的、国家为 USA 的客户，其发票明细共有 **228 行**。",
+          "error": null,
+          "elapsedMs": 3848
+        }
+      ]
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-10-09",
+  "gitCommit": "f27c3e36c7b4c8de07d60a5672a9a48b30b6f7ef"
+}

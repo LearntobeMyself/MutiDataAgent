@@ -1,0 +1,995 @@
+{
+  "tag": "after",
+  "endpoint": "http://127.0.0.1:8080/api/rag/ask",
+  "startedAt": "2026-11-21T21:51:20",
+  "rounds": 3,
+  "levels": [
+    20,
+    40,
+    60
+  ],
+  "samplesPerLevel": 40,
+  "note": "Cold and hot are separate. Cold uses unique question strings so embedding cache cannot help. Hot warms then repeats one question. /api/rag/ask avoids SQL intent misrouting. Higher sample count reduces single-outlier p95 bias.",
+  "roundDetails": [
+    {
+      "round": 1,
+      "cold": [
+        {
+          "mode": "cold",
+          "concurrency": 20,
+          "samples": 40,
+          "ok": 33,
+          "failed": 7,
+          "errorRate": 0.175,
+          "p50Ms": 5710.2,
+          "p95Ms": 9657.2,
+          "p99Ms": 15423.2,
+          "maxMs": 18308.7,
+          "meanMs": 5756.2,
+          "embeddingP50Ms": 998.5,
+          "embeddingP95Ms": 3973.4,
+          "retrievalP50Ms": 53.5,
+          "retrievalP95Ms": 86.3,
+          "llmP50Ms": 3378.5,
+          "llmP95Ms": 7308.9,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 24.344,
+          "okRps": 1.356
+        },
+        {
+          "mode": "cold",
+          "concurrency": 40,
+          "samples": 40,
+          "ok": 34,
+          "failed": 6,
+          "errorRate": 0.15,
+          "p50Ms": 7761.4,
+          "p95Ms": 10094.3,
+          "p99Ms": 10308.3,
+          "maxMs": 10404.3,
+          "meanMs": 7115.9,
+          "embeddingP50Ms": 3499.5,
+          "embeddingP95Ms": 6315.8,
+          "retrievalP50Ms": 62.5,
+          "retrievalP95Ms": 78.1,
+          "llmP50Ms": 3191.0,
+          "llmP95Ms": 6397.4,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 10.531,
+          "okRps": 3.228
+        },
+        {
+          "mode": "cold",
+          "concurrency": 60,
+          "samples": 60,
+          "ok": 46,
+          "failed": 14,
+          "errorRate": 0.2333,
+          "p50Ms": 10435.2,
+          "p95Ms": 17393.9,
+          "p99Ms": 51389.6,
+          "maxMs": 74583.0,
+          "meanMs": 11497.3,
+          "embeddingP50Ms": 6479.5,
+          "embeddingP95Ms": 10289.6,
+          "retrievalP50Ms": 54.0,
+          "retrievalP95Ms": 77.1,
+          "llmP50Ms": 3462.5,
+          "llmP95Ms": 8778.5,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 74.662,
+          "okRps": 0.616
+        }
+      ],
+      "hot": [
+        {
+          "mode": "hot",
+          "concurrency": 20,
+          "samples": 40,
+          "ok": 40,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2578.2,
+          "p95Ms": 3117.1,
+          "p99Ms": 3341.4,
+          "maxMs": 3436.0,
+          "meanMs": 2557.8,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 104.0,
+          "retrievalP95Ms": 187.0,
+          "llmP50Ms": 2404.0,
+          "llmP95Ms": 3035.3,
+          "sampleErrors": [],
+          "wallSeconds": 6.134,
+          "okRps": 6.522
+        },
+        {
+          "mode": "hot",
+          "concurrency": 40,
+          "samples": 40,
+          "ok": 40,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2805.6,
+          "p95Ms": 3222.1,
+          "p99Ms": 3519.7,
+          "maxMs": 3541.3,
+          "meanMs": 2797.2,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 322.0,
+          "retrievalP95Ms": 360.3,
+          "llmP50Ms": 2491.0,
+          "llmP95Ms": 2856.7,
+          "sampleErrors": [],
+          "wallSeconds": 3.567,
+          "okRps": 11.215
+        },
+        {
+          "mode": "hot",
+          "concurrency": 60,
+          "samples": 60,
+          "ok": 60,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2984.2,
+          "p95Ms": 3507.5,
+          "p99Ms": 3865.2,
+          "maxMs": 4255.9,
+          "meanMs": 3003.9,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 415.0,
+          "retrievalP95Ms": 508.3,
+          "llmP50Ms": 2547.5,
+          "llmP95Ms": 3140.0,
+          "sampleErrors": [],
+          "wallSeconds": 4.396,
+          "okRps": 13.65
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "cold": [
+        {
+          "mode": "cold",
+          "concurrency": 20,
+          "samples": 40,
+          "ok": 31,
+          "failed": 9,
+          "errorRate": 0.225,
+          "p50Ms": 3805.7,
+          "p95Ms": 10894.2,
+          "p99Ms": 16324.3,
+          "maxMs": 18499.4,
+          "meanMs": 5235.1,
+          "embeddingP50Ms": 814.5,
+          "embeddingP95Ms": 3361.8,
+          "retrievalP50Ms": 61.5,
+          "retrievalP95Ms": 77.0,
+          "llmP50Ms": 3148.0,
+          "llmP95Ms": 8762.8,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 18.577,
+          "okRps": 1.669
+        },
+        {
+          "mode": "cold",
+          "concurrency": 40,
+          "samples": 40,
+          "ok": 33,
+          "failed": 7,
+          "errorRate": 0.175,
+          "p50Ms": 6626.1,
+          "p95Ms": 22314.4,
+          "p99Ms": 26898.6,
+          "maxMs": 28284.1,
+          "meanMs": 8598.3,
+          "embeddingP50Ms": 3143.0,
+          "embeddingP95Ms": 5810.2,
+          "retrievalP50Ms": 67.5,
+          "retrievalP95Ms": 92.3,
+          "llmP50Ms": 3531.5,
+          "llmP95Ms": 18169.5,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 28.386,
+          "okRps": 1.163
+        },
+        {
+          "mode": "cold",
+          "concurrency": 60,
+          "samples": 60,
+          "ok": 50,
+          "failed": 10,
+          "errorRate": 0.1667,
+          "p50Ms": 8791.9,
+          "p95Ms": 16864.8,
+          "p99Ms": 33815.0,
+          "maxMs": 52953.8,
+          "meanMs": 9743.4,
+          "embeddingP50Ms": 5227.5,
+          "embeddingP95Ms": 9352.3,
+          "retrievalP50Ms": 68.5,
+          "retrievalP95Ms": 90.1,
+          "llmP50Ms": 3224.5,
+          "llmP95Ms": 10509.1,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 53.051,
+          "okRps": 0.942
+        }
+      ],
+      "hot": [
+        {
+          "mode": "hot",
+          "concurrency": 20,
+          "samples": 40,
+          "ok": 40,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2655.7,
+          "p95Ms": 3012.2,
+          "p99Ms": 3213.6,
+          "maxMs": 3342.1,
+          "meanMs": 2564.5,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 82.0,
+          "retrievalP95Ms": 236.4,
+          "llmP50Ms": 2474.0,
+          "llmP95Ms": 2790.5,
+          "sampleErrors": [],
+          "wallSeconds": 6.057,
+          "okRps": 6.604
+        },
+        {
+          "mode": "hot",
+          "concurrency": 40,
+          "samples": 40,
+          "ok": 40,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2646.9,
+          "p95Ms": 3258.1,
+          "p99Ms": 3406.9,
+          "maxMs": 3501.0,
+          "meanMs": 2735.1,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 364.5,
+          "retrievalP95Ms": 424.6,
+          "llmP50Ms": 2274.0,
+          "llmP95Ms": 2877.3,
+          "sampleErrors": [],
+          "wallSeconds": 3.506,
+          "okRps": 11.409
+        },
+        {
+          "mode": "hot",
+          "concurrency": 60,
+          "samples": 60,
+          "ok": 60,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 3051.2,
+          "p95Ms": 3672.8,
+          "p99Ms": 4036.5,
+          "maxMs": 4055.0,
+          "meanMs": 3086.6,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 478.0,
+          "retrievalP95Ms": 526.2,
+          "llmP50Ms": 2566.0,
+          "llmP95Ms": 3206.2,
+          "sampleErrors": [],
+          "wallSeconds": 4.107,
+          "okRps": 14.608
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "cold": [
+        {
+          "mode": "cold",
+          "concurrency": 20,
+          "samples": 40,
+          "ok": 32,
+          "failed": 8,
+          "errorRate": 0.2,
+          "p50Ms": 4575.2,
+          "p95Ms": 9029.8,
+          "p99Ms": 16853.7,
+          "maxMs": 17807.7,
+          "meanMs": 5106.0,
+          "embeddingP50Ms": 676.0,
+          "embeddingP95Ms": 2913.1,
+          "retrievalP50Ms": 47.5,
+          "retrievalP95Ms": 87.0,
+          "llmP50Ms": 3135.5,
+          "llmP95Ms": 8690.6,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 23.067,
+          "okRps": 1.387
+        },
+        {
+          "mode": "cold",
+          "concurrency": 40,
+          "samples": 40,
+          "ok": 35,
+          "failed": 5,
+          "errorRate": 0.125,
+          "p50Ms": 6920.2,
+          "p95Ms": 13403.5,
+          "p99Ms": 31342.6,
+          "maxMs": 40478.0,
+          "meanMs": 8083.6,
+          "embeddingP50Ms": 3409.5,
+          "embeddingP95Ms": 6086.6,
+          "retrievalP50Ms": 49.5,
+          "retrievalP95Ms": 84.4,
+          "llmP50Ms": 2984.0,
+          "llmP95Ms": 9338.6,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 40.536,
+          "okRps": 0.863
+        },
+        {
+          "mode": "cold",
+          "concurrency": 60,
+          "samples": 60,
+          "ok": 50,
+          "failed": 10,
+          "errorRate": 0.1667,
+          "p50Ms": 9109.9,
+          "p95Ms": 14728.3,
+          "p99Ms": 26162.8,
+          "maxMs": 39922.1,
+          "meanMs": 9470.5,
+          "embeddingP50Ms": 5026.5,
+          "embeddingP95Ms": 9227.5,
+          "retrievalP50Ms": 61.0,
+          "retrievalP95Ms": 83.1,
+          "llmP50Ms": 3120.0,
+          "llmP95Ms": 10866.5,
+          "sampleErrors": [
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题",
+            "证据不足，文档没有直接回答这个问题"
+          ],
+          "wallSeconds": 40.051,
+          "okRps": 1.248
+        }
+      ],
+      "hot": [
+        {
+          "mode": "hot",
+          "concurrency": 20,
+          "samples": 40,
+          "ok": 40,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2494.4,
+          "p95Ms": 3096.6,
+          "p99Ms": 3206.6,
+          "maxMs": 3226.9,
+          "meanMs": 2532.5,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 135.0,
+          "retrievalP95Ms": 295.6,
+          "llmP50Ms": 2314.5,
+          "llmP95Ms": 2861.1,
+          "sampleErrors": [],
+          "wallSeconds": 5.933,
+          "okRps": 6.742
+        },
+        {
+          "mode": "hot",
+          "concurrency": 40,
+          "samples": 40,
+          "ok": 40,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 2738.8,
+          "p95Ms": 3567.2,
+          "p99Ms": 3701.6,
+          "maxMs": 3714.8,
+          "meanMs": 2816.5,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 322.0,
+          "retrievalP95Ms": 354.4,
+          "llmP50Ms": 2398.5,
+          "llmP95Ms": 3197.9,
+          "sampleErrors": [],
+          "wallSeconds": 3.791,
+          "okRps": 10.552
+        },
+        {
+          "mode": "hot",
+          "concurrency": 60,
+          "samples": 60,
+          "ok": 60,
+          "failed": 0,
+          "errorRate": 0.0,
+          "p50Ms": 3120.8,
+          "p95Ms": 3799.5,
+          "p99Ms": 4062.8,
+          "maxMs": 4200.1,
+          "meanMs": 3180.8,
+          "embeddingP50Ms": 0.0,
+          "embeddingP95Ms": 0.0,
+          "retrievalP50Ms": 466.5,
+          "retrievalP95Ms": 550.0,
+          "llmP50Ms": 2686.5,
+          "llmP95Ms": 3307.7,
+          "sampleErrors": [],
+          "wallSeconds": 4.352,
+          "okRps": 13.786
+        }
+      ]
+    }
+  ],
+  "coldSummary": [
+    {
+      "mode": "cold",
+      "concurrency": 20,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 4697.0,
+        "stdev": 958.1,
+        "min": 3805.7,
+        "max": 5710.2,
+        "n": 3,
+        "median": 4575.2
+      },
+      "p95Ms": {
+        "mean": 9860.4,
+        "stdev": 948.7,
+        "min": 9029.8,
+        "max": 10894.2,
+        "n": 3,
+        "median": 9657.2
+      },
+      "embeddingP95Ms": {
+        "mean": 3416.1,
+        "stdev": 532.2,
+        "min": 2913.1,
+        "max": 3973.4,
+        "n": 3,
+        "median": 3361.8
+      },
+      "retrievalP95Ms": {
+        "mean": 83.4,
+        "stdev": 5.6,
+        "min": 77.0,
+        "max": 87.0,
+        "n": 3,
+        "median": 86.3
+      },
+      "llmP95Ms": {
+        "mean": 8254.1,
+        "stdev": 819.4,
+        "min": 7308.9,
+        "max": 8762.8,
+        "n": 3,
+        "median": 8690.6
+      },
+      "errorRate": {
+        "mean": 0.2,
+        "stdev": 0.0,
+        "min": 0.2,
+        "max": 0.2,
+        "n": 3,
+        "median": 0.2
+      },
+      "okSum": 96,
+      "sampleSum": 120,
+      "perRound": [
+        {
+          "p50Ms": 5710.2,
+          "p95Ms": 9657.2,
+          "embeddingP95Ms": 3973.4,
+          "llmP95Ms": 7308.9,
+          "errorRate": 0.175,
+          "ok": 33,
+          "samples": 40
+        },
+        {
+          "p50Ms": 3805.7,
+          "p95Ms": 10894.2,
+          "embeddingP95Ms": 3361.8,
+          "llmP95Ms": 8762.8,
+          "errorRate": 0.225,
+          "ok": 31,
+          "samples": 40
+        },
+        {
+          "p50Ms": 4575.2,
+          "p95Ms": 9029.8,
+          "embeddingP95Ms": 2913.1,
+          "llmP95Ms": 8690.6,
+          "errorRate": 0.2,
+          "ok": 32,
+          "samples": 40
+        }
+      ]
+    },
+    {
+      "mode": "cold",
+      "concurrency": 40,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 7102.6,
+        "stdev": 589.2,
+        "min": 6626.1,
+        "max": 7761.4,
+        "n": 3,
+        "median": 6920.2
+      },
+      "p95Ms": {
+        "mean": 15270.7,
+        "stdev": 6320.4,
+        "min": 10094.3,
+        "max": 22314.4,
+        "n": 3,
+        "median": 13403.5
+      },
+      "embeddingP95Ms": {
+        "mean": 6070.9,
+        "stdev": 253.2,
+        "min": 5810.2,
+        "max": 6315.8,
+        "n": 3,
+        "median": 6086.6
+      },
+      "retrievalP95Ms": {
+        "mean": 84.9,
+        "stdev": 7.1,
+        "min": 78.1,
+        "max": 92.3,
+        "n": 3,
+        "median": 84.4
+      },
+      "llmP95Ms": {
+        "mean": 11301.8,
+        "stdev": 6126.7,
+        "min": 6397.4,
+        "max": 18169.5,
+        "n": 3,
+        "median": 9338.6
+      },
+      "errorRate": {
+        "mean": 0.1,
+        "stdev": 0.0,
+        "min": 0.1,
+        "max": 0.2,
+        "n": 3,
+        "median": 0.1
+      },
+      "okSum": 102,
+      "sampleSum": 120,
+      "perRound": [
+        {
+          "p50Ms": 7761.4,
+          "p95Ms": 10094.3,
+          "embeddingP95Ms": 6315.8,
+          "llmP95Ms": 6397.4,
+          "errorRate": 0.15,
+          "ok": 34,
+          "samples": 40
+        },
+        {
+          "p50Ms": 6626.1,
+          "p95Ms": 22314.4,
+          "embeddingP95Ms": 5810.2,
+          "llmP95Ms": 18169.5,
+          "errorRate": 0.175,
+          "ok": 33,
+          "samples": 40
+        },
+        {
+          "p50Ms": 6920.2,
+          "p95Ms": 13403.5,
+          "embeddingP95Ms": 6086.6,
+          "llmP95Ms": 9338.6,
+          "errorRate": 0.125,
+          "ok": 35,
+          "samples": 40
+        }
+      ]
+    },
+    {
+      "mode": "cold",
+      "concurrency": 60,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 9445.7,
+        "stdev": 871.6,
+        "min": 8791.9,
+        "max": 10435.2,
+        "n": 3,
+        "median": 9109.9
+      },
+      "p95Ms": {
+        "mean": 16329.0,
+        "stdev": 1411.3,
+        "min": 14728.3,
+        "max": 17393.9,
+        "n": 3,
+        "median": 16864.8
+      },
+      "embeddingP95Ms": {
+        "mean": 9623.1,
+        "stdev": 580.5,
+        "min": 9227.5,
+        "max": 10289.6,
+        "n": 3,
+        "median": 9352.3
+      },
+      "retrievalP95Ms": {
+        "mean": 83.4,
+        "stdev": 6.5,
+        "min": 77.1,
+        "max": 90.1,
+        "n": 3,
+        "median": 83.1
+      },
+      "llmP95Ms": {
+        "mean": 10051.4,
+        "stdev": 1116.7,
+        "min": 8778.5,
+        "max": 10866.5,
+        "n": 3,
+        "median": 10509.1
+      },
+      "errorRate": {
+        "mean": 0.2,
+        "stdev": 0.0,
+        "min": 0.2,
+        "max": 0.2,
+        "n": 3,
+        "median": 0.2
+      },
+      "okSum": 146,
+      "sampleSum": 180,
+      "perRound": [
+        {
+          "p50Ms": 10435.2,
+          "p95Ms": 17393.9,
+          "embeddingP95Ms": 10289.6,
+          "llmP95Ms": 8778.5,
+          "errorRate": 0.2333,
+          "ok": 46,
+          "samples": 60
+        },
+        {
+          "p50Ms": 8791.9,
+          "p95Ms": 16864.8,
+          "embeddingP95Ms": 9352.3,
+          "llmP95Ms": 10509.1,
+          "errorRate": 0.1667,
+          "ok": 50,
+          "samples": 60
+        },
+        {
+          "p50Ms": 9109.9,
+          "p95Ms": 14728.3,
+          "embeddingP95Ms": 9227.5,
+          "llmP95Ms": 10866.5,
+          "errorRate": 0.1667,
+          "ok": 50,
+          "samples": 60
+        }
+      ]
+    }
+  ],
+  "hotSummary": [
+    {
+      "mode": "hot",
+      "concurrency": 20,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 2576.1,
+        "stdev": 80.7,
+        "min": 2494.4,
+        "max": 2655.7,
+        "n": 3,
+        "median": 2578.2
+      },
+      "p95Ms": {
+        "mean": 3075.3,
+        "stdev": 55.6,
+        "min": 3012.2,
+        "max": 3117.1,
+        "n": 3,
+        "median": 3096.6
+      },
+      "embeddingP95Ms": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3,
+        "median": 0.0
+      },
+      "retrievalP95Ms": {
+        "mean": 239.7,
+        "stdev": 54.4,
+        "min": 187.0,
+        "max": 295.6,
+        "n": 3,
+        "median": 236.4
+      },
+      "llmP95Ms": {
+        "mean": 2895.6,
+        "stdev": 126.0,
+        "min": 2790.5,
+        "max": 3035.3,
+        "n": 3,
+        "median": 2861.1
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3,
+        "median": 0.0
+      },
+      "okSum": 120,
+      "sampleSum": 120,
+      "perRound": [
+        {
+          "p50Ms": 2578.2,
+          "p95Ms": 3117.1,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 3035.3,
+          "errorRate": 0.0,
+          "ok": 40,
+          "samples": 40
+        },
+        {
+          "p50Ms": 2655.7,
+          "p95Ms": 3012.2,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 2790.5,
+          "errorRate": 0.0,
+          "ok": 40,
+          "samples": 40
+        },
+        {
+          "p50Ms": 2494.4,
+          "p95Ms": 3096.6,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 2861.1,
+          "errorRate": 0.0,
+          "ok": 40,
+          "samples": 40
+        }
+      ]
+    },
+    {
+      "mode": "hot",
+      "concurrency": 40,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 2730.4,
+        "stdev": 79.7,
+        "min": 2646.9,
+        "max": 2805.6,
+        "n": 3,
+        "median": 2738.8
+      },
+      "p95Ms": {
+        "mean": 3349.1,
+        "stdev": 189.7,
+        "min": 3222.1,
+        "max": 3567.2,
+        "n": 3,
+        "median": 3258.1
+      },
+      "embeddingP95Ms": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3,
+        "median": 0.0
+      },
+      "retrievalP95Ms": {
+        "mean": 379.8,
+        "stdev": 38.9,
+        "min": 354.4,
+        "max": 424.6,
+        "n": 3,
+        "median": 360.3
+      },
+      "llmP95Ms": {
+        "mean": 2977.3,
+        "stdev": 191.3,
+        "min": 2856.7,
+        "max": 3197.9,
+        "n": 3,
+        "median": 2877.3
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3,
+        "median": 0.0
+      },
+      "okSum": 120,
+      "sampleSum": 120,
+      "perRound": [
+        {
+          "p50Ms": 2805.6,
+          "p95Ms": 3222.1,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 2856.7,
+          "errorRate": 0.0,
+          "ok": 40,
+          "samples": 40
+        },
+        {
+          "p50Ms": 2646.9,
+          "p95Ms": 3258.1,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 2877.3,
+          "errorRate": 0.0,
+          "ok": 40,
+          "samples": 40
+        },
+        {
+          "p50Ms": 2738.8,
+          "p95Ms": 3567.2,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 3197.9,
+          "errorRate": 0.0,
+          "ok": 40,
+          "samples": 40
+        }
+      ]
+    },
+    {
+      "mode": "hot",
+      "concurrency": 60,
+      "rounds": 3,
+      "p50Ms": {
+        "mean": 3052.1,
+        "stdev": 68.3,
+        "min": 2984.2,
+        "max": 3120.8,
+        "n": 3,
+        "median": 3051.2
+      },
+      "p95Ms": {
+        "mean": 3659.9,
+        "stdev": 146.4,
+        "min": 3507.5,
+        "max": 3799.5,
+        "n": 3,
+        "median": 3672.8
+      },
+      "embeddingP95Ms": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3,
+        "median": 0.0
+      },
+      "retrievalP95Ms": {
+        "mean": 528.2,
+        "stdev": 20.9,
+        "min": 508.3,
+        "max": 550.0,
+        "n": 3,
+        "median": 526.2
+      },
+      "llmP95Ms": {
+        "mean": 3218.0,
+        "stdev": 84.5,
+        "min": 3140.0,
+        "max": 3307.7,
+        "n": 3,
+        "median": 3206.2
+      },
+      "errorRate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3,
+        "median": 0.0
+      },
+      "okSum": 180,
+      "sampleSum": 180,
+      "perRound": [
+        {
+          "p50Ms": 2984.2,
+          "p95Ms": 3507.5,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 3140.0,
+          "errorRate": 0.0,
+          "ok": 60,
+          "samples": 60
+        },
+        {
+          "p50Ms": 3051.2,
+          "p95Ms": 3672.8,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 3206.2,
+          "errorRate": 0.0,
+          "ok": 60,
+          "samples": 60
+        },
+        {
+          "p50Ms": 3120.8,
+          "p95Ms": 3799.5,
+          "embeddingP95Ms": 0.0,
+          "llmP95Ms": 3307.7,
+          "errorRate": 0.0,
+          "ok": 60,
+          "samples": 60
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-21T22:00:20"
+}

@@ -1,0 +1,168 @@
+{
+  "split": "holdout",
+  "ask": "http://localhost:8080/api/ask",
+  "note": "不并入 dev 的 C2。不改阈值或 Top-K。",
+  "scripts": [
+    {
+      "id": "DG-A",
+      "turns": [
+        {
+          "id": "DG-A1",
+          "question": "客户 LastName 是 Gruber 的 FirstName 和 LastName 是什么？只要一行。",
+          "expect": "contains",
+          "contains": ["Astrid", "Gruber"],
+          "resolvedContains": ["Gruber"]
+        },
+        {
+          "id": "DG-A2",
+          "question": "她在2025年有多少张发票？按 Invoice 表计数，用 YEAR(InvoiceDate) 判断年份，一张发票算一行。",
+          "expect": "value",
+          "value": 1,
+          "resolvedContains": ["Astrid Gruber", "2025"]
+        },
+        {
+          "id": "DG-A3",
+          "question": "还是去年",
+          "expect": "value",
+          "value": 3,
+          "resolvedContains": ["Astrid Gruber", "2024"]
+        },
+        {
+          "id": "DG-A4",
+          "question": "换成今年",
+          "expect": "zero",
+          "resolvedContains": ["Astrid Gruber"]
+        },
+        {
+          "id": "DG-A5",
+          "question": "他的发票总额是多少？",
+          "expect": "value",
+          "value": 42.62,
+          "resolvedContains": ["Astrid Gruber", "发票总额"]
+        },
+        {
+          "id": "DG-A6",
+          "question": "那个的客服代表是谁？返回员工的 FirstName 和 LastName。",
+          "expect": "contains",
+          "contains": ["Steve", "Johnson"],
+          "resolvedContains": ["Astrid Gruber"]
+        },
+        {
+          "id": "DG-A7",
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "expect": "contains",
+          "contains": ["V5.0"],
+          "resolvedContains": ["蓝牙"],
+          "resolvedExcludes": ["Astrid", "Gruber"]
+        }
+      ]
+    },
+    {
+      "id": "DG-B",
+      "turns": [
+        {
+          "id": "DG-B1",
+          "question": "从 Album 表查询 Title 为 Let There Be Rock 的专辑名称，只要一行。",
+          "expect": "contains",
+          "contains": ["Let There Be Rock"],
+          "resolvedContains": ["Let There Be Rock"]
+        },
+        {
+          "id": "DG-B2",
+          "question": "这张专辑有多少首歌曲？按 Track 表计数。",
+          "expect": "value",
+          "value": 8,
+          "resolvedContains": ["Let There Be Rock"]
+        },
+        {
+          "id": "DG-B3",
+          "question": "再加一个条件：时长大于 300000 毫秒",
+          "expect": "value",
+          "value": 5,
+          "resolvedContains": ["Let There Be Rock", "300000"]
+        },
+        {
+          "id": "DG-B4",
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "expect": "contains",
+          "contains": ["V5.0"],
+          "resolvedContains": ["蓝牙"],
+          "resolvedExcludes": ["Let There Be Rock"]
+        },
+        {
+          "id": "DG-B5",
+          "question": "这张专辑的艺术家是谁？只要艺术家名称。",
+          "expect": "contains",
+          "contains": ["AC/DC"],
+          "resolvedContains": ["Let There Be Rock"]
+        },
+        {
+          "id": "DG-B6",
+          "question": "那个有多少张专辑？按 Album 表计数。",
+          "expect": "value",
+          "value": 2,
+          "resolvedContains": ["AC/DC"]
+        }
+      ]
+    },
+    {
+      "id": "DG-C",
+      "turns": [
+        {
+          "id": "DG-C1",
+          "question": "Portable BT Speaker 用户手册里写的蓝牙版本是什么？",
+          "expect": "contains",
+          "contains": ["V5.0"],
+          "resolvedContains": ["蓝牙"]
+        },
+        {
+          "id": "DG-C2",
+          "question": "客户 LastName 是 Cunningham 的 FirstName 和 LastName 是什么？只要一行。",
+          "expect": "contains",
+          "contains": ["Richard", "Cunningham"],
+          "resolvedContains": ["Cunningham"]
+        },
+        {
+          "id": "DG-C3",
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "expect": "value",
+          "value": 7,
+          "resolvedContains": ["Richard Cunningham"]
+        },
+        {
+          "id": "DG-C4",
+          "question": "再加一个条件：只统计 YEAR(InvoiceDate) = 2024",
+          "expect": "value",
+          "value": 2,
+          "resolvedContains": ["Richard Cunningham", "2024"]
+        },
+        {
+          "id": "DG-C5",
+          "question": "还是去年",
+          "expect": "value",
+          "value": 1,
+          "resolvedContains": ["Richard Cunningham", "2023"]
+        },
+        {
+          "id": "DG-C6",
+          "question": "换成今年",
+          "expect": "zero",
+          "resolvedContains": ["Richard Cunningham"]
+        },
+        {
+          "id": "DG-C7",
+          "question": "那个的发票总额是多少？",
+          "expect": "value",
+          "value": 47.62,
+          "resolvedContains": ["Richard Cunningham"]
+        },
+        {
+          "id": "DG-C8",
+          "question": "他一共有多少张发票？按 Invoice 表计数，一张发票算一行。",
+          "expect": "new-session",
+          "forbidden": ["Richard", "Cunningham"]
+        }
+      ]
+    }
+  ]
+}

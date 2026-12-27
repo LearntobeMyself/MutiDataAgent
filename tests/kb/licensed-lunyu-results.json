@@ -1,0 +1,61 @@
+{
+  "uploadEndpoint": "http://localhost:8080/api/documents",
+  "askEndpoint": "http://localhost:8080/api/ask",
+  "file": "data/kb/real/lunyu.pdf",
+  "uploadStatus": 200,
+  "documentId": "f4d369ce-b4fd-4661-ac63-d57e986d695a",
+  "pageCount": 26,
+  "chunkCount": 76,
+  "embeddingCount": 76,
+  "ingestStatus": "STORED",
+  "ingestError": null,
+  "uploadMs": 117825,
+  "question": "《论语·学而》里，孔子说学过的东西按时复习，是怎样的心情？",
+  "askStatus": 200,
+  "intent": "RAG",
+  "factMatch": true,
+  "sourceNamed": true,
+  "answer": "《论语·学而》开篇孔子说：「學而時習之，不亦說乎？」——学过的东西按时温习、实践，心里是喜悦、愉快的（「說」通「悅」）。\n\n参考资料：lunyu.pdf 第1页。",
+  "sources": [
+    {
+      "documentName": "lunyu.pdf",
+      "page": 1,
+      "section": null,
+      "similarity": 0.49122926749661944,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "lunyu.pdf",
+      "page": 3,
+      "section": null,
+      "similarity": 0.4666605850053531,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "lunyu.pdf",
+      "page": 22,
+      "section": null,
+      "similarity": 0.45273452715483553,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "lunyu.pdf",
+      "page": 6,
+      "section": null,
+      "similarity": 0.4426191414963695,
+      "aboveThreshold": true
+    },
+    {
+      "documentName": "lunyu.pdf",
+      "page": 21,
+      "section": null,
+      "similarity": 0.44015691639395826,
+      "aboveThreshold": true
+    }
+  ],
+  "askMs": 10698,
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "28d6c5fb80e9b0239fcc07437fde93d5d6ad2a8e"
+}

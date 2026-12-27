@@ -1,0 +1,23 @@
+{
+  "endpoint": "http://localhost:8080/api/documents",
+  "fileName": "reparse-shelf.pdf",
+  "firstStatus": "STORED",
+  "firstDocumentId": "5aee53a0-3e31-49ba-998f-7888e7392b7e",
+  "secondStatus": "STORED",
+  "secondDocumentId": "6c653ffe-6a11-4b31-a893-799c8e6b1abd",
+  "rowsAfterSecondUpload": [
+    "6c653ffe-6a11-4b31-a893-799c8e6b1abd\t重解析新稿。货架编号是乙新八八。"
+  ],
+  "oldVectorGone": true,
+  "newVectorKept": true,
+  "passed": true,
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "8a734e99d0be646e01d724bcc81870c928de3246",
+  "deletedDocumentIds": [
+    "5aee53a0-3e31-49ba-998f-7888e7392b7e",
+    "6c653ffe-6a11-4b31-a893-799c8e6b1abd"
+  ],
+  "rowsAfterDelete": []
+}

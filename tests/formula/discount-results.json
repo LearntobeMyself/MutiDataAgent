@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-07",
+  "endpoint": "http://localhost:8080/api/ask",
+  "file": "tests/formula/discount-note.pdf",
+  "documentId": "e7c153b5-b410-4d95-aef5-b60b32210d27",
+  "pageCount": 1,
+  "chunkCount": 1,
+  "parseMs": 358,
+  "question": "根据文档，样本库折扣说明里的实付是多少？",
+  "tools": [
+    "rag"
+  ],
+  "formula": {
+    "name": "实付",
+    "expression": "原价 * (1 - 折扣)",
+    "parameters": {
+      "原价": "80",
+      "折扣": "0.25"
+    },
+    "value": "60"
+  },
+  "answer": "根据文档 **discount-note.pdf 第1页** 的样本库折扣说明：\n\n- 公式：实付 = 原价 × (1 − 折扣)\n- 原价 = 80，折扣 = 0.25\n- 实付 = 80 × (1 − 0.25) = 80 × 0.75 = **60**\n\n所以样本库折扣说明里的实付是 **60**。",
+  "source": {
+    "documentName": "discount-note.pdf",
+    "page": 1,
+    "similarity": 0.7712110783567147,
+    "content": "样本库折扣说明 FORMULA-PAY。原价 = 80。折扣 = 0.25。实付 = 原价 * (1 - 折扣)。"
+  },
+  "threshold": 0.4,
+  "topK": 5,
+  "elapsedMs": 4828
+}

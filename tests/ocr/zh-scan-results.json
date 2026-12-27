@@ -1,0 +1,221 @@
+{
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "file": "tests/ocr/pages/zh-upright-scan.pdf",
+  "topK": 5,
+  "threshold": 0.4,
+  "passed": "5/5",
+  "deletedDocumentIds": [
+    "7de5ee01-b862-413a-8fe5-44ba230201bb"
+  ],
+  "questions": [
+    {
+      "id": "ZH-1",
+      "question": "请写明文档名。北库备用钥匙的位置是什么？",
+      "need": [
+        "抽屉甲",
+        "zh-upright-scan.pdf"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：zh-upright-scan.pdf，第1页。  \n北库备用钥匙的位置是：抽屉甲。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "zh-upright-scan.pdf",
+          "similarity": 0.6659283638000488,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-03-scan-notice.pdf",
+          "similarity": 0.4750855281898073,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.4712106866366088,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.41403689980506897,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.3828618824481964,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "ZH-2",
+      "question": "请写明文档名。南库闭馆的时间是什么？",
+      "need": [
+        "二十一点",
+        "zh-upright-scan.pdf"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：zh-upright-scan.pdf，第1页。  \n南库闭馆的时间是二十一点。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "zh-upright-scan.pdf",
+          "similarity": 0.5504134297370911,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.3997111916542053,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-06-text-calendar.pdf",
+          "similarity": 0.3967637239922205,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-06-text-calendar.pdf",
+          "similarity": 0.3589726686477661,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.33749203905415825,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "ZH-3",
+      "question": "请写明文档名。东门访客的上限是多少？",
+      "need": [
+        "六人",
+        "zh-upright-scan.pdf"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "根据 **zh-upright-scan.pdf 第1页**，东门访客的上限是 **六人**。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "zh-upright-scan.pdf",
+          "similarity": 0.44754332304000854,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "image-east-door.png",
+          "similarity": 0.4116958730402076,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "similarity": 0.3677402844351616,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.365386829926156,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scale-500.pdf",
+          "similarity": 0.36066532135009766,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "ZH-4",
+      "question": "请写明文档名。西门停车位的编号是什么？",
+      "need": [
+        "丁十二",
+        "zh-upright-scan.pdf"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：zh-upright-scan.pdf，第1页  \n西门停车位的编号是：丁十二。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "zh-upright-scan.pdf",
+          "similarity": 0.5073090186942829,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.49454918633718814,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.4285553778940019,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "image-east-door.png",
+          "similarity": 0.40375675491867935,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "word-loading-dock.docx",
+          "similarity": 0.39854630244854805,
+          "aboveThreshold": false
+        }
+      ]
+    },
+    {
+      "id": "ZH-5",
+      "question": "请写明文档名。中厅失物的招领处是什么？",
+      "need": [
+        "一楼",
+        "zh-upright-scan.pdf"
+      ],
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "文档名：zh-upright-scan.pdf，第1页。  \n中厅失物的招领处是：一楼。",
+      "passed": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "sources": [
+        {
+          "documentName": "zh-upright-scan.pdf",
+          "similarity": 0.4746977686882019,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "kb-08-text-facility.pdf",
+          "similarity": 0.3968438506126404,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-05-text-safety.pdf",
+          "similarity": 0.3707497340887633,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "word-loading-dock.docx",
+          "similarity": 0.36347759853236683,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "kb-01-text-visitor.pdf",
+          "similarity": 0.34901316773734725,
+          "aboveThreshold": false
+        }
+      ]
+    }
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "8a734e99d0be646e01d724bcc81870c928de3246"
+}

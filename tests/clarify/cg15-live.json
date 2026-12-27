@@ -1,0 +1,37 @@
+[
+  {
+    "turn": "open",
+    "http": 200,
+    "success": true,
+    "intent": "CLARIFICATION",
+    "missing": [
+      "过滤条件",
+      "指标"
+    ],
+    "hasClarification": true,
+    "clarification": "这个问题还不完整，我还没法查库/回答。我已经认出：对象是发票。缺『过滤条件』：按什么条件筛（如国家、金额范围、名称）。例：国家为 Canada。缺『指标』：要算数量、金额、平均值还是增长率等。例：数量有多少。你可以这样补充，例如：数量有多少；金额是多少；国家为 Canada。",
+    "sql": null,
+    "rows": [],
+    "error": null,
+    "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：对象是发票。缺『过滤条件』：按什么条件筛（如国家、金额范围、名称）。例：国家为 Canada。缺『指标』：要算数量、金额、平均值还是增长率等。例：数量有多少。你可以这样补充，例如：数量有多少；金额是多少；国家为 Canada。",
+    "elapsedMs": 20
+  },
+  {
+    "turn": "filled",
+    "http": 200,
+    "success": true,
+    "intent": "SQL",
+    "missing": null,
+    "hasClarification": false,
+    "clarification": null,
+    "sql": "SELECT SUM(Invoice.Total) AS TotalInvoiceAmount FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Astrid' AND Customer.LastName = 'Gruber' LIMIT 100",
+    "rows": [
+      {
+        "TotalInvoiceAmount": 42.62
+      }
+    ],
+    "error": null,
+    "answer": "客户 Astrid Gruber 的发票总额是 **42.62**。",
+    "elapsedMs": 4362
+  }
+]

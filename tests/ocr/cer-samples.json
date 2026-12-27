@@ -1,0 +1,74 @@
+{
+  "note": "Short marker pages already in the repo. CER is not a full-page official OCR benchmark.",
+  "endpoint": "http://127.0.0.1:8000/documents/parse",
+  "unwarping": false,
+  "lang": "ch",
+  "samples": [
+    {
+      "id": "OCR-90",
+      "file": "tests/robust/tilt-90.pdf",
+      "kind": "rotate-90",
+      "gold": "TILT90-BOUNDARY-2207"
+    },
+    {
+      "id": "OCR-180",
+      "file": "tests/robust/tilt-180.pdf",
+      "kind": "rotate-180",
+      "gold": "TILT90-BOUNDARY-2207"
+    },
+    {
+      "id": "OCR-ARC",
+      "file": "tests/robust/arc-severe.pdf",
+      "kind": "arc",
+      "gold": "ARC-BOUNDARY-6621"
+    },
+    {
+      "id": "OCR-TILT70",
+      "file": "tests/robust/tilt-severe.pdf",
+      "kind": "tilt-70",
+      "gold": "TILT-BOUNDARY-9042 upright token"
+    },
+    {
+      "id": "OCR-ZH",
+      "file": "tests/robust/chinese-scan.pdf",
+      "kind": "chinese-short",
+      "gold": "中文扫描边界 潮汐音箱"
+    },
+    {
+      "id": "OCR-SCAN",
+      "file": "data/kb/kb-03-scan-notice.pdf",
+      "kind": "english-scan",
+      "gold": "The north gate spare key code is KB03-GATE-4418."
+    },
+    {
+      "id": "OCR-UPRIGHT",
+      "file": "tests/ocr/pages/zh-upright-scan.pdf",
+      "kind": "upright-zh",
+      "gold": "北库备用钥匙的位置是抽屉甲。 南库闭馆的时间是二十一点。 东门访客的上限是六人。 西门停车位的编号是丁十二。 中厅失物的招领处是一楼。"
+    },
+    {
+      "id": "OCR-TRAD",
+      "file": "tests/ocr/pages/zh-traditional.pdf",
+      "kind": "traditional",
+      "gold": "繁體樣本。圖書館在三樓。"
+    },
+    {
+      "id": "OCR-TYPO",
+      "file": "tests/ocr/pages/zh-typo.pdf",
+      "kind": "ocr-typo",
+      "gold": "常见错字。己经签收未件。"
+    },
+    {
+      "id": "OCR-BLUR",
+      "file": "tests/ocr/pages/zh-blur-light.pdf",
+      "kind": "low-clarity",
+      "gold": "低清晰度样本。模糊钥匙丙三。"
+    },
+    {
+      "id": "OCR-BLUR-HEAVY",
+      "file": "tests/ocr/pages/zh-blur-heavy.pdf",
+      "kind": "low-clarity-illegible",
+      "gold": "低清晰度失败边界。模糊钥匙丁四。"
+    }
+  ]
+}

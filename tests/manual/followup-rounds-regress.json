@@ -1,0 +1,1386 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "rounds": [
+    {
+      "round": 1,
+      "elapsedSec": 196.6,
+      "scenarios": [
+        {
+          "id": "S1",
+          "note": "用户报告的原始用例：A 开头艺术家 -> Aisha Duo 是谁 -> 纠正 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "首字母带A的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "以 A 开头的艺术家（数据库中共查到 25 条，最多显示 100 条）：\n\n1. AC/DC\n2. Accept\n3. Aerosmith\n4. Alanis Morissette\n5. Alice In Chains\n6. Antônio Carlos Jobim\n7. Apocalyptica\n8. Audioslave\n9. Azymuth\n10. A Cor Do Som\n11. Aquaman\n12. Aerosmith & Sierra Leone's Refugee Allstars\n13. Avril Lavigne\n14. Aisha Duo\n15. Aaron Goldberg\n16. Alberto Turco & Nova Schola Gregoriana\n17. Anne-Sophie Mutter, Herbert Von Karajan & Wiener Philharmoniker\n18. Academy of St. Martin in the Fields & Sir Neville Marriner\n19. Academy of St. Martin in the Fields Chamber Ensemble & Sir Neville Marriner\n20. Academy of St. Martin in the Fields, John Birch, Sir Neville Marriner & Sylvia McNair\n21. Aaron Copland & London Symphony Orchestra\n22. Academy of St. Martin in the Fields, Sir Neville Marriner & William Bennett\n23. Antal Doráti & London Symphony Orchestra\n24. Amy Winehouse\n25. Academy of St. Martin in the Fields, Sir Neville Marriner & Thurston Dart\n26. Adrian Leaper & Doreen de Feis\n\n（注：第 6 条和第 23 条中的特殊字符为原数据中的编码显示问题，实际应为 Antônio、Doráti。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo这个人是谁",
+              "success": false,
+              "intent": "RAG",
+              "answer": "证据不足，文档没有直接回答这个问题。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC啊，你怎么瞎说，我只问你Aisha Duo这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "检索到的文档中没有关于「Aisha Duo」的介绍，因此无法确认这个人是谁。现有资料不足以回答这个问题。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S2",
+          "note": "艺术家榜后单独问 Jobim -> 用「我什么时候说…了」纠正 Miles Davis",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Faith No More | 4 |\n| 9 | Foo Fighters | 4 |\n| 10 | Lost | 4 |\n\n其中 Iron Maiden 以 21 张专辑明显领先；Metallica 与 U2 并列 10 张，Faith No More、Foo Fighters 和 Lost 并列 4 张。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Antônio Carlos Jobim是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "已入库的文档中没有关于 Antônio Carlos Jobim 的介绍，因此无法根据现有资料回答他是谁。\n\n补充一点常识性背景（非来自文档）：Antônio Carlos Jobim（1927–1994）是巴西作曲家、钢琴家、歌手，被誉为波萨诺瓦（Bossa Nova）音乐的核心奠基人之一，代表作有《The Girl from Ipanema》《Desafinado》《Corcovado》等，与美国爵士音乐人 Stan Getz、Frank Sinatra 等有重要合作。如需准确信息，建议查阅权威资料。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我什么时候说Miles Davis了？我只问Antônio Carlos Jobim是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "检索到的文档中没有关于 Antônio Carlos Jobim 的介绍，因此无法回答他是谁。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S3",
+          "note": "专辑榜追问：第一位/第二位必须绑定上一轮结果",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Lost | 4 |\n| 9 | Faith No More | 4 |\n| 10 | Various Artists | 4 |\n\nIron Maiden 以 21 张专辑明显领先，Led Zeppelin（14 张）和 Deep Purple（11 张）分列二、三位。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "第一位有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 21。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "第二位呢？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库里 Led Zeppelin 的专辑数量是 **14 张**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S4",
+          "note": "曲目集合追问：这些曲目 / 它的时长",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的曲目有多少首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1297。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这些曲目里最长的是哪首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "摇滚类型的曲目有 1297 首，最长的一首时长为 1612329 毫秒（约 26 分 52 秒）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "它的时长是多少秒？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "摇滚类型中最长的那首曲目时长是 **1612.329 秒**（约 26 分 52 秒，即 1,612,329 毫秒）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S5",
+          "note": "国家榜后单独问客户国家，不能把巴西带进来",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "销售额最高的5个国家是哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "销售额最高的5个国家如下：\n\n| 排名 | 国家 | 销售额 |\n|---|---|---|\n| 1 | USA（美国） | 523.06 |\n| 2 | Canada（加拿大） | 303.96 |\n| 3 | France（法国） | 195.10 |\n| 4 | Brazil（巴西） | 190.10 |\n| 5 | Germany（德国） | 156.48 |",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Helena Holý这个客户来自哪里？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 来自捷克共和国（Czech Republic）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说巴西啊，我只问Helena Holý来自哪里",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 这位客户来自捷克（Czech Republic）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S6",
+          "note": "发票客户追问链：这个客户 / 这个客户再次承接",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "发票金额最高的客户是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "发票金额最高的客户是 **Helena Holý**，其单张发票金额为 **25.86**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个客户有多少张发票？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 7。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这个客户的发票总额是多少？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 的发票总额是 **49.62**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S7",
+          "note": "摇滚歌曲统计后单独问 Aerosmith 专辑数，不能带 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "播放列表里有多少首摇滚歌曲？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1297。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aerosmith有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，请只回答Aerosmith有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S8",
+          "note": "员工榜追问链：这个人的客户国家 / 上级",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "员工里谁负责的客户最多？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "负责客户最多的员工是 **Jane Peacock**，她负责 **21 位客户**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个人负责哪些国家的客户？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Jane Peacock 负责的客户分布在以下 10 个国家：\n\n- Brazil（巴西）\n- Canada（加拿大）\n- USA（美国）\n- Germany（德国）\n- France（法国）\n- Finland（芬兰）\n- Hungary（匈牙利）\n- Ireland（爱尔兰）\n- United Kingdom（英国）\n- India（印度）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这个人的上级是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Jane Peacock 的上级是 Nancy Edwards。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S9",
+          "note": "摇滚艺术家列表含 AC/DC -> 单独问 Audioslave -> 纠正",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中摇滚（Rock）类型的艺术家共有 51 位：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按“有摇滚风格曲目”统计的艺术家，查询上限为 100 条，实际返回 51 条。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "已入库的文档中没有关于 Audioslave 的内容，因此无法根据文档回答这个问题。\n\n补充一点背景（非文档内容）：Audioslave 不是一个人，而是一支美国摇滚乐队，2001 年成立，成员包括主唱 Chris Cornell（前 Soundgarden）、吉他手 Tom Morello、贝斯手 Tim Commerford 和鼓手 Brad Wilk（后三位来自 Rage Against the Machine），共发行三张专辑，2007 年解散。如果你问的是乐队中的某位成员，可以告诉我具体名字，我再帮你查。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，只问Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "检索到的文档中没有关于 Audioslave 的介绍，因此无法回答「Audioslave 这个人是谁」。现有资料不足以说明其身份。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S10",
+          "note": "媒体类型统计 -> MPEG 曲目数 -> 纠正 AAC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "媒体类型里哪种曲目最多？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "曲目最多的是 **MPEG audio file** 这种媒体类型，共 **3034** 首曲目。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "MPEG audio file这种媒体类型的曲目有多少首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3034。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AAC啊，你怎么瞎说，我只问MPEG audio file这种媒体类型的曲目有多少首",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3034。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "round": 2,
+      "elapsedSec": 150.6,
+      "scenarios": [
+        {
+          "id": "S1",
+          "note": "用户报告的原始用例：A 开头艺术家 -> Aisha Duo 是谁 -> 纠正 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "首字母带A的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "首字母为 A 的艺术家共有 26 位（按名称以 A 开头查询，最多返回 100 条）：\n\n| ArtistId | 名称 |\n|---|---|\n| 1 | AC/DC |\n| 2 | Accept |\n| 3 | Aerosmith |\n| 4 | Alanis Morissette |\n| 5 | Alice In Chains |\n| 6 | Antônio Carlos Jobim |\n| 7 | Apocalyptica |\n| 8 | Audioslave |\n| 26 | Azymuth |\n| 43 | A Cor Do Som |\n| 159 | Aquaman |\n| 161 | Aerosmith & Sierra Leone's Refugee Allstars |\n| 166 | Avril Lavigne |\n| 197 | Aisha Duo |\n| 202 | Aaron Goldberg |\n| 206 | Alberto Turco & Nova Schola Gregoriana |\n| 209 | Anne-Sophie Mutter, Herbert Von Karajan & Wiener Philharmoniker |\n| 214 | Academy of St. Martin in the Fields & Sir Neville Marriner |\n| 215 | Academy of St. Martin in the Fields Chamber Ensemble & Sir Neville Marriner |\n| 222 | Academy of St. Martin in the Fields, John Birch, Sir Neville Marriner & Sylvia McNair |\n| 230 | Aaron Copland & London Symphony Orchestra |\n| 239 | Academy of St. Martin in the Fields, Sir Neville Marriner & William Bennett |\n| 243 | Antal Doráti & London Symphony Orchestra |\n| 252 | Amy Winehouse |\n| 257 | Academy of St. Martin in the Fields, Sir Neville Marriner & Thurston Dart |\n| 260 | Adrian Leaper & Doreen de Feis |\n\n注：部分名称中的特殊字符（如 Antônio、Doráti）在原始数据中显示为乱码，此处已按常见拼写还原。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aisha Duo这个人是谁",
+              "success": false,
+              "intent": "RAG",
+              "answer": "证据不足，文档没有直接回答这个问题。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC啊，你怎么瞎说，我只问你Aisha Duo这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "检索到的文档中没有关于「Aisha Duo」的介绍，因此无法说明这个人是谁。现有资料不足以回答这个问题。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S2",
+          "note": "艺术家榜后单独问 Jobim -> 用「我什么时候说…了」纠正 Miles Davis",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Lost | 4 |\n| 9 | Faith No More | 4 |\n| 10 | Various Artists | 4 |\n\n其中 Iron Maiden 以 21 张专辑明显领先，Metallica 和 U2 并列 10 张。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Antônio Carlos Jobim是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "已入库的文档中没有关于 Antônio Carlos Jobim 的介绍，因此无法根据现有资料回答他是谁。\n\n补充一点常识性背景（非来自文档）：Antônio Carlos Jobim（1927–1994）是巴西作曲家、钢琴家，被誉为波萨诺瓦（Bossa Nova）音乐的代表人物之一，代表作有《The Girl from Ipanema》《Desafinado》等。如需准确信息，建议查阅权威资料。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我什么时候说Miles Davis了？我只问Antônio Carlos Jobim是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "检索到的文档中没有关于 Antônio Carlos Jobim 的介绍，因此无法回答他是谁。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S3",
+          "note": "专辑榜追问：第一位/第二位必须绑定上一轮结果",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "专辑数量最多的10位艺术家是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "专辑数量最多的10位艺术家如下：\n\n| 排名 | 艺术家 | 专辑数量 |\n|---|---|---|\n| 1 | Iron Maiden | 21 |\n| 2 | Led Zeppelin | 14 |\n| 3 | Deep Purple | 11 |\n| 4 | Metallica | 10 |\n| 5 | U2 | 10 |\n| 6 | Ozzy Osbourne | 6 |\n| 7 | Pearl Jam | 5 |\n| 8 | Lost | 4 |\n| 9 | Faith No More | 4 |\n| 10 | Various Artists | 4 |\n\n其中 Iron Maiden 以 21 张专辑明显领先，Metallica 与 U2 并列第 4，Lost、Faith No More 和 Various Artists 并列第 8。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "第一位有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 21。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "第二位呢？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中 Led Zeppelin 的专辑数量是 **14** 张。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S4",
+          "note": "曲目集合追问：这些曲目 / 它的时长",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的曲目有多少首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1297。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这些曲目里最长的是哪首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "摇滚类型的曲目有 1297 首，最长的一首时长为 1612329 毫秒。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "它的时长是多少秒？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "摇滚类型中最长曲目的时长是 1612329 毫秒，换算成秒为 **1612.329 秒**（约 26 分 52 秒）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S5",
+          "note": "国家榜后单独问客户国家，不能把巴西带进来",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "销售额最高的5个国家是哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "销售额最高的 5 个国家如下：\n\n| 排名 | 国家 | 销售额 |\n|---|---|---|\n| 1 | USA（美国） | 523.06 |\n| 2 | Canada（加拿大） | 303.96 |\n| 3 | France（法国） | 195.10 |\n| 4 | Brazil（巴西） | 190.10 |\n| 5 | Germany（德国） | 156.48 |",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Helena Holý这个客户来自哪里？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 来自捷克共和国布拉格（Prague, Czech Republic）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说巴西啊，我只问Helena Holý来自哪里",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 来自捷克共和国（Czech Republic），城市为布拉格（Prague）。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S6",
+          "note": "发票客户追问链：这个客户 / 这个客户再次承接",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "发票金额最高的客户是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "发票金额最高的客户是 **Helena Holý**，其发票金额合计为 **49.62**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个客户有多少张发票？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 7。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这个客户的发票总额是多少？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Helena Holý 的发票总额是 **49.62**。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S7",
+          "note": "摇滚歌曲统计后单独问 Aerosmith 专辑数，不能带 AC/DC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "播放列表里有多少首摇滚歌曲？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3238。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Aerosmith有多少张专辑？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，请只回答Aerosmith有多少张专辑",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 1。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S8",
+          "note": "员工榜追问链：这个人的客户国家 / 上级",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "员工里谁负责的客户最多？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "负责客户最多的员工是 **Jane Peacock**，她负责 **21** 位客户。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "这个人负责哪些国家的客户？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Jane Peacock 负责的客户分布在以下 10 个国家：\n\n- Brazil（巴西）\n- Canada（加拿大）\n- USA（美国）\n- Germany（德国）\n- France（法国）\n- Finland（芬兰）\n- Hungary（匈牙利）\n- Ireland（爱尔兰）\n- United Kingdom（英国）\n- India（印度）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "这个人的上级是谁？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "Jane Peacock 的上级是 Nancy Edwards。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S9",
+          "note": "摇滚艺术家列表含 AC/DC -> 单独问 Audioslave -> 纠正",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "摇滚类型的艺术家有哪些？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "数据库中有摇滚（Rock）类型作品的艺术家共 51 位：\n\nAC/DC、Accept、Aerosmith、Alanis Morissette、Alice In Chains、Audioslave、Led Zeppelin、Frank Zappa & Captain Beefheart、Queen、Kiss、David Coverdale、Deep Purple、Santana、Creedence Clearwater Revival、Def Leppard、Faith No More、Foo Fighters、Guns N' Roses、Iron Maiden、Jamiroquai、Jimi Hendrix、Joe Satriani、Lenny Kravitz、Marillion、Men At Work、Nirvana、O Terço、Ozzy Osbourne、Page & Plant、Paul D'Ianno、Pearl Jam、Pink Floyd、R.E.M.、Raul Seixas、Red Hot Chili Peppers、Rush、Skank、Soundgarden、Stone Temple Pilots、Terry Bozzio, Tony Levin & Steve Stevens、The Cult、The Doors、The Police、The Rolling Stones、The Who、U2、Van Halen、Velvet Revolver、Dread Zeppelin、Scorpions、The Posies。\n\n（说明：这是按曲目所属流派为 Rock 统计的，查询上限为 100 条，本次结果未触及上限。）",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "已入库的文档中没有关于 Audioslave 的内容，因此无法根据文档回答这个问题。\n\n补充一点常识性背景（非文档内容）：Audioslave 不是一个人，而是一支美国摇滚乐队（2001–2007），成员包括主唱 Chris Cornell（前 Soundgarden）、吉他手 Tom Morello、贝斯手 Tim Commerford 和鼓手 Brad Wilk（后三人来自 Rage Against the Machine）。如果你问的是其中某位成员，可以告诉我具体名字，我再帮你查文档。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AC/DC，只问Audioslave这个人是谁",
+              "success": true,
+              "intent": "RAG",
+              "answer": "检索到的文档中没有关于 Audioslave 的介绍，因此无法回答「Audioslave 这个人是谁」。现有资料不足以说明其身份。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "RAG",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        },
+        {
+          "id": "S10",
+          "note": "媒体类型统计 -> MPEG 曲目数 -> 纠正 AAC",
+          "turns": [
+            {
+              "turn": 1,
+              "question": "媒体类型里哪种曲目最多？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "曲目最多的是 **MPEG audio file** 这种媒体类型，共 **3034** 首曲目。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 2,
+              "question": "MPEG audio file这种媒体类型的曲目有多少首？",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3034。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            },
+            {
+              "turn": 3,
+              "question": "我在对话里没说AAC啊，你怎么瞎说，我只问MPEG audio file这种媒体类型的曲目有多少首",
+              "success": true,
+              "intent": "SQL",
+              "answer": "查询结果是 3034。",
+              "rewritten": null,
+              "needsInput": false,
+              "steps": [
+                "Answer Correction",
+                "Question",
+                "Tool Calling",
+                "Tool Selection",
+                "SQL",
+                "Final Answer"
+              ]
+            }
+          ],
+          "checks": {
+            "t1_answered": true,
+            "t2_no_forbidden": true,
+            "t2_expected_entity": true,
+            "t2_no_clarification": true,
+            "t2_answered": true,
+            "t3_no_forbidden": true,
+            "t3_expected_entity": true,
+            "t3_no_clarification": true,
+            "t3_answered": true,
+            "t3_correction_step": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": 10,
+      "total": 10
+    }
+  ],
+  "summary": {
+    "rounds": 2,
+    "scenarios": 10,
+    "pass": 20,
+    "total": 20,
+    "passRate": 1.0,
+    "perScenario": {
+      "S1": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S2": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S3": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S4": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S5": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S6": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S7": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S8": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S9": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      },
+      "S10": {
+        "pass": 2,
+        "total": 2,
+        "failedChecks": {}
+      }
+    }
+  }
+}

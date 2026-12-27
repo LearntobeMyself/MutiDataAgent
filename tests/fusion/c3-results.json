@@ -1,0 +1,543 @@
+{
+  "passed": 5,
+  "total": 5,
+  "multiHopPassed": 2,
+  "records": [
+    {
+      "id": "C3-01",
+      "multiHop": true,
+      "success": true,
+      "hopOk": true,
+      "http": 200,
+      "elapsedMs": 8784,
+      "question": "专辑数量最多的艺术家是谁？再根据文档说明引用对他演奏特点的原句。",
+      "answer": "专辑数量最多的艺术家是 **Iron Maiden**。\n\n文档中关于他演奏特点的原句是：\n\n> “Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。”\n\n（出自 chinook-notes.pdf 第1页的 Iron Maiden 艺术家说明。）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "专辑数量最多的艺术家是谁？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档中关于 Iron Maiden 的演奏特点是怎么说明的？请引用原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "Name": "Iron Maiden"
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 1,
+          "similarity": 0.6795206857013306,
+          "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 3,
+          "similarity": 0.48092369792092937,
+          "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+        }
+      ],
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"专辑数量最多的艺术家是谁？\"}",
+            "atMs": 1039
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 1039
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "专辑数量最多的艺术家是谁？",
+            "atMs": 6208
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"文档中关于 Iron Maiden 的演奏特点是怎么说明的？请引用原句。\"}",
+            "atMs": 6912
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 6912
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "文档中关于 Iron Maiden 的演奏特点是怎么说明的？请引用原句。",
+            "atMs": 7753
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 8718
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3-02",
+      "multiHop": true,
+      "success": true,
+      "hopOk": true,
+      "http": 200,
+      "elapsedMs": 6833,
+      "question": "2024年发票总额最高的客户是谁？再根据文档说明，引用他汇总发票的原句。",
+      "answer": "2024 年发票总额最高的客户是 **Richard Cunningham**（CustomerId 26），全年发票合计 **25.84**。\n\n关于文档说明：文档中确实有 Richard Cunningham 的客户说明，但**没有直接给出“汇总发票”的原句**。可引用的相关原文是：\n\n> “Richard Cunningham 汇总发票的方式是按自然年汇总。本页不记载发票金额。”\n\n也就是说，文档只说明了他按自然年汇总发票，并未记载具体金额，因此无法从文档中引用到关于其汇总发票金额的原句。",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "2024年发票总额最高的客户是谁？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档中关于客户 Richard Cunningham 汇总发票的说明原句是什么？"
+        }
+      ],
+      "sqlRows": [
+        {
+          "CustomerId": 26,
+          "FirstName": "Richard",
+          "LastName": "Cunningham",
+          "TotalAmount": 25.84
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 2,
+          "similarity": 0.7305336640992965,
+          "content": "Richard Cunningham 客户说明。 Richard Cunningham 汇总发票的方式是按自然年汇总。 本页不记载发票金额。"
+        }
+      ],
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"2024年发票总额最高的客户是谁？\"}",
+            "atMs": 745
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 745
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "2024年发票总额最高的客户是谁？",
+            "atMs": 3578
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"文档中关于客户 Richard Cunningham 汇总发票的说明原句是什么？\"}",
+            "atMs": 4596
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 4596
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "文档中关于客户 Richard Cunningham 汇总发票的说明原句是什么？",
+            "atMs": 5677
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 6809
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3-03",
+      "multiHop": false,
+      "success": true,
+      "hopOk": null,
+      "http": 200,
+      "elapsedMs": 4892,
+      "question": "艺术家 AC/DC 有多少张专辑？文档说明里如何评价他的节奏吉他？请引用原句。",
+      "answer": "根据数据库查询结果，AC/DC 共有 **2 张专辑**。\n\n关于节奏吉他的评价，文档中的原句是：\n\n> “AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。”\n\n（出自 chinook-notes.pdf 第 3 页的 AC/DC 艺术家说明；该页同时注明不记载专辑数量。）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "艺术家 AC/DC 有多少张专辑？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档说明里如何评价 AC/DC 的节奏吉他？请引用原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "AlbumCount": 2
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 3,
+          "similarity": 0.693934064741973,
+          "content": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。"
+        },
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 1,
+          "similarity": 0.4027343512396323,
+          "content": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。"
+        }
+      ],
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"艺术家 AC/DC 有多少张专辑？\"}",
+            "atMs": 682
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 682
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "艺术家 AC/DC 有多少张专辑？",
+            "atMs": 2325
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"文档说明里如何评价 AC/DC 的节奏吉他？请引用原句。\"}",
+            "atMs": 3231
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 3231
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "文档说明里如何评价 AC/DC 的节奏吉他？请引用原句。",
+            "atMs": 4258
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 4874
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3-04",
+      "multiHop": false,
+      "success": true,
+      "hopOk": null,
+      "http": 200,
+      "elapsedMs": 4538,
+      "question": "音乐类型为 Rock 的歌曲有多少首？文档说明里 Rock 的典型配器是什么？请引用原句。",
+      "answer": "- **歌曲数量**：音乐类型为 Rock 的歌曲共有 **1297 首**。\n- **典型配器**：文档中的原句是——**“Rock 的典型配器是电吉他与鼓。”**（出自 chinook-notes.pdf 第 4 页）",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "音乐类型为 Rock 的歌曲有多少首？"
+        },
+        {
+          "tool": "RAG",
+          "question": "文档说明里 Rock 的典型配器是什么？请引用原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "COUNT(*)": 1297
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 4,
+          "similarity": 0.6176448096248632,
+          "content": "Rock 音乐类型说明。 Rock 的典型配器是电吉他与鼓。 本页不记载歌曲数量。"
+        }
+      ],
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"音乐类型为 Rock 的歌曲有多少首？\"}",
+            "atMs": 994
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 994
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "音乐类型为 Rock 的歌曲有多少首？",
+            "atMs": 2028
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"文档说明里 Rock 的典型配器是什么？请引用原句。\"}",
+            "atMs": 2960
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 2960
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "文档说明里 Rock 的典型配器是什么？请引用原句。",
+            "atMs": 3748
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 4519
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3-05",
+      "multiHop": false,
+      "success": true,
+      "hopOk": null,
+      "http": 200,
+      "elapsedMs": 6630,
+      "question": "媒体类型 MPEG audio file 有多少首歌曲？文档说明里这种媒体类型属于哪种压缩？请引用原句。",
+      "answer": "- **歌曲数量**：媒体类型为 MPEG audio file 的歌曲共有 **3034 首**。\n- **压缩类型**：属于**有损压缩**音频。\n- **文档原句**（chinook-notes.pdf 第5页）：\n  > “MPEG audio file 属于有损压缩音频。”",
+      "toolCalls": [
+        {
+          "tool": "SQL",
+          "question": "媒体类型 MPEG audio file 有多少首歌曲？"
+        },
+        {
+          "tool": "RAG",
+          "question": "媒体类型 MPEG audio file 属于哪种压缩？请引用文档原句。"
+        }
+      ],
+      "sqlRows": [
+        {
+          "TrackCount": 3034
+        }
+      ],
+      "sources": [
+        {
+          "documentName": "chinook-notes.pdf",
+          "page": 5,
+          "similarity": 0.7515091448122786,
+          "content": "MPEG audio file 媒体类型说明。 MPEG audio file 属于有损压缩音频。 本页不记载歌曲数量。"
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.4608586155856489,
+          "content": "page_idx 1 Next Music/Increase Volume Button: - Short press to change to next music - Long press to increase the volume Previous Music/Decrease Volume Button: - Short press to change to previous music - Long press to decrease the volume USB Reading/TF Card Reading: Insert the USB drive/TF card into the speaker to play MP3 file automatically, to change to previous/next music, adjust the volume by f"
+        },
+        {
+          "documentName": "word-loading-dock.docx",
+          "page": 1,
+          "similarity": 0.40058528183146636,
+          "content": "WORD-GATE-5520 is the loading dock code."
+        }
+      ],
+      "route": [
+        {
+          "name": "Question",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 0
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "arguments": "{\"question\": \"媒体类型 MPEG audio file 有多少首歌曲？\"}",
+            "atMs": 764
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "sql",
+            "atMs": 764
+          }
+        },
+        {
+          "name": "SQL",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "媒体类型 MPEG audio file 有多少首歌曲？",
+            "atMs": 2247
+          }
+        },
+        {
+          "name": "Tool Calling",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "arguments": "{\"question\": \"媒体类型 MPEG audio file 属于哪种压缩？请引用文档原句。\"}",
+            "atMs": 3147
+          }
+        },
+        {
+          "name": "Tool Selection",
+          "status": "SUCCESS",
+          "details": {
+            "tool": "rag",
+            "atMs": 3147
+          }
+        },
+        {
+          "name": "RAG",
+          "status": "SUCCESS",
+          "details": {
+            "error": "",
+            "question": "媒体类型 MPEG audio file 属于哪种压缩？请引用文档原句。",
+            "atMs": 5530
+          }
+        },
+        {
+          "name": "Final Answer",
+          "status": "SUCCESS",
+          "details": {
+            "atMs": 6623
+          }
+        }
+      ]
+    }
+  ],
+  "split": "dev",
+  "model": "deepseek-flash",
+  "date": "2026-10-09",
+  "gitCommit": "446ddaad1ed40d1b841f977ce233f75ccd62f3dd"
+}

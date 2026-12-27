@@ -1,0 +1,2266 @@
+{
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "catalog": "adventureworks",
+  "sourceQuestions": "tests/nl2sql/adventureworks-exec-questions.json",
+  "runsKept": 1,
+  "note": "同一套 Prompt 模板。linked 只放链接子集，full 放 AdventureWorks 开放目录的全部表。错误表是 SQL 里多出的表加上缺少的必要表。promptChars 是字符数，不是 promptTokens。传输超时重试一次，仍失败则该题记失败并继续。",
+  "linked": {
+    "questions": 50,
+    "correct": 50,
+    "accuracy": 1.0,
+    "wrongTables": 2,
+    "meanWrongTables": 0.04,
+    "meanGenerationMs": 1971.1,
+    "medianGenerationMs": 1529.5,
+    "meanPromptTokens": 770.2,
+    "meanPromptChars": 3016.9
+  },
+  "full": {
+    "questions": 50,
+    "correct": 48,
+    "accuracy": 0.96,
+    "wrongTables": 3,
+    "meanWrongTables": 0.06,
+    "meanGenerationMs": 1661.3,
+    "medianGenerationMs": 1516.0,
+    "meanPromptTokens": 6906.8,
+    "meanPromptChars": 30110.7
+  },
+  "records": [
+    {
+      "id": "AWX-01",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 609,
+      "promptChars": 2315,
+      "generationMs": 2200,
+      "elapsedMs": 2676,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" LIMIT 100",
+      "actualTables": [
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "count": 19820
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-02",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 773,
+      "promptChars": 3082,
+      "generationMs": 2176,
+      "elapsedMs": 2218,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" LIMIT 100",
+      "actualTables": [
+        "Production.Product"
+      ],
+      "actualRows": [
+        {
+          "count": 504
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-03",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 657,
+      "promptChars": 2564,
+      "generationMs": 1145,
+      "elapsedMs": 1266,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"Person\" LIMIT 100",
+      "actualTables": [
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-04",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 686,
+      "promptChars": 2694,
+      "generationMs": 1693,
+      "elapsedMs": 1752,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee"
+      ],
+      "actualRows": [
+        {
+          "count": 290
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-05",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 804,
+      "promptChars": 3137,
+      "generationMs": 1030,
+      "elapsedMs": 1369,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderHeader\" LIMIT 100",
+      "actualTables": [
+        "Sales.SalesOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "count": 31465
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-06",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 902,
+      "promptChars": 3687,
+      "generationMs": 1537,
+      "elapsedMs": 1591,
+      "actualSql": "SELECT COUNT(\"ProductCategoryID\") FROM \"Production\".\"ProductCategory\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductCategory"
+      ],
+      "actualRows": [
+        {
+          "count": 4
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-07",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 583,
+      "promptChars": 2251,
+      "generationMs": 1105,
+      "elapsedMs": 1234,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Department\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.Department"
+      ],
+      "actualRows": [
+        {
+          "count": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-08",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 581,
+      "promptChars": 2231,
+      "generationMs": 924,
+      "elapsedMs": 1102,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"CountryRegion\" LIMIT 100",
+      "actualTables": [
+        "Person.CountryRegion"
+      ],
+      "actualRows": [
+        {
+          "count": 238
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-09",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 907,
+      "promptChars": 3624,
+      "generationMs": 1540,
+      "elapsedMs": 1596,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'Mountain-100 Black, 38' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Sales.SalesOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 234
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-10",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 819,
+      "promptChars": 3273,
+      "generationMs": 1913,
+      "elapsedMs": 2253,
+      "actualSql": "SELECT COUNT(*) \nFROM \"HumanResources\".\"Employee\" \nJOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" \nWHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-11",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 743,
+      "promptChars": 2882,
+      "generationMs": 1946,
+      "elapsedMs": 2005,
+      "actualSql": "SELECT COUNT(*) AS \"CustomerCount\" FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"FirstName\" = 'Michael' LIMIT 100",
+      "actualTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "CustomerCount": 32
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-12",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1036,
+      "promptChars": 4221,
+      "generationMs": 2096,
+      "elapsedMs": 2171,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" JOIN \"Production\".\"ProductSubcategory\" AS ps ON p.\"ProductSubcategoryID\" = ps.\"ProductSubcategoryID\" JOIN \"Production\".\"ProductCategory\" AS pc ON ps.\"ProductCategoryID\" = pc.\"ProductCategoryID\" WHERE pc.\"Name\" = 'Bikes' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Production.ProductCategory",
+        "Production.ProductSubcategory",
+        "Sales.SalesOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 40031
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-13",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 906,
+      "promptChars": 3611,
+      "generationMs": 1983,
+      "elapsedMs": 2106,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"ListPrice\" > 1000 LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Sales.SalesOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 29382
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-14",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 904,
+      "promptChars": 3693,
+      "generationMs": 3987,
+      "elapsedMs": 4024,
+      "actualSql": "SELECT \"Production\".\"ProductCategory\".\"Name\", COUNT(\"Production\".\"Product\".\"ProductID\") AS product_count\nFROM \"Production\".\"ProductCategory\"\nJOIN \"Production\".\"ProductSubcategory\" ON \"Production\".\"ProductSubcategory\".\"ProductCategoryID\" = \"Production\".\"ProductCategory\".\"ProductCategoryID\"\nJOIN \"Production\".\"Product\" ON \"Production\".\"Product\".\"ProductSubcategoryID\" = \"Production\".\"ProductSubcategory\".\"ProductSubcategoryID\"\nGROUP BY \"Production\".\"ProductCategory\".\"ProductCategoryID\", \"Production\".\"ProductCategory\".\"Name\"\nORDER BY product_count DESC\nLIMIT 1",
+      "actualTables": [
+        "Production.Product",
+        "Production.ProductCategory",
+        "Production.ProductSubcategory"
+      ],
+      "actualRows": [
+        {
+          "Name": "Components",
+          "product_count": 134
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-15",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 775,
+      "promptChars": 3085,
+      "generationMs": 1920,
+      "elapsedMs": 2322,
+      "actualSql": "SELECT COUNT(\"ProductID\") FROM \"Production\".\"Product\" WHERE \"ListPrice\" = (SELECT MAX(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+      "actualTables": [
+        "Production.Product"
+      ],
+      "actualRows": [
+        {
+          "count": 5
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-16",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 1920,
+      "promptChars": 7412,
+      "generationMs": 4667,
+      "elapsedMs": 4736,
+      "actualSql": "SELECT MAX(order_count) AS max_order_count FROM (SELECT \"CustomerID\", COUNT(*) AS order_count FROM \"Sales\".\"SalesOrderHeader\" GROUP BY \"CustomerID\") AS customer_orders LIMIT 1000",
+      "actualTables": [
+        "Sales.SalesOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "max_order_count": 28
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-17",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 779,
+      "promptChars": 3091,
+      "generationMs": 1379,
+      "elapsedMs": 1434,
+      "actualSql": "SELECT COUNT(\"ProductID\") FROM \"Production\".\"Product\" WHERE \"ListPrice\" > (SELECT AVG(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+      "actualTables": [
+        "Production.Product"
+      ],
+      "actualRows": [
+        {
+          "count": 136
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-18",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 1,
+      "promptTokens": 1942,
+      "promptChars": 7446,
+      "generationMs": 18584,
+      "elapsedMs": 18844,
+      "actualSql": "WITH \"CustomerOrderCounts\" AS (\n  SELECT c.\"CustomerID\", COUNT(soh.\"SalesOrderID\") AS \"OrderCount\"\n  FROM \"Sales\".\"Customer\" c\n  LEFT JOIN \"Sales\".\"SalesOrderHeader\" soh ON c.\"CustomerID\" = soh.\"CustomerID\"\n  GROUP BY c.\"CustomerID\"\n),\n\"AvgOrderCount\" AS (\n  SELECT AVG(\"OrderCount\") AS \"AvgCount\"\n  FROM \"CustomerOrderCounts\"\n)\nSELECT COUNT(*) AS \"CustomerCount\"\nFROM \"CustomerOrderCounts\"\nWHERE \"OrderCount\" > (SELECT \"AvgCount\" FROM \"AvgOrderCount\") LIMIT 1000",
+      "actualTables": [
+        "Sales.Customer",
+        "Sales.SalesOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "CustomerCount": 7470
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-19",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 668,
+      "promptChars": 2547,
+      "generationMs": 975,
+      "elapsedMs": 1072,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderHeader\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.PurchaseOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "count": 4012
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-20",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 626,
+      "promptChars": 2453,
+      "generationMs": 959,
+      "elapsedMs": 1088,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"Vendor\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.Vendor"
+      ],
+      "actualRows": [
+        {
+          "count": 104
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-21",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 657,
+      "promptChars": 2517,
+      "generationMs": 1590,
+      "elapsedMs": 1649,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.PurchaseOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 8845
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-22",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 603,
+      "promptChars": 2317,
+      "generationMs": 1197,
+      "elapsedMs": 1424,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductInventory"
+      ],
+      "actualRows": [
+        {
+          "count": 1069
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-23",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 589,
+      "promptChars": 2267,
+      "generationMs": 1260,
+      "elapsedMs": 1280,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Location\" LIMIT 100",
+      "actualTables": [
+        "Production.Location"
+      ],
+      "actualRows": [
+        {
+          "count": 14
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-24",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 600,
+      "promptChars": 2298,
+      "generationMs": 1555,
+      "elapsedMs": 1607,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Store\" LIMIT 100",
+      "actualTables": [
+        "Sales.Store"
+      ],
+      "actualRows": [
+        {
+          "count": 701
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-25",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 629,
+      "promptChars": 2402,
+      "generationMs": 1048,
+      "elapsedMs": 1100,
+      "actualSql": "SELECT COUNT(\"BusinessEntityID\") FROM \"Sales\".\"SalesPerson\" LIMIT 100",
+      "actualTables": [
+        "Sales.SalesPerson"
+      ],
+      "actualRows": [
+        {
+          "count": 17
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-26",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 595,
+      "promptChars": 2288,
+      "generationMs": 1769,
+      "elapsedMs": 1802,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"EmailAddress\" LIMIT 100",
+      "actualTables": [
+        "Person.EmailAddress"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-27",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 722,
+      "promptChars": 2836,
+      "generationMs": 1256,
+      "elapsedMs": 1285,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"PersonPhone\" LIMIT 100",
+      "actualTables": [
+        "Person.PersonPhone"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-28",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 742,
+      "promptChars": 2879,
+      "generationMs": 2125,
+      "elapsedMs": 2166,
+      "actualSql": "SELECT COUNT(*)\nFROM \"Sales\".\"Customer\"\nJOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\"\nWHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "count": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-29",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 820,
+      "promptChars": 3276,
+      "generationMs": 1593,
+      "elapsedMs": 1872,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"FirstName\" = 'Michael' LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 10
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-30",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 911,
+      "promptChars": 3635,
+      "generationMs": 946,
+      "elapsedMs": 976,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"ProductVendor\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.ProductVendor"
+      ],
+      "actualRows": [
+        {
+          "count": 460
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-31",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 598,
+      "promptChars": 2282,
+      "generationMs": 1231,
+      "elapsedMs": 1429,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Shift\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.Shift"
+      ],
+      "actualRows": [
+        {
+          "count": 3
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-32",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 665,
+      "promptChars": 2608,
+      "generationMs": 1138,
+      "elapsedMs": 1213,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"EmployeeDepartmentHistory\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.EmployeeDepartmentHistory"
+      ],
+      "actualRows": [
+        {
+          "count": 296
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-33",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 588,
+      "promptChars": 2249,
+      "generationMs": 1155,
+      "elapsedMs": 1171,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"JobCandidate\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.JobCandidate"
+      ],
+      "actualRows": [
+        {
+          "count": 13
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-34",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 646,
+      "promptChars": 2488,
+      "generationMs": 1039,
+      "elapsedMs": 1187,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SpecialOffer\" LIMIT 100",
+      "actualTables": [
+        "Sales.SpecialOffer"
+      ],
+      "actualRows": [
+        {
+          "count": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-35",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 854,
+      "promptChars": 3438,
+      "generationMs": 806,
+      "elapsedMs": 861,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"ShoppingCartItem\" LIMIT 100",
+      "actualTables": [
+        "Sales.ShoppingCartItem"
+      ],
+      "actualRows": [
+        {
+          "count": 3
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-36",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 603,
+      "promptChars": 2302,
+      "generationMs": 1765,
+      "elapsedMs": 1917,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"CreditCard\" LIMIT 100",
+      "actualTables": [
+        "Sales.CreditCard"
+      ],
+      "actualRows": [
+        {
+          "count": 19118
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-37",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 576,
+      "promptChars": 2202,
+      "generationMs": 1183,
+      "elapsedMs": 1200,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Currency\" LIMIT 100",
+      "actualTables": [
+        "Sales.Currency"
+      ],
+      "actualRows": [
+        {
+          "count": 105
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-38",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 588,
+      "promptChars": 2251,
+      "generationMs": 1178,
+      "elapsedMs": 1247,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesReason\" LIMIT 100",
+      "actualTables": [
+        "Sales.SalesReason"
+      ],
+      "actualRows": [
+        {
+          "count": 10
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-39",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 583,
+      "promptChars": 2215,
+      "generationMs": 1296,
+      "elapsedMs": 1373,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ScrapReason\" LIMIT 100",
+      "actualTables": [
+        "Production.ScrapReason"
+      ],
+      "actualRows": [
+        {
+          "count": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-40",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 579,
+      "promptChars": 2220,
+      "generationMs": 1904,
+      "elapsedMs": 2120,
+      "actualSql": "SELECT COUNT(\"UnitMeasureCode\") FROM \"Production\".\"UnitMeasure\" LIMIT 100",
+      "actualTables": [
+        "Production.UnitMeasure"
+      ],
+      "actualRows": [
+        {
+          "count": 38
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-41",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 839,
+      "promptChars": 3405,
+      "generationMs": 1023,
+      "elapsedMs": 1088,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductModel"
+      ],
+      "actualRows": [
+        {
+          "count": 128
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-42",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 845,
+      "promptChars": 3411,
+      "generationMs": 1071,
+      "elapsedMs": 1115,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductSubcategory\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductSubcategory"
+      ],
+      "actualRows": [
+        {
+          "count": 37
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-43",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 642,
+      "promptChars": 2484,
+      "generationMs": 1058,
+      "elapsedMs": 1148,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"BillOfMaterials\" LIMIT 100",
+      "actualTables": [
+        "Production.BillOfMaterials"
+      ],
+      "actualRows": [
+        {
+          "count": 2679
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-44",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 656,
+      "promptChars": 2485,
+      "generationMs": 1489,
+      "elapsedMs": 1655,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"WorkOrder\" LIMIT 100",
+      "actualTables": [
+        "Production.WorkOrder"
+      ],
+      "actualRows": [
+        {
+          "count": 72591
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-45",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 1,
+      "promptTokens": 727,
+      "promptChars": 2858,
+      "generationMs": 2824,
+      "elapsedMs": 2859,
+      "actualSql": "SELECT COUNT(DISTINCT \"Person\".\"Person\".\"BusinessEntityID\") AS person_count\nFROM \"Person\".\"Person\"\nJOIN \"Person\".\"EmailAddress\" ON \"Person\".\"EmailAddress\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" LIMIT 100",
+      "actualTables": [
+        "Person.EmailAddress",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "person_count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-46",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 683,
+      "promptChars": 2603,
+      "generationMs": 2701,
+      "elapsedMs": 2737,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" AS c JOIN \"Sales\".\"Store\" AS s ON c.\"StoreID\" = s.\"BusinessEntityID\" LIMIT 100",
+      "actualTables": [
+        "Sales.Customer",
+        "Sales.Store"
+      ],
+      "actualRows": [
+        {
+          "count": 1336
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-47",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 851,
+      "promptChars": 3417,
+      "generationMs": 1522,
+      "elapsedMs": 1708,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" AS pi JOIN \"Production\".\"Product\" AS p ON pi.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Production.ProductInventory"
+      ],
+      "actualRows": [
+        {
+          "count": 3
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-48",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 819,
+      "promptChars": 3274,
+      "generationMs": 1749,
+      "elapsedMs": 1824,
+      "actualSql": "SELECT \"HumanResources\".\"Employee\".\"JobTitle\"\nFROM \"HumanResources\".\"Employee\"\nJOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\"\nWHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "JobTitle": "Vice President of Engineering"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-49",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 774,
+      "promptChars": 3018,
+      "generationMs": 2441,
+      "elapsedMs": 2478,
+      "actualSql": "SELECT MAX(vendor_order_count) AS max_order_count\nFROM (\n    SELECT COUNT(\"PurchaseOrderID\") AS vendor_order_count\n    FROM \"Purchasing\".\"PurchaseOrderHeader\"\n    GROUP BY \"VendorID\"\n) AS vendor_counts LIMIT 1000",
+      "actualTables": [
+        "Purchasing.PurchaseOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "max_order_count": 51
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-50",
+      "schemaScope": "linked",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 908,
+      "promptChars": 3620,
+      "generationMs": 1884,
+      "elapsedMs": 1929,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" AS pod JOIN \"Production\".\"Product\" AS p ON pod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Purchasing.PurchaseOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 130
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-01",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30105,
+      "generationMs": 1542,
+      "elapsedMs": 1587,
+      "actualSql": "SELECT COUNT(\"CustomerID\") AS total_customers FROM \"Sales\".\"Customer\" LIMIT 100",
+      "actualTables": [
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "total_customers": 19820
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-02",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 3065,
+      "elapsedMs": 3304,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" LIMIT 100",
+      "actualTables": [
+        "Production.Product"
+      ],
+      "actualRows": [
+        {
+          "count": 504
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-03",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30105,
+      "generationMs": 1562,
+      "elapsedMs": 1671,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"Person\" LIMIT 100",
+      "actualTables": [
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-04",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1536,
+      "elapsedMs": 1782,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee"
+      ],
+      "actualRows": [
+        {
+          "count": 290
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-05",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6906,
+      "promptChars": 30107,
+      "generationMs": 1295,
+      "elapsedMs": 1442,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderHeader\" LIMIT 100",
+      "actualTables": [
+        "Sales.SalesOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "count": 31465
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-06",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1093,
+      "elapsedMs": 1234,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductCategory\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductCategory"
+      ],
+      "actualRows": [
+        {
+          "count": 4
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-07",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6903,
+      "promptChars": 30105,
+      "generationMs": 1532,
+      "elapsedMs": 1788,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Department\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.Department"
+      ],
+      "actualRows": [
+        {
+          "count": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-08",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30107,
+      "generationMs": 1141,
+      "elapsedMs": 1469,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"CountryRegion\" LIMIT 100",
+      "actualTables": [
+        "Person.CountryRegion"
+      ],
+      "actualRows": [
+        {
+          "count": 238
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-09",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6916,
+      "promptChars": 30135,
+      "generationMs": 1931,
+      "elapsedMs": 2393,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'Mountain-100 Black, 38' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Sales.SalesOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 234
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-10",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6907,
+      "promptChars": 30114,
+      "generationMs": 1872,
+      "elapsedMs": 2025,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" JOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-11",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6909,
+      "promptChars": 30117,
+      "generationMs": 2034,
+      "elapsedMs": 2166,
+      "actualSql": "SELECT COUNT(*)\nFROM \"Sales\".\"Customer\"\nJOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\"\nWHERE \"Person\".\"Person\".\"FirstName\" = 'Michael' LIMIT 100",
+      "actualTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "count": 32
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-12",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6916,
+      "promptChars": 30127,
+      "generationMs": 1977,
+      "elapsedMs": 2057,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" JOIN \"Production\".\"ProductSubcategory\" AS ps ON p.\"ProductSubcategoryID\" = ps.\"ProductSubcategoryID\" JOIN \"Production\".\"ProductCategory\" AS pc ON ps.\"ProductCategoryID\" = pc.\"ProductCategoryID\" WHERE pc.\"Name\" = 'Bikes' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Production.ProductCategory",
+        "Production.ProductSubcategory",
+        "Sales.SalesOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 40031
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-13",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6915,
+      "promptChars": 30122,
+      "generationMs": 2109,
+      "elapsedMs": 2181,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesOrderDetail\" AS sod JOIN \"Production\".\"Product\" AS p ON sod.\"ProductID\" = p.\"ProductID\" WHERE p.\"ListPrice\" > 1000 LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Sales.SalesOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 29382
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-14",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6907,
+      "promptChars": 30113,
+      "generationMs": 2045,
+      "elapsedMs": 2695,
+      "actualSql": "SELECT \"Production\".\"ProductCategory\".\"Name\", COUNT(*) AS \"ProductCount\"\nFROM \"Production\".\"ProductCategory\"\nJOIN \"Production\".\"ProductSubcategory\" ON \"Production\".\"ProductCategory\".\"ProductCategoryID\" = \"Production\".\"ProductSubcategory\".\"ProductCategoryID\"\nJOIN \"Production\".\"Product\" ON \"Production\".\"ProductSubcategory\".\"ProductSubcategoryID\" = \"Production\".\"Product\".\"ProductSubcategoryID\"\nGROUP BY \"Production\".\"ProductCategory\".\"ProductCategoryID\", \"Production\".\"ProductCategory\".\"Name\"\nORDER BY \"ProductCount\" DESC\nLIMIT 1",
+      "actualTables": [
+        "Production.Product",
+        "Production.ProductCategory",
+        "Production.ProductSubcategory"
+      ],
+      "actualRows": [
+        {
+          "Name": "Components",
+          "ProductCount": 134
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-15",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6907,
+      "promptChars": 30110,
+      "generationMs": 1759,
+      "elapsedMs": 2100,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" WHERE \"ListPrice\" = (SELECT MAX(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+      "actualTables": [
+        "Production.Product"
+      ],
+      "actualRows": [
+        {
+          "count": 5
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-16",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6909,
+      "promptChars": 30114,
+      "generationMs": 2355,
+      "elapsedMs": 2813,
+      "actualSql": "SELECT MAX(customer_orders.order_count) AS max_orders\nFROM (\n    SELECT \"Sales\".\"SalesOrderHeader\".\"CustomerID\", COUNT(\"Sales\".\"SalesOrderHeader\".\"SalesOrderID\") AS order_count\n    FROM \"Sales\".\"SalesOrderHeader\"\n    GROUP BY \"Sales\".\"SalesOrderHeader\".\"CustomerID\"\n) AS customer_orders LIMIT 1000",
+      "actualTables": [
+        "Sales.SalesOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "max_orders": 28
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-17",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6911,
+      "promptChars": 30116,
+      "generationMs": 1723,
+      "elapsedMs": 1763,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Product\" WHERE \"ListPrice\" > (SELECT AVG(\"ListPrice\") FROM \"Production\".\"Product\") LIMIT 100",
+      "actualTables": [
+        "Production.Product"
+      ],
+      "actualRows": [
+        {
+          "count": 136
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-18",
+      "schemaScope": "full",
+      "success": false,
+      "resultMatch": false,
+      "pathMatch": true,
+      "wrongTables": 1,
+      "promptTokens": 6920,
+      "promptChars": 30131,
+      "generationMs": 3747,
+      "elapsedMs": 3867,
+      "actualSql": "WITH \"CustomerOrderCounts\" AS (\n    SELECT c.\"CustomerID\", COUNT(soh.\"SalesOrderID\") AS \"OrderCount\"\n    FROM \"Sales\".\"Customer\" c\n    LEFT JOIN \"Sales\".\"SalesOrderHeader\" soh ON soh.\"CustomerID\" = c.\"CustomerID\"\n    GROUP BY c.\"CustomerID\"\n)\nSELECT COUNT(*) \nFROM \"CustomerOrderCounts\" coc\nCROSS JOIN (\n    SELECT AVG(\"OrderCount\") AS \"AvgOrderCount\"\n    FROM \"CustomerOrderCounts\"\n) avg_counts\nWHERE coc.\"OrderCount\" > avg_counts.\"AvgOrderCount\";",
+      "actualTables": [
+        "Sales.Customer",
+        "Sales.SalesOrderHeader"
+      ],
+      "actualRows": [],
+      "error": "生成的 SQL 可能产生笛卡尔积，已拒绝执行。请缩小查询范围或换一种问法。"
+    },
+    {
+      "id": "AWX-19",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6906,
+      "promptChars": 30107,
+      "generationMs": 2336,
+      "elapsedMs": 2366,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderHeader\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.PurchaseOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "count": 4012
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-20",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30106,
+      "generationMs": 967,
+      "elapsedMs": 1141,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"Vendor\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.Vendor"
+      ],
+      "actualRows": [
+        {
+          "count": 104
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-21",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1227,
+      "elapsedMs": 1273,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"PurchaseOrderDetail\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.PurchaseOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 8845
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-22",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1049,
+      "elapsedMs": 1100,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductInventory"
+      ],
+      "actualRows": [
+        {
+          "count": 1069
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-23",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30105,
+      "generationMs": 1313,
+      "elapsedMs": 1351,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"Location\" LIMIT 100",
+      "actualTables": [
+        "Production.Location"
+      ],
+      "actualRows": [
+        {
+          "count": 14
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-24",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30105,
+      "generationMs": 1191,
+      "elapsedMs": 1268,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Store\" LIMIT 100",
+      "actualTables": [
+        "Sales.Store"
+      ],
+      "actualRows": [
+        {
+          "count": 701
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-25",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30106,
+      "generationMs": 1698,
+      "elapsedMs": 2183,
+      "actualSql": "SELECT COUNT(\"BusinessEntityID\") FROM \"Sales\".\"SalesPerson\" LIMIT 100",
+      "actualTables": [
+        "Sales.SalesPerson"
+      ],
+      "actualRows": [
+        {
+          "count": 17
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-26",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30107,
+      "generationMs": 1262,
+      "elapsedMs": 1328,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"EmailAddress\" LIMIT 100",
+      "actualTables": [
+        "Person.EmailAddress"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-27",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1397,
+      "elapsedMs": 1453,
+      "actualSql": "SELECT COUNT(*) FROM \"Person\".\"PersonPhone\" LIMIT 100",
+      "actualTables": [
+        "Person.PersonPhone"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-28",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6908,
+      "promptChars": 30114,
+      "generationMs": 2927,
+      "elapsedMs": 2963,
+      "actualSql": "SELECT COUNT(\"Sales\".\"Customer\".\"CustomerID\") FROM \"Sales\".\"Customer\" JOIN \"Person\".\"Person\" ON \"Sales\".\"Customer\".\"PersonID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualTables": [
+        "Person.Person",
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "count": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-29",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6908,
+      "promptChars": 30117,
+      "generationMs": 1467,
+      "elapsedMs": 1506,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"FirstName\" = 'Michael' LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 10
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-30",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6906,
+      "promptChars": 30110,
+      "generationMs": 1398,
+      "elapsedMs": 1421,
+      "actualSql": "SELECT COUNT(*) FROM \"Purchasing\".\"ProductVendor\" LIMIT 100",
+      "actualTables": [
+        "Purchasing.ProductVendor"
+      ],
+      "actualRows": [
+        {
+          "count": 460
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-31",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30105,
+      "generationMs": 1421,
+      "elapsedMs": 1992,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"Shift\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.Shift"
+      ],
+      "actualRows": [
+        {
+          "count": 3
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-32",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1100,
+      "elapsedMs": 1133,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"EmployeeDepartmentHistory\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.EmployeeDepartmentHistory"
+      ],
+      "actualRows": [
+        {
+          "count": 296
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-33",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30106,
+      "generationMs": 2010,
+      "elapsedMs": 2028,
+      "actualSql": "SELECT COUNT(*) FROM \"HumanResources\".\"JobCandidate\" LIMIT 100",
+      "actualTables": [
+        "HumanResources.JobCandidate"
+      ],
+      "actualRows": [
+        {
+          "count": 13
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-34",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1187,
+      "elapsedMs": 1241,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SpecialOffer\" LIMIT 100",
+      "actualTables": [
+        "Sales.SpecialOffer"
+      ],
+      "actualRows": [
+        {
+          "count": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-35",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6906,
+      "promptChars": 30108,
+      "generationMs": 1286,
+      "elapsedMs": 1332,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"ShoppingCartItem\" LIMIT 100",
+      "actualTables": [
+        "Sales.ShoppingCartItem"
+      ],
+      "actualRows": [
+        {
+          "count": 3
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-36",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30106,
+      "generationMs": 1144,
+      "elapsedMs": 1261,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"CreditCard\" LIMIT 100",
+      "actualTables": [
+        "Sales.CreditCard"
+      ],
+      "actualRows": [
+        {
+          "count": 19118
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-37",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30105,
+      "generationMs": 1086,
+      "elapsedMs": 1211,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Currency\" LIMIT 100",
+      "actualTables": [
+        "Sales.Currency"
+      ],
+      "actualRows": [
+        {
+          "count": 105
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-38",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1564,
+      "elapsedMs": 2003,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"SalesReason\" LIMIT 100",
+      "actualTables": [
+        "Sales.SalesReason"
+      ],
+      "actualRows": [
+        {
+          "count": 10
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-39",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1409,
+      "elapsedMs": 1459,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ScrapReason\" LIMIT 100",
+      "actualTables": [
+        "Production.ScrapReason"
+      ],
+      "actualRows": [
+        {
+          "count": 16
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-40",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30107,
+      "generationMs": 1367,
+      "elapsedMs": 1417,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"UnitMeasure\" LIMIT 100",
+      "actualTables": [
+        "Production.UnitMeasure"
+      ],
+      "actualRows": [
+        {
+          "count": 38
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-41",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6904,
+      "promptChars": 30107,
+      "generationMs": 1500,
+      "elapsedMs": 1570,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductModel\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductModel"
+      ],
+      "actualRows": [
+        {
+          "count": 128
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-42",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6905,
+      "promptChars": 30107,
+      "generationMs": 1121,
+      "elapsedMs": 1543,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductSubcategory\" LIMIT 100",
+      "actualTables": [
+        "Production.ProductSubcategory"
+      ],
+      "actualRows": [
+        {
+          "count": 37
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-43",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6906,
+      "promptChars": 30107,
+      "generationMs": 1290,
+      "elapsedMs": 1373,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"BillOfMaterials\" LIMIT 100",
+      "actualTables": [
+        "Production.BillOfMaterials"
+      ],
+      "actualRows": [
+        {
+          "count": 2679
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-44",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6906,
+      "promptChars": 30107,
+      "generationMs": 935,
+      "elapsedMs": 986,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"WorkOrder\" LIMIT 100",
+      "actualTables": [
+        "Production.WorkOrder"
+      ],
+      "actualRows": [
+        {
+          "count": 72591
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-45",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 1,
+      "promptTokens": 6906,
+      "promptChars": 30109,
+      "generationMs": 2540,
+      "elapsedMs": 2621,
+      "actualSql": "SELECT COUNT(DISTINCT \"Person\".\"Person\".\"BusinessEntityID\")\nFROM \"Person\".\"Person\"\nJOIN \"Person\".\"EmailAddress\" ON \"Person\".\"Person\".\"BusinessEntityID\" = \"Person\".\"EmailAddress\".\"BusinessEntityID\" LIMIT 100",
+      "actualTables": [
+        "Person.EmailAddress",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "count": 19972
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-46",
+      "schemaScope": "full",
+      "success": false,
+      "resultMatch": true,
+      "pathMatch": false,
+      "wrongTables": 1,
+      "promptTokens": 6906,
+      "promptChars": 30107,
+      "generationMs": 1378,
+      "elapsedMs": 1412,
+      "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" WHERE \"StoreID\" IS NOT NULL LIMIT 100",
+      "actualTables": [
+        "Sales.Customer"
+      ],
+      "actualRows": [
+        {
+          "count": 1336
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-47",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6913,
+      "promptChars": 30124,
+      "generationMs": 1650,
+      "elapsedMs": 1722,
+      "actualSql": "SELECT COUNT(*) FROM \"Production\".\"ProductInventory\" pi JOIN \"Production\".\"Product\" p ON pi.\"ProductID\" = p.\"ProductID\" WHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Production.ProductInventory"
+      ],
+      "actualRows": [
+        {
+          "count": 3
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-48",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6907,
+      "promptChars": 30115,
+      "generationMs": 2249,
+      "elapsedMs": 2355,
+      "actualSql": "SELECT \"HumanResources\".\"Employee\".\"JobTitle\" FROM \"HumanResources\".\"Employee\" JOIN \"Person\".\"Person\" ON \"HumanResources\".\"Employee\".\"BusinessEntityID\" = \"Person\".\"Person\".\"BusinessEntityID\" WHERE \"Person\".\"Person\".\"LastName\" = 'Duffy' LIMIT 100",
+      "actualTables": [
+        "HumanResources.Employee",
+        "Person.Person"
+      ],
+      "actualRows": [
+        {
+          "JobTitle": "Vice President of Engineering"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-49",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6910,
+      "promptChars": 30115,
+      "generationMs": 2445,
+      "elapsedMs": 2476,
+      "actualSql": "SELECT MAX(order_count) AS max_purchase_orders FROM (SELECT \"VendorID\", COUNT(\"PurchaseOrderID\") AS order_count FROM \"Purchasing\".\"PurchaseOrderHeader\" GROUP BY \"VendorID\") AS vendor_orders LIMIT 1000",
+      "actualTables": [
+        "Purchasing.PurchaseOrderHeader"
+      ],
+      "actualRows": [
+        {
+          "max_purchase_orders": 51
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "AWX-50",
+      "schemaScope": "full",
+      "success": true,
+      "resultMatch": true,
+      "pathMatch": true,
+      "wrongTables": 0,
+      "promptTokens": 6913,
+      "promptChars": 30124,
+      "generationMs": 1831,
+      "elapsedMs": 1869,
+      "actualSql": "SELECT COUNT(*)\nFROM \"Purchasing\".\"PurchaseOrderDetail\" AS pod\nJOIN \"Production\".\"Product\" AS p ON pod.\"ProductID\" = p.\"ProductID\"\nWHERE p.\"Name\" = 'HL Crankarm' LIMIT 100",
+      "actualTables": [
+        "Production.Product",
+        "Purchasing.PurchaseOrderDetail"
+      ],
+      "actualRows": [
+        {
+          "count": 130
+        }
+      ],
+      "error": null
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-11-08",
+  "gitCommit": "014c3fae3d3cc20abb84d6bbe6a0346a42a57b2d"
+}

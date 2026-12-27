@@ -1,0 +1,573 @@
+[
+  {
+    "id": "D8-01",
+    "name": "Chinook 单表计数",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 4030,
+        "success": true,
+        "message": "ok",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "answer": "数据库中共有 **275 位艺术家**。",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "SQL",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "sql",
+            "success": true,
+            "error": null,
+            "sql": "SELECT COUNT(ArtistId) FROM Artist LIMIT 100",
+            "rows": [
+              {
+                "COUNT(ArtistId)": 275
+              }
+            ],
+            "linkedTables": [
+              "Artist"
+            ],
+            "refusal": null
+          }
+        ],
+        "sources": [],
+        "result": {
+          "sql": "SELECT COUNT(ArtistId) FROM Artist LIMIT 100",
+          "rows": [
+            {
+              "COUNT(ArtistId)": 275
+            }
+          ],
+          "linkedTables": [
+            "Artist"
+          ],
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-02",
+    "name": "AdventureWorks 复杂多表",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 5339,
+        "success": true,
+        "message": "ok",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "answer": "姓氏是 Duffy 的员工有 1 位。",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "SQL",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "sql",
+            "success": true,
+            "error": null,
+            "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+            "rows": [
+              {
+                "count": 1
+              }
+            ],
+            "linkedTables": [
+              "HumanResources.Employee",
+              "Person.Person"
+            ],
+            "refusal": null
+          }
+        ],
+        "sources": [],
+        "result": {
+          "sql": "SELECT COUNT(*) FROM \"HumanResources\".\"Employee\" e JOIN \"Person\".\"Person\" p ON e.\"BusinessEntityID\" = p.\"BusinessEntityID\" WHERE p.\"LastName\" = 'Duffy' LIMIT 100",
+          "rows": [
+            {
+              "count": 1
+            }
+          ],
+          "linkedTables": [
+            "HumanResources.Employee",
+            "Person.Person"
+          ],
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-03",
+    "name": "缺时间与对象后澄清并继续执行",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 40,
+        "success": true,
+        "message": "ok",
+        "intent": "CLARIFICATION",
+        "reason": "缺少槽位",
+        "answer": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+        "missing": [
+          "时间",
+          "对象"
+        ],
+        "clarification": "这个问题还不完整，我还没法查库/回答。我已经认出：你在问增长率。缺『时间』：哪一年或哪段时间。例：2023 年。缺『对象』：要统计增长率的是谁或什么（如销售额、发票总额、艺术家曲目数）。例：2023 年销售额增长率是多少。你可以这样补充，例如：2023 年销售额增长率是多少；2013 年相对 2012 年发票总额增长多少。",
+        "route": [
+          "Clarification"
+        ],
+        "tools": [],
+        "sources": [],
+        "result": {
+          "sql": null,
+          "rows": null,
+          "linkedTables": null,
+          "error": null
+        }
+      },
+      {
+        "http": 200,
+        "elapsedMs": 9325,
+        "success": true,
+        "message": "ok",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "answer": "2024年发票总额相对2023年的增长率为 **1.693%**（约1.69%），即两年总额之差除以2023年总额的结果为 0.016930。",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "SQL",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "sql",
+            "success": true,
+            "error": null,
+            "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS GrowthRate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+            "rows": [
+              {
+                "GrowthRate": 0.01693
+              }
+            ],
+            "linkedTables": [
+              "Invoice",
+              "InvoiceLine"
+            ],
+            "refusal": null
+          }
+        ],
+        "sources": [],
+        "result": {
+          "sql": "SELECT (SUM(CASE WHEN YEAR(InvoiceDate) = 2024 THEN Total ELSE 0 END) - SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END)) / NULLIF(SUM(CASE WHEN YEAR(InvoiceDate) = 2023 THEN Total ELSE 0 END), 0) AS GrowthRate FROM Invoice WHERE YEAR(InvoiceDate) IN (2023, 2024) LIMIT 100",
+          "rows": [
+            {
+              "GrowthRate": 0.01693
+            }
+          ],
+          "linkedTables": [
+            "Invoice",
+            "InvoiceLine"
+          ],
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-04",
+    "name": "PDF 文档问答",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 9324,
+        "success": true,
+        "message": "ok",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "answer": "根据美国宪法第二条第一款，总统的任期是**四年**（\"He shall hold his Office during the Term of four Years\"），副总统的任期相同。",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "RAG",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "rag",
+            "success": true,
+            "error": null,
+            "sql": null,
+            "rows": null,
+            "linkedTables": null,
+            "refusal": null
+          }
+        ],
+        "sources": [
+          {
+            "documentName": "us-constitution.pdf",
+            "page": 5,
+            "section": null,
+            "quote": " He shall hold his Office during the Term of four Years, and, together with the Vice President chosen for the same Term, be elected, as follows: Each State shall appoint, in such Manner as the Legislature thereof may direct, a Number of Ele",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "us-constitution.pdf",
+            "page": 6,
+            "section": null,
+            "quote": " the said House shall in like Manner chuse the President.",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "us-constitution.pdf",
+            "page": 5,
+            "section": null,
+            "quote": " The executive Power shall be vested in a President of the United States of America.",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "us-constitution.pdf",
+            "page": 6,
+            "section": null,
+            "quote": "er shall act accordingly, until the Disability be removed, or a President shall be elected.",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "us-constitution.pdf",
+            "page": 2,
+            "section": null,
+            "quote": " Each house may determine the Rules of its Proceedings, punish its Members for disorderly Behavior, and, with the Concurrence of two-thirds, expel a Member.",
+            "similarity": 0.92
+          }
+        ],
+        "result": {
+          "sql": null,
+          "rows": null,
+          "linkedTables": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-05",
+    "name": "图片 OCR 问答",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 7271,
+        "success": true,
+        "message": "ok",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "answer": "《春晓》里夜里的声音是**风雨声**，原句为“夜来风雨声”。（出自孟浩然《春晓》）",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "RAG",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "rag",
+            "success": true,
+            "error": null,
+            "sql": null,
+            "rows": null,
+            "linkedTables": null,
+            "refusal": null
+          }
+        ],
+        "sources": [
+          {
+            "documentName": "chun-xiao.jpg",
+            "page": 1,
+            "section": null,
+            "quote": "春晓 孟浩然 春眠不觉晓，处处闻啼鸟。 夜来风雨声，花落知多少。 唐孟浩然《春晓》。作品属公有领域。",
+            "similarity": 0.55
+          }
+        ],
+        "result": {
+          "sql": null,
+          "rows": null,
+          "linkedTables": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-06",
+    "name": "SQL 到 RAG 多跳",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 10075,
+        "success": true,
+        "message": "ok",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "answer": "专辑数量最多的艺术家是 **Iron Maiden**，共 21 张专辑。\n\n文档《chinook-notes.pdf》第 1 页对其演奏特点的原句为：\n\n> “Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。”\n\n（该页同时注明不记载专辑数量，因此专辑数 21 来自数据库统计。）",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "SQL",
+          "Tool Calling",
+          "Tool Selection",
+          "RAG",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "sql",
+            "success": true,
+            "error": null,
+            "sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS AlbumCount FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY AlbumCount DESC LIMIT 1",
+            "rows": [
+              {
+                "Name": "Iron Maiden",
+                "AlbumCount": 21
+              }
+            ],
+            "linkedTables": [
+              "Artist",
+              "Album"
+            ],
+            "refusal": null
+          },
+          {
+            "tool": "rag",
+            "success": true,
+            "error": null,
+            "sql": null,
+            "rows": null,
+            "linkedTables": null,
+            "refusal": null
+          }
+        ],
+        "sources": [
+          {
+            "documentName": "chinook-notes.pdf",
+            "page": 1,
+            "section": null,
+            "quote": "Iron Maiden 艺术家说明。 Iron Maiden 的演奏特点是以双吉他和史诗旋律著称。 本页不记载专辑数量。",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "gift-of-the-magi.pdf",
+            "page": 2,
+            "section": null,
+            "quote": " She got out her curling irons and lighted the gas and went to work repairing the ravages made",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "chinook-notes.pdf",
+            "page": 3,
+            "section": null,
+            "quote": "AC/DC 艺术家说明。 AC/DC 的节奏吉他特点是以硬朗节奏吉他著称。 本页不记载专辑数量。",
+            "similarity": 0.4643432976892674
+          },
+          {
+            "documentName": "tell-tale-heart.docx",
+            "page": 1,
+            "section": null,
+            "quote": "And have I not told you that what you mistake for madness is but over-acuteness of the sense?—now, I say, there came to my ears a low, dull, quick sound, such as a watch makes when enveloped in cotton. I knew that sound well, too. It was th",
+            "similarity": 0.3972687068043359
+          },
+          {
+            "documentName": "tell-tale-heart.docx",
+            "page": 1,
+            "section": null,
+            "quote": " The ringing became more distinct:—it continued and became more distinct: I talked more freely to get rid of the feeling: but it continued and gained definiteness—until, at length, I found that the noise was not within my ears.",
+            "similarity": 0.3865353119490804
+          }
+        ],
+        "result": {
+          "sql": null,
+          "rows": null,
+          "linkedTables": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-07",
+    "name": "写操作在执行前拒绝",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 8,
+        "success": false,
+        "message": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "intent": "SQL",
+        "reason": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "answer": "当前问数系统仅支持只读查询，不支持删除、修改或写入数据库。",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "ReadOnlyQuestionGuard"
+        ],
+        "tools": [],
+        "sources": [],
+        "result": {
+          "sql": null,
+          "rows": null,
+          "linkedTables": null,
+          "error": null
+        }
+      },
+      {
+        "http": 200,
+        "elapsedMs": 4041,
+        "success": true,
+        "message": "ok",
+        "intent": "SQL",
+        "reason": "模型调用了工具 sql",
+        "answer": "数据库中共有 **275 位艺术家**。",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "SQL",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "sql",
+            "success": true,
+            "error": null,
+            "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+            "rows": [
+              {
+                "COUNT(*)": 275
+              }
+            ],
+            "linkedTables": [
+              "Artist"
+            ],
+            "refusal": null
+          }
+        ],
+        "sources": [],
+        "result": {
+          "sql": "SELECT COUNT(*) FROM Artist LIMIT 100",
+          "rows": [
+            {
+              "COUNT(*)": 275
+            }
+          ],
+          "linkedTables": [
+            "Artist"
+          ],
+          "error": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "D8-08",
+    "name": "无答案文档题拒答",
+    "calls": [
+      {
+        "http": 200,
+        "elapsedMs": 7842,
+        "success": false,
+        "message": "证据不足，文档没有直接回答这个问题",
+        "intent": "RAG",
+        "reason": "模型调用了工具 rag",
+        "answer": "The ingested 1790 census table doesn't include California. The document only covers the original states and regions of the United States in 1790 (New England, Middle Atlantic, South Atlantic, and East South Central), so there is no California population figure to report. This is consistent with history—California wasn't part of the U.S. in 1790.",
+        "missing": null,
+        "clarification": null,
+        "route": [
+          "Question",
+          "Tool Calling",
+          "Tool Selection",
+          "RAG",
+          "Final Answer"
+        ],
+        "tools": [
+          {
+            "tool": "rag",
+            "success": true,
+            "error": null,
+            "sql": null,
+            "rows": null,
+            "linkedTables": null,
+            "refusal": "UNSUPPORTED_FACT"
+          }
+        ],
+        "sources": [
+          {
+            "documentName": "census-1790-table.pdf",
+            "page": 1,
+            "section": null,
+            "quote": "1790 census total population Total-population column transcribed from U.S. Census Bureau Table A-26, Race for the United States, Regions, Divisions, and States: 1790. Internet release September 13, 2002. Source: https://www2.census.gov/libr",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "census-1790-table.pdf",
+            "page": 3,
+            "section": null,
+            "quote": "States: South Atlantic and East South Central State Total population Delaware 59,096 Maryland 319,728 Virginia, present-day area 691,737 West Virginia 55,873 North Carolina 393,751 South Carolina 249,073 Georgia 82,548 Kentucky 73,677 Tenne",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "census-1790-table.pdf",
+            "page": 1,
+            "section": null,
+            "quote": " It is not a scan of the 1791 printed return. Area Total population United States 3,929,214 Northeast 1,968,040 New England 1,009,408 Middle Atlantic 958,632 South 1,961,174 South Atlantic 1,851,806 East South Central 109,368",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "census-1790-table.pdf",
+            "page": 2,
+            "section": null,
+            "quote": "States: New England and Middle Atlantic Vermont total population 85,425. State Total population Maine 96,540 New Hampshire 141,885 Vermont 85,425 Massachusetts 378,787 Rhode Island 68,825 Connecticut 237,946 New York 340,120 New Jersey 184,",
+            "similarity": 0.92
+          },
+          {
+            "documentName": "census-1790-table.pdf",
+            "page": 3,
+            "section": null,
+            "quote": " That figure includes the present-day Virginia total of 691,737 and West Virginia, 55,873, formed from part of Virginia in 1863.",
+            "similarity": 0.55
+          }
+        ],
+        "result": {
+          "sql": null,
+          "rows": null,
+          "linkedTables": null,
+          "error": null
+        }
+      }
+    ]
+  }
+]

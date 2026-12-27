@@ -1,0 +1,739 @@
+{
+  "tables": [
+    {
+      "name": "Artist",
+      "description": "艺术家，也就是音乐家、歌手或乐队",
+      "aliases": [
+        "艺术家",
+        "音乐家",
+        "歌手",
+        "乐队",
+        "artist"
+      ],
+      "columns": [
+        {
+          "name": "ArtistId",
+          "dataType": "INT",
+          "description": "艺术家主键",
+          "aliases": [
+            "艺术家编号"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "艺术家名称",
+          "aliases": [
+            "艺术家名字",
+            "音乐家名字"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Album",
+      "description": "专辑，一张专辑属于一位艺术家",
+      "aliases": [
+        "专辑",
+        "專輯",
+        "album",
+        "作品"
+      ],
+      "columns": [
+        {
+          "name": "AlbumId",
+          "dataType": "INT",
+          "description": "专辑主键",
+          "aliases": [
+            "专辑编号"
+          ]
+        },
+        {
+          "name": "Title",
+          "dataType": "VARCHAR",
+          "description": "专辑标题",
+          "aliases": [
+            "专辑名",
+            "专辑标题"
+          ]
+        },
+        {
+          "name": "ArtistId",
+          "dataType": "INT",
+          "description": "所属艺术家，关联 Artist.ArtistId",
+          "aliases": [
+            "专辑的艺术家"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Track",
+      "description": "歌曲，一首歌曲属于一张专辑，并属于一种音乐类型",
+      "aliases": [
+        "歌曲",
+        "曲目",
+        "曲子",
+        "track"
+      ],
+      "columns": [
+        {
+          "name": "TrackId",
+          "dataType": "INT",
+          "description": "歌曲主键",
+          "aliases": [
+            "歌曲编号"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "歌曲名称或标题",
+          "aliases": [
+            "歌曲名",
+            "曲名",
+            "歌曲标题",
+            "标题",
+            "title"
+          ]
+        },
+        {
+          "name": "AlbumId",
+          "dataType": "INT",
+          "description": "所属专辑，关联 Album.AlbumId",
+          "aliases": [
+            "歌曲所属专辑"
+          ]
+        },
+        {
+          "name": "MediaTypeId",
+          "dataType": "INT",
+          "description": "媒体类型，关联 MediaType.MediaTypeId",
+          "aliases": [
+            "歌曲媒体类型"
+          ]
+        },
+        {
+          "name": "GenreId",
+          "dataType": "INT",
+          "description": "音乐类型，关联 Genre.GenreId",
+          "aliases": [
+            "歌曲的音乐类型"
+          ]
+        },
+        {
+          "name": "Composer",
+          "dataType": "VARCHAR",
+          "description": "作曲者",
+          "aliases": [
+            "作曲",
+            "作曲者"
+          ]
+        },
+        {
+          "name": "Milliseconds",
+          "dataType": "INT",
+          "description": "时长，单位毫秒",
+          "aliases": [
+            "时长",
+            "毫秒"
+          ]
+        },
+        {
+          "name": "Bytes",
+          "dataType": "INT",
+          "description": "文件大小，单位字节",
+          "aliases": [
+            "歌曲字节"
+          ]
+        },
+        {
+          "name": "UnitPrice",
+          "dataType": "DECIMAL",
+          "description": "歌曲单价",
+          "aliases": [
+            "歌曲单价",
+            "歌曲价格"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Genre",
+      "description": "音乐类型。名称是英文，摇滚对应 Rock",
+      "aliases": [
+        "音乐类型",
+        "曲风",
+        "流派",
+        "风格",
+        "摇滚",
+        "genre"
+      ],
+      "columns": [
+        {
+          "name": "GenreId",
+          "dataType": "INT",
+          "description": "类型主键",
+          "aliases": [
+            "音乐类型编号"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "类型英文名。摇滚对应 Rock",
+          "aliases": [
+            "音乐类型名",
+            "曲风名"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MediaType",
+      "description": "媒体类型，例如 MPEG audio file",
+      "aliases": [
+        "媒体类型",
+        "音频格式",
+        "mediatype"
+      ],
+      "columns": [
+        {
+          "name": "MediaTypeId",
+          "dataType": "INT",
+          "description": "媒体类型主键",
+          "aliases": [
+            "媒体类型编号"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "媒体类型名称",
+          "aliases": [
+            "媒体类型名称"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Playlist",
+      "description": "播放列表",
+      "aliases": [
+        "播放列表",
+        "歌单",
+        "playlist"
+      ],
+      "columns": [
+        {
+          "name": "PlaylistId",
+          "dataType": "INT",
+          "description": "播放列表主键",
+          "aliases": [
+            "播放列表编号"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "VARCHAR",
+          "description": "播放列表名称",
+          "aliases": [
+            "播放列表名",
+            "歌单名"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PlaylistTrack",
+      "description": "播放列表与歌曲的对应关系",
+      "aliases": [
+        "播放列表曲目",
+        "歌单曲目",
+        "playlisttrack"
+      ],
+      "columns": [
+        {
+          "name": "PlaylistId",
+          "dataType": "INT",
+          "description": "播放列表，关联 Playlist.PlaylistId",
+          "aliases": [
+            "曲目所属播放列表"
+          ]
+        },
+        {
+          "name": "TrackId",
+          "dataType": "INT",
+          "description": "歌曲，关联 Track.TrackId",
+          "aliases": [
+            "播放列表中的歌曲"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "description": "购买音乐的客户，不是公司员工",
+      "aliases": [
+        "客户",
+        "顾客",
+        "customer"
+      ],
+      "columns": [
+        {
+          "name": "CustomerId",
+          "dataType": "INT",
+          "description": "客户主键",
+          "aliases": [
+            "客户编号"
+          ]
+        },
+        {
+          "name": "FirstName",
+          "dataType": "VARCHAR",
+          "description": "客户名",
+          "aliases": [
+            "客户名"
+          ]
+        },
+        {
+          "name": "LastName",
+          "dataType": "VARCHAR",
+          "description": "客户姓",
+          "aliases": [
+            "客户姓"
+          ]
+        },
+        {
+          "name": "Company",
+          "dataType": "VARCHAR",
+          "description": "客户公司",
+          "aliases": [
+            "客户公司"
+          ]
+        },
+        {
+          "name": "Address",
+          "dataType": "VARCHAR",
+          "description": "客户地址",
+          "aliases": [
+            "客户地址"
+          ]
+        },
+        {
+          "name": "City",
+          "dataType": "VARCHAR",
+          "description": "客户城市",
+          "aliases": [
+            "客户城市"
+          ]
+        },
+        {
+          "name": "State",
+          "dataType": "VARCHAR",
+          "description": "客户州或省",
+          "aliases": [
+            "客户州"
+          ]
+        },
+        {
+          "name": "Country",
+          "dataType": "VARCHAR",
+          "description": "客户国家",
+          "aliases": [
+            "客户国家"
+          ]
+        },
+        {
+          "name": "PostalCode",
+          "dataType": "VARCHAR",
+          "description": "客户邮编",
+          "aliases": [
+            "客户邮编"
+          ]
+        },
+        {
+          "name": "Phone",
+          "dataType": "VARCHAR",
+          "description": "客户电话",
+          "aliases": [
+            "客户电话"
+          ]
+        },
+        {
+          "name": "Fax",
+          "dataType": "VARCHAR",
+          "description": "客户传真",
+          "aliases": [
+            "客户传真"
+          ]
+        },
+        {
+          "name": "Email",
+          "dataType": "VARCHAR",
+          "description": "客户邮箱",
+          "aliases": [
+            "客户邮箱"
+          ]
+        },
+        {
+          "name": "SupportRepId",
+          "dataType": "INT",
+          "description": "负责该客户的员工，关联 Employee.EmployeeId",
+          "aliases": [
+            "客户支持员工",
+            "负责客户的员工"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "description": "公司员工，不是购买音乐的客户",
+      "aliases": [
+        "员工",
+        "雇员",
+        "职员",
+        "employee"
+      ],
+      "columns": [
+        {
+          "name": "EmployeeId",
+          "dataType": "INT",
+          "description": "员工主键",
+          "aliases": [
+            "员工编号"
+          ]
+        },
+        {
+          "name": "LastName",
+          "dataType": "VARCHAR",
+          "description": "员工姓",
+          "aliases": [
+            "员工姓"
+          ]
+        },
+        {
+          "name": "FirstName",
+          "dataType": "VARCHAR",
+          "description": "员工名",
+          "aliases": [
+            "员工名"
+          ]
+        },
+        {
+          "name": "Title",
+          "dataType": "VARCHAR",
+          "description": "员工职位",
+          "aliases": [
+            "员工职位",
+            "职位"
+          ]
+        },
+        {
+          "name": "ReportsTo",
+          "dataType": "INT",
+          "description": "上级员工，关联 Employee.EmployeeId",
+          "aliases": [
+            "上级",
+            "汇报对象"
+          ]
+        },
+        {
+          "name": "BirthDate",
+          "dataType": "DATETIME",
+          "description": "员工出生日期",
+          "aliases": [
+            "员工生日"
+          ]
+        },
+        {
+          "name": "HireDate",
+          "dataType": "DATETIME",
+          "description": "入职日期",
+          "aliases": [
+            "入职日期"
+          ]
+        },
+        {
+          "name": "Address",
+          "dataType": "VARCHAR",
+          "description": "员工地址",
+          "aliases": [
+            "员工地址"
+          ]
+        },
+        {
+          "name": "City",
+          "dataType": "VARCHAR",
+          "description": "员工城市",
+          "aliases": [
+            "员工城市"
+          ]
+        },
+        {
+          "name": "State",
+          "dataType": "VARCHAR",
+          "description": "员工州或省",
+          "aliases": [
+            "员工州"
+          ]
+        },
+        {
+          "name": "Country",
+          "dataType": "VARCHAR",
+          "description": "员工国家",
+          "aliases": [
+            "员工国家"
+          ]
+        },
+        {
+          "name": "PostalCode",
+          "dataType": "VARCHAR",
+          "description": "员工邮编",
+          "aliases": [
+            "员工邮编"
+          ]
+        },
+        {
+          "name": "Phone",
+          "dataType": "VARCHAR",
+          "description": "员工电话",
+          "aliases": [
+            "员工电话"
+          ]
+        },
+        {
+          "name": "Fax",
+          "dataType": "VARCHAR",
+          "description": "员工传真",
+          "aliases": [
+            "员工传真"
+          ]
+        },
+        {
+          "name": "Email",
+          "dataType": "VARCHAR",
+          "description": "员工邮箱",
+          "aliases": [
+            "员工邮箱"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Invoice",
+      "description": "客户发票抬头，金额在 Total",
+      "aliases": [
+        "发票",
+        "账单",
+        "invoice"
+      ],
+      "columns": [
+        {
+          "name": "InvoiceId",
+          "dataType": "INT",
+          "description": "发票主键",
+          "aliases": [
+            "发票编号"
+          ]
+        },
+        {
+          "name": "CustomerId",
+          "dataType": "INT",
+          "description": "开票客户，关联 Customer.CustomerId",
+          "aliases": [
+            "发票客户"
+          ]
+        },
+        {
+          "name": "InvoiceDate",
+          "dataType": "DATETIME",
+          "description": "发票日期",
+          "aliases": [
+            "发票日期",
+            "开票日期"
+          ]
+        },
+        {
+          "name": "BillingAddress",
+          "dataType": "VARCHAR",
+          "description": "账单地址",
+          "aliases": [
+            "账单地址"
+          ]
+        },
+        {
+          "name": "BillingCity",
+          "dataType": "VARCHAR",
+          "description": "账单城市",
+          "aliases": [
+            "账单城市"
+          ]
+        },
+        {
+          "name": "BillingState",
+          "dataType": "VARCHAR",
+          "description": "账单州或省",
+          "aliases": [
+            "账单州"
+          ]
+        },
+        {
+          "name": "BillingCountry",
+          "dataType": "VARCHAR",
+          "description": "账单国家",
+          "aliases": [
+            "账单国家",
+            "消费国家",
+            "销售国家",
+            "国家销售额"
+          ]
+        },
+        {
+          "name": "BillingPostalCode",
+          "dataType": "VARCHAR",
+          "description": "账单邮编",
+          "aliases": [
+            "账单邮编"
+          ]
+        },
+        {
+          "name": "Total",
+          "dataType": "DECIMAL",
+          "description": "发票总金额",
+          "aliases": [
+            "发票金额",
+            "发票总额",
+            "消费金额",
+            "消费额",
+            "销售额",
+            "销售金额",
+            "订单金额"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InvoiceLine",
+      "description": "发票明细，一行对应一首被购买的歌曲",
+      "aliases": [
+        "发票",
+        "发票明细",
+        "发票行",
+        "invoiceline"
+      ],
+      "columns": [
+        {
+          "name": "InvoiceLineId",
+          "dataType": "INT",
+          "description": "发票明细主键",
+          "aliases": [
+            "发票明细编号"
+          ]
+        },
+        {
+          "name": "InvoiceId",
+          "dataType": "INT",
+          "description": "所属发票，关联 Invoice.InvoiceId",
+          "aliases": [
+            "明细所属发票"
+          ]
+        },
+        {
+          "name": "TrackId",
+          "dataType": "INT",
+          "description": "被购买的歌曲，关联 Track.TrackId",
+          "aliases": [
+            "发票中的歌曲"
+          ]
+        },
+        {
+          "name": "UnitPrice",
+          "dataType": "DECIMAL",
+          "description": "发票明细单价",
+          "aliases": [
+            "明细单价"
+          ]
+        },
+        {
+          "name": "Quantity",
+          "dataType": "INT",
+          "description": "购买数量",
+          "aliases": [
+            "购买数量",
+            "发票数量"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "fromTable": "Album",
+      "fromColumn": "ArtistId",
+      "toTable": "Artist",
+      "toColumn": "ArtistId"
+    },
+    {
+      "fromTable": "Track",
+      "fromColumn": "AlbumId",
+      "toTable": "Album",
+      "toColumn": "AlbumId"
+    },
+    {
+      "fromTable": "Track",
+      "fromColumn": "GenreId",
+      "toTable": "Genre",
+      "toColumn": "GenreId"
+    },
+    {
+      "fromTable": "Track",
+      "fromColumn": "MediaTypeId",
+      "toTable": "MediaType",
+      "toColumn": "MediaTypeId"
+    },
+    {
+      "fromTable": "Customer",
+      "fromColumn": "SupportRepId",
+      "toTable": "Employee",
+      "toColumn": "EmployeeId"
+    },
+    {
+      "fromTable": "Employee",
+      "fromColumn": "ReportsTo",
+      "toTable": "Employee",
+      "toColumn": "EmployeeId"
+    },
+    {
+      "fromTable": "Invoice",
+      "fromColumn": "CustomerId",
+      "toTable": "Customer",
+      "toColumn": "CustomerId"
+    },
+    {
+      "fromTable": "InvoiceLine",
+      "fromColumn": "InvoiceId",
+      "toTable": "Invoice",
+      "toColumn": "InvoiceId"
+    },
+    {
+      "fromTable": "InvoiceLine",
+      "fromColumn": "TrackId",
+      "toTable": "Track",
+      "toColumn": "TrackId"
+    },
+    {
+      "fromTable": "PlaylistTrack",
+      "fromColumn": "PlaylistId",
+      "toTable": "Playlist",
+      "toColumn": "PlaylistId"
+    },
+    {
+      "fromTable": "PlaylistTrack",
+      "fromColumn": "TrackId",
+      "toTable": "Track",
+      "toColumn": "TrackId"
+    }
+  ]
+}

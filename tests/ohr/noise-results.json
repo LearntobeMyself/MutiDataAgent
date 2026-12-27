@@ -1,0 +1,404 @@
+{
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "noiseField": "semantic_noise_severe",
+  "subsetSize": 52,
+  "questions": 8,
+  "shareOfSubset": 0.154,
+  "recallAt5": 7,
+  "answerHit": 2,
+  "ingest": {
+    "OHR-TXT-01": {
+      "status": "STORED",
+      "documentId": "2a4e2bb4-697b-4650-a060-cb8076215f5b",
+      "error": "ok"
+    },
+    "OHR-TXT-02": {
+      "status": "STORED",
+      "documentId": "937b9e54-0548-4e70-a122-1092b288d098",
+      "error": "ok"
+    },
+    "OHR-TXT-03": {
+      "status": "STORED",
+      "documentId": "ecda8315-d0f6-428d-ba89-56c97fb87fc6",
+      "error": "ok"
+    },
+    "OHR-TAB-01": {
+      "status": "STORED",
+      "documentId": "e59a8493-b18d-4c92-b778-32a8b669a3ec",
+      "error": "ok"
+    },
+    "OHR-TAB-02": {
+      "status": "STORED",
+      "documentId": "3c0e10a9-1d3d-4e24-a228-9b599b89b4ec",
+      "error": "ok"
+    },
+    "OHR-TAB-03": {
+      "status": "STORED",
+      "documentId": "3a05935e-df46-4a67-9478-b2d409f7040c",
+      "error": "ok"
+    },
+    "OHR-FOR-01": {
+      "status": "STORED",
+      "documentId": "afadf81a-1f44-415f-9220-1f0a0f0b66ff",
+      "error": "ok"
+    },
+    "OHR-FOR-02": {
+      "status": "STORED",
+      "documentId": "90c2cff4-5855-490f-b891-80017b956522",
+      "error": "ok"
+    }
+  },
+  "deletedDocumentIds": [
+    "2a4e2bb4-697b-4650-a060-cb8076215f5b",
+    "937b9e54-0548-4e70-a122-1092b288d098",
+    "ecda8315-d0f6-428d-ba89-56c97fb87fc6",
+    "e59a8493-b18d-4c92-b778-32a8b669a3ec",
+    "3c0e10a9-1d3d-4e24-a228-9b599b89b4ec",
+    "3a05935e-df46-4a67-9478-b2d409f7040c",
+    "afadf81a-1f44-415f-9220-1f0a0f0b66ff",
+    "90c2cff4-5855-490f-b891-80017b956522"
+  ],
+  "records": [
+    {
+      "id": "OHR-TXT-01",
+      "evidenceSource": "text",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-TXT-01.pdf",
+          "page": 1,
+          "similarity": 0.5307378732278498,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-01.pdf",
+          "page": 1,
+          "similarity": 0.5050061640139729,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.43744493276537266,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-01.pdf",
+          "page": 1,
+          "similarity": 0.4349153378656313,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-02.pdf",
+          "page": 1,
+          "similarity": 0.4224114510522543,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 408
+    },
+    {
+      "id": "OHR-TXT-02",
+      "evidenceSource": "text",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "answer": "According to **ohr-noise-OHR-TXT-02.pdf, p.1**, for every **5 music venues** that sign a contract with VNUE, the Promoter is to receive **Six Hundred Thousand** shares of VNUE common stock.  \n\nSo, if **five music venues** sign a contract, the Promoter will receive **600,000 shares**.",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.6790679490844175,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.5072202842265793,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.4924494472876081,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-FOR-01.pdf",
+          "page": 1,
+          "similarity": 0.48352758242765326,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 1,
+          "similarity": 0.4737237221351632,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 10290
+    },
+    {
+      "id": "OHR-TXT-03",
+      "evidenceSource": "text",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-TXT-03.pdf",
+          "page": 1,
+          "similarity": 0.5165779878748745,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-FOR-02.pdf",
+          "page": 1,
+          "similarity": 0.4971332257151805,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-03.pdf",
+          "page": 1,
+          "similarity": 0.4003041446027733,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.3554135733349857,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "scenic-guide.pdf",
+          "page": 2,
+          "similarity": 0.34455186028315277,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 256
+    },
+    {
+      "id": "OHR-TAB-01",
+      "evidenceSource": "table",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 1,
+          "similarity": 0.473662526985257,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 1,
+          "similarity": 0.4041546640303939,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 2,
+          "similarity": 0.4003581464077154,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 2,
+          "similarity": 0.38953833767086254,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 2,
+          "similarity": 0.38121859655158563,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 349
+    },
+    {
+      "id": "OHR-TAB-02",
+      "evidenceSource": "table",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": true,
+      "httpStatus": 200,
+      "answer": "42 months after the Effective Date.\n\nSource: **ohr-noise-OHR-TAB-02.pdf, page 1** — “Milestone 3: CB1 Strain Optimization … 42 months after Effective Date.”",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-TAB-02.pdf",
+          "page": 1,
+          "similarity": 0.5176676511764526,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-02.pdf",
+          "page": 1,
+          "similarity": 0.4853308209579703,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-02.pdf",
+          "page": 1,
+          "similarity": 0.4496200710761513,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-02.pdf",
+          "page": 1,
+          "similarity": 0.4323441466874932,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 2,
+          "similarity": 0.4180688359655367,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 2296
+    },
+    {
+      "id": "OHR-TAB-03",
+      "evidenceSource": "table",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": false,
+      "answerHit": false,
+      "httpStatus": 200,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.4014598490112886,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.3933162327597287,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-03.pdf",
+          "page": 1,
+          "similarity": 0.3911868566982072,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 1,
+          "similarity": 0.38528140011804113,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-bench-demo-manual-DUDE_190275684ba8b70e559983757bad6e4c.pdf",
+          "page": 2,
+          "similarity": 0.38403987193345324,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 538
+    },
+    {
+      "id": "OHR-FOR-01",
+      "evidenceSource": "equation",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-FOR-01.pdf",
+          "page": 1,
+          "similarity": 0.5615089535713196,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-FOR-01.pdf",
+          "page": 1,
+          "similarity": 0.540368979021193,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-FOR-01.pdf",
+          "page": 1,
+          "similarity": 0.48354005813598633,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "biz-47556.pdf_465.pdf",
+          "page": 1,
+          "similarity": 0.4465145005737099,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.41957829361220966,
+          "aboveThreshold": true
+        }
+      ],
+      "elapsedMs": 378
+    },
+    {
+      "id": "OHR-FOR-02",
+      "evidenceSource": "equation",
+      "noiseField": "semantic_noise_severe",
+      "recallAtK": true,
+      "answerHit": false,
+      "httpStatus": 200,
+      "answer": "证据不足，文档没有直接回答这个问题",
+      "sources": [
+        {
+          "documentName": "ohr-noise-OHR-FOR-02.pdf",
+          "page": 1,
+          "similarity": 0.4645644745490276,
+          "aboveThreshold": true
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.3545208784652286,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-02.pdf",
+          "page": 1,
+          "similarity": 0.34125156227503917,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-noise-OHR-TXT-01.pdf",
+          "page": 1,
+          "similarity": 0.3366141617298126,
+          "aboveThreshold": false
+        },
+        {
+          "documentName": "ohr-noise-OHR-TAB-01.pdf",
+          "page": 2,
+          "similarity": 0.3214538288983011,
+          "aboveThreshold": false
+        }
+      ],
+      "elapsedMs": 245
+    }
+  ],
+  "note": "官方 semantic_noise_severe 文本页。不是原始扫描页，也不是完整官方评测。阈值和 Top-K 未改。",
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "65de36b7c1d7432a62e8d45d34a7a62b6d38a164"
+}

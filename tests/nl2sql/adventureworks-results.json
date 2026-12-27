@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-08",
+  "endpoint": "http://localhost:8080/api/nl2sql",
+  "catalog": "adventureworks",
+  "database": "jdbc:postgresql://localhost:5434/postgres",
+  "question": "有多少客户？",
+  "groundTruth": {
+    "source": "SELECT COUNT(*) FROM \"Sales\".\"Customer\"",
+    "count": 19820
+  },
+  "httpStatus": 200,
+  "success": true,
+  "generatedSql": "SELECT COUNT(*) FROM Sales.Customer;",
+  "actualSql": "SELECT COUNT(*) FROM \"Sales\".\"Customer\" LIMIT 100",
+  "actualRows": [
+    {
+      "count": 19820
+    }
+  ],
+  "linkedTables": ["Sales.Customer"],
+  "linkReasons": ["客户 -> Sales.Customer"],
+  "elapsedMs": 3262,
+  "matchesCount": true,
+  "note": "默认不带 catalog 的 /api/nl2sql 和 /api/ask 仍走 Chinook。B1 的 10 题仍只链接、不执行。"
+}

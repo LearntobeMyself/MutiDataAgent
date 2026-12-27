@@ -1,0 +1,156 @@
+{
+  "benchmark": "text formula set",
+  "endpoint": "http://localhost:8080/api/rag/ask",
+  "topK": 5,
+  "threshold": 0.4,
+  "parsedText": "仓储备件结算。数量 = 8。\n\n仓储备件结算。税率 = 0.1。\n\n仓储备件结算备件 | 记录 | 记录 = 单价=12\n\n仓储备件结算。加项 = 数量 + 单价。减项 = 单价 - 数量。乘积 = 单价 * 数量。比值 = 单价 / 数量。括号价 = (单价 + 数量) * 税率。缺项 = 单价 * 运费。\n\n阅读时按段落和表格单元格取值。",
+  "questions": [
+    {
+      "id": "F-ADD",
+      "operator": "add",
+      "question": "仓储备件结算里的加项是多少？",
+      "expectedAnswer": "20",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "仓储备件结算里的加项是 **20**。\n\n依据：  \n- 公式：加项 = 数量 + 单价  \n- 参数：数量 = 8，单价 = 12  \n- 代入：8 + 12 = 20  \n\n来源：warehouse-formula.docx，第1页。",
+      "calculated": true,
+      "formula": {
+        "name": "加项",
+        "expression": "数量 + 单价",
+        "parameters": {
+          "单价": "12",
+          "数量": "8"
+        },
+        "value": "20"
+      },
+      "valueOk": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5
+    },
+    {
+      "id": "F-SUB",
+      "operator": "subtract",
+      "question": "仓储备件结算里的减项是多少？",
+      "expectedAnswer": "4",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "仓储备件结算里的减项是 **4**。\n\n公式与代入参数：\n\n- 公式：减项 = 单价 - 数量  \n- 参数：单价 = 12，数量 = 8  \n- 计算：12 - 8 = 4  \n\n依据：`warehouse-formula.docx，第1页`。文档公式已算出：减项 = 4。",
+      "calculated": true,
+      "formula": {
+        "name": "减项",
+        "expression": "单价 - 数量",
+        "parameters": {
+          "单价": "12",
+          "数量": "8"
+        },
+        "value": "4"
+      },
+      "valueOk": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5
+    },
+    {
+      "id": "F-MUL",
+      "operator": "multiply",
+      "question": "仓储备件结算里的乘积是多少？",
+      "expectedAnswer": "96",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "根据 **warehouse-formula.docx，第1页**：\n\n- 公式：**乘积 = 单价 * 数量**\n- 代入参数：**单价 = 12**，**数量 = 8**\n- 计算：**12 * 8 = 96**\n\n因此，仓储备件结算里的乘积是 **96**。",
+      "calculated": true,
+      "formula": {
+        "name": "乘积",
+        "expression": "单价 * 数量",
+        "parameters": {
+          "单价": "12",
+          "数量": "8"
+        },
+        "value": "96"
+      },
+      "valueOk": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5
+    },
+    {
+      "id": "F-DIV",
+      "operator": "divide",
+      "question": "仓储备件结算里的比值是多少？",
+      "expectedAnswer": "1.5",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "根据 `warehouse-formula.docx，第1页`：\n\n- 比值公式：比值 = 单价 / 数量\n- 单价 = 12\n- 数量 = 8\n\n代入计算：\n\n比值 = 12 / 8 = 1.5\n\n因此，仓储备件结算里的比值是 **1.5**。",
+      "calculated": true,
+      "formula": {
+        "name": "比值",
+        "expression": "单价 / 数量",
+        "parameters": {
+          "单价": "12",
+          "数量": "8"
+        },
+        "value": "1.5"
+      },
+      "valueOk": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5
+    },
+    {
+      "id": "F-PAREN",
+      "operator": "parentheses",
+      "question": "仓储备件结算里的括号价是多少？",
+      "expectedAnswer": "2",
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "仓储备件结算里的括号价是 **2**。\n\n依据：`warehouse-formula.docx，第1页`\n\n公式：\n**括号价 = (单价 + 数量) × 税率**\n\n代入参数：\n- 单价 = 12\n- 数量 = 8\n- 税率 = 0.1\n\n计算：\n**括号价 = (12 + 8) × 0.1 = 20 × 0.1 = 2**",
+      "calculated": true,
+      "formula": {
+        "name": "括号价",
+        "expression": "(单价 + 数量) * 税率",
+        "parameters": {
+          "数量": "8",
+          "单价": "12",
+          "税率": "0.1"
+        },
+        "value": "2"
+      },
+      "valueOk": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5
+    },
+    {
+      "id": "F-MISS",
+      "operator": "missing",
+      "question": "仓储备件结算里的缺项是多少？",
+      "expectedAnswer": null,
+      "httpStatus": 200,
+      "apiSuccess": true,
+      "answer": "根据 [warehouse-formula.docx，第1页]，仓储备件结算中：**缺项 = 单价 * 运费**。\n\n资料中给出了 **单价 = 12**，但没有给出 **运费**，因此无法计算缺项的具体数值。  \n所以：**缺项是多少，资料中没有答案，我不知道。**",
+      "calculated": false,
+      "formula": null,
+      "valueOk": true,
+      "topK": 5,
+      "threshold": 0.4,
+      "returnedCount": 5
+    }
+  ],
+  "ingest": {
+    "httpStatus": 200,
+    "success": true,
+    "status": "STORED",
+    "documentId": "5fe0daad-cfcf-401a-8ba9-5db44c078a6e",
+    "error": "ok"
+  },
+  "valueOk": 6,
+  "questionsTotal": 6,
+  "deletedDocumentIds": [
+    "5fe0daad-cfcf-401a-8ba9-5db44c078a6e"
+  ],
+  "split": "unspecified",
+  "model": "deepseek-flash",
+  "date": "2026-10-10",
+  "gitCommit": "28dbcb29dfc34cfa51c1aa64e7da63bb4fff2db2"
+}

@@ -1,0 +1,1401 @@
+{
+  "endpoint": "http://localhost:8080/api/ask",
+  "sourceQuestions": "tests/nl2sql/chinook-basic-questions.json",
+  "runsKept": 3,
+  "bestRunIsNotTheScore": true,
+  "tables": [
+    "Artist",
+    "Album",
+    "Track",
+    "Genre",
+    "MediaType",
+    "Playlist",
+    "PlaylistTrack",
+    "Customer",
+    "Employee",
+    "Invoice",
+    "InvoiceLine"
+  ],
+  "foreignKeys": [
+    "Album.ArtistId->Artist.ArtistId",
+    "Track.AlbumId->Album.AlbumId",
+    "Track.GenreId->Genre.GenreId",
+    "Track.MediaTypeId->MediaType.MediaTypeId",
+    "Customer.SupportRepId->Employee.EmployeeId",
+    "Employee.ReportsTo->Employee.EmployeeId",
+    "Invoice.CustomerId->Customer.CustomerId",
+    "InvoiceLine.InvoiceId->Invoice.InvoiceId",
+    "InvoiceLine.TrackId->Track.TrackId",
+    "PlaylistTrack.PlaylistId->Playlist.PlaylistId",
+    "PlaylistTrack.TrackId->Track.TrackId"
+  ],
+  "correct": {
+    "min": 26,
+    "max": 26,
+    "mean": 26.0
+  },
+  "accuracy": {
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "correct": 26,
+      "total": 26,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "CB-01",
+          "kind": "locate",
+          "question": "艺术家编号为 50 的艺术家名字是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Artist WHERE ArtistId = 50 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Metallica"
+            }
+          ],
+          "answer": "艺术家编号为 50 的艺术家名字是 **Metallica**。",
+          "error": null,
+          "elapsedMs": 7750
+        },
+        {
+          "id": "CB-02",
+          "kind": "locate",
+          "question": "专辑编号为 10 的专辑标题是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Title FROM Album WHERE AlbumId = 10 LIMIT 100",
+          "actualRows": [
+            {
+              "Title": "Audioslave"
+            }
+          ],
+          "answer": "专辑编号为 10 的专辑标题是 **Audioslave**。",
+          "error": null,
+          "elapsedMs": 4399
+        },
+        {
+          "id": "CB-03",
+          "kind": "locate",
+          "question": "歌曲编号为 8 的歌曲名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Track WHERE TrackId = 8 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Inject The Venom"
+            }
+          ],
+          "answer": "歌曲编号为 8 的歌曲名称是 **Inject The Venom**。",
+          "error": null,
+          "elapsedMs": 6685
+        },
+        {
+          "id": "CB-04",
+          "kind": "locate",
+          "question": "音乐类型编号为 6 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Genre WHERE GenreId = 6 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Blues"
+            }
+          ],
+          "answer": "音乐类型编号为 6 的名称是 **Blues**（布鲁斯）。",
+          "error": null,
+          "elapsedMs": 3832
+        },
+        {
+          "id": "CB-05",
+          "kind": "locate",
+          "question": "媒体类型编号为 5 的媒体类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM MediaType WHERE MediaTypeId = 5 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "AAC audio file"
+            }
+          ],
+          "answer": "媒体类型编号为 5 的媒体类型名称是 **AAC audio file**。",
+          "error": null,
+          "elapsedMs": 4891
+        },
+        {
+          "id": "CB-06",
+          "kind": "locate",
+          "question": "播放列表编号为 16 的播放列表名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Playlist WHERE PlaylistId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Grunge"
+            }
+          ],
+          "answer": "播放列表编号为 16 的播放列表名称是 **Grunge**。",
+          "error": null,
+          "elapsedMs": 6812
+        },
+        {
+          "id": "CB-07",
+          "kind": "locate",
+          "question": "播放列表编号为 16 的播放列表曲目对应关系有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM PlaylistTrack WHERE PlaylistId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 15
+            }
+          ],
+          "answer": "播放列表编号为 16 的播放列表曲目对应关系共有 **15 条**。",
+          "error": null,
+          "elapsedMs": 7622
+        },
+        {
+          "id": "CB-08",
+          "kind": "locate",
+          "question": "客户编号为 16 的客户姓氏是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT LastName FROM Customer WHERE CustomerId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "LastName": "Harris"
+            }
+          ],
+          "answer": "客户编号为 16 的客户姓氏是 **Harris**。",
+          "error": null,
+          "elapsedMs": 5072
+        },
+        {
+          "id": "CB-09",
+          "kind": "locate",
+          "question": "员工编号为 6 的员工职位是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Title FROM Employee WHERE EmployeeId = 6 LIMIT 100",
+          "actualRows": [
+            {
+              "Title": "IT Manager"
+            }
+          ],
+          "answer": "员工编号为 6 的员工职位是 **IT Manager**。",
+          "error": null,
+          "elapsedMs": 6015
+        },
+        {
+          "id": "CB-10",
+          "kind": "locate",
+          "question": "发票编号为 88 的发票金额是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Total FROM Invoice WHERE InvoiceId = 88 LIMIT 100",
+          "actualRows": [
+            {
+              "Total": 17.91
+            }
+          ],
+          "answer": "发票编号为 88 的发票金额是 **17.91**。",
+          "error": null,
+          "elapsedMs": 3517
+        },
+        {
+          "id": "CB-11",
+          "kind": "locate",
+          "question": "发票明细编号为 10 对应的歌曲编号是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT TrackId FROM InvoiceLine WHERE InvoiceLineId = 10 LIMIT 100",
+          "actualRows": [
+            {
+              "TrackId": 28
+            }
+          ],
+          "answer": "发票明细编号 10 对应的歌曲编号（TrackId）是 **28**。",
+          "error": null,
+          "elapsedMs": 3658
+        },
+        {
+          "id": "CB-12",
+          "kind": "join",
+          "question": "艺术家 Audioslave 一共有多少张专辑？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Audioslave' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 3
+            }
+          ],
+          "answer": "Audioslave 一共有 3 张专辑。",
+          "error": null,
+          "elapsedMs": 3397
+        },
+        {
+          "id": "CB-13",
+          "kind": "join",
+          "question": "专辑标题是 Big Ones 的专辑包含多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*)\nFROM Track\nJOIN Album ON Track.AlbumId = Album.AlbumId\nWHERE Album.Title = 'Big Ones' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 15
+            }
+          ],
+          "answer": "专辑《Big Ones》包含 **15 首歌曲**。",
+          "error": null,
+          "elapsedMs": 4054
+        },
+        {
+          "id": "CB-14",
+          "kind": "join",
+          "question": "音乐类型名称等于 Metal 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Metal' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 374
+            }
+          ],
+          "answer": "音乐类型为 Metal 的歌曲共有 **374 首**。",
+          "error": null,
+          "elapsedMs": 3152
+        },
+        {
+          "id": "CB-15",
+          "kind": "join",
+          "question": "媒体类型名称等于 AAC audio file 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN MediaType m ON t.MediaTypeId = m.MediaTypeId WHERE m.Name = 'AAC audio file' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 11
+            }
+          ],
+          "answer": "媒体类型名称为 **AAC audio file** 的歌曲共有 **11 首**。",
+          "error": null,
+          "elapsedMs": 3337
+        },
+        {
+          "id": "CB-16",
+          "kind": "join",
+          "question": "员工 Steve Johnson 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Steve' AND e.LastName = 'Johnson' LIMIT 100",
+          "actualRows": [
+            {
+              "CustomerCount": 18
+            }
+          ],
+          "answer": "员工 Steve Johnson 负责支持的客户共有 **18 位**。",
+          "error": null,
+          "elapsedMs": 3828
+        },
+        {
+          "id": "CB-17",
+          "kind": "join",
+          "question": "员工 Nancy Edwards 有多少位直接下属？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS DirectReportsCount FROM Employee WHERE ReportsTo = (SELECT EmployeeId FROM Employee WHERE FirstName = 'Nancy' AND LastName = 'Edwards') LIMIT 100",
+          "actualRows": [
+            {
+              "DirectReportsCount": 3
+            }
+          ],
+          "answer": "Nancy Edwards 有 **3 位**直接下属。",
+          "error": null,
+          "elapsedMs": 4421
+        },
+        {
+          "id": "CB-18",
+          "kind": "join",
+          "question": "客户 Frank Harris 开出了多少张发票？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceCount\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nWHERE c.FirstName = 'Frank' AND c.LastName = 'Harris' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceCount": 7
+            }
+          ],
+          "answer": "客户 Frank Harris 共开出了 **7 张**发票。",
+          "error": null,
+          "elapsedMs": 3960
+        },
+        {
+          "id": "CB-19",
+          "kind": "join",
+          "question": "客户 Frank Harris 的发票明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*)\nFROM Customer\nJOIN Invoice ON Customer.CustomerId = Invoice.CustomerId\nJOIN InvoiceLine ON Invoice.InvoiceId = InvoiceLine.InvoiceId\nWHERE Customer.FirstName = 'Frank'\n  AND Customer.LastName = 'Harris' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 38
+            }
+          ],
+          "answer": "客户 Frank Harris 的发票明细一共有 **38 行**。",
+          "error": null,
+          "elapsedMs": 3731
+        },
+        {
+          "id": "CB-20",
+          "kind": "join",
+          "question": "歌曲名称是 Inject The Venom 的歌曲在发票明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId WHERE t.Name = 'Inject The Venom' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 2
+            }
+          ],
+          "answer": "歌曲名称是 **Inject The Venom** 的歌曲在发票明细里共出现了 **2 行**。",
+          "error": null,
+          "elapsedMs": 3494
+        },
+        {
+          "id": "CB-21",
+          "kind": "join",
+          "question": "播放列表名称是 Grunge 的歌单收录了多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Playlist p JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId WHERE p.Name = 'Grunge' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 15
+            }
+          ],
+          "answer": "播放列表 **Grunge** 共收录了 **15 首**歌曲。",
+          "error": null,
+          "elapsedMs": 3925
+        },
+        {
+          "id": "CB-22",
+          "kind": "join",
+          "question": "歌曲名称是 Inject The Venom 的歌曲被收录进多少个播放列表？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT PlaylistTrack.PlaylistId)\nFROM Track\nJOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId\nWHERE Track.Name = 'Inject The Venom' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(DISTINCT PlaylistTrack.PlaylistId)": 2
+            }
+          ],
+          "answer": "歌曲 **Inject The Venom** 被收录进 **2** 个播放列表。",
+          "error": null,
+          "elapsedMs": 4791
+        },
+        {
+          "id": "CB-23",
+          "kind": "empty",
+          "question": "名叫 NoSuchBand999 的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist WHERE Name = 'NoSuchBand999' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 0
+            }
+          ],
+          "answer": "数据库中没有名为 NoSuchBand999 的艺术家，数量为 0 位。",
+          "error": null,
+          "elapsedMs": 2989
+        },
+        {
+          "id": "CB-24",
+          "kind": "null",
+          "question": "没有填写作曲者的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Composer IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 977
+            }
+          ],
+          "answer": "数据库中有 **977 首**歌曲没有填写作曲者（Composer 字段为空）。",
+          "error": null,
+          "elapsedMs": 5573
+        },
+        {
+          "id": "CB-25",
+          "kind": "duplicate",
+          "question": "歌曲名称是 The Trooper 的歌曲记录有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Name = 'The Trooper' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 5
+            }
+          ],
+          "answer": "数据库中共有 **5 条**歌曲名称为 \"The Trooper\" 的记录。",
+          "error": null,
+          "elapsedMs": 2931
+        },
+        {
+          "id": "CB-26",
+          "kind": "distinct",
+          "question": "歌曲名称去重之后一共有多少个不同的歌曲名？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT Name) FROM Track LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(DISTINCT Name)": 3248
+            }
+          ],
+          "answer": "歌曲名称去重后一共有 **3248** 个不同的歌曲名。",
+          "error": null,
+          "elapsedMs": 3402
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "correct": 26,
+      "total": 26,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "CB-01",
+          "kind": "locate",
+          "question": "艺术家编号为 50 的艺术家名字是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Artist WHERE ArtistId = 50 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Metallica"
+            }
+          ],
+          "answer": "艺术家编号为 50 的艺术家名字是 **Metallica**。",
+          "error": null,
+          "elapsedMs": 3569
+        },
+        {
+          "id": "CB-02",
+          "kind": "locate",
+          "question": "专辑编号为 10 的专辑标题是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Title FROM Album WHERE AlbumId = 10 LIMIT 100",
+          "actualRows": [
+            {
+              "Title": "Audioslave"
+            }
+          ],
+          "answer": "专辑编号为 10 的专辑标题是 **Audioslave**。",
+          "error": null,
+          "elapsedMs": 3101
+        },
+        {
+          "id": "CB-03",
+          "kind": "locate",
+          "question": "歌曲编号为 8 的歌曲名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Track WHERE TrackId = 8 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Inject The Venom"
+            }
+          ],
+          "answer": "歌曲编号为 8 的歌曲名称是 **Inject The Venom**。",
+          "error": null,
+          "elapsedMs": 3123
+        },
+        {
+          "id": "CB-04",
+          "kind": "locate",
+          "question": "音乐类型编号为 6 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Genre WHERE GenreId = 6 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Blues"
+            }
+          ],
+          "answer": "音乐类型编号为 6 的名称是 **Blues**（蓝调）。",
+          "error": null,
+          "elapsedMs": 3377
+        },
+        {
+          "id": "CB-05",
+          "kind": "locate",
+          "question": "媒体类型编号为 5 的媒体类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM MediaType WHERE MediaTypeId = 5 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "AAC audio file"
+            }
+          ],
+          "answer": "媒体类型编号为 5 的媒体类型名称是 **AAC audio file**。",
+          "error": null,
+          "elapsedMs": 3605
+        },
+        {
+          "id": "CB-06",
+          "kind": "locate",
+          "question": "播放列表编号为 16 的播放列表名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Playlist WHERE PlaylistId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Grunge"
+            }
+          ],
+          "answer": "播放列表编号为 16 的播放列表名称是 **Grunge**。",
+          "error": null,
+          "elapsedMs": 4288
+        },
+        {
+          "id": "CB-07",
+          "kind": "locate",
+          "question": "播放列表编号为 16 的播放列表曲目对应关系有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM PlaylistTrack WHERE PlaylistId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 15
+            }
+          ],
+          "answer": "播放列表编号为 16 的播放列表曲目对应关系共有 **15 条**。",
+          "error": null,
+          "elapsedMs": 3084
+        },
+        {
+          "id": "CB-08",
+          "kind": "locate",
+          "question": "客户编号为 16 的客户姓氏是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT LastName FROM Customer WHERE CustomerId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "LastName": "Harris"
+            }
+          ],
+          "answer": "客户编号为 16 的客户姓氏是 **Harris**。",
+          "error": null,
+          "elapsedMs": 3809
+        },
+        {
+          "id": "CB-09",
+          "kind": "locate",
+          "question": "员工编号为 6 的员工职位是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Title FROM Employee WHERE EmployeeId = 6 LIMIT 100",
+          "actualRows": [
+            {
+              "Title": "IT Manager"
+            }
+          ],
+          "answer": "员工编号为 6 的员工职位是 **IT Manager**。",
+          "error": null,
+          "elapsedMs": 3426
+        },
+        {
+          "id": "CB-10",
+          "kind": "locate",
+          "question": "发票编号为 88 的发票金额是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Total FROM Invoice WHERE InvoiceId = 88 LIMIT 100",
+          "actualRows": [
+            {
+              "Total": 17.91
+            }
+          ],
+          "answer": "发票编号为 88 的发票金额是 **17.91**。",
+          "error": null,
+          "elapsedMs": 3613
+        },
+        {
+          "id": "CB-11",
+          "kind": "locate",
+          "question": "发票明细编号为 10 对应的歌曲编号是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT TrackId FROM InvoiceLine WHERE InvoiceLineId = 10 LIMIT 100",
+          "actualRows": [
+            {
+              "TrackId": 28
+            }
+          ],
+          "answer": "发票明细编号 10 对应的歌曲编号（TrackId）是 **28**。",
+          "error": null,
+          "elapsedMs": 3979
+        },
+        {
+          "id": "CB-12",
+          "kind": "join",
+          "question": "艺术家 Audioslave 一共有多少张专辑？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Audioslave' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 3
+            }
+          ],
+          "answer": "Audioslave 一共有 3 张专辑。",
+          "error": null,
+          "elapsedMs": 3549
+        },
+        {
+          "id": "CB-13",
+          "kind": "join",
+          "question": "专辑标题是 Big Ones 的专辑包含多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS SongCount\nFROM Album\nJOIN Track ON Album.AlbumId = Track.AlbumId\nWHERE Album.Title = 'Big Ones' LIMIT 100",
+          "actualRows": [
+            {
+              "SongCount": 15
+            }
+          ],
+          "answer": "专辑《Big Ones》共包含 **15 首歌曲**。",
+          "error": null,
+          "elapsedMs": 4488
+        },
+        {
+          "id": "CB-14",
+          "kind": "join",
+          "question": "音乐类型名称等于 Metal 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Metal' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 374
+            }
+          ],
+          "answer": "音乐类型名称为 Metal 的歌曲共有 **374 首**。",
+          "error": null,
+          "elapsedMs": 3590
+        },
+        {
+          "id": "CB-15",
+          "kind": "join",
+          "question": "媒体类型名称等于 AAC audio file 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS track_count\nFROM Track t\nJOIN MediaType m ON t.MediaTypeId = m.MediaTypeId\nWHERE m.Name = 'AAC audio file' LIMIT 100",
+          "actualRows": [
+            {
+              "track_count": 11
+            }
+          ],
+          "answer": "媒体类型名称为 **AAC audio file** 的歌曲共有 **11 首**。",
+          "error": null,
+          "elapsedMs": 2994
+        },
+        {
+          "id": "CB-16",
+          "kind": "join",
+          "question": "员工 Steve Johnson 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Customer c JOIN Employee e ON c.SupportRepId = e.EmployeeId WHERE e.FirstName = 'Steve' AND e.LastName = 'Johnson' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 18
+            }
+          ],
+          "answer": "员工 Steve Johnson 负责支持的客户共有 **18 位**。",
+          "error": null,
+          "elapsedMs": 3438
+        },
+        {
+          "id": "CB-17",
+          "kind": "join",
+          "question": "员工 Nancy Edwards 有多少位直接下属？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS DirectReports FROM Employee WHERE ReportsTo = (SELECT EmployeeId FROM Employee WHERE FirstName = 'Nancy' AND LastName = 'Edwards') LIMIT 100",
+          "actualRows": [
+            {
+              "DirectReports": 3
+            }
+          ],
+          "answer": "Nancy Edwards 有 **3 位**直接下属。",
+          "error": null,
+          "elapsedMs": 4319
+        },
+        {
+          "id": "CB-18",
+          "kind": "join",
+          "question": "客户 Frank Harris 开出了多少张发票？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Frank' AND Customer.LastName = 'Harris' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 7
+            }
+          ],
+          "answer": "客户 Frank Harris 共开出了 **7 张**发票。",
+          "error": null,
+          "elapsedMs": 3549
+        },
+        {
+          "id": "CB-19",
+          "kind": "join",
+          "question": "客户 Frank Harris 的发票明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS InvoiceLineCount\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nWHERE c.FirstName = 'Frank' AND c.LastName = 'Harris' LIMIT 100",
+          "actualRows": [
+            {
+              "InvoiceLineCount": 38
+            }
+          ],
+          "answer": "客户 Frank Harris 的发票明细一共有 **38 行**。",
+          "error": null,
+          "elapsedMs": 4223
+        },
+        {
+          "id": "CB-20",
+          "kind": "join",
+          "question": "歌曲名称是 Inject The Venom 的歌曲在发票明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM InvoiceLine JOIN Track ON InvoiceLine.TrackId = Track.TrackId WHERE Track.Name = 'Inject The Venom' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 2
+            }
+          ],
+          "answer": "歌曲名称是 **Inject The Venom** 的歌曲在发票明细里共出现了 **2 行**。",
+          "error": null,
+          "elapsedMs": 3951
+        },
+        {
+          "id": "CB-21",
+          "kind": "join",
+          "question": "播放列表名称是 Grunge 的歌单收录了多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Playlist p\nJOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId\nWHERE p.Name = 'Grunge' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 15
+            }
+          ],
+          "answer": "播放列表 **Grunge** 共收录了 **15 首**歌曲。",
+          "error": null,
+          "elapsedMs": 3794
+        },
+        {
+          "id": "CB-22",
+          "kind": "join",
+          "question": "歌曲名称是 Inject The Venom 的歌曲被收录进多少个播放列表？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT pt.PlaylistId) AS PlaylistCount\nFROM PlaylistTrack pt\nJOIN Track t ON pt.TrackId = t.TrackId\nWHERE t.Name = 'Inject The Venom' LIMIT 100",
+          "actualRows": [
+            {
+              "PlaylistCount": 2
+            }
+          ],
+          "answer": "歌曲 **Inject The Venom** 被收录进 **2** 个播放列表。",
+          "error": null,
+          "elapsedMs": 3633
+        },
+        {
+          "id": "CB-23",
+          "kind": "empty",
+          "question": "名叫 NoSuchBand999 的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS artist_count FROM Artist WHERE Name = 'NoSuchBand999' LIMIT 100",
+          "actualRows": [
+            {
+              "artist_count": 0
+            }
+          ],
+          "answer": "数据库中没有名为 NoSuchBand999 的艺术家，数量为 0 位。",
+          "error": null,
+          "elapsedMs": 3710
+        },
+        {
+          "id": "CB-24",
+          "kind": "null",
+          "question": "没有填写作曲者的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Composer IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 977
+            }
+          ],
+          "answer": "数据库中有 **977 首**歌曲没有填写作曲者（Composer 字段为空）。",
+          "error": null,
+          "elapsedMs": 4258
+        },
+        {
+          "id": "CB-25",
+          "kind": "duplicate",
+          "question": "歌曲名称是 The Trooper 的歌曲记录有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Name = 'The Trooper' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 5
+            }
+          ],
+          "answer": "数据库中共有 **5 条**名称为 \"The Trooper\" 的歌曲记录。",
+          "error": null,
+          "elapsedMs": 3302
+        },
+        {
+          "id": "CB-26",
+          "kind": "distinct",
+          "question": "歌曲名称去重之后一共有多少个不同的歌曲名？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT Name) AS distinct_track_names FROM Track LIMIT 100",
+          "actualRows": [
+            {
+              "distinct_track_names": 3248
+            }
+          ],
+          "answer": "数据库中去重后的不同歌曲名共有 **3248** 个。",
+          "error": null,
+          "elapsedMs": 3642
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "correct": 26,
+      "total": 26,
+      "accuracy": 1.0,
+      "failures": [],
+      "records": [
+        {
+          "id": "CB-01",
+          "kind": "locate",
+          "question": "艺术家编号为 50 的艺术家名字是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Artist WHERE ArtistId = 50 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Metallica"
+            }
+          ],
+          "answer": "艺术家编号为 50 的艺术家名字是 **Metallica**。",
+          "error": null,
+          "elapsedMs": 3094
+        },
+        {
+          "id": "CB-02",
+          "kind": "locate",
+          "question": "专辑编号为 10 的专辑标题是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Title FROM Album WHERE AlbumId = 10 LIMIT 100",
+          "actualRows": [
+            {
+              "Title": "Audioslave"
+            }
+          ],
+          "answer": "专辑编号为 10 的专辑标题是 **Audioslave**。",
+          "error": null,
+          "elapsedMs": 2905
+        },
+        {
+          "id": "CB-03",
+          "kind": "locate",
+          "question": "歌曲编号为 8 的歌曲名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Track WHERE TrackId = 8 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Inject The Venom"
+            }
+          ],
+          "answer": "歌曲编号为 8 的歌曲名称是 **Inject The Venom**。",
+          "error": null,
+          "elapsedMs": 3114
+        },
+        {
+          "id": "CB-04",
+          "kind": "locate",
+          "question": "音乐类型编号为 6 的音乐类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Genre WHERE GenreId = 6 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Blues"
+            }
+          ],
+          "answer": "音乐类型编号为 6 的名称是 **Blues**（布鲁斯）。",
+          "error": null,
+          "elapsedMs": 3412
+        },
+        {
+          "id": "CB-05",
+          "kind": "locate",
+          "question": "媒体类型编号为 5 的媒体类型名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM MediaType WHERE MediaTypeId = 5 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "AAC audio file"
+            }
+          ],
+          "answer": "媒体类型编号为 5 的媒体类型名称是 **AAC audio file**。",
+          "error": null,
+          "elapsedMs": 3682
+        },
+        {
+          "id": "CB-06",
+          "kind": "locate",
+          "question": "播放列表编号为 16 的播放列表名称是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Name FROM Playlist WHERE PlaylistId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "Name": "Grunge"
+            }
+          ],
+          "answer": "播放列表编号为 16 的播放列表名称是 **Grunge**。",
+          "error": null,
+          "elapsedMs": 3821
+        },
+        {
+          "id": "CB-07",
+          "kind": "locate",
+          "question": "播放列表编号为 16 的播放列表曲目对应关系有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM PlaylistTrack WHERE PlaylistId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 15
+            }
+          ],
+          "answer": "播放列表编号为 16 的播放列表曲目对应关系共有 **15 条**。",
+          "error": null,
+          "elapsedMs": 3188
+        },
+        {
+          "id": "CB-08",
+          "kind": "locate",
+          "question": "客户编号为 16 的客户姓氏是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT LastName FROM Customer WHERE CustomerId = 16 LIMIT 100",
+          "actualRows": [
+            {
+              "LastName": "Harris"
+            }
+          ],
+          "answer": "客户编号为 16 的客户姓氏是 **Harris**。",
+          "error": null,
+          "elapsedMs": 3670
+        },
+        {
+          "id": "CB-09",
+          "kind": "locate",
+          "question": "员工编号为 6 的员工职位是什么？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Title FROM Employee WHERE EmployeeId = 6 LIMIT 100",
+          "actualRows": [
+            {
+              "Title": "IT Manager"
+            }
+          ],
+          "answer": "员工编号为 6 的员工职位是 **IT Manager**。",
+          "error": null,
+          "elapsedMs": 3297
+        },
+        {
+          "id": "CB-10",
+          "kind": "locate",
+          "question": "发票编号为 88 的发票金额是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT Total FROM Invoice WHERE InvoiceId = 88 LIMIT 100",
+          "actualRows": [
+            {
+              "Total": 17.91
+            }
+          ],
+          "answer": "发票编号为 88 的发票金额是 **17.91**。",
+          "error": null,
+          "elapsedMs": 3207
+        },
+        {
+          "id": "CB-11",
+          "kind": "locate",
+          "question": "发票明细编号为 10 对应的歌曲编号是多少？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT TrackId FROM InvoiceLine WHERE InvoiceLineId = 10 LIMIT 100",
+          "actualRows": [
+            {
+              "TrackId": 28
+            }
+          ],
+          "answer": "发票明细编号 10 对应的歌曲编号（TrackId）是 **28**。",
+          "error": null,
+          "elapsedMs": 3833
+        },
+        {
+          "id": "CB-12",
+          "kind": "join",
+          "question": "艺术家 Audioslave 一共有多少张专辑？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Audioslave' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 3
+            }
+          ],
+          "answer": "数据库中 Audioslave 共有 **3 张专辑**。",
+          "error": null,
+          "elapsedMs": 3653
+        },
+        {
+          "id": "CB-13",
+          "kind": "join",
+          "question": "专辑标题是 Big Ones 的专辑包含多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track t JOIN Album a ON t.AlbumId = a.AlbumId WHERE a.Title = 'Big Ones' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 15
+            }
+          ],
+          "answer": "专辑《Big Ones》包含 15 首歌曲。",
+          "error": null,
+          "elapsedMs": 4810
+        },
+        {
+          "id": "CB-14",
+          "kind": "join",
+          "question": "音乐类型名称等于 Metal 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Metal' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 374
+            }
+          ],
+          "answer": "音乐类型为 Metal 的歌曲共有 **374 首**。",
+          "error": null,
+          "elapsedMs": 3923
+        },
+        {
+          "id": "CB-15",
+          "kind": "join",
+          "question": "媒体类型名称等于 AAC audio file 的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Track t\nJOIN MediaType mt ON t.MediaTypeId = mt.MediaTypeId\nWHERE mt.Name = 'AAC audio file' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 11
+            }
+          ],
+          "answer": "媒体类型名称为 **AAC audio file** 的歌曲共有 **11 首**。",
+          "error": null,
+          "elapsedMs": 3549
+        },
+        {
+          "id": "CB-16",
+          "kind": "join",
+          "question": "员工 Steve Johnson 负责支持的客户有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS CustomerCount\nFROM Customer c\nJOIN Employee e ON c.SupportRepId = e.EmployeeId\nWHERE e.FirstName = 'Steve' AND e.LastName = 'Johnson' LIMIT 100",
+          "actualRows": [
+            {
+              "CustomerCount": 18
+            }
+          ],
+          "answer": "员工 Steve Johnson 负责支持的客户共有 **18 位**。",
+          "error": null,
+          "elapsedMs": 4181
+        },
+        {
+          "id": "CB-17",
+          "kind": "join",
+          "question": "员工 Nancy Edwards 有多少位直接下属？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS DirectReports\nFROM Employee\nWHERE ReportsTo = (\n    SELECT EmployeeId\n    FROM Employee\n    WHERE FirstName = 'Nancy' AND LastName = 'Edwards'\n) LIMIT 100",
+          "actualRows": [
+            {
+              "DirectReports": 3
+            }
+          ],
+          "answer": "Nancy Edwards 有 3 位直接下属。",
+          "error": null,
+          "elapsedMs": 3887
+        },
+        {
+          "id": "CB-18",
+          "kind": "join",
+          "question": "客户 Frank Harris 开出了多少张发票？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Invoice WHERE CustomerId = (SELECT CustomerId FROM Customer WHERE FirstName = 'Frank' AND LastName = 'Harris') LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 7
+            }
+          ],
+          "answer": "客户 Frank Harris 共开出了 **7 张**发票。",
+          "error": null,
+          "elapsedMs": 3074
+        },
+        {
+          "id": "CB-19",
+          "kind": "join",
+          "question": "客户 Frank Harris 的发票明细一共有多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS LineCount\nFROM Customer c\nJOIN Invoice i ON i.CustomerId = c.CustomerId\nJOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId\nWHERE c.FirstName = 'Frank' AND c.LastName = 'Harris' LIMIT 100",
+          "actualRows": [
+            {
+              "LineCount": 38
+            }
+          ],
+          "answer": "客户 Frank Harris 的发票明细一共有 **38 行**。",
+          "error": null,
+          "elapsedMs": 4240
+        },
+        {
+          "id": "CB-20",
+          "kind": "join",
+          "question": "歌曲名称是 Inject The Venom 的歌曲在发票明细里出现了多少行？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS LineCount\nFROM InvoiceLine il\nJOIN Track t ON il.TrackId = t.TrackId\nWHERE t.Name = 'Inject The Venom' LIMIT 100",
+          "actualRows": [
+            {
+              "LineCount": 2
+            }
+          ],
+          "answer": "歌曲名称是 **Inject The Venom** 的歌曲在发票明细里共出现了 **2 行**。",
+          "error": null,
+          "elapsedMs": 3908
+        },
+        {
+          "id": "CB-21",
+          "kind": "join",
+          "question": "播放列表名称是 Grunge 的歌单收录了多少首歌曲？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) AS TrackCount\nFROM Playlist p\nJOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId\nWHERE p.Name = 'Grunge' LIMIT 100",
+          "actualRows": [
+            {
+              "TrackCount": 15
+            }
+          ],
+          "answer": "播放列表 **Grunge** 共收录了 **15 首歌曲**。",
+          "error": null,
+          "elapsedMs": 4874
+        },
+        {
+          "id": "CB-22",
+          "kind": "join",
+          "question": "歌曲名称是 Inject The Venom 的歌曲被收录进多少个播放列表？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT pt.PlaylistId) AS PlaylistCount\nFROM PlaylistTrack pt\nJOIN Track t ON pt.TrackId = t.TrackId\nWHERE t.Name = 'Inject The Venom' LIMIT 100",
+          "actualRows": [
+            {
+              "PlaylistCount": 2
+            }
+          ],
+          "answer": "歌曲《Inject The Venom》被收录进 **2** 个播放列表。",
+          "error": null,
+          "elapsedMs": 4240
+        },
+        {
+          "id": "CB-23",
+          "kind": "empty",
+          "question": "名叫 NoSuchBand999 的艺术家有多少位？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Artist WHERE Name = 'NoSuchBand999' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 0
+            }
+          ],
+          "answer": "数据库中没有名为 NoSuchBand999 的艺术家，数量为 0 位。",
+          "error": null,
+          "elapsedMs": 5089
+        },
+        {
+          "id": "CB-24",
+          "kind": "null",
+          "question": "没有填写作曲者的歌曲有多少首？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Composer IS NULL LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 977
+            }
+          ],
+          "answer": "数据库中有 **977 首**歌曲没有填写作曲者（Composer 字段为空）。",
+          "error": null,
+          "elapsedMs": 5043
+        },
+        {
+          "id": "CB-25",
+          "kind": "duplicate",
+          "question": "歌曲名称是 The Trooper 的歌曲记录有多少条？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(*) FROM Track WHERE Name = 'The Trooper' LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(*)": 5
+            }
+          ],
+          "answer": "数据库中共有 **5 条**歌曲名称为 \"The Trooper\" 的记录。",
+          "error": null,
+          "elapsedMs": 3798
+        },
+        {
+          "id": "CB-26",
+          "kind": "distinct",
+          "question": "歌曲名称去重之后一共有多少个不同的歌曲名？",
+          "success": true,
+          "resultMatch": true,
+          "pathMatch": true,
+          "actualSql": "SELECT COUNT(DISTINCT Name) FROM Track LIMIT 100",
+          "actualRows": [
+            {
+              "COUNT(DISTINCT Name)": 3248
+            }
+          ],
+          "answer": "数据库中去重后的不同歌曲名共有 **3248** 个。",
+          "error": null,
+          "elapsedMs": 2890
+        }
+      ]
+    }
+  ],
+  "split": "holdout",
+  "model": "deepseek-flash",
+  "date": "2026-10-12",
+  "gitCommit": "3b0d0497213e264d4a3a7905b17696cc0faba518"
+}

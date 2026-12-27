@@ -1,0 +1,45 @@
+{
+  "split": "holdout",
+  "note": "不并入 dev 的 E1。只使用已有改写规则、多出来的字，以及仍保留业务词的语序变化。不根据本题结果新增词表、改 Prompt、阈值或 Top-K。预期值来自已经核对过的 Chinook 计数。",
+  "questions": [
+    {"id": "RG-01", "kind": "错别字", "question": "艺术加 AC/DC 有多少张专缉？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer", "Employee"], "expected": {"value": 2}},
+    {"id": "RG-02", "kind": "错别字", "question": "顾户 Astrid Gruber 的发飘总额是多少？", "requiredTables": ["Customer", "Invoice"], "forbiddenTables": ["Artist"], "expected": {"value": 42.62}},
+    {"id": "RG-03", "kind": "错别字", "question": "专集标题是 Let There Be Rock 的专缉属于哪位艺术加？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"contains": ["AC/DC"]}},
+    {"id": "RG-04", "kind": "错别字", "question": "艺术加 AC/DC 一共有多少条音轨？", "requiredTables": ["Track", "Album", "Artist"], "forbiddenTables": ["Invoice"], "expected": {"value": 18}},
+    {"id": "RG-05", "kind": "错别字", "question": "国家是 Brazil 的顾户，其发飘明细一共有多少行？", "requiredTables": ["Customer", "Invoice", "InvoiceLine"], "forbiddenTables": ["Artist"], "expected": {"value": 190}},
+    {"id": "RG-06", "kind": "错别字", "question": "发飘明细里，音乐类型为 Jazz 的歌曲有多少行？", "requiredTables": ["InvoiceLine", "Track", "Genre"], "forbiddenTables": ["Artist"], "expected": {"value": 80}},
+
+    {"id": "RG-07", "kind": "别名", "question": "哪种音乐类型的音轨数量最多？", "requiredTables": ["Track", "Genre"], "forbiddenTables": ["MediaType"], "expected": {"contains": ["Rock"]}},
+    {"id": "RG-08", "kind": "别名", "question": "哪位艺术家拥有的唱片数量最多？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"contains": ["Iron Maiden"]}},
+    {"id": "RG-09", "kind": "别名", "question": "按买家国家统计发票张数，发票最多的国家是哪个？", "requiredTables": ["Customer", "Invoice"], "forbiddenTables": ["Artist"], "expected": {"contains": ["USA"]}},
+    {"id": "RG-10", "kind": "别名", "question": "哪种媒体类型对应的音轨数量最多？", "requiredTables": ["Track", "MediaType"], "forbiddenTables": ["Genre"], "expected": {"contains": ["MPEG audio file"]}},
+    {"id": "RG-11", "kind": "别名", "question": "唱片数量高于平均唱片数量的艺术家有多少位？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"value": 56}},
+
+    {"id": "RG-12", "kind": "简繁", "question": "客戶 Astrid Gruber 的發票总额是多少？", "requiredTables": ["Customer", "Invoice"], "forbiddenTables": ["Artist"], "expected": {"value": 42.62}},
+    {"id": "RG-13", "kind": "简繁", "question": "專輯标题是 Let There Be Rock 的属于哪位藝術家？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"contains": ["AC/DC"]}},
+    {"id": "RG-14", "kind": "简繁", "question": "音樂類型为 Rock 且时长超过 300000 毫秒的歌曲有多少首？", "requiredTables": ["Track", "Genre"], "forbiddenTables": ["Invoice"], "expected": {"value": 407}},
+    {"id": "RG-15", "kind": "简繁", "question": "國家是 Brazil 的客戶，其發票明细一共有多少行？", "requiredTables": ["Customer", "Invoice", "InvoiceLine"], "forbiddenTables": ["Artist"], "expected": {"value": 190}},
+    {"id": "RG-16", "kind": "简繁", "question": "名字以字母 A 开头的藝術家一共有多少张專輯？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"value": 27}},
+    {"id": "RG-17", "kind": "简繁", "question": "藝術家 AC/DC 一共有多少条音軌？", "requiredTables": ["Track", "Album", "Artist"], "forbiddenTables": ["Invoice"], "expected": {"value": 18}},
+
+    {"id": "RG-18", "kind": "中英混写", "question": "singers AC/DC 有多少张专辑？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"value": 2}},
+    {"id": "RG-19", "kind": "中英混写", "question": "customer Astrid Gruber 的支持 employee 叫什么？", "requiredTables": ["Customer", "Employee"], "forbiddenTables": ["Artist"], "expected": {"contains": ["Steve", "Johnson"]}},
+    {"id": "RG-20", "kind": "中英混写", "question": "playlist 名称是 Music 的一共包含多少条 track？", "requiredTables": ["Playlist", "PlaylistTrack"], "forbiddenTables": ["Invoice"], "expected": {"value": 6580}},
+    {"id": "RG-21", "kind": "中英混写", "question": "employee Andrew Adams 有多少位直接下属？", "requiredTables": ["Employee"], "forbiddenTables": ["Customer"], "expected": {"value": 2}},
+    {"id": "RG-22", "kind": "中英混写", "question": "singers 中名字以 A 开头的一共有多少张唱片？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"value": 27}},
+
+    {"id": "RG-23", "kind": "缺字", "question": "名称是 Music 的播放单一共包含多少条曲目？", "requiredTables": ["Playlist", "PlaylistTrack"], "forbiddenTables": ["Invoice"], "expected": {"value": 6580}},
+    {"id": "RG-24", "kind": "缺字", "question": "哪种媒体类对应的歌曲数量最多？", "requiredTables": ["Track", "MediaType"], "forbiddenTables": ["Genre"], "expected": {"contains": ["MPEG audio file"]}},
+    {"id": "RG-25", "kind": "多字", "question": "播放列表表一共有多少个？", "requiredTables": ["Playlist"], "forbiddenTables": ["Track"], "expected": {"value": 18}},
+    {"id": "RG-26", "kind": "多字", "question": "艺术家家一共有多少位？", "requiredTables": ["Artist"], "forbiddenTables": ["Album"], "expected": {"value": 275}},
+    {"id": "RG-27", "kind": "多字", "question": "顾户户一共有多少位？", "requiredTables": ["Customer"], "forbiddenTables": ["Employee"], "expected": {"value": 59}},
+    {"id": "RG-28", "kind": "多字", "question": "发票票一共有多少张？", "requiredTables": ["Invoice"], "forbiddenTables": ["Artist"], "expected": {"value": 412}},
+
+    {"id": "RG-29", "kind": "语序", "question": "有多少张专辑，艺术家 AC/DC 的？", "requiredTables": ["Album", "Artist"], "forbiddenTables": ["Customer"], "expected": {"value": 2}},
+    {"id": "RG-30", "kind": "语序", "question": "发票最多的国家是哪个，按客户国家统计？", "requiredTables": ["Customer", "Invoice"], "forbiddenTables": ["Artist"], "expected": {"contains": ["USA"]}},
+    {"id": "RG-31", "kind": "语序", "question": "歌曲数量最多的音乐类型是哪种？", "requiredTables": ["Track", "Genre"], "forbiddenTables": ["MediaType"], "expected": {"contains": ["Rock"]}},
+    {"id": "RG-32", "kind": "语序", "question": "有多少首歌曲，艺术家 AC/DC 的？", "requiredTables": ["Track", "Album", "Artist"], "forbiddenTables": ["Invoice"], "expected": {"value": 18}},
+    {"id": "RG-33", "kind": "语序", "question": "叫什么名字，客户 Astrid Gruber 的支持员工？", "requiredTables": ["Customer", "Employee"], "forbiddenTables": ["Artist"], "expected": {"contains": ["Steve", "Johnson"]}},
+    {"id": "RG-34", "kind": "语序", "question": "有多少行发票明细，国家是 Brazil 的客户？", "requiredTables": ["Customer", "Invoice", "InvoiceLine"], "forbiddenTables": ["Artist"], "expected": {"value": 190}}
+  ]
+}

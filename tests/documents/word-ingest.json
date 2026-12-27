@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-06",
+  "endpoint": "http://localhost:8080/api/documents",
+  "docx": {
+    "file": "tests/documents/word-loading-dock.docx",
+    "documentId": "674ee411-72a8-47da-ac35-20c6d06aad76",
+    "pageCount": 1,
+    "chunkCount": 1,
+    "embeddingCount": 1,
+    "parseMs": 79,
+    "embeddingMs": 1067,
+    "totalMs": 1409,
+    "status": "STORED",
+    "text": "WORD-GATE-5520 is the loading dock code."
+  },
+  "legacyDoc": {
+    "filename": "notes.doc",
+    "status": "FAILED",
+    "error": "旧版 .doc 还不能入库"
+  }
+}
