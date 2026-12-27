@@ -1,7 +1,7 @@
 -- Read-only role for NL2SQL (Chinook MySQL). Idempotent: safe on the first
 -- docker-entrypoint-initdb.d run and on every subsequent boot from
 -- scripts/ensure-db-readonly.ps1.
-CREATE USER IF NOT EXISTS 'mda_read'@'%' IDENTIFIED BY 'mda_read';
+CREATE USER IF NOT EXISTS 'mda_read'@'%' IDENTIFIED BY 'change_me';
 
 -- Prime the account with a grant so the REVOKE below can never fail with
 -- "there is no such grant" on a freshly created (zero-privilege) account.

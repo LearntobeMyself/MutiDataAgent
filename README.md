@@ -47,7 +47,7 @@ MutiDataAgent 面向“自然语言问数”和“文档问答”两类任务：
 如需在本地运行，至少需要准备：
 
 1. Java 21、Maven 3.9+、Node.js 22+、npm、Python 3.11+、Docker；
-2. 复制 `.env.example` 为 `.env`，填写自己的 `LLM_API_KEY`，并替换所有 `change_me` 密码；
+2. 复制 `.env.example` 为 `.env`，填写自己的 `LLM_API_KEY`，并将配置与初始化 SQL 中所有 `change_me` 密码替换为一致的本地随机口令；
 3. 准备 MySQL / PostgreSQL + pgvector / Redis，以及 BGE 模型权重；OCR 依赖按 `ai-service/requirements.txt` 安装；
 4. 参考 `scripts/` 中的环境检查、数据库初始化和服务启动脚本，按本机环境调整后运行。
 
